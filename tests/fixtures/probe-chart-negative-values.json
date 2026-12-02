@@ -1,0 +1,5 @@
+{ "meta": { "claim": "delta chart", "targetWidthMm": 80 },
+  "root": { "id": "r", "kind": "row", "children": [
+    { "id": "c1", "kind": "chart_mini", "label": "Δ FID (lower=better)", "chartType": "line", "values": [-0.5, -1.2, -2.0, -3.1] },
+    { "id": "c2", "kind": "chart_mini", "label": "Δ reward", "chartType": "bar", "values": [-1, 2, -3, 4], "sublabel": "per-task improvement over the strongest baseline" } ] },
+  "edges": [] }

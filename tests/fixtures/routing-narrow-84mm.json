@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "claim": "single col",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 84
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "children": [
+   {
+    "id": "a",
+    "kind": "module",
+    "label": "Image Encoder",
+    "role": "primary"
+   },
+   {
+    "id": "b",
+    "kind": "module",
+    "label": "Projector",
+    "role": "primary"
+   },
+   {
+    "id": "c",
+    "kind": "module",
+    "label": "Language Model",
+    "role": "primary"
+   },
+   {
+    "id": "d",
+    "kind": "module",
+    "label": "Decoder",
+    "role": "primary"
+   },
+   {
+    "id": "e",
+    "kind": "module",
+    "label": "Output Head",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "from": "b",
+   "to": "c"
+  },
+  {
+   "from": "c",
+   "to": "d"
+  },
+  {
+   "from": "d",
+   "to": "e"
+  }
+ ],
+ "version": "1.0"
+}

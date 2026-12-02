@@ -1,0 +1,7 @@
+{ "meta": { "claim": "roles", "targetWidthMm": 120 },
+  "root": { "id": "r", "kind": "row", "children": [
+    { "id": "p", "kind": "module", "label": "primary", "role": "primary" },
+    { "id": "f", "kind": "module", "label": "frozen", "role": "frozen" },
+    { "id": "t", "kind": "module", "label": "trainable", "role": "trainable" },
+    { "id": "a", "kind": "module", "label": "aux", "role": "aux" } ] },
+  "legend": [ { "label": "Primary", "role": "primary" }, { "label": "Frozen", "role": "frozen" }, { "label": "Trainable", "role": "trainable" } ], "edges": [] }

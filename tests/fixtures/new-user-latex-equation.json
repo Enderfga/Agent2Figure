@@ -1,0 +1,4 @@
+{"version":"1.0","meta":{"claim":"latex habits probe","targetWidthMm":84},
+ "root":{"id":"r","kind":"col","children":[
+  {"id":"a","kind":"equation","lines":["x_t + y^2","Q_{θ^-}(s,a)","\\nabla_{θ} L","\\frac{du}{dt}","\\mathbb{E}[x]","$x_{t}$"]}
+ ]}}

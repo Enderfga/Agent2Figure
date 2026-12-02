@@ -1,0 +1,6 @@
+{ "meta": { "claim": "residual add", "targetWidthMm": 80 },
+  "root": { "id": "r", "kind": "row", "children": [
+    { "id": "ins", "kind": "col", "gap": "xs", "children": [ { "id": "x", "kind": "module", "label": "x" }, { "id": "f", "kind": "module", "label": "f(x)" } ] },
+    { "id": "add", "kind": "op", "symbol": "+" },
+    { "id": "y", "kind": "module", "label": "y" } ] },
+  "edges": [ { "from": "x", "to": "add" }, { "from": "f", "to": "add" }, { "from": "add", "to": "y" } ] }

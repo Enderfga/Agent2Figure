@@ -1,0 +1,130 @@
+{
+  "default": "carlito",
+  "profiles": {
+    "carlito": {
+      "label": "Carlito (Calibri metrics)",
+      "generic": "sans-serif",
+      "stack": "Carlito, 'A2F Symbols', sans-serif",
+      "body": {
+        "family": "Carlito",
+        "office": "Calibri",
+        "license": "OFL-1.1",
+        "faces": [
+          {
+            "file": "Carlito-Regular.ttf",
+            "weight": 400,
+            "style": "normal"
+          },
+          {
+            "file": "Carlito-Bold.ttf",
+            "weight": 700,
+            "style": "normal"
+          },
+          {
+            "file": "Carlito-Italic.ttf",
+            "weight": 400,
+            "style": "italic"
+          },
+          {
+            "file": "Carlito-BoldItalic.ttf",
+            "weight": 700,
+            "style": "italic"
+          }
+        ]
+      }
+    },
+    "times": {
+      "label": "Liberation Serif (Times New Roman metrics)",
+      "generic": "serif",
+      "stack": "'Liberation Serif', 'A2F Symbols', serif",
+      "body": {
+        "family": "Liberation Serif",
+        "office": "Times New Roman",
+        "license": "OFL-1.1",
+        "faces": [
+          {
+            "file": "LiberationSerif-Regular.ttf",
+            "weight": 400,
+            "style": "normal"
+          },
+          {
+            "file": "LiberationSerif-Bold.ttf",
+            "weight": 700,
+            "style": "normal"
+          },
+          {
+            "file": "LiberationSerif-Italic.ttf",
+            "weight": 400,
+            "style": "italic"
+          },
+          {
+            "file": "LiberationSerif-BoldItalic.ttf",
+            "weight": 700,
+            "style": "italic"
+          }
+        ]
+      }
+    },
+    "helvetica": {
+      "label": "Liberation Sans (Arial / Helvetica metrics)",
+      "generic": "sans-serif",
+      "stack": "'Liberation Sans', 'A2F Symbols', sans-serif",
+      "body": {
+        "family": "Liberation Sans",
+        "office": "Arial",
+        "license": "OFL-1.1",
+        "faces": [
+          {
+            "file": "LiberationSans-Regular.ttf",
+            "weight": 400,
+            "style": "normal"
+          },
+          {
+            "file": "LiberationSans-Bold.ttf",
+            "weight": 700,
+            "style": "normal"
+          },
+          {
+            "file": "LiberationSans-Italic.ttf",
+            "weight": 400,
+            "style": "italic"
+          },
+          {
+            "file": "LiberationSans-BoldItalic.ttf",
+            "weight": 700,
+            "style": "italic"
+          }
+        ]
+      }
+    }
+  },
+  "symbol": {
+    "family": "A2F Symbols",
+    "office": "Cambria Math",
+    "license": "Bitstream-Vera AND LicenseRef-DejaVu-public-domain",
+    "faces": [
+      {
+        "file": "A2FSymbols-Regular.ttf",
+        "weight": 400,
+        "style": "normal"
+      },
+      {
+        "file": "A2FSymbols-Bold.ttf",
+        "weight": 700,
+        "style": "normal"
+      }
+    ]
+  },
+  "mono": {
+    "family": "DejaVu Sans Mono",
+    "office": "Consolas",
+    "license": "Bitstream-Vera AND LicenseRef-DejaVu-public-domain",
+    "faces": [
+      {
+        "file": "DejaVuSansMono.ttf",
+        "weight": 400,
+        "style": "normal"
+      }
+    ]
+  }
+}

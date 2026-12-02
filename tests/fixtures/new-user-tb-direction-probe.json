@@ -1,0 +1,145 @@
+{
+ "version": "1.0",
+ "meta": {
+  "title": "Deep Q-Learning with Experience Replay",
+  "claim": "The agent acts in the environment, stores transitions in a replay buffer, and trains its Q-network on sampled minibatches against a slowly updated target network.",
+  "targetWidthMm": 174,
+  "palette": "warm_diagram",
+  "direction": "TB"
+ },
+ "root": {
+  "id": "main",
+  "kind": "row",
+  "align": "center",
+  "children": [
+   {
+    "id": "world",
+    "kind": "col",
+    "frame": "none",
+    "children": [
+     {
+      "id": "env",
+      "kind": "module",
+      "label": "Environment",
+      "sublabel": "MDP (S, A, P, R)",
+      "role": "neutral"
+     },
+     {
+      "id": "buffer",
+      "kind": "module",
+      "label": "Replay Buffer D",
+      "sublabel": "(s, a, r, s')",
+      "role": "aux"
+     }
+    ]
+   },
+   {
+    "id": "agent_panel",
+    "kind": "panel",
+    "title": "Agent",
+    "layout": "col",
+    "role": "trainable",
+    "frame": "dashed",
+    "children": [
+     {
+      "id": "policy",
+      "kind": "module",
+      "label": "Online Q-Network",
+      "sublabel": "Q_{θ}(s, a)",
+      "role": "trainable",
+      "emphasis": "hero"
+     },
+     {
+      "id": "target",
+      "kind": "module",
+      "label": "Target Network",
+      "sublabel": "Q_{θ}^{-}(s', a')",
+      "role": "frozen",
+      "icon": "frozen"
+     }
+    ]
+   },
+   {
+    "id": "loss",
+    "kind": "equation",
+    "title": "TD Loss",
+    "lines": [
+     "y = r + γ max_{a'} Q^{-}(s', a')",
+     "L(θ) = (y - Q_{θ}(s, a))^{2}"
+    ],
+    "role": "highlight"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "id": "a",
+   "from": "policy",
+   "to": "env",
+   "kind": "control",
+   "label": "action a_{t}"
+  },
+  {
+   "id": "s",
+   "from": "env",
+   "to": "policy",
+   "kind": "flow",
+   "label": "s_{t+1}, r_{t}"
+  },
+  {
+   "id": "store",
+   "from": "env",
+   "to": "buffer",
+   "kind": "flow",
+   "label": "store"
+  },
+  {
+   "id": "sample",
+   "from": "buffer",
+   "to": "loss",
+   "kind": "flow",
+   "label": "sample minibatch",
+   "fromSide": "bottom",
+   "toSide": "bottom"
+  },
+  {
+   "id": "tgt",
+   "from": "target",
+   "to": "loss",
+   "kind": "cond",
+   "label": "TD target y"
+  },
+  {
+   "id": "grad",
+   "from": "loss",
+   "to": "policy",
+   "kind": "loss",
+   "label": "gradient step"
+  },
+  {
+   "id": "copy",
+   "from": "policy",
+   "to": "target",
+   "kind": "ema",
+   "label": "copy every C steps"
+  }
+ ],
+ "legend": [
+  {
+   "label": "Trainable",
+   "role": "trainable"
+  },
+  {
+   "label": "Frozen target",
+   "role": "frozen"
+  },
+  {
+   "label": "Gradient",
+   "edgeKind": "loss"
+  },
+  {
+   "label": "Periodic copy",
+   "edgeKind": "ema"
+  }
+ ]
+}

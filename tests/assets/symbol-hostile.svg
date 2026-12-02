@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg [ <!ENTITY boom "boom"> ]>
+<!-- exported by a drawing tool -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     width="200px" height="100px" onload="alert(1)" fill="none" style="background:url(http://evil.example/x.png)">
+  <title>hostile</title>
+  <style type="text/css"><![CDATA[
+    .st0{fill:#1F77B4;stroke:#0B3C5D}
+    @import url(http://evil.example/a.css);
+    rect.st1{fill:url(#grad)}
+    svg text, .x > .y { fill: red }
+  ]]></style>
+  <script>alert('x')</script>
+  <defs>
+    <linearGradient id="grad"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#F28E2B"/></linearGradient>
+    <clipPath id="clip"><rect width="200" height="100"/></clipPath>
+  </defs>
+  <inkscape:grid/>
+  <g clip-path="url(#clip)" inkscape:label="layer">
+    <rect class="st0" x="10" y="10" width="80" height="80" onclick="steal()"/>
+    <rect class="st1" x="110" y="10" width="80" height="80" style="stroke:#333;fill:url('http://evil.example/p.svg#p')"/>
+    <a xlink:href="javascript:alert(2)"><circle cx="100" cy="50" r="8" fill="#2CA02C"/></a>
+    <use xlink:href="#grad"/>
+    <image href="http://evil.example/tracker.png" width="10" height="10"/>
+    <image href="data:image/png;base64,iVBORw0KGgo=" width="10" height="10"/>
+    <foreignObject width="50" height="50"><div xmlns="http://www.w3.org/1999/xhtml">html</div></foreignObject>
+    <animate attributeName="href" to="javascript:alert(3)"/>
+    <text x="5" y="98">a &lt; b &amp;</text>
+  </g>
+</svg>

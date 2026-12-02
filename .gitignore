@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-browser/
+coverage/
+*.log
+.DS_Store
+out/
+tmp/
+.a2f/
+__pycache__/
+*.pyc
+

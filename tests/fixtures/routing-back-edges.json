@@ -1,0 +1,65 @@
+{
+ "meta": {
+  "claim": "feedback",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "children": [
+   {
+    "id": "a",
+    "kind": "module",
+    "label": "Encoder",
+    "role": "primary"
+   },
+   {
+    "id": "b",
+    "kind": "module",
+    "label": "Transformer",
+    "role": "primary"
+   },
+   {
+    "id": "c",
+    "kind": "module",
+    "label": "Decoder",
+    "role": "primary"
+   },
+   {
+    "id": "d",
+    "kind": "module",
+    "label": "Loss",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "from": "b",
+   "to": "c"
+  },
+  {
+   "from": "c",
+   "to": "d"
+  },
+  {
+   "from": "d",
+   "to": "a",
+   "kind": "loop",
+   "label": "update"
+  },
+  {
+   "from": "c",
+   "to": "a",
+   "kind": "residual"
+  }
+ ],
+ "version": "1.0"
+}

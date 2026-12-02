@@ -1,0 +1,47 @@
+{
+ "meta": {
+  "claim": "same pair",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "children": [
+   {
+    "id": "a",
+    "kind": "module",
+    "label": "Teacher",
+    "role": "primary"
+   },
+   {
+    "id": "b",
+    "kind": "module",
+    "label": "Student",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "a",
+   "to": "b",
+   "label": "logits"
+  },
+  {
+   "from": "a",
+   "to": "b",
+   "kind": "dashed",
+   "label": "features"
+  },
+  {
+   "from": "b",
+   "to": "a",
+   "kind": "ema",
+   "label": "EMA"
+  }
+ ],
+ "version": "1.0"
+}

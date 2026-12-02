@@ -1,0 +1,304 @@
+{
+ "meta": {
+  "claim": "fuzz"
+ },
+ "root": {
+  "id": "root",
+  "kind": "row",
+  "children": [
+   {
+    "id": "c0",
+    "kind": "grid",
+    "children": [
+     {
+      "id": "n1",
+      "kind": "trapezoid",
+      "label": "VAE",
+      "dir": "compress"
+     },
+     {
+      "id": "c2",
+      "kind": "grid",
+      "children": [
+       {
+        "id": "n3",
+        "kind": "note",
+        "label": "Note",
+        "items": [
+         "✓ a"
+        ]
+       },
+       {
+        "id": "n4",
+        "kind": "equation",
+        "lines": [
+         "L = E[ ||v - u||^{2} ]"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "n5",
+      "kind": "trapezoid",
+      "label": "VAE",
+      "dir": "expand"
+     },
+     {
+      "id": "c6",
+      "kind": "panel",
+      "layout": "col",
+      "children": [
+       {
+        "id": "n7",
+        "kind": "token_seq",
+        "label": "Tokens",
+        "groups": [
+         {
+          "count": 3,
+          "role": "primary"
+         }
+        ],
+        "frameless": false
+       },
+       {
+        "id": "n8",
+        "kind": "matrix",
+        "label": "Attn",
+        "pattern": "sparse"
+       },
+       {
+        "id": "n9",
+        "kind": "equation",
+        "lines": [
+         "L = E[ ||v - u||^{2} ]"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c10",
+    "kind": "panel",
+    "layout": "grid",
+    "children": [
+     {
+      "id": "c11",
+      "kind": "grid",
+      "children": [
+       {
+        "id": "n12",
+        "kind": "density",
+        "label": "p(x)"
+       },
+       {
+        "id": "n13",
+        "kind": "io",
+        "label": "Image x_{0}"
+       }
+      ]
+     },
+     {
+      "id": "n14",
+      "kind": "note",
+      "label": "Note",
+      "items": [
+       "✓ a"
+      ]
+     },
+     {
+      "id": "c15",
+      "kind": "row",
+      "children": [
+       {
+        "id": "n16",
+        "kind": "tensor",
+        "label": "Latent",
+        "shape": "slices"
+       },
+       {
+        "id": "n17",
+        "kind": "chart_mini",
+        "label": "Loss",
+        "values": [
+         3,
+         2,
+         1
+        ]
+       },
+       {
+        "id": "n18",
+        "kind": "chart_mini",
+        "label": "Loss",
+        "values": [
+         3,
+         2,
+         1
+        ]
+       },
+       {
+        "id": "n19",
+        "kind": "module",
+        "label": "Encoder",
+        "role": "muted"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c20",
+    "kind": "grid",
+    "children": [
+     {
+      "id": "c21",
+      "kind": "stack",
+      "children": [
+       {
+        "id": "n22",
+        "kind": "module",
+        "label": "Encoder",
+        "role": "accent"
+       },
+       {
+        "id": "n23",
+        "kind": "graph",
+        "label": "GNN",
+        "style": "molecule",
+        "frameless": false
+       }
+      ]
+     },
+     {
+      "id": "c24",
+      "kind": "grid",
+      "children": [
+       {
+        "id": "n25",
+        "kind": "graph",
+        "label": "GNN",
+        "style": "gnn",
+        "frameless": false
+       },
+       {
+        "id": "n26",
+        "kind": "tensor",
+        "label": "Latent",
+        "shape": "slices"
+       },
+       {
+        "id": "n27",
+        "kind": "note",
+        "label": "Note",
+        "items": [
+         "✓ a"
+        ]
+       },
+       {
+        "id": "n28",
+        "kind": "code",
+        "title": "Loop",
+        "lines": [
+         "for x in data:",
+         "  step(x)"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "c29",
+      "kind": "row",
+      "children": [
+       {
+        "id": "n30",
+        "kind": "tensor",
+        "label": "Latent",
+        "shape": "patches"
+       },
+       {
+        "id": "n31",
+        "kind": "io",
+        "label": "Image x_{0}"
+       },
+       {
+        "id": "n32",
+        "kind": "trapezoid",
+        "label": "VAE",
+        "dir": "expand"
+       }
+      ]
+     },
+     {
+      "id": "c33",
+      "kind": "col",
+      "children": [
+       {
+        "id": "n34",
+        "kind": "token_seq",
+        "label": "Tokens",
+        "groups": [
+         {
+          "count": 3,
+          "role": "primary"
+         }
+        ],
+        "frameless": true
+       },
+       {
+        "id": "n35",
+        "kind": "note",
+        "label": "Note",
+        "items": [
+         "✓ a"
+        ]
+       },
+       {
+        "id": "n36",
+        "kind": "note",
+        "label": "Note",
+        "items": [
+         "✓ a"
+        ]
+       },
+       {
+        "id": "n37",
+        "kind": "op",
+        "symbol": "Concat"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "n13",
+   "to": "c0",
+   "kind": "residual",
+   "fromSide": "left",
+   "toSide": "auto"
+  },
+  {
+   "from": "n4",
+   "to": "c29",
+   "kind": "residual",
+   "fromSide": "top",
+   "toSide": "left"
+  },
+  {
+   "from": "n8",
+   "to": "n17",
+   "kind": "loss",
+   "fromSide": "auto",
+   "toSide": "auto"
+  },
+  {
+   "from": "c33",
+   "to": "n13",
+   "kind": "loss",
+   "fromSide": "auto",
+   "toSide": "auto"
+  }
+ ]
+}

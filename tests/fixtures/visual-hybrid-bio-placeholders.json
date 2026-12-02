@@ -1,0 +1,154 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Structure-Guided De Novo Ligand Design via SE(3)-Equivariant Flow Matching",
+    "claim": "An equivariant 3D pocket graph encoder guides pocket-conditioned molecular flow transport while steering toward low binding free energy.",
+    "targetWidthMm": 174,
+    "density": "compact",
+    "palette": "showlab",
+    "direction": "LR"
+  },
+  "root": {
+    "id": "bio_row",
+    "kind": "row",
+    "gap": "md",
+    "align": "center",
+    "children": [
+      {
+        "id": "protein_asset",
+        "kind": "asset",
+        "label": "Target Binding Pocket",
+        "sublabel": "3D Residue Graph G_{P}",
+        "prompt": "Clean Nature journal style 3D molecular visualization of a protein binding pocket, soft pastel slate-blue and lavender alpha-helix ribbons with a semi-transparent molecular surface cavity, crisp pure white background, studio scientific illustration, zero text or labels",
+        "aspect": "4:3",
+        "size": "md",
+        "role": "primary"
+      },
+      {
+        "id": "panel_equiv",
+        "kind": "panel",
+        "stepTag": "a",
+        "title": "SE(3)-Equivariant Molecular Generator",
+        "subtitle": "equivariant pocket GNN · pocket-conditioned 3D flow · free-energy guidance",
+        "role": "trainable",
+        "frame": "dashed",
+        "layout": "grid",
+        "columns": 2,
+        "gap": "md",
+        "align": "center",
+        "children": [
+          {
+            "id": "egnn_enc",
+            "kind": "graph",
+            "label": "SE(3) Pocket GNN",
+            "sublabel": "Scalar h_{i} + 3D Vectors x_{i}",
+            "style": "gnn",
+            "frameless": true,
+            "role": "frozen"
+          },
+          {
+            "id": "mol_diff",
+            "kind": "flow_field",
+            "label": "Pocket-Conditioned 3D Flow",
+            "sublabel": "Joint Atom Types & Equivariant Coords",
+            "style": "consistency",
+            "leftTag": "3D noise",
+            "rightTag": "3D hit",
+            "frameless": true,
+            "role": "trainable"
+          },
+          {
+            "id": "mol_graph",
+            "kind": "graph",
+            "label": "Generated Ligand Graph",
+            "sublabel": "Valence & Geometry Valid",
+            "style": "molecule",
+            "frameless": true,
+            "role": "aux"
+          },
+          {
+            "id": "energy_dist",
+            "kind": "density",
+            "label": "Binding Free Energy ΔG",
+            "sublabel": "Low-Energy Mode Guidance",
+            "modes": 2,
+            "frameless": true,
+            "role": "trainable"
+          }
+        ]
+      },
+      {
+        "id": "ligand_asset",
+        "kind": "asset",
+        "label": "Designed 3D Ligand",
+        "sublabel": "Docked High-Affinity Hit",
+        "prompt": "Clean Nature journal style 3D structural biology illustration of a small organic drug ligand ball-and-stick molecule in rose-coral and teal atoms nestled tightly inside a translucent pastel slate-blue protein pocket with delicate dotted hydrogen-bond interaction lines, pure white background, zero text",
+        "aspect": "4:3",
+        "size": "md",
+        "role": "trainable"
+      }
+    ]
+  },
+  "edges": [
+    {
+      "id": "b1",
+      "from": "protein_asset",
+      "to": "egnn_enc",
+      "kind": "flow",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "b2",
+      "from": "egnn_enc",
+      "to": "mol_diff",
+      "kind": "flow",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "b3",
+      "from": "mol_diff",
+      "to": "mol_graph",
+      "kind": "flow",
+      "fromSide": "bottom",
+      "toSide": "right"
+    },
+    {
+      "id": "b4",
+      "from": "energy_dist",
+      "to": "mol_diff",
+      "kind": "cond",
+      "label": "grad ΔG",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "b5",
+      "from": "mol_diff",
+      "to": "ligand_asset",
+      "kind": "flow",
+      "label": "dock",
+      "fromSide": "right",
+      "toSide": "left"
+    }
+  ],
+  "legend": [
+    {
+      "label": "3D Structural Asset",
+      "role": "primary"
+    },
+    {
+      "label": "Equivariant GNN",
+      "role": "frozen"
+    },
+    {
+      "label": "3D Flow Transport",
+      "role": "trainable"
+    },
+    {
+      "label": "Affinity Guidance",
+      "edgeKind": "cond"
+    }
+  ]
+}

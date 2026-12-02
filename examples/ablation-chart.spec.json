@@ -1,0 +1,16 @@
+{
+  "prefix": "ablation_chart",
+  "type": "grouped_bar",
+  "palette": "showlab",
+  "targetWidthMm": 140,
+  "aspectRatio": 2.3,
+  "title": "Structural Error Rates Across Pipeline Stages (Lower is Better)",
+  "ylabel": "Error Rate (%)",
+  "ylim": [0, 22],
+  "groups": ["Overlap", "Dangling", "Alignment", "Non-Ortho", "Crossing"],
+  "series": [
+    { "name": "Direct SVG Coords", "values": [16.1, 15.8, 14.7, 18.8, 10.6] },
+    { "name": "+ Geometry Compiler", "values": [12.3, 14.0, 8.2, 12.0, 8.9] },
+    { "name": "+ Spec Patch Loop", "values": [7.5, 12.3, 3.4, 7.2, 1.7] }
+  ]
+}

@@ -1,0 +1,5 @@
+{ "meta": { "claim": "checklist semantics", "targetWidthMm": 80 },
+  "root": { "id": "r", "kind": "row", "children": [
+    { "id": "n1", "kind": "note", "label": "Ablation (checklist)", "style": "checklist", "items": ["✓ dense reward", "✗ no curriculum", "✘ no replay"] },
+    { "id": "n2", "kind": "note", "label": "Ablation (callout)", "style": "callout", "items": ["✓ dense reward", "× no curriculum"] } ] },
+  "edges": [] }

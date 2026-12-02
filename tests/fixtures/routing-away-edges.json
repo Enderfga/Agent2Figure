@@ -1,0 +1,61 @@
+{
+ "meta": {
+  "claim": "away",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "children": [
+   {
+    "id": "t",
+    "kind": "module",
+    "label": "Target",
+    "role": "primary"
+   },
+   {
+    "id": "P",
+    "kind": "panel",
+    "title": "Block",
+    "layout": "row",
+    "children": [
+     {
+      "id": "c1",
+      "kind": "module",
+      "label": "C1",
+      "role": "primary"
+     },
+     {
+      "id": "c2",
+      "kind": "module",
+      "label": "C2",
+      "role": "primary"
+     },
+     {
+      "id": "c3",
+      "kind": "module",
+      "label": "C3",
+      "role": "primary"
+     }
+    ]
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "P",
+   "to": "t",
+   "fromSide": "right",
+   "label": "out"
+  },
+  {
+   "from": "t",
+   "to": "c3",
+   "toSide": "right"
+  }
+ ],
+ "version": "1.0"
+}

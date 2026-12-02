@@ -1,0 +1,78 @@
+{
+ "meta": {
+  "claim": "snap",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "c",
+  "kind": "col",
+  "children": [
+   {
+    "id": "ra",
+    "kind": "row",
+    "children": [
+     {
+      "id": "a1",
+      "kind": "module",
+      "label": "Abc",
+      "role": "primary"
+     },
+     {
+      "id": "a2",
+      "kind": "module",
+      "label": "Abcdefgh",
+      "role": "primary"
+     },
+     {
+      "id": "a3",
+      "kind": "module",
+      "label": "Ab",
+      "role": "primary"
+     }
+    ]
+   },
+   {
+    "id": "rb",
+    "kind": "row",
+    "children": [
+     {
+      "id": "b1",
+      "kind": "module",
+      "label": "Abcdef",
+      "role": "primary"
+     },
+     {
+      "id": "b2",
+      "kind": "module",
+      "label": "Abcd",
+      "role": "primary"
+     },
+     {
+      "id": "b3",
+      "kind": "module",
+      "label": "Abcdefg",
+      "role": "primary"
+     }
+    ]
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "a1",
+   "to": "b1"
+  },
+  {
+   "from": "a2",
+   "to": "b2"
+  },
+  {
+   "from": "a3",
+   "to": "b3"
+  }
+ ],
+ "version": "1.0"
+}

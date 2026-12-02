@@ -1,0 +1,150 @@
+{
+ "meta": {
+  "claim": "long row",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "children": [
+   {
+    "id": "n0",
+    "kind": "module",
+    "label": "Step n0",
+    "role": "primary"
+   },
+   {
+    "id": "n1",
+    "kind": "module",
+    "label": "Step n1",
+    "role": "primary"
+   },
+   {
+    "id": "n2",
+    "kind": "module",
+    "label": "Step n2",
+    "role": "primary"
+   },
+   {
+    "id": "n3",
+    "kind": "module",
+    "label": "Step n3",
+    "role": "primary"
+   },
+   {
+    "id": "n4",
+    "kind": "module",
+    "label": "Step n4",
+    "role": "primary"
+   },
+   {
+    "id": "n5",
+    "kind": "module",
+    "label": "Step n5",
+    "role": "primary"
+   },
+   {
+    "id": "n6",
+    "kind": "module",
+    "label": "Step n6",
+    "role": "primary"
+   },
+   {
+    "id": "n7",
+    "kind": "module",
+    "label": "Step n7",
+    "role": "primary"
+   },
+   {
+    "id": "n8",
+    "kind": "module",
+    "label": "Step n8",
+    "role": "primary"
+   },
+   {
+    "id": "n9",
+    "kind": "module",
+    "label": "Step n9",
+    "role": "primary"
+   },
+   {
+    "id": "n10",
+    "kind": "module",
+    "label": "Step n10",
+    "role": "primary"
+   },
+   {
+    "id": "n11",
+    "kind": "module",
+    "label": "Step n11",
+    "role": "primary"
+   },
+   {
+    "id": "n12",
+    "kind": "module",
+    "label": "Step n12",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "n0",
+   "to": "n1"
+  },
+  {
+   "from": "n1",
+   "to": "n2"
+  },
+  {
+   "from": "n2",
+   "to": "n3"
+  },
+  {
+   "from": "n3",
+   "to": "n4"
+  },
+  {
+   "from": "n4",
+   "to": "n5"
+  },
+  {
+   "from": "n5",
+   "to": "n6"
+  },
+  {
+   "from": "n6",
+   "to": "n7"
+  },
+  {
+   "from": "n7",
+   "to": "n8"
+  },
+  {
+   "from": "n8",
+   "to": "n9"
+  },
+  {
+   "from": "n9",
+   "to": "n10"
+  },
+  {
+   "from": "n10",
+   "to": "n11"
+  },
+  {
+   "from": "n11",
+   "to": "n12"
+  },
+  {
+   "from": "n12",
+   "to": "n0",
+   "kind": "loop",
+   "label": "repeat"
+  }
+ ],
+ "version": "1.0"
+}

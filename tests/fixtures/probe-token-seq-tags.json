@@ -1,0 +1,6 @@
+{ "meta": { "claim": "tokens", "targetWidthMm": 100 },
+  "root": { "id": "r", "kind": "row", "children": [
+    { "id": "a", "kind": "module", "label": "Prompt" },
+    { "id": "t", "kind": "token_seq", "label": "Tokens", "groups": [ { "count": 2, "role": "primary", "tag": "language" }, { "count": 2, "role": "aux", "tag": "vision" }, { "count": 2, "role": "trainable", "tag": "action" } ] },
+    { "id": "b", "kind": "module", "label": "Policy" } ] },
+  "edges": [ { "from": "a", "to": "t" }, { "from": "t", "to": "b" } ] }

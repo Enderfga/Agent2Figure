@@ -1,0 +1,65 @@
+{
+ "version": "1.0",
+ "meta": {
+  "claim": "skip",
+  "density": "compact",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "gap": "xs",
+  "children": [
+   {
+    "id": "a",
+    "kind": "module",
+    "label": "Embed",
+    "role": "primary"
+   },
+   {
+    "id": "b",
+    "kind": "module",
+    "label": "Attention",
+    "role": "primary"
+   },
+   {
+    "id": "c",
+    "kind": "module",
+    "label": "MLP",
+    "role": "primary"
+   },
+   {
+    "id": "d",
+    "kind": "module",
+    "label": "Norm",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "from": "b",
+   "to": "c"
+  },
+  {
+   "from": "c",
+   "to": "d"
+  },
+  {
+   "from": "a",
+   "to": "c",
+   "kind": "residual"
+  },
+  {
+   "from": "b",
+   "to": "d",
+   "kind": "residual"
+  }
+ ]
+}

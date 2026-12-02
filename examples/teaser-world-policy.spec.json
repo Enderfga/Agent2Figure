@@ -1,0 +1,254 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Embodied World-Model Policy: Hybrid Visual Assets & Flow-Matching Vector Compilation",
+    "claim": "RGB and 3D depth observations compress through a frozen encoder into joint tokens driving a flow-matching world dynamics ODE and trajectory-matched action policy.",
+    "targetWidthMm": 174,
+    "density": "compact",
+    "palette": "showlab",
+    "customPalette": { "frozen": "#1A2629", "primary": "#004C70", "aux": "#3D6A30" },
+    "direction": "LR"
+  },
+  "root": {
+    "id": "teaser_row",
+    "kind": "row",
+    "gap": "md",
+    "align": "center",
+    "children": [
+      {
+        "id": "panel_inputs",
+        "kind": "panel",
+        "stepTag": "a",
+        "title": "Scene Inputs",
+        "role": "aux",
+        "frame": "dashed",
+        "layout": "col",
+        "gap": "sm",
+        "align": "stretch",
+        "children": [
+          {
+            "id": "obs_rgb",
+            "kind": "asset",
+            "label": "RGB Observation $o_t$",
+            "sublabel": "Third-Person View",
+            "prompt": "Clean studio-lit photorealistic tabletop robotics scene, sleek white 7-DoF robotic arm gripper approaching a ceramic coffee mug next to a cork coaster on a light oak wooden desk, soft diffused daylight, crisp minimalist white studio backdrop, scientific paper teaser quality, no text",
+            "aspect": "4:3",
+            "size": "sm",
+            "role": "aux"
+          },
+          {
+            "id": "obs_depth",
+            "kind": "asset",
+            "label": "3D Geometry & Depth",
+            "sublabel": "Metric Point Field",
+            "prompt": "Clean scientific 3D depth map and subtle translucent wireframe point-cloud visualization of a robotic gripper reaching toward a coffee mug on a desk, cool teal and indigo elevation shading on a clean white background, crisp CVPR paper figure aesthetic, no text or colorbar numbers",
+            "aspect": "4:3",
+            "size": "sm",
+            "role": "aux"
+          }
+        ]
+      },
+      {
+        "id": "panel_dynamics",
+        "kind": "panel",
+        "stepTag": "b",
+        "title": "Latent World-Policy Core",
+        "subtitle": "encoder funnel · attention tokens · probability-flow ODE · trajectory matching",
+        "role": "trainable",
+        "frame": "dashed",
+        "layout": "col",
+        "gap": "sm",
+        "align": "stretch",
+        "children": [
+          {
+            "id": "enc_row",
+            "kind": "row",
+            "gap": "md",
+            "align": "center",
+            "frame": "none",
+            "children": [
+              {
+                "id": "vis_tok",
+                "kind": "trapezoid",
+                "label": "Visual\nEncoder",
+                "sublabel": "ViT · $z_t$",
+                "badge": "frozen",
+                "dir": "compress",
+                "variant": "funnel",
+                "layers": 3,
+                "role": "frozen"
+              },
+              {
+                "id": "tok_seq",
+                "kind": "token_seq",
+                "label": "Joint Spatiotemporal Tokens",
+                "groups": [
+                  {
+                    "count": 3,
+                    "role": "aux",
+                    "tag": "v"
+                  },
+                  {
+                    "count": 2,
+                    "role": "primary",
+                    "tag": "c"
+                  },
+                  {
+                    "count": 3,
+                    "role": "trainable",
+                    "tag": "a"
+                  }
+                ],
+                "attentionArcs": true,
+                "frameless": true,
+                "role": "accent"
+              },
+              {
+                "id": "lang_prompt",
+                "kind": "io",
+                "label": "Goal $c$",
+                "sublabel": "\"mug on coaster\"",
+                "role": "primary",
+                "dashed": true
+              }
+            ]
+          },
+          {
+            "id": "core_bottom",
+            "kind": "row",
+            "gap": "md",
+            "align": "center",
+            "frame": "none",
+            "divider": "dashed",
+            "children": [
+              {
+                "id": "vel_field",
+                "vectorLabel": "$v_\\theta$",
+                "kind": "flow_field",
+                "label": "Flow-Matching World Dynamics $v_\\theta(z_\\tau, a_t, c)$",
+                "sublabel": "4-Step ODE Transport · AdaLN Conditioning",
+                "style": "ode",
+                "leftTag": "$\\tau{=}0$",
+                "rightTag": "$\\tau{=}1$",
+                "frameless": true,
+                "role": "trainable"
+              },
+              {
+                "id": "action_traj",
+                "kind": "trajectory",
+                "label": "Trajectory-Matched Action Chunk $a_{t:t+H}$",
+                "sublabel": "Teacher Rollout vs Student Policy · 7-DoF $\\Delta$pose",
+                "variant": "teacher_student",
+                "frameless": true,
+                "role": "trainable"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "panel_outputs",
+        "kind": "panel",
+        "stepTag": "c",
+        "title": "Rollout & Action",
+        "role": "trainable",
+        "frame": "dashed",
+        "layout": "col",
+        "gap": "sm",
+        "align": "stretch",
+        "children": [
+          {
+            "id": "pred_rollout",
+            "kind": "asset",
+            "label": "Imagined Rollout\n$\\hat{o}_{t+H}$",
+            "sublabel": "Predicted Trajectory",
+            "prompt": "Clean studio-lit photorealistic tabletop robotics scene matching light oak desk and minimalist white studio backdrop, sleek white robotic arm smoothly lifting a ceramic coffee mug along a glowing subtle coral dashed 3D arc trajectory toward a cork coaster, scientific paper teaser quality, no text",
+            "aspect": "4:3",
+            "size": "sm",
+            "role": "trainable"
+          },
+          {
+            "id": "exec_result",
+            "kind": "asset",
+            "label": "Closed-Loop Execution",
+            "sublabel": "Verified Completion",
+            "prompt": "Clean studio-lit photorealistic tabletop robotics scene matching light oak desk and minimalist white studio backdrop, sleek white robotic arm gently setting the ceramic coffee mug neatly centered on the round cork coaster, crisp high-resolution scientific paper photography, no text",
+            "aspect": "4:3",
+            "size": "sm",
+            "role": "aux"
+          }
+        ]
+      }
+    ]
+  },
+  "edges": [
+    {
+      "id": "t1",
+      "from": "obs_rgb",
+      "to": "vis_tok",
+      "kind": "flow",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "t2",
+      "from": "obs_depth",
+      "to": "vis_tok",
+      "kind": "flow",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "t3",
+      "from": "vis_tok",
+      "to": "tok_seq",
+      "kind": "flow"
+    },
+    {
+      "id": "t4",
+      "from": "lang_prompt",
+      "to": "tok_seq",
+      "kind": "cond",
+      "fromSide": "left",
+      "toSide": "right"
+    },
+    {
+      "id": "t5",
+      "from": "tok_seq",
+      "to": "vel_field",
+      "kind": "flow"
+    },
+    {
+      "id": "t6",
+      "from": "vel_field",
+      "to": "action_traj",
+      "kind": "flow"
+    },
+    {
+      "id": "t7",
+      "from": "action_traj",
+      "to": "pred_rollout",
+      "kind": "flow",
+      "label": "decode",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "t8",
+      "from": "action_traj",
+      "to": "exec_result",
+      "kind": "flow",
+      "label": "act",
+      "fromSide": "right",
+      "toSide": "left"
+    }
+  ],
+  "legend": [
+    { "label": "Generated Visual Asset", "role": "aux" },
+    { "label": "Task Goal", "role": "primary" },
+    { "label": "Frozen Encoder", "role": "frozen" },
+    { "label": "Multimodal Tokens", "role": "accent" },
+    { "label": "Flow-Matching & Policy", "role": "trainable" },
+    { "label": "Goal Conditioning", "edgeKind": "cond" }
+  ]
+}

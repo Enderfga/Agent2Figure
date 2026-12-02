@@ -1,0 +1,7 @@
+{ "meta": { "claim": "detail levels", "targetWidthMm": 100 },
+  "root": { "id": "r", "kind": "row", "children": [
+    { "id": "a", "kind": "module", "label": "Encoder" },
+    { "id": "aux", "kind": "panel", "title": "Auxiliary heads", "detailLevel": "L3", "children": [ { "id": "h1", "kind": "module", "label": "Depth head" }, { "id": "h2", "kind": "module", "label": "Flow head" } ] },
+    { "id": "dbg", "kind": "module", "label": "Debug probe", "detailLevel": "L3" },
+    { "id": "b", "kind": "module", "label": "Decoder" } ] },
+  "edges": [ { "from": "a", "to": "dbg" }, { "from": "dbg", "to": "b", "label": "probe" } ] }

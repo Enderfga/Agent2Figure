@@ -1,0 +1,99 @@
+{
+ "meta": {
+  "claim": "grid mixed",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "g",
+  "kind": "grid",
+  "columns": 3,
+  "children": [
+   {
+    "id": "g1",
+    "kind": "module",
+    "label": "Tiny",
+    "role": "primary"
+   },
+   {
+    "id": "g2",
+    "kind": "module",
+    "label": "Medium sized block",
+    "role": "primary",
+    "lines": [
+     "line a",
+     "line b",
+     "line c",
+     "line d"
+    ]
+   },
+   {
+    "id": "g3",
+    "kind": "module",
+    "label": "X",
+    "role": "primary"
+   },
+   {
+    "id": "g4",
+    "kind": "module",
+    "label": "Wide module with a long label here",
+    "role": "primary"
+   },
+   {
+    "id": "g5",
+    "kind": "module",
+    "label": "Y",
+    "role": "primary"
+   },
+   {
+    "id": "g6",
+    "kind": "tensor",
+    "label": "Tensor",
+    "shape": "patches"
+   },
+   {
+    "id": "g7",
+    "kind": "module",
+    "label": "Z",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "g1",
+   "to": "g2"
+  },
+  {
+   "from": "g2",
+   "to": "g3"
+  },
+  {
+   "from": "g1",
+   "to": "g4"
+  },
+  {
+   "from": "g4",
+   "to": "g5"
+  },
+  {
+   "from": "g5",
+   "to": "g6"
+  },
+  {
+   "from": "g3",
+   "to": "g6"
+  },
+  {
+   "from": "g6",
+   "to": "g7"
+  },
+  {
+   "from": "g1",
+   "to": "g7"
+  }
+ ],
+ "version": "1.0"
+}

@@ -1,0 +1,46 @@
+{
+ "meta": {
+  "claim": "long labels",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "children": [
+   {
+    "id": "a",
+    "kind": "module",
+    "label": "Encoder",
+    "role": "primary"
+   },
+   {
+    "id": "b",
+    "kind": "module",
+    "label": "Decoder",
+    "role": "primary"
+   },
+   {
+    "id": "c",
+    "kind": "module",
+    "label": "Head",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "a",
+   "to": "b",
+   "label": "latent tokens after vector quantization and masking"
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "label": "per-pixel logits (softmax over 512 classes)"
+  }
+ ],
+ "version": "1.0"
+}

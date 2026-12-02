@@ -1,0 +1,107 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Hybrid Visual-Vector Figure: Embodied World Model & Policy Rollout",
+    "claim": "A frozen visual tokenizer and trainable flow-matching dynamics model predict multi-step robot manipulation rollouts from RGB observations and language instructions.",
+    "targetWidthMm": 174,
+    "density": "balanced",
+    "palette": "showlab",
+    "direction": "LR"
+  },
+  "root": {
+    "id": "root_row",
+    "kind": "row",
+    "gap": "md",
+    "align": "center",
+    "children": [
+      {
+        "id": "inputs_col",
+        "kind": "col",
+        "gap": "sm",
+        "align": "stretch",
+        "children": [
+          {
+            "id": "obs_scene",
+            "kind": "asset",
+            "label": "Current Observation $o_t$",
+            "sublabel": "Tabletop RGB Frame",
+            "prompt": "Clean photorealistic tabletop robotics manipulation scene, sleek white robotic arm gripper approaching a ceramic coffee mug on a light wooden desk, soft diffused studio lighting, crisp neutral background, scientific paper illustration",
+            "aspect": "4:3",
+            "size": "md",
+            "role": "aux"
+          },
+          {
+            "id": "lang_goal",
+            "kind": "io",
+            "label": "Task Instruction",
+            "sublabel": "\"pick up the mug\"",
+            "role": "primary",
+            "dashed": true
+          }
+        ]
+      },
+      {
+        "id": "core_panel",
+        "kind": "panel",
+        "stepTag": "a",
+        "title": "Latent World Dynamics",
+        "role": "trainable",
+        "layout": "col",
+        "gap": "sm",
+        "align": "stretch",
+        "children": [
+          {
+            "id": "vis_tok",
+            "kind": "module",
+            "label": "Visual Tokenizer",
+            "sublabel": "Frozen ViT · $z_t$",
+            "badge": "frozen",
+            "role": "frozen"
+          },
+          {
+            "id": "flow_dit",
+            "kind": "module",
+            "label": "Flow-Matching DiT",
+            "sublabel": "$v_\\theta(z_\\tau, a_t, c)$",
+            "badge": "trainable",
+            "role": "trainable",
+            "emphasis": "hero",
+            "accentBar": true
+          },
+          {
+            "id": "action_head",
+            "kind": "module",
+            "label": "Action Decoder",
+            "sublabel": "7-DoF $\\Delta$pose",
+            "role": "accent"
+          }
+        ]
+      },
+      {
+        "id": "pred_rollout",
+        "kind": "asset",
+        "label": "Predicted Rollout $\\hat{o}_{t+H}$",
+        "sublabel": "Imagined Future State",
+        "prompt": "Clean photorealistic tabletop robotics manipulation scene, sleek white robotic arm gripper smoothly lifting a ceramic coffee mug slightly above a light wooden desk with a subtle translucent trajectory arc, soft studio lighting, crisp neutral background, scientific paper illustration",
+        "aspect": "4:3",
+        "size": "md",
+        "role": "trainable"
+      }
+    ]
+  },
+  "edges": [
+    { "id": "e1", "from": "obs_scene", "to": "vis_tok", "kind": "flow", "fromSide": "right", "toSide": "left" },
+    { "id": "e2", "from": "lang_goal", "to": "flow_dit", "kind": "cond", "label": "cond $c$", "fromSide": "right", "toSide": "left" },
+    { "id": "e3", "from": "vis_tok", "to": "flow_dit", "kind": "flow" },
+    { "id": "e4", "from": "flow_dit", "to": "action_head", "kind": "flow" },
+    { "id": "e5", "from": "flow_dit", "to": "pred_rollout", "kind": "flow", "label": "decode", "fromSide": "right", "toSide": "left" }
+  ],
+  "legend": [
+    { "label": "Observed scene", "role": "aux" },
+    { "label": "Task instruction", "role": "primary" },
+    { "label": "Frozen tokenizer", "role": "frozen" },
+    { "label": "Learned dynamics & prediction", "role": "trainable" },
+    { "label": "Action decoder", "role": "accent" },
+    { "label": "Language conditioning", "edgeKind": "cond" }
+  ]
+}

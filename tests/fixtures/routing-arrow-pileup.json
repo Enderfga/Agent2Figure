@@ -1,0 +1,104 @@
+{
+ "meta": {
+  "claim": "pile",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "g",
+  "kind": "grid",
+  "columns": 3,
+  "children": [
+   {
+    "id": "u1",
+    "kind": "module",
+    "label": "U1",
+    "role": "primary"
+   },
+   {
+    "id": "u2",
+    "kind": "module",
+    "label": "U2",
+    "role": "primary"
+   },
+   {
+    "id": "u3",
+    "kind": "module",
+    "label": "U3",
+    "role": "primary"
+   },
+   {
+    "id": "l",
+    "kind": "module",
+    "label": "L",
+    "role": "primary"
+   },
+   {
+    "id": "hub",
+    "kind": "op",
+    "symbol": "\u2295"
+   },
+   {
+    "id": "r",
+    "kind": "module",
+    "label": "R",
+    "role": "primary"
+   },
+   {
+    "id": "d1",
+    "kind": "module",
+    "label": "D1",
+    "role": "primary"
+   },
+   {
+    "id": "d2",
+    "kind": "module",
+    "label": "D2",
+    "role": "primary"
+   },
+   {
+    "id": "d3",
+    "kind": "module",
+    "label": "D3",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "u1",
+   "to": "hub"
+  },
+  {
+   "from": "u2",
+   "to": "hub"
+  },
+  {
+   "from": "u3",
+   "to": "hub"
+  },
+  {
+   "from": "l",
+   "to": "hub"
+  },
+  {
+   "from": "r",
+   "to": "hub"
+  },
+  {
+   "from": "d1",
+   "to": "hub"
+  },
+  {
+   "from": "d2",
+   "to": "hub"
+  },
+  {
+   "from": "d3",
+   "to": "hub"
+  }
+ ],
+ "version": "1.0"
+}

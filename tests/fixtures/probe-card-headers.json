@@ -1,0 +1,6 @@
+{ "meta": { "claim": "card headers", "targetWidthMm": 120 },
+  "root": { "id": "r", "kind": "row", "children": [
+    { "id": "c1", "kind": "code", "title": "Training loop", "badge": "PyTorch pseudo-code", "icon": "chip", "lines": ["loss = mse(v, u)", "loss.backward()"] },
+    { "id": "e1", "kind": "equation", "title": "Objective", "badge": "Eq. 3 (MeanFlow identity)", "lines": ["L = E||u_{θ} - u||^{2}"] },
+    { "id": "g1", "kind": "graph", "label": "SE(3) GNN", "badge": "pretrained on 10M structures", "style": "gnn" } ] },
+  "edges": [] }

@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "claim": "container edges",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "children": [
+   {
+    "id": "inp",
+    "kind": "module",
+    "label": "Input",
+    "role": "primary"
+   },
+   {
+    "id": "enc",
+    "kind": "panel",
+    "title": "Encoder Stack",
+    "children": [
+     {
+      "id": "ec",
+      "kind": "col",
+      "children": [
+       {
+        "id": "l1",
+        "kind": "module",
+        "label": "Layer 1",
+        "role": "primary"
+       },
+       {
+        "id": "l2",
+        "kind": "module",
+        "label": "Layer 2",
+        "role": "primary"
+       },
+       {
+        "id": "l3",
+        "kind": "module",
+        "label": "Layer 3",
+        "role": "primary"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "dec",
+    "kind": "panel",
+    "title": "Decoder",
+    "children": [
+     {
+      "id": "d1",
+      "kind": "module",
+      "label": "Head",
+      "role": "primary"
+     }
+    ]
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "inp",
+   "to": "enc",
+   "label": "x"
+  },
+  {
+   "from": "enc",
+   "to": "dec",
+   "label": "h"
+  },
+  {
+   "from": "l3",
+   "to": "d1"
+  },
+  {
+   "from": "inp",
+   "to": "l2",
+   "kind": "residual"
+  }
+ ],
+ "version": "1.0"
+}

@@ -1,0 +1,49 @@
+{
+ "meta": {
+  "claim": "bidir",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "gap": "xs",
+  "children": [
+   {
+    "id": "a",
+    "kind": "module",
+    "label": "Encoder",
+    "role": "primary"
+   },
+   {
+    "id": "b",
+    "kind": "module",
+    "label": "Memory",
+    "role": "primary"
+   },
+   {
+    "id": "c",
+    "kind": "module",
+    "label": "Decoder",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "a",
+   "to": "b",
+   "bidirectional": true,
+   "label": "read/write"
+  },
+  {
+   "from": "b",
+   "to": "c",
+   "kind": "cond",
+   "label": "c"
+  }
+ ],
+ "version": "1.0"
+}

@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "claim": "frameless",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "children": [
+   {
+    "id": "ts",
+    "kind": "token_seq",
+    "label": "Tokens",
+    "groups": [
+     {
+      "count": 3,
+      "role": "primary"
+     },
+     {
+      "count": 2,
+      "role": "aux"
+     }
+    ],
+    "frameless": true
+   },
+   {
+    "id": "ff",
+    "kind": "flow_field",
+    "label": "Velocity Field",
+    "style": "ode",
+    "frameless": true
+   },
+   {
+    "id": "tr",
+    "kind": "trajectory",
+    "label": "Trajectory",
+    "frameless": true
+   },
+   {
+    "id": "out",
+    "kind": "module",
+    "label": "Policy Head",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "ts",
+   "to": "ff"
+  },
+  {
+   "from": "ff",
+   "to": "tr"
+  },
+  {
+   "from": "tr",
+   "to": "out"
+  },
+  {
+   "from": "out",
+   "to": "ts",
+   "kind": "loop",
+   "label": "rollout"
+  }
+ ],
+ "version": "1.0"
+}

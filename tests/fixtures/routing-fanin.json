@@ -1,0 +1,70 @@
+{
+ "meta": {
+  "claim": "fan in",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "children": [
+   {
+    "id": "c",
+    "kind": "col",
+    "children": [
+     {
+      "id": "s1",
+      "kind": "module",
+      "label": "Src 1",
+      "role": "primary"
+     },
+     {
+      "id": "s2",
+      "kind": "module",
+      "label": "Src 2",
+      "role": "primary"
+     },
+     {
+      "id": "s3",
+      "kind": "module",
+      "label": "Src 3",
+      "role": "primary"
+     },
+     {
+      "id": "s4",
+      "kind": "module",
+      "label": "Src 4",
+      "role": "primary"
+     }
+    ]
+   },
+   {
+    "id": "dst",
+    "kind": "module",
+    "label": "Sink",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "s1",
+   "to": "dst"
+  },
+  {
+   "from": "s2",
+   "to": "dst"
+  },
+  {
+   "from": "s3",
+   "to": "dst"
+  },
+  {
+   "from": "s4",
+   "to": "dst"
+  }
+ ],
+ "version": "1.0"
+}

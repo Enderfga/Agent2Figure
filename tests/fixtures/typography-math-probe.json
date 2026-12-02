@@ -1,0 +1,104 @@
+{
+ "version": "1.0",
+ "meta": {
+  "title": "Math probe",
+  "claim": "probe math rendering",
+  "targetWidthMm": 174,
+  "density": "balanced",
+  "palette": "austere",
+  "direction": "LR"
+ },
+ "root": {
+  "id": "g",
+  "kind": "grid",
+  "columns": 4,
+  "gap": "sm",
+  "children": [
+   {
+    "id": "p_frac",
+    "kind": "module",
+    "label": "\\frac{d}{dt} x",
+    "sublabel": "frac"
+   },
+   {
+    "id": "p_mathbf",
+    "kind": "module",
+    "label": "\\mathbf{x}_{t}",
+    "sublabel": "mathbf"
+   },
+   {
+    "id": "p_hat",
+    "kind": "module",
+    "label": "\\hat{x}_{0}",
+    "sublabel": "hat"
+   },
+   {
+    "id": "p_norm",
+    "kind": "module",
+    "label": "\\|x\\|^{2}",
+    "sublabel": "norm"
+   },
+   {
+    "id": "p_alpha",
+    "kind": "module",
+    "label": "\\alpha \\beta \\sigma",
+    "sublabel": "alpha"
+   },
+   {
+    "id": "p_sum",
+    "kind": "module",
+    "label": "\\sum_{i} w_{i}",
+    "sublabel": "sum"
+   },
+   {
+    "id": "p_nested",
+    "kind": "module",
+    "label": "x_{t_{k}}",
+    "sublabel": "nested"
+   },
+   {
+    "id": "p_prime",
+    "kind": "module",
+    "label": "f'(x) = x''",
+    "sublabel": "prime"
+   },
+   {
+    "id": "p_bare",
+    "kind": "module",
+    "label": "x_t + y^2",
+    "sublabel": "bare"
+   },
+   {
+    "id": "p_unicode",
+    "kind": "module",
+    "label": "∇θ ∥x∥² ∑ᵢ ≈ ∈ ℝ",
+    "sublabel": "unicode"
+   },
+   {
+    "id": "p_combining",
+    "kind": "module",
+    "label": "ẑ x̃ v⃗",
+    "sublabel": "combining"
+   },
+   {
+    "id": "p_dollar",
+    "kind": "module",
+    "label": "$u_\\theta(z_t)$",
+    "sublabel": "dollar"
+   },
+   {
+    "id": "p_subsup",
+    "kind": "module",
+    "label": "x_{i}^{2}",
+    "sublabel": "subsup"
+   },
+   {
+    "id": "p_mathcal",
+    "kind": "module",
+    "label": "\\mathcal{L} = \\mathbb{E}",
+    "sublabel": "mathcal"
+   }
+  ]
+ },
+ "edges": []
+}

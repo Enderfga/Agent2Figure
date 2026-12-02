@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Primitive variant coverage A",
+    "claim": "Every emit branch of the basic primitives is exercised at least once.",
+    "density": "detailed",
+    "palette": "nmi_pastel",
+    "direction": "LR"
+  },
+  "root": {
+    "id": "root",
+    "kind": "grid",
+    "columns": 4,
+    "children": [
+      { "id": "m_solid", "kind": "module", "label": "Solid module", "sublabel": "dark fill", "emphasis": "solid", "icon": "robot", "badge": "new", "accentBar": true, "role": "primary" },
+      { "id": "m_muted", "kind": "module", "label": "Muted module", "emphasis": "muted", "icon": "camera", "role": "muted", "detailLevel": "L3" },
+      { "id": "m_hero", "kind": "module", "label": "Hero module with a long wrapped label", "emphasis": "hero", "icon": "db", "accentBar": true, "lines": ["line one x_{t}", "line two R^{d}"], "role": "trainable" },
+      { "id": "m_frozen", "kind": "module", "label": "Frozen solid", "emphasis": "solid", "badge": "Frozen", "role": "frozen" },
+      { "id": "io_chip", "kind": "io", "label": "Input z_{0}", "sublabel": "noise", "dashed": true, "icon": "chip", "badge": "frozen" },
+      { "id": "op_pill", "kind": "op", "symbol": "+", "shape": "pill", "role": "accent" },
+      { "id": "op_otimes", "kind": "op", "symbol": "⊗" },
+      { "id": "op_odot", "kind": "op", "symbol": "⊙", "role": "highlight" },
+      { "id": "op_dot", "kind": "op", "symbol": "·" },
+      { "id": "op_sigma", "kind": "op", "symbol": "σ", "label": "gate" },
+      { "id": "op_mlp", "kind": "op", "symbol": "MLP", "role": "danger" },
+      { "id": "mx_dense", "kind": "matrix", "label": "Dense attention", "pattern": "dense", "rows": 3, "cols": 5 },
+      { "id": "mx_diag", "kind": "matrix", "label": "Diagonal", "sublabel": "identity", "pattern": "diag", "frameless": true },
+      { "id": "code_hdr", "kind": "code", "title": "train.py", "badge": "py", "icon": "lock", "lines": ["for x in data:", "  loss = f(x) <&> 'q'", "  loss.backward()"] },
+      { "id": "code_plain", "kind": "code", "lines": ["a = b ^ 2", "c = a_{1}"] },
+      { "id": "ch_flow", "kind": "chart_mini", "label": "Flow chart", "sublabel": "frameless", "chartType": "flow", "values": [1, 3, 2, 5, 4], "highlightIndex": 1, "frameless": true },
+      { "id": "ch_line", "kind": "chart_mini", "label": "Line chart", "chartType": "line" },
+      { "id": "ch_bar", "kind": "chart_mini", "label": "Bars", "chartType": "bar", "values": [0.2, 0.4, 0.9], "highlightIndex": 0 },
+      { "id": "as_lg", "kind": "asset", "label": "Large wide asset", "sublabel": "16:9", "prompt": "a robot arm", "aspect": "16:9", "size": "lg", "badge": "gen" },
+      { "id": "as_tall", "kind": "asset", "label": "Tall", "aspect": "3:4", "size": "sm", "transparent": true },
+      { "id": "as_sq", "kind": "asset", "label": "Square", "aspect": "1:1" },
+      { "id": "as_32", "kind": "asset", "label": "Three by two", "aspect": "3:2", "size": "md" },
+      { "id": "note_tag", "kind": "note", "label": "Tag note", "style": "tag", "items": ["✗ fails", "× also fails", "plain item", "✔ passes"] },
+      { "id": "note_check", "kind": "note", "label": "Checklist", "style": "checklist", "items": ["first", "☑ second"] },
+      { "id": "note_plain", "kind": "note", "label": "Callout without items" },
+      { "id": "eq_frameless", "kind": "equation", "title": "Objective", "badge": "Eq. 3", "lines": ["L = E[ ||v_{θ} - u||^{2} ]", "u = x_{1} - x_{0}"], "frameless": true },
+      { "id": "eq_badge", "kind": "equation", "badge": "Eq. 1", "lines": ["y = W x + b"] },
+      { "id": "eq_plain", "kind": "equation", "lines": ["p(x) ∝ exp(-E(x))"] },
+      { "id": "tn_tokens", "kind": "tensor", "label": "Tokens", "shape": "tokens", "count": 6, "sublabel": "N×d" },
+      { "id": "tn_slices", "kind": "tensor", "label": "Slices", "shape": "slices", "count": 2 },
+      { "id": "tn_patch", "kind": "tensor", "label": "Patches", "rows": 2, "cols": 5 }
+    ]
+  },
+  "edges": [
+    { "id": "e1", "from": "m_solid", "to": "m_muted", "kind": "flow", "detailLevel": "L3", "label": "hidden in cold" },
+    { "id": "e2", "from": "io_chip", "to": "op_pill", "kind": "cond", "label": "c" },
+    { "id": "e3", "from": "op_mlp", "to": "mx_dense", "kind": "stopgrad", "label": "sg path" },
+    { "id": "e4", "from": "code_hdr", "to": "ch_flow", "kind": "loss", "bidirectional": true },
+    { "id": "e5", "from": "as_lg", "to": "note_tag", "kind": "ema", "fromSide": "bottom", "toSide": "top" }
+  ],
+  "legend": [
+    { "label": "Primary", "role": "primary" },
+    { "label": "Stop-grad", "edgeKind": "stopgrad" },
+    { "label": "Plain legend entry" }
+  ]
+}

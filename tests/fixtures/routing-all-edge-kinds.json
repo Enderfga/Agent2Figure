@@ -1,0 +1,230 @@
+{
+ "meta": {
+  "claim": "kinds",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "children": [
+   {
+    "id": "L",
+    "kind": "col",
+    "children": [
+     {
+      "id": "a_flow",
+      "kind": "module",
+      "label": "From flow",
+      "role": "primary"
+     },
+     {
+      "id": "a_residual",
+      "kind": "module",
+      "label": "From residual",
+      "role": "primary"
+     },
+     {
+      "id": "a_cond",
+      "kind": "module",
+      "label": "From cond",
+      "role": "primary"
+     },
+     {
+      "id": "a_loss",
+      "kind": "module",
+      "label": "From loss",
+      "role": "primary"
+     },
+     {
+      "id": "a_control",
+      "kind": "module",
+      "label": "From control",
+      "role": "primary"
+     },
+     {
+      "id": "a_dashed",
+      "kind": "module",
+      "label": "From dashed",
+      "role": "primary"
+     },
+     {
+      "id": "a_stopgrad",
+      "kind": "module",
+      "label": "From stopgrad",
+      "role": "primary"
+     },
+     {
+      "id": "a_ema",
+      "kind": "module",
+      "label": "From ema",
+      "role": "primary"
+     },
+     {
+      "id": "a_loop",
+      "kind": "module",
+      "label": "From loop",
+      "role": "primary"
+     }
+    ]
+   },
+   {
+    "id": "R",
+    "kind": "col",
+    "children": [
+     {
+      "id": "b_flow",
+      "kind": "module",
+      "label": "To flow",
+      "role": "aux"
+     },
+     {
+      "id": "b_residual",
+      "kind": "module",
+      "label": "To residual",
+      "role": "aux"
+     },
+     {
+      "id": "b_cond",
+      "kind": "module",
+      "label": "To cond",
+      "role": "aux"
+     },
+     {
+      "id": "b_loss",
+      "kind": "module",
+      "label": "To loss",
+      "role": "aux"
+     },
+     {
+      "id": "b_control",
+      "kind": "module",
+      "label": "To control",
+      "role": "aux"
+     },
+     {
+      "id": "b_dashed",
+      "kind": "module",
+      "label": "To dashed",
+      "role": "aux"
+     },
+     {
+      "id": "b_stopgrad",
+      "kind": "module",
+      "label": "To stopgrad",
+      "role": "aux"
+     },
+     {
+      "id": "b_ema",
+      "kind": "module",
+      "label": "To ema",
+      "role": "aux"
+     },
+     {
+      "id": "b_loop",
+      "kind": "module",
+      "label": "To loop",
+      "role": "aux"
+     }
+    ]
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "a_flow",
+   "to": "b_flow",
+   "kind": "flow",
+   "label": "flow"
+  },
+  {
+   "from": "a_residual",
+   "to": "b_residual",
+   "kind": "residual",
+   "label": "residual"
+  },
+  {
+   "from": "a_cond",
+   "to": "b_cond",
+   "kind": "cond",
+   "label": "cond"
+  },
+  {
+   "from": "a_loss",
+   "to": "b_loss",
+   "kind": "loss",
+   "label": "loss"
+  },
+  {
+   "from": "a_control",
+   "to": "b_control",
+   "kind": "control",
+   "label": "control"
+  },
+  {
+   "from": "a_dashed",
+   "to": "b_dashed",
+   "kind": "dashed",
+   "label": "dashed"
+  },
+  {
+   "from": "a_stopgrad",
+   "to": "b_stopgrad",
+   "kind": "stopgrad",
+   "label": "stopgrad"
+  },
+  {
+   "from": "a_ema",
+   "to": "b_ema",
+   "kind": "ema",
+   "label": "ema"
+  },
+  {
+   "from": "a_loop",
+   "to": "b_loop",
+   "kind": "loop",
+   "label": "loop"
+  }
+ ],
+ "legend": [
+  {
+   "label": "flow",
+   "edgeKind": "flow"
+  },
+  {
+   "label": "residual",
+   "edgeKind": "residual"
+  },
+  {
+   "label": "cond",
+   "edgeKind": "cond"
+  },
+  {
+   "label": "loss",
+   "edgeKind": "loss"
+  },
+  {
+   "label": "control",
+   "edgeKind": "control"
+  },
+  {
+   "label": "dashed",
+   "edgeKind": "dashed"
+  },
+  {
+   "label": "stopgrad",
+   "edgeKind": "stopgrad"
+  },
+  {
+   "label": "ema",
+   "edgeKind": "ema"
+  },
+  {
+   "label": "loop",
+   "edgeKind": "loop"
+  }
+ ],
+ "version": "1.0"
+}

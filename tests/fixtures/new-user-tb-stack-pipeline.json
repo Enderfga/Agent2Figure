@@ -1,0 +1,190 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Transformer Encoder Block",
+    "claim": "A Transformer encoder block applies multi-head self-attention and a position-wise feed-forward network, each wrapped in a residual connection followed by LayerNorm.",
+    "targetWidthMm": 84,
+    "palette": "semantic",
+    "direction": "TB"
+  },
+  "root": {
+    "id": "main",
+    "kind": "col",
+    "align": "center",
+    "children": [
+      {
+        "id": "in_row",
+        "kind": "row",
+        "align": "center",
+        "frame": "none",
+        "children": [
+          {
+            "id": "x_in",
+            "kind": "io",
+            "label": "Input Embeddings"
+          },
+          {
+            "id": "pos_add",
+            "kind": "op",
+            "symbol": "⊕"
+          },
+          {
+            "id": "pe",
+            "kind": "io",
+            "label": "Positional Encoding"
+          }
+        ]
+      },
+      {
+        "id": "block",
+        "kind": "stack",
+        "repeat": "×N",
+        "align": "center",
+        "children": [
+          {
+            "id": "mha",
+            "kind": "module",
+            "label": "Multi-Head Self-Attention",
+            "role": "trainable"
+          },
+          {
+            "id": "add1_row",
+            "kind": "row",
+            "align": "center",
+            "frame": "none",
+            "children": [
+              {
+                "id": "add1",
+                "kind": "op",
+                "symbol": "⊕"
+              }
+            ]
+          },
+          {
+            "id": "ln1",
+            "kind": "module",
+            "label": "LayerNorm",
+            "role": "aux"
+          },
+          {
+            "id": "ffn",
+            "kind": "module",
+            "label": "Feed-Forward",
+            "sublabel": "Linear → GELU → Linear",
+            "role": "trainable"
+          },
+          {
+            "id": "add2_row",
+            "kind": "row",
+            "align": "center",
+            "frame": "none",
+            "children": [
+              {
+                "id": "add2",
+                "kind": "op",
+                "symbol": "⊕"
+              }
+            ]
+          },
+          {
+            "id": "ln2",
+            "kind": "module",
+            "label": "LayerNorm",
+            "role": "aux"
+          }
+        ]
+      },
+      {
+        "id": "y_out",
+        "kind": "io",
+        "label": "Encoder Output"
+      }
+    ]
+  },
+  "edges": [
+    {
+      "id": "e0",
+      "from": "x_in",
+      "to": "pos_add",
+      "kind": "flow"
+    },
+    {
+      "id": "e0b",
+      "from": "pe",
+      "to": "pos_add",
+      "kind": "flow"
+    },
+    {
+      "id": "e1",
+      "from": "pos_add",
+      "to": "mha",
+      "kind": "flow"
+    },
+    {
+      "id": "e2",
+      "from": "mha",
+      "to": "add1",
+      "kind": "flow"
+    },
+    {
+      "id": "r1",
+      "from": "pos_add",
+      "to": "add1",
+      "kind": "residual",
+      "fromSide": "right",
+      "toSide": "right"
+    },
+    {
+      "id": "e3",
+      "from": "add1",
+      "to": "ln1",
+      "kind": "flow"
+    },
+    {
+      "id": "e4",
+      "from": "ln1",
+      "to": "ffn",
+      "kind": "flow"
+    },
+    {
+      "id": "e5",
+      "from": "ffn",
+      "to": "add2",
+      "kind": "flow"
+    },
+    {
+      "id": "r2",
+      "from": "ln1",
+      "to": "add2",
+      "kind": "residual",
+      "fromSide": "right",
+      "toSide": "right"
+    },
+    {
+      "id": "e6",
+      "from": "add2",
+      "to": "ln2",
+      "kind": "flow"
+    },
+    {
+      "id": "e7",
+      "from": "ln2",
+      "to": "y_out",
+      "kind": "flow"
+    }
+  ],
+  "legend": [
+    {
+      "label": "Trainable",
+      "role": "trainable"
+    },
+    {
+      "label": "Normalization",
+      "role": "aux"
+    },
+    {
+      "label": "Residual",
+      "edgeKind": "residual"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{ "meta": { "claim": "tensor shapes", "targetWidthMm": 120 },
+  "root": { "id": "r", "kind": "row", "children": [
+    { "id": "p", "kind": "tensor", "label": "Patches", "shape": "patches", "rows": 8, "cols": 8, "sublabel": "8x8 grid" },
+    { "id": "t", "kind": "tensor", "label": "Tokens", "shape": "tokens", "count": 8, "sublabel": "N=8" },
+    { "id": "s", "kind": "tensor", "label": "Slices", "shape": "slices", "count": 8 },
+    { "id": "m", "kind": "module", "label": "Next" } ] },
+  "edges": [ { "from": "p", "to": "t" }, { "from": "t", "to": "s" }, { "from": "s", "to": "m" } ] }

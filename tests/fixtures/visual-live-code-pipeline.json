@@ -1,0 +1,418 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Agent2Figure: plan semantics, compile geometry, patch the program",
+    "claim": "Separating coordinate-free semantic planning from deterministic geometry compilation makes alignment, non-overlap and connector termination hold by construction, while residual issues are repaired by patching FigureSpec rather than editing pixels.",
+    "caption": "System overview of Agent2Figure: evidence-grounded semantic planning produces coordinate-free FigureSpec, a deterministic geometry compiler solves layout and orthogonal routing into editable SVG/PDF, and dual-channel verification (geometry checker + fresh cross-family VLM reviewer) repairs residual issues by patching FigureSpec.",
+    "targetWidthMm": 174,
+    "density": "balanced",
+    "palette": "warm_diagram",
+    "direction": "LR",
+    "negativePaths": [
+      "The language model must not be read as predicting coordinates; all geometry comes from the compiler.",
+      "Repairs must not be read as edits to the final image; they are FigureSpec patches followed by recompilation."
+    ]
+  },
+  "evidence": [
+    {
+      "id": "u_13",
+      "kind": "sentence",
+      "section": "Overview",
+      "text": "A language model first produces FigureSpec, a typed, evidence-grounded intermediate representation that describes visual elements, semantic relations, grouping constraints, and their source text in the paper, but contains no coordinates."
+    },
+    {
+      "id": "u_14",
+      "kind": "sentence",
+      "section": "Overview",
+      "text": "A deterministic geometry compiler then solves all element positions, connection anchors, and orthogonal paths, so that alignment, non-overlap, and connection termination hold by construction for every declared relation."
+    },
+    {
+      "id": "u_15",
+      "kind": "sentence",
+      "section": "Overview",
+      "text": "A geometry checker and a vision--language reviewer diagnose residual issues, after which the system patches FigureSpec and recompiles rather than editing the final image."
+    },
+    {
+      "id": "u_28",
+      "kind": "sentence",
+      "section": "Introduction",
+      "text": "A geometry checker and a vision--language reviewer diagnose the result; modifications are applied as FigureSpec patches and recompiled, rather than directly altering the final image."
+    },
+    {
+      "id": "u_41",
+      "kind": "sentence",
+      "section": "Introduction",
+      "text": "We implement rows, columns, grids, hierarchical nesting, boundary anchoring, and orthogonal routing as solver constraints, and emit the solved layout as editable SVG and PDF, so that alignment, non-overlap, and connection termination hold by construction for every relation the specification declares."
+    },
+    {
+      "id": "u_47",
+      "kind": "sentence",
+      "section": "Problem Definition and Overall Framework",
+      "text": "Given the paper body T, a target caption C, optional tables D, and reusable visual assets A from the paper, Agent2Figure produces a natively editable vector figure G^svg and further exports G^pdf for paper typesetting."
+    },
+    {
+      "id": "u_52",
+      "kind": "sentence",
+      "section": "Problem Definition and Overall Framework",
+      "text": "In the semantic planning stage, a language model P_theta distills a structured visual specification, FigureSpec, from the paper evidence, determining the elements and their relations without specifying any coordinates."
+    },
+    {
+      "id": "u_53",
+      "kind": "sentence",
+      "section": "Problem Definition and Overall Framework",
+      "text": "The geometry compiler Gamma then transforms the declarative description into positions, sizes, anchors, and connection paths."
+    },
+    {
+      "id": "u_54",
+      "kind": "sentence",
+      "section": "Problem Definition and Overall Framework",
+      "text": "Program-level refinement employs a geometry checker and a vision--language reviewer to diagnose issues; a patch generator modifies only the FigureSpec, which is then recompiled."
+    },
+    {
+      "id": "u_55",
+      "kind": "sentence",
+      "section": "Problem Definition and Overall Framework",
+      "text": "Only planning, review, and patch proposal rely on learned models; evidence indexing, text measurement, constraint solving, and SVG construction are deterministic, so a fixed FigureSpec compiles to the same geometry whenever the fonts, the assets, and the compiler settings are held fixed."
+    },
+    {
+      "id": "u_56",
+      "kind": "sentence",
+      "section": "Evidence-Grounded Semantic Planning",
+      "text": "The system first parses the input paper into a set of evidence units U={u_1,...,u_N}, where each u_i corresponds to a body sentence, caption, equation, or table entry."
+    },
+    {
+      "id": "u_57",
+      "kind": "sentence",
+      "section": "Evidence-Grounded Semantic Planning",
+      "text": "FigureSpec represents a method figure as a typed, evidence-grounded, declarative visual program S=(m,P,E,R,H,Y,Q,gamma), where m describes the core claim and compositional intent, P is the panel set, E is the set of typed visual elements, R describes inter-element relations."
+    },
+    {
+      "id": "u_58",
+      "kind": "sentence",
+      "section": "Evidence-Grounded Semantic Planning",
+      "text": "FigureSpec describes only objects, relations, and relative organization; all absolute geometry is solved by the compiler."
+    },
+    {
+      "id": "u_59",
+      "kind": "sentence",
+      "section": "Evidence-Grounded Semantic Planning",
+      "text": "Semantic planning follows a three-stage extract--organize--instantiate pipeline: it first retrieves evidence from U relevant to the target caption and distills the core claim, then constructs an element--relation graph to determine visual objects and their semantic relations, and finally instantiates the FigureSpec."
+    },
+    {
+      "id": "u_60",
+      "kind": "sentence",
+      "section": "Evidence-Grounded Semantic Planning",
+      "text": "Based on the provenance, each object is labeled as explicit (directly supported by a single evidence unit), derived (induced from multiple evidence units), or missing (lacking valid source evidence), establishing a traceable link from objects to paper evidence that provides a consistency-checking basis for subsequent review."
+    },
+    {
+      "id": "u_69",
+      "kind": "sentence",
+      "section": "Deterministic Geometry Compilation",
+      "text": "The compiler first selects a boundary port for each end based on the primary information-flow direction and the relative positions of the objects, and then plans an orthogonal polyline path in which every segment is axis-aligned."
+    },
+    {
+      "id": "u_71",
+      "kind": "sentence",
+      "section": "Deterministic Geometry Compilation",
+      "text": "The final layout is serialized into an SVG DOM with stable identifiers and semantic layering; each non-decorative node writes its FigureSpec identifier and source pointer, making final objects traceable to specification fields and paper evidence."
+    },
+    {
+      "id": "u_73",
+      "kind": "sentence",
+      "section": "Program-Level Verification and Auto-Refinement",
+      "text": "The geometry checker C_geo parses the layout and SVG, detecting structural issues such as canvas overflow, element overlap, and alignment deviation; the vision--language reviewer V_phi examines the candidate figure G_k, the current specification S_k, and the original input X, assessing content coverage, relation correctness, visual hierarchy, and readability."
+    },
+    {
+      "id": "u_75",
+      "kind": "sentence",
+      "section": "Program-Level Verification and Auto-Refinement",
+      "text": "The patch generator R_psi produces specification patches based on the diagnostics and applies them to the current specification: S_{k+1} = Apply(S_k, R_psi(S_k, d_k^geo, d_k^vis)). Permitted operations include adding or removing elements, correcting labels, adjusting grouping and connection preferences."
+    }
+  ],
+  "root": {
+    "id": "main_row",
+    "kind": "row",
+    "gap": "md",
+    "align": "stretch",
+    "children": [
+      {
+        "id": "panel_plan",
+        "role": "primary",
+        "kind": "panel",
+        "title": "Semantic Planning",
+        "subtitle": "what the figure contains",
+        "stepTag": "a",
+        "layout": "col",
+        "gap": "sm",
+        "align": "center",
+        "frame": "card",
+        "children": [
+          {
+            "id": "paper_in",
+            "role": "neutral",
+            "provenance": {
+              "status": "derived",
+              "evidenceIds": [
+                "u_47",
+                "u_56"
+              ],
+              "section": "§3"
+            },
+            "kind": "io",
+            "label": "Paper Evidence U",
+            "sublabel": "body T · caption C · tables D",
+            "dashed": true
+          },
+          {
+            "id": "planner",
+            "role": "primary",
+            "provenance": {
+              "status": "derived",
+              "evidenceIds": [
+                "u_52",
+                "u_59"
+              ],
+              "section": "§3.1"
+            },
+            "kind": "module",
+            "label": "Semantic Planner P_{θ}",
+            "sublabel": "language model",
+            "emphasis": "hero",
+            "accentBar": true,
+            "lines": [
+              "1. extract claim",
+              "2. organize relations",
+              "3. instantiate spec"
+            ]
+          },
+          {
+            "id": "figurespec",
+            "role": "highlight",
+            "provenance": {
+              "status": "derived",
+              "evidenceIds": [
+                "u_13",
+                "u_57",
+                "u_58",
+                "u_60"
+              ],
+              "section": "§3.1"
+            },
+            "kind": "code",
+            "title": "FigureSpec S",
+            "badge": "no coordinates",
+            "lines": [
+              "claim m · panels P",
+              "elements E · relations R",
+              "provenance → evidence"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "panel_compile",
+        "role": "aux",
+        "kind": "panel",
+        "title": "Geometry Compilation",
+        "subtitle": "deterministic, no learned model",
+        "stepTag": "b",
+        "layout": "col",
+        "gap": "sm",
+        "align": "center",
+        "frame": "card",
+        "children": [
+          {
+            "id": "compiler",
+            "role": "aux",
+            "provenance": {
+              "status": "derived",
+              "evidenceIds": [
+                "u_14",
+                "u_41",
+                "u_53",
+                "u_55",
+                "u_69"
+              ],
+              "section": "§3.2"
+            },
+            "kind": "module",
+            "label": "Geometry Compiler Γ",
+            "sublabel": "constraint solver",
+            "emphasis": "hero",
+            "accentBar": true,
+            "lines": [
+              "rows · cols · grids",
+              "boundary anchoring",
+              "orthogonal routing",
+              "by construction:",
+              "aligned · non-overlap",
+              "connectors terminate"
+            ]
+          },
+          {
+            "id": "svg_out",
+            "role": "neutral",
+            "provenance": {
+              "status": "derived",
+              "evidenceIds": [
+                "u_47",
+                "u_71"
+              ],
+              "section": "§3.2"
+            },
+            "kind": "io",
+            "label": "Editable SVG / PDF G_{k}",
+            "sublabel": "stable IDs + source pointers",
+            "badge": "final if pass"
+          }
+        ]
+      },
+      {
+        "id": "panel_verify",
+        "role": "trainable",
+        "kind": "panel",
+        "title": "Dual-channel Verification",
+        "subtitle": "patch the program, not the pixels",
+        "stepTag": "c",
+        "layout": "col",
+        "gap": "lg",
+        "align": "center",
+        "frame": "card",
+        "children": [
+          {
+            "id": "geo_checker",
+            "role": "aux",
+            "provenance": {
+              "status": "explicit",
+              "evidenceIds": [
+                "u_73"
+              ],
+              "section": "§3.3"
+            },
+            "kind": "module",
+            "label": "Geometry Checker C_{geo}",
+            "sublabel": "residual overflow · overlap"
+          },
+          {
+            "id": "vlm_reviewer",
+            "role": "accent",
+            "provenance": {
+              "status": "explicit",
+              "evidenceIds": [
+                "u_73"
+              ],
+              "section": "§3.3"
+            },
+            "kind": "module",
+            "label": "VLM Reviewer V_{φ}",
+            "sublabel": "coverage · relations",
+            "badge": "fresh cross-family"
+          },
+          {
+            "id": "patch_gen",
+            "role": "trainable",
+            "provenance": {
+              "status": "derived",
+              "evidenceIds": [
+                "u_54",
+                "u_75"
+              ],
+              "section": "§3.3"
+            },
+            "kind": "module",
+            "label": "Patch Generator R_{ψ}",
+            "sublabel": "S_{k+1} = Apply(S_{k}, patch)",
+            "emphasis": "hero",
+            "accentBar": true,
+            "lines": [
+              "from d^{geo} + d^{vis}"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "edges": [
+    {
+      "id": "e_in_plan",
+      "from": "paper_in",
+      "to": "planner",
+      "kind": "flow",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "e_plan_spec",
+      "from": "planner",
+      "to": "figurespec",
+      "kind": "flow",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "e_spec_compile",
+      "from": "figurespec",
+      "to": "compiler",
+      "label": "compile",
+      "kind": "flow",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "e_out_vlm",
+      "from": "svg_out",
+      "to": "vlm_reviewer",
+      "kind": "flow",
+      "fromSide": "auto",
+      "toSide": "left"
+    },
+    {
+      "id": "e_compile_out",
+      "from": "compiler",
+      "to": "svg_out",
+      "kind": "flow",
+      "fromSide": "auto",
+      "toSide": "auto"
+    },
+    {
+      "id": "e_patch_spec",
+      "from": "patch_gen",
+      "to": "figurespec",
+      "label": "recompile S_{k+1}",
+      "kind": "control",
+      "fromSide": "bottom",
+      "toSide": "right",
+      "provenance": {
+        "status": "explicit",
+        "evidenceIds": [
+          "u_15"
+        ],
+        "section": "§1"
+      }
+    },
+    {
+      "id": "e_out_geo",
+      "from": "svg_out",
+      "to": "geo_checker",
+      "kind": "flow",
+      "fromSide": "auto",
+      "toSide": "left"
+    },
+    {
+      "id": "e_geo_patch",
+      "from": "geo_checker",
+      "to": "patch_gen",
+      "kind": "flow",
+      "fromSide": "right",
+      "toSide": "right"
+    },
+    {
+      "id": "e_vlm_patch",
+      "from": "vlm_reviewer",
+      "to": "patch_gen",
+      "kind": "flow",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ]
+}

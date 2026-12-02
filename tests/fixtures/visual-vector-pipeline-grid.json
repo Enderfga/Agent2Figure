@@ -1,0 +1,197 @@
+{
+  "version": "1.0",
+  "meta": {
+    "claim": "Agent2Figure separates semantic planning from deterministic geometry compilation and patches FigureSpec via cross-family verification.",
+    "caption": "Overview of Agent2Figure on Claw Orchestrator.",
+    "targetWidthMm": 174,
+    "density": "balanced",
+    "palette": "warm_diagram",
+    "direction": "LR"
+  },
+  "root": {
+    "id": "main_grid",
+    "kind": "grid",
+    "columns": 2,
+    "gap": "lg",
+    "align": "stretch",
+    "children": [
+      {
+        "id": "panel_plan",
+        "kind": "panel",
+        "stepTag": "a",
+        "title": "PLAN",
+        "subtitle": "what goes in the figure",
+        "role": "primary",
+        "layout": "col",
+        "gap": "sm",
+        "children": [
+          {
+            "id": "plan_top",
+            "kind": "row",
+            "gap": "sm",
+            "align": "center",
+            "frame": "none",
+            "children": [
+              {
+                "id": "paper_io",
+                "kind": "io",
+                "label": "Paper Evidence",
+                "sublabel": "§3.1–§3.3",
+                "role": "neutral",
+                "dashed": true
+              },
+              {
+                "id": "planner_agent",
+                "kind": "module",
+                "label": "Semantic Planner",
+                "sublabel": "clawo · Claude/Codex",
+                "role": "primary",
+                "emphasis": "hero"
+              }
+            ]
+          },
+          {
+            "id": "figurespec_code",
+            "kind": "code",
+            "title": "FigureSpec",
+            "badge": "coordinate-free IR",
+            "role": "primary",
+            "lines": [
+              "element  mha:module · §3.1",
+              "group    stack(mha, norm, ffn)",
+              "connect  mha -> ffn [flow]",
+              "verify   overlap=0, font>=7pt"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "panel_compile",
+        "kind": "panel",
+        "stepTag": "b",
+        "title": "COMPILE",
+        "subtitle": "coordinates are solved, not predicted",
+        "role": "aux",
+        "layout": "row",
+        "gap": "sm",
+        "align": "center",
+        "children": [
+          {
+            "id": "geom_compiler",
+            "kind": "module",
+            "label": "Geometry Compiler",
+            "sublabel": "deterministic",
+            "role": "aux",
+            "emphasis": "hero",
+            "accentBar": true,
+            "lines": [
+              "1. Carlito glyph metrics",
+              "2. Hierarchical constraints",
+              "3. Spread boundary ports",
+              "4. Orthogonal A* routing"
+            ]
+          },
+          {
+            "id": "compiled_check",
+            "kind": "note",
+            "label": "Guaranteed by Construction",
+            "style": "checklist",
+            "role": "aux",
+            "items": [
+              "✓ Zero box overlap",
+              "✓ Exact row/col alignment",
+              "✓ Anchors on boundaries",
+              "✓ Vector SVG + PDF + PPTX"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "panel_repair",
+        "kind": "panel",
+        "stepTag": "d",
+        "title": "VERIFY & PATCH",
+        "subtitle": "patch the program, not the pixels",
+        "role": "trainable",
+        "layout": "row",
+        "gap": "sm",
+        "align": "center",
+        "children": [
+          {
+            "id": "contract_audit",
+            "kind": "module",
+            "label": "Acceptance Contract",
+            "sublabel": "SVG Audit + Print Check",
+            "role": "trainable"
+          },
+          {
+            "id": "cross_critic",
+            "kind": "module",
+            "label": "Cross-Family Critic",
+            "sublabel": "Cold Read + Visual Gate",
+            "badge": "fresh",
+            "role": "accent"
+          }
+        ]
+      },
+      {
+        "id": "panel_outputs",
+        "kind": "panel",
+        "stepTag": "c",
+        "title": "EMITTED PRIMITIVES",
+        "subtitle": "rich scientific blocks from one compiler",
+        "role": "neutral",
+        "layout": "row",
+        "gap": "sm",
+        "align": "center",
+        "children": [
+          {
+            "id": "ex_stack",
+            "kind": "stack",
+            "repeat": "×N",
+            "role": "primary",
+            "gap": "xs",
+            "children": [
+              { "id": "ex_attn", "kind": "module", "label": "Attn", "role": "primary" },
+              { "id": "ex_ffn", "kind": "module", "label": "FFN", "role": "primary" }
+            ]
+          },
+          {
+            "id": "ex_mat",
+            "kind": "matrix",
+            "label": "Attention",
+            "rows": 4,
+            "cols": 4,
+            "pattern": "causal",
+            "role": "accent"
+          },
+          {
+            "id": "ex_chart",
+            "kind": "chart_mini",
+            "label": "Ablation",
+            "chartType": "bar",
+            "values": [0.42, 0.58, 0.71, 0.91],
+            "highlightIndex": 3,
+            "role": "trainable"
+          }
+        ]
+      }
+    ]
+  },
+  "edges": [
+    { "id": "e_paper", "from": "paper_io", "to": "planner_agent", "kind": "flow" },
+    { "id": "e_spec", "from": "planner_agent", "to": "figurespec_code", "kind": "flow" },
+    { "id": "e_compile", "from": "panel_plan", "to": "panel_compile", "kind": "flow", "label": "compile", "fromSide": "right", "toSide": "left" },
+    { "id": "e_geom", "from": "geom_compiler", "to": "compiled_check", "kind": "flow" },
+    { "id": "e_emit", "from": "panel_compile", "to": "panel_outputs", "kind": "flow", "label": "emit", "fromSide": "bottom", "toSide": "top" },
+    { "id": "e_review", "from": "panel_outputs", "to": "panel_repair", "kind": "cond", "label": "audit + review", "fromSide": "left", "toSide": "right" },
+    { "id": "e_critic", "from": "contract_audit", "to": "cross_critic", "kind": "flow" },
+    { "id": "e_patch", "from": "panel_repair", "to": "panel_plan", "kind": "residual", "label": "JSON patch", "fromSide": "top", "toSide": "bottom" }
+  ],
+  "legend": [
+    { "label": "Semantic Planning", "role": "primary" },
+    { "label": "Deterministic Geometry", "role": "aux" },
+    { "label": "Runtime Verification", "role": "trainable" },
+    { "label": "Spec Patch Loop", "edgeKind": "residual" }
+  ]
+}

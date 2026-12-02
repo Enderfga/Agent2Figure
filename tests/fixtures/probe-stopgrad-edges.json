@@ -1,0 +1,9 @@
+{ "meta": { "claim": "stop-gradient target", "targetWidthMm": 174 },
+  "root": { "id": "r", "kind": "row", "children": [
+    { "id": "a", "kind": "module", "label": "Online encoder", "role": "trainable" },
+    { "id": "b", "kind": "module", "label": "Predictor head", "role": "trainable" },
+    { "id": "c", "kind": "module", "label": "Target encoder", "role": "frozen" },
+    { "id": "d", "kind": "module", "label": "Projection", "role": "frozen" },
+    { "id": "e", "kind": "module", "label": "Cosine loss", "role": "danger" },
+    { "id": "f", "kind": "module", "label": "Momentum update", "role": "aux" } ] },
+  "edges": [ { "from": "a", "to": "b" }, { "from": "b", "to": "c" }, { "from": "c", "to": "d", "kind": "flow" }, { "from": "d", "to": "e" }, { "from": "e", "to": "f" } ] }

@@ -1,0 +1,71 @@
+{
+ "meta": {
+  "claim": "tiny huge",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "children": [
+   {
+    "id": "p",
+    "kind": "panel",
+    "title": "Mixed",
+    "children": [
+     {
+      "id": "pr",
+      "kind": "row",
+      "children": [
+       {
+        "id": "op1",
+        "kind": "op",
+        "symbol": "+"
+       },
+       {
+        "id": "huge",
+        "kind": "module",
+        "label": "Huge Block",
+        "role": "primary",
+        "lines": [
+         "l1",
+         "l2",
+         "l3",
+         "l4",
+         "l5",
+         "l6",
+         "l7",
+         "l8"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "next",
+    "kind": "module",
+    "label": "Next",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "op1",
+   "to": "huge"
+  },
+  {
+   "from": "huge",
+   "to": "next"
+  },
+  {
+   "from": "op1",
+   "to": "next",
+   "kind": "residual"
+  }
+ ],
+ "version": "1.0"
+}

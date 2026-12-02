@@ -1,0 +1,9 @@
+{
+  "version": "1.0",
+  "meta": { "title": "Probe: long asset sublabel", "claim": "probe", "targetWidthMm": 174, "density": "compact", "palette": "showlab", "direction": "LR" },
+  "root": { "id": "r", "kind": "row", "gap": "md", "align": "center", "children": [
+    { "id": "a1", "kind": "asset", "label": "Input", "sublabel": "Multi-view RGB-D capture at 30 Hz with calibrated intrinsics", "prompt": "x", "aspect": "4:3", "size": "sm", "role": "aux" },
+    { "id": "m1", "kind": "module", "label": "Encoder", "role": "frozen" }
+  ]},
+  "edges": [ { "id": "e1", "from": "a1", "to": "m1", "kind": "flow" } ]
+}

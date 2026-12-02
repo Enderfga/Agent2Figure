@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "claim": "A repeated block laid out left to right: its members are joined side by side, inside the block's frame."
+  },
+  "root": {
+    "id": "root",
+    "kind": "row",
+    "children": [
+      { "id": "inp", "kind": "io", "label": "Input" },
+      {
+        "id": "blk",
+        "kind": "stack",
+        "layout": "row",
+        "title": "Block",
+        "repeat": "×4",
+        "children": [
+          { "id": "attn", "kind": "module", "label": "Attention" },
+          { "id": "add", "kind": "op", "symbol": "⊕" },
+          { "id": "mlp", "kind": "module", "label": "MLP" }
+        ]
+      },
+      { "id": "out", "kind": "io", "label": "Output" }
+    ]
+  },
+  "edges": [
+    { "id": "in", "from": "inp", "to": "attn" },
+    { "id": "attn_add", "from": "attn", "to": "add" },
+    { "id": "add_mlp", "from": "add", "to": "mlp" },
+    { "id": "res", "from": "inp", "to": "add", "kind": "residual" },
+    { "id": "out", "from": "mlp", "to": "out" }
+  ]
+}

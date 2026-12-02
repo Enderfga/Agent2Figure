@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "meta": {
+    "claim": "Every emit branch of the visual-structural primitives is exercised at least once.",
+    "density": "compact",
+    "palette": "semantic",
+    "customPalette": { "primary": "#0F4D92", "accent": "#C2410C", "ink": "#111827" },
+    "direction": "LR"
+  },
+  "root": {
+    "id": "root",
+    "kind": "grid",
+    "columns": 4,
+    "gap": "lg",
+    "children": [
+      { "id": "tz_funnel_expand", "kind": "trapezoid", "label": "Decoder", "sublabel": "upsample", "dir": "expand", "variant": "funnel", "layers": 4, "badge": "Stage 2", "icon": "eye", "role": "trainable" },
+      { "id": "tz_funnel_solid", "kind": "trapezoid", "label": "Encoder", "dir": "compress", "variant": "funnel", "emphasis": "solid", "icon": "flame", "badge": "frozen" },
+      { "id": "tz_stacked_one", "kind": "trapezoid", "label": "Proj", "layers": 1, "badge": "VAE", "emphasis": "solid", "role": "aux" },
+      { "id": "tz_frozen_expand", "kind": "trapezoid", "label": "Frozen up", "dir": "expand", "badge": "Frozen" },
+      { "id": "v_pyramid", "kind": "volume3d", "label": "Feature pyramid", "sublabel": "multi-scale", "style": "pyramid", "count": 4 },
+      { "id": "v_cube", "kind": "volume3d", "label": "Latent cube", "style": "cube", "role": "primary" },
+      { "id": "v_film", "kind": "volume3d", "label": "Frames", "style": "filmstrip", "count": 2, "role": "accent" },
+      { "id": "g_mlp", "kind": "graph", "label": "MLP head", "sublabel": "3 layers", "style": "mlp", "badge": "θ", "icon": "chip" },
+      { "id": "g_mol", "kind": "graph", "label": "Molecule", "style": "molecule", "frameless": true, "role": "highlight" },
+      { "id": "g_gnn", "kind": "graph", "label": "GNN", "style": "gnn", "icon": "frozen" },
+      { "id": "ff_denoise", "kind": "flow_field", "label": "Denoising field", "sublabel": "score matching", "style": "denoise", "leftTag": "x_{T}", "rightTag": "x_{0}", "midTags": ["a", "b", "c"], "badge": "DDPM" },
+      { "id": "ff_meanflow", "kind": "flow_field", "label": "MeanFlow", "style": "meanflow", "frameless": true, "icon": "flame", "badge": "1-NFE" },
+      { "id": "ff_consistency", "kind": "flow_field", "label": "Consistency", "style": "consistency", "midTags": ["mid"] },
+      { "id": "ff_ode", "kind": "flow_field", "label": "ODE flow", "style": "ode", "midTags": [] },
+      { "id": "ts_noarcs", "kind": "token_seq", "label": "No arcs", "sublabel": "text + image", "attentionArcs": false, "groups": [ { "count": 2, "role": "primary", "tag": "[CLS]" }, { "count": 3, "role": "aux", "tag": "img" } ] },
+      { "id": "ts_short", "kind": "token_seq", "label": "Two tokens", "groups": [ { "count": 2, "role": "accent" } ] },
+      { "id": "ts_four", "kind": "token_seq", "label": "Four groups", "frameless": true, "groups": [ { "count": 1, "role": "primary" }, { "count": 2, "role": "trainable", "tag": "t" }, { "count": 1, "role": "frozen" }, { "count": 3, "role": "danger" } ] },
+      { "id": "tr_single", "kind": "trajectory", "label": "Rollout", "waypoints": 8, "ribbon": false, "badge": "π", "icon": "robot", "sublabel": "8 waypoints" },
+      { "id": "tr_ts", "kind": "trajectory", "label": "Teacher vs student", "variant": "teacher_student", "frameless": true, "badge": "KD" },
+      { "id": "tr_chord", "kind": "trajectory", "label": "Chord fan", "variant": "meanflow_chord", "sublabel": "u(z, r, t)" },
+      { "id": "tr_ribbon", "kind": "trajectory", "label": "Ribbon", "waypoints": 3 },
+      { "id": "d_uni", "kind": "density", "label": "Prior", "sublabel": "N(0, I)", "modes": 1, "frameless": true },
+      { "id": "d_bi", "kind": "density", "label": "Data", "modes": 2, "role": "trainable" }
+    ]
+  },
+  "edges": [
+    { "id": "e1", "from": "tz_funnel_solid", "to": "tz_funnel_expand", "kind": "residual", "label": "skip" },
+    { "id": "e2", "from": "v_cube", "to": "g_mlp", "kind": "control", "detailLevel": "L3" },
+    { "id": "e3", "from": "ff_meanflow", "to": "ts_short", "kind": "dashed" },
+    { "id": "e4", "from": "tr_ts", "to": "d_bi", "kind": "loop", "label": "refine" },
+    { "id": "e5", "from": "d_uni", "to": "tz_stacked_one", "kind": "flow", "fromSide": "right", "toSide": "left" }
+  ]
+}

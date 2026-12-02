@@ -1,0 +1,7 @@
+{ "meta": { "claim": "op in a stack", "targetWidthMm": 90 },
+  "root": { "id": "r", "kind": "row", "children": [
+    { "id": "blk", "kind": "stack", "repeat": "×N", "children": [
+      { "id": "attn", "kind": "module", "label": "Self-attention block" },
+      { "id": "add", "kind": "op", "symbol": "+" } ] },
+    { "id": "grp", "kind": "col", "children": [ { "id": "n1", "kind": "module", "label": "Norm" }, { "id": "n2", "kind": "module", "label": "MLP" } ] } ] },
+  "edges": [ { "from": "add", "to": "n2" }, { "from": "attn", "to": "grp", "label": "h" } ] }

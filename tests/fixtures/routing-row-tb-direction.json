@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "claim": "top bottom",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "TB",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "rt",
+  "kind": "row",
+  "children": [
+   {
+    "id": "a",
+    "kind": "module",
+    "label": "Stage A",
+    "role": "primary"
+   },
+   {
+    "id": "b",
+    "kind": "module",
+    "label": "Stage B",
+    "role": "primary"
+   },
+   {
+    "id": "c",
+    "kind": "module",
+    "label": "Stage C",
+    "role": "primary"
+   },
+   {
+    "id": "d",
+    "kind": "module",
+    "label": "Stage D",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "a",
+   "to": "b"
+  },
+  {
+   "from": "b",
+   "to": "c"
+  },
+  {
+   "from": "c",
+   "to": "d"
+  }
+ ],
+ "version": "1.0"
+}

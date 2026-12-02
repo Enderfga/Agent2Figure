@@ -1,0 +1,100 @@
+{
+ "meta": {
+  "claim": "cross header",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "rc",
+  "kind": "col",
+  "children": [
+   {
+    "id": "top",
+    "kind": "row",
+    "children": [
+     {
+      "id": "pa",
+      "kind": "panel",
+      "title": "Stage A",
+      "children": [
+       {
+        "id": "a1",
+        "kind": "module",
+        "label": "Alpha",
+        "role": "primary"
+       }
+      ]
+     },
+     {
+      "id": "pb",
+      "kind": "panel",
+      "title": "Stage B",
+      "children": [
+       {
+        "id": "b1",
+        "kind": "module",
+        "label": "Beta",
+        "role": "primary"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "bot",
+    "kind": "row",
+    "children": [
+     {
+      "id": "pc",
+      "kind": "panel",
+      "title": "Stage C (wide)",
+      "children": [
+       {
+        "id": "pcr",
+        "kind": "row",
+        "children": [
+         {
+          "id": "c1",
+          "kind": "module",
+          "label": "Gamma",
+          "role": "primary"
+         },
+         {
+          "id": "c2",
+          "kind": "module",
+          "label": "Delta",
+          "role": "primary"
+         },
+         {
+          "id": "c3",
+          "kind": "module",
+          "label": "Epsilon",
+          "role": "primary"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "a1",
+   "to": "c3"
+  },
+  {
+   "from": "b1",
+   "to": "c1"
+  },
+  {
+   "from": "c2",
+   "to": "a1",
+   "kind": "loop"
+  }
+ ],
+ "version": "1.0"
+}

@@ -1,0 +1,5 @@
+{ "meta": { "claim": "badge clearance", "targetWidthMm": 120 },
+  "root": { "id": "r", "kind": "row", "align": "start", "children": [
+    { "id": "a", "kind": "module", "label": "Encoder", "role": "frozen" },
+    { "id": "g", "kind": "graph", "icon": "lock", "label": "GNN", "badge": "pretrained on ten million structures", "style": "gnn" } ] },
+  "edges": [ { "from": "a", "to": "g" } ] }

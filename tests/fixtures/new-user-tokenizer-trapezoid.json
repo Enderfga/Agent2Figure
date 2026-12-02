@@ -1,0 +1,63 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Latent Diffusion with Classifier-Free Guidance",
+    "claim": "A frozen text encoder conditions a U-Net that denoises a latent for T steps with classifier-free guidance, and a frozen VAE decoder maps the final latent to pixels.",
+    "targetWidthMm": 174,
+    "palette": "showlab",
+    "direction": "LR"
+  },
+  "root": {
+    "id": "main",
+    "kind": "row",
+    "align": "center",
+    "children": [
+      {
+        "id": "cond_panel", "kind": "panel", "stepTag": "a", "title": "Text Conditioning", "layout": "col", "role": "frozen", "frame": "dashed",
+        "children": [
+          { "id": "prompt", "kind": "io", "label": "\"a corgi astronaut\"", "sublabel": "prompt y" },
+          { "id": "text_enc", "kind": "module", "label": "Text Encoder", "sublabel": "CLIP ViT-L/14", "role": "frozen", "icon": "frozen" },
+          { "id": "c_emb", "kind": "token_seq", "label": "c = τ_{θ}(y)", "groups": [{ "count": 6, "role": "frozen", "tag": "c" }] }
+        ]
+      },
+      {
+        "id": "denoise_panel", "kind": "panel", "stepTag": "b", "title": "Latent Denoising", "subtitle": "t = T, ..., 1", "layout": "row", "role": "trainable", "frame": "dashed",
+        "children": [
+          { "id": "z_T", "kind": "tensor", "label": "z_{T} ~ N(0, I)" },
+          {
+            "id": "unet_stack", "kind": "stack", "repeat": "×T",
+            "children": [
+              { "id": "unet", "kind": "module", "label": "U-Net ε_{θ}(z_{t}, t, c)", "sublabel": "cross-attention on c", "role": "trainable", "emphasis": "hero" }
+            ]
+          },
+          { "id": "cfg", "kind": "equation", "title": "Classifier-Free Guidance", "lines": ["ε̃ = ε_{θ}(z_{t}, ∅) + w · (ε_{θ}(z_{t}, c) - ε_{θ}(z_{t}, ∅))"], "role": "highlight" },
+          { "id": "z_0", "kind": "tensor", "label": "z_{0}" }
+        ]
+      },
+      {
+        "id": "dec_panel", "kind": "panel", "stepTag": "c", "title": "Decoding", "layout": "row", "role": "aux", "frame": "dashed",
+        "children": [
+          { "id": "vae_dec", "kind": "trapezoid", "label": "VAE\nDecoder", "dir": "expand", "role": "frozen", "badge": "frozen" },
+          { "id": "img", "kind": "io", "label": "Image x", "sublabel": "512 × 512" }
+        ]
+      }
+    ]
+  },
+  "edges": [
+    { "id": "e1", "from": "prompt", "to": "text_enc", "kind": "flow" },
+    { "id": "e2", "from": "text_enc", "to": "c_emb", "kind": "flow" },
+    { "id": "e3", "from": "c_emb", "to": "unet", "kind": "cond", "label": "cross-attn" },
+    { "id": "e4", "from": "z_T", "to": "unet", "kind": "flow" },
+    { "id": "e5", "from": "unet", "to": "cfg", "kind": "flow", "label": "ε cond / uncond" },
+    { "id": "e6", "from": "cfg", "to": "unet", "kind": "loop", "label": "z_{t-1}" },
+    { "id": "e7", "from": "cfg", "to": "z_0", "kind": "flow" },
+    { "id": "e8", "from": "z_0", "to": "vae_dec", "kind": "flow" },
+    { "id": "e9", "from": "vae_dec", "to": "img", "kind": "flow" }
+  ],
+  "legend": [
+    { "label": "Frozen", "role": "frozen" },
+    { "label": "Trainable", "role": "trainable" },
+    { "label": "Conditioning", "edgeKind": "cond" },
+    { "label": "Sampling loop", "edgeKind": "loop" }
+  ]
+}

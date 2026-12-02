@@ -1,0 +1,115 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Container variant coverage",
+    "claim": "Every container frame, header, divider, alignment and repeat branch is exercised.",
+    "venue": "cvpr",
+    "density": "balanced",
+    "palette": "austere",
+    "direction": "TB"
+  },
+  "root": {
+    "id": "root",
+    "kind": "col",
+    "align": "start",
+    "children": [
+      {
+        "id": "p_tinted",
+        "kind": "panel",
+        "layout": "row",
+        "frame": "tinted",
+        "role": "primary",
+        "stepTag": "a",
+        "title": "Tinted panel",
+        "subtitle": "with a subtitle, badge and divider",
+        "badge": "Stage 1",
+        "divider": "dashed",
+        "align": "end",
+        "children": [
+          { "id": "a1", "kind": "module", "label": "Short" },
+          { "id": "a2", "kind": "module", "label": "Taller module", "sublabel": "two lines of sublabel text that wraps" },
+          { "id": "a3", "kind": "io", "label": "Out" }
+        ]
+      },
+      {
+        "id": "r_mid",
+        "kind": "row",
+        "divider": "dashed",
+        "gap": "xs",
+        "children": [
+          {
+            "id": "s_plain",
+            "kind": "stack",
+            "children": [
+              { "id": "b1", "kind": "module", "label": "Stack layer 1" },
+              { "id": "b2", "kind": "module", "label": "Stack layer 2" }
+            ]
+          },
+          {
+            "id": "s_repeat",
+            "kind": "stack",
+            "repeat": "×12",
+            "role": "trainable",
+            "title": "Block",
+            "children": [
+              { "id": "c1", "kind": "module", "label": "Attention" },
+              { "id": "c2", "kind": "module", "label": "FFN" }
+            ]
+          },
+          {
+            "id": "p_dashed",
+            "kind": "panel",
+            "frame": "dashed",
+            "role": "aux",
+            "title": "Dashed role panel",
+            "repeat": "×2",
+            "children": [ { "id": "d1", "kind": "module", "label": "Aux head" } ]
+          },
+          {
+            "id": "p_dashed_norole",
+            "kind": "panel",
+            "frame": "dashed",
+            "badge": "opt",
+            "children": [ { "id": "d2", "kind": "module", "label": "Optional" } ]
+          }
+        ]
+      },
+      {
+        "id": "g_three",
+        "kind": "grid",
+        "columns": 3,
+        "gap": "lg",
+        "frame": "card",
+        "align": "stretch",
+        "children": [
+          { "id": "g1", "kind": "module", "label": "One" },
+          { "id": "g2", "kind": "module", "label": "Two", "sublabel": "taller" },
+          { "id": "g3", "kind": "module", "label": "Three" },
+          { "id": "g4", "kind": "module", "label": "Four" },
+          { "id": "g5", "kind": "panel", "title": "Nested", "children": [ { "id": "g5a", "kind": "module", "label": "Inner" } ] }
+        ]
+      },
+      {
+        "id": "p_l3",
+        "kind": "panel",
+        "frame": "none",
+        "title": "Frameless panel hidden in cold read",
+        "detailLevel": "L3",
+        "children": [ { "id": "h1", "kind": "note", "label": "Only in the full view" } ]
+      }
+    ]
+  },
+  "edges": [
+    { "id": "e1", "from": "a1", "to": "b1", "kind": "flow", "label": "tokens" },
+    { "id": "e2", "from": "a3", "to": "d1", "kind": "cond", "bidirectional": true, "label": "both" },
+    { "id": "e3", "from": "c2", "to": "g2", "kind": "stopgrad" },
+    { "id": "e4", "from": "g4", "to": "h1", "kind": "dashed", "detailLevel": "L3" },
+    { "id": "e5", "from": "d2", "to": "g3", "kind": "ema", "fromSide": "bottom", "toSide": "top", "label": "EMA" }
+  ],
+  "legend": [
+    { "label": "Primary", "role": "primary" },
+    { "label": "Trainable", "role": "trainable" },
+    { "label": "Condition", "edgeKind": "cond" },
+    { "label": "Unmarked note" }
+  ]
+}

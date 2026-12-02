@@ -1,0 +1,239 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Causal Spatiotemporal Video World Model with MeanFlow Transport",
+    "claim": "Video clips compress horizontally through a 3D Causal VAE into latent cubes transported by a block-causal MeanFlow DiT and expanded back into coherent video rollouts.",
+    "targetWidthMm": 174,
+    "density": "compact",
+    "palette": "showlab",
+    "customPalette": { "frozen": "#1A2629", "primary": "#004C70", "aux": "#3D6A30" },
+    "direction": "LR"
+  },
+  "root": {
+    "id": "main_row",
+    "kind": "row",
+    "gap": "sm",
+    "align": "stretch",
+    "children": [
+      {
+        "id": "panel_enc",
+        "kind": "panel",
+        "stepTag": "a",
+        "title": "3D Spatiotemporal Encoding",
+        "role": "primary",
+        "frame": "dashed",
+        "layout": "col",
+        "gap": "xs",
+        "align": "center",
+        "children": [
+          {
+            "id": "enc_row",
+            "kind": "row",
+            "gap": "xs",
+            "align": "center",
+            "frame": "none",
+            "children": [
+              {
+                "id": "video_in",
+                "kind": "volume3d",
+                "label": "Input Video",
+                "sublabel": "$T \\times H \\times W \\times 3$",
+                "style": "filmstrip",
+                "count": 4,
+                "role": "primary"
+              },
+              {
+                "id": "causal_vae",
+                "kind": "trapezoid",
+                "label": "3D Causal\nVAE Enc",
+                "sublabel": "8×8×4 ↓",
+                "badge": "frozen",
+                "dir": "compress",
+                "variant": "funnel",
+                "layers": 4,
+                "role": "frozen"
+              }
+            ]
+          },
+          {
+            "id": "latent_cube",
+            "kind": "volume3d",
+            "label": "3D Latent Cube",
+            "sublabel": "$z_0$ · $t \\times h \\times w \\times d$",
+            "style": "cube",
+            "role": "aux"
+          }
+        ]
+      },
+      {
+        "id": "panel_dit",
+        "kind": "panel",
+        "stepTag": "b",
+        "title": "Block-Causal MeanFlow DiT",
+        "subtitle": "patchify · 2D RoPE · KV-cached attention",
+        "role": "trainable",
+        "frame": "dashed",
+        "layout": "col",
+        "gap": "xs",
+        "align": "stretch",
+        "children": [
+          {
+            "id": "dit_top",
+            "kind": "row",
+            "gap": "sm",
+            "align": "center",
+            "frame": "none",
+            "divider": "dashed",
+            "children": [
+              {
+                "id": "dit_tokens",
+                "kind": "token_seq",
+                "label": "Video + Pose + Action Tokens",
+                "groups": [
+                  {
+                    "count": 4,
+                    "role": "primary",
+                    "tag": "z"
+                  },
+                  {
+                    "count": 2,
+                    "role": "aux",
+                    "tag": "E"
+                  },
+                  {
+                    "count": 2,
+                    "role": "trainable",
+                    "tag": "a"
+                  }
+                ],
+                "attentionArcs": true,
+                "frameless": true,
+                "role": "trainable"
+              },
+              {
+                "id": "block_mask",
+                "kind": "matrix",
+                "label": "Block-Causal",
+                "rows": 4,
+                "cols": 4,
+                "pattern": "causal",
+                "frameless": true,
+                "role": "accent"
+              }
+            ]
+          },
+          {
+            "id": "flow_dit",
+            "kind": "flow_field",
+            "label": "MeanFlow Velocity Field $u_\\theta(z_t, r, t)$",
+            "sublabel": "Instantaneous $v$ vs Average Chord $u$ · $\\times L$ AdaLN DiT Blocks",
+            "style": "meanflow",
+            "frameless": true,
+            "role": "trainable"
+          }
+        ]
+      },
+      {
+        "id": "panel_dec",
+        "kind": "panel",
+        "stepTag": "c",
+        "title": "3D Decoding",
+        "role": "aux",
+        "frame": "dashed",
+        "layout": "col",
+        "gap": "xs",
+        "align": "center",
+        "children": [
+          {
+            "id": "dec_row",
+            "kind": "row",
+            "gap": "xs",
+            "align": "center",
+            "frame": "none",
+            "children": [
+              {
+                "id": "vae_dec",
+                "kind": "trapezoid",
+                "label": "3D VAE\nDecoder",
+                "sublabel": "8×8×4 ↑",
+                "badge": "frozen",
+                "dir": "expand",
+                "variant": "funnel",
+                "layers": 4,
+                "role": "frozen"
+              },
+              {
+                "id": "video_out",
+                "kind": "volume3d",
+                "label": "Rollout Clip",
+                "sublabel": "future frames · 1–4 NFE",
+                "style": "filmstrip",
+                "count": 4,
+                "role": "primary"
+              }
+            ]
+          },
+          {
+            "id": "loss_code",
+            "kind": "equation",
+            "title": "MeanFlow Identity",
+            "role": "highlight",
+            "lines": [
+              "\\begin{aligned} u_{\\mathrm{tgt}} &= v_t - (t - r)\\,\\frac{\\mathrm{d}u}{\\mathrm{d}t} \\\\[4pt] \\mathcal{L}(\\theta) &= \\big\\| u_\\theta(z_t, r, t) - \\mathrm{sg}(u_{\\mathrm{tgt}}) \\big\\|_2^2 \\end{aligned}"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "edges": [
+    {
+      "id": "v1",
+      "from": "video_in",
+      "to": "causal_vae",
+      "kind": "flow"
+    },
+    {
+      "id": "v2",
+      "from": "causal_vae",
+      "to": "latent_cube",
+      "kind": "flow"
+    },
+    {
+      "id": "v3",
+      "from": "latent_cube",
+      "to": "dit_tokens",
+      "kind": "flow",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "v4",
+      "from": "dit_tokens",
+      "to": "flow_dit",
+      "kind": "flow"
+    },
+    {
+      "id": "v5",
+      "from": "flow_dit",
+      "to": "vae_dec",
+      "kind": "flow",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "v6",
+      "from": "vae_dec",
+      "to": "video_out",
+      "kind": "flow"
+    }
+  ],
+  "legend": [
+    { "label": "Video frames", "role": "primary" },
+    { "label": "Latent volume", "role": "aux" },
+    { "label": "Frozen 3D VAE", "role": "frozen" },
+    { "label": "MeanFlow DiT", "role": "trainable" },
+    { "label": "Block-causal mask", "role": "accent" },
+    { "label": "Training objective", "role": "highlight" }
+  ]
+}

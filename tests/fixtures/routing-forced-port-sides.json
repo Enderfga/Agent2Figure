@@ -1,0 +1,49 @@
+{
+ "meta": {
+  "claim": "forced",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 174
+ },
+ "root": {
+  "id": "r",
+  "kind": "row",
+  "children": [
+   {
+    "id": "a",
+    "kind": "module",
+    "label": "Left",
+    "role": "primary"
+   },
+   {
+    "id": "m",
+    "kind": "module",
+    "label": "Middle",
+    "role": "primary"
+   },
+   {
+    "id": "b",
+    "kind": "module",
+    "label": "Right",
+    "role": "primary"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "a",
+   "to": "b",
+   "fromSide": "left",
+   "toSide": "right",
+   "label": "wrap"
+  },
+  {
+   "from": "b",
+   "to": "a",
+   "fromSide": "top",
+   "toSide": "top"
+  }
+ ],
+ "version": "1.0"
+}

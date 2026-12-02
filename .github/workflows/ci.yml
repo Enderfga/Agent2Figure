@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python packages for charts, PPTX and PDF trimming
+        run: python -m pip install --quiet matplotlib numpy Pillow pikepdf
+      - run: npm ci
+      - name: Typecheck (sources and tests)
+        run: npm run typecheck
+      - run: npm run build
+      - name: Unit, golden, CLI and MCP tests
+        run: npx vitest run
+      - name: Browser bundle builds and matches the golden SVG
+        run: npm run build:browser -- --check
+      - name: Package contents
+        run: |
+          npm pack --dry-run 2>&1 | tee pack.txt
+          if grep -E '__pycache__|\.pyc|tests/|\.github/' pack.txt; then
+            echo "::error::unexpected files in the npm package"
+            exit 1
+          fi
+      - name: The packed package installs and runs
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          npm install -g --prefix "$RUNNER_TEMP/a2f-prefix" "$RUNNER_TEMP"/enderfga-agent2figure-*.tgz
+          "$RUNNER_TEMP/a2f-prefix/bin/a2f" --version
+          "$RUNNER_TEMP/a2f-prefix/bin/a2f" doctor --require pdf,pptx,chart
+      - name: Environment check for the Quick Start features
+        run: node dist/bin/cli.js doctor --require pdf,pptx,chart
+      - name: README Quick Start command
+        run: |
+          node dist/bin/cli.js init flow -o out/fig.spec.json
+          node dist/bin/cli.js compile out/fig.spec.json --out-dir out/demo --pdf --pptx --audit --strict --venue neurips
+      - name: Standalone audit of the compiled figure (width read from the SVG)
+        run: node dist/bin/cli.js audit out/demo/figure.svg --density --strict
+      - name: Multi-panel data chart
+        run: node dist/bin/cli.js chart examples/multipanel-eval-chart.spec.json --out-dir out/chart

@@ -1,0 +1,118 @@
+{
+  "prefix": "multipanel_eval",
+  "type": "composite",
+  "palette": "showlab",
+  "targetWidthMm": 174,
+  "aspectRatio": 2.95,
+  "ncols": 3,
+  "widthRatios": [
+    1.25,
+    1.15,
+    1.0
+  ],
+  "panels": [
+    {
+      "tag": "a",
+      "type": "bar",
+      "title": "PaperBananaBench (Same Judge, ↑)",
+      "ylabel": "Preference Score",
+      "ylim": [
+        0,
+        74
+      ],
+      "labels": [
+        "Direct\nT2I",
+        "Nano-\nBanana",
+        "Paper-\nBanana",
+        "Agent2\nFigure"
+      ],
+      "values": [
+        11.5,
+        43.2,
+        57.4,
+        63.9
+      ],
+      "highlightIndices": [
+        3
+      ],
+      "baseline": {
+        "value": 50.0,
+        "label": "Author Ref. (50)",
+        "align": "left"
+      }
+    },
+    {
+      "tag": "b",
+      "type": "grouped_bar",
+      "title": "External SVG Audit Error (↓)",
+      "ylabel": "Error Rate (%)",
+      "ylim": [
+        0,
+        29
+      ],
+      "legendLoc": "upper right",
+      "legendNcol": 1,
+      "groups": [
+        "Overlap",
+        "Align",
+        "Non-\nOrtho",
+        "Cross"
+      ],
+      "series": [
+        {
+          "name": "Direct SVG",
+          "values": [
+            16.1,
+            14.7,
+            18.8,
+            10.6
+          ],
+          "color": "#9AA5B1"
+        },
+        {
+          "name": "+ Compiler",
+          "values": [
+            12.3,
+            8.2,
+            12.0,
+            8.9
+          ],
+          "color": "#3B7EC2"
+        },
+        {
+          "name": "+ Patch Loop",
+          "values": [
+            7.5,
+            3.4,
+            7.2,
+            1.7
+          ],
+          "color": "#A64545"
+        }
+      ]
+    },
+    {
+      "tag": "c",
+      "type": "ablation",
+      "title": "Mean Structural Error (↓)",
+      "ylabel": "Mean Error (%)",
+      "ylim": [
+        0,
+        28
+      ],
+      "color": "#549642",
+      "labels": [
+        "Direct\nT2I",
+        "Direct\nSVG",
+        "+Comp.",
+        "Full\nSystem"
+      ],
+      "values": [
+        24.1,
+        15.2,
+        11.1,
+        6.4
+      ]
+    }
+  ]
+}

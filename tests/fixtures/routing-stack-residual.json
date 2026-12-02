@@ -1,0 +1,66 @@
+{
+ "version": "1.0",
+ "meta": {
+  "claim": "transformer block",
+  "density": "balanced",
+  "palette": "warm_diagram",
+  "direction": "LR",
+  "targetWidthMm": 84
+ },
+ "root": {
+  "id": "blk",
+  "kind": "stack",
+  "title": "Transformer Block",
+  "repeat": "\u00d7N",
+  "children": [
+   {
+    "id": "mha",
+    "kind": "module",
+    "label": "Multi-Head Attention",
+    "role": "primary"
+   },
+   {
+    "id": "an1",
+    "kind": "module",
+    "label": "Add & Norm",
+    "role": "aux"
+   },
+   {
+    "id": "ffn",
+    "kind": "module",
+    "label": "Feed Forward",
+    "role": "primary"
+   },
+   {
+    "id": "an2",
+    "kind": "module",
+    "label": "Add & Norm",
+    "role": "aux"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "mha",
+   "to": "an1"
+  },
+  {
+   "from": "an1",
+   "to": "ffn"
+  },
+  {
+   "from": "ffn",
+   "to": "an2"
+  },
+  {
+   "from": "mha",
+   "to": "an1",
+   "kind": "residual"
+  },
+  {
+   "from": "an1",
+   "to": "an2",
+   "kind": "residual"
+  }
+ ]
+}

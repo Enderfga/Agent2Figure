@@ -1,0 +1,199 @@
+{
+ "meta": {
+  "claim": "fuzz"
+ },
+ "root": {
+  "id": "root",
+  "kind": "row",
+  "children": [
+   {
+    "id": "c0",
+    "kind": "row",
+    "children": [
+     {
+      "id": "c1",
+      "kind": "grid",
+      "children": [
+       {
+        "id": "n2",
+        "kind": "op",
+        "symbol": "Concat"
+       },
+       {
+        "id": "n3",
+        "kind": "flow_field",
+        "label": "ODE",
+        "style": "denoise"
+       },
+       {
+        "id": "n4",
+        "kind": "flow_field",
+        "label": "ODE",
+        "style": "meanflow"
+       },
+       {
+        "id": "n5",
+        "kind": "token_seq",
+        "label": "Tokens",
+        "groups": [
+         {
+          "count": 3,
+          "role": "primary"
+         }
+        ],
+        "frameless": true
+       }
+      ]
+     },
+     {
+      "id": "c6",
+      "kind": "row",
+      "children": [
+       {
+        "id": "n7",
+        "kind": "token_seq",
+        "label": "Tokens",
+        "groups": [
+         {
+          "count": 3,
+          "role": "primary"
+         }
+        ],
+        "frameless": false
+       },
+       {
+        "id": "n8",
+        "kind": "trajectory",
+        "label": "Traj",
+        "variant": "single"
+       }
+      ]
+     },
+     {
+      "id": "c9",
+      "kind": "grid",
+      "children": [
+       {
+        "id": "n10",
+        "kind": "matrix",
+        "label": "Attn",
+        "pattern": "causal"
+       },
+       {
+        "id": "n11",
+        "kind": "density",
+        "label": "p(x)"
+       },
+       {
+        "id": "n12",
+        "kind": "trajectory",
+        "label": "Traj",
+        "variant": "teacher_student"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "c13",
+    "kind": "stack",
+    "children": [
+     {
+      "id": "n14",
+      "kind": "code",
+      "title": "Loop",
+      "lines": [
+       "for x in data:",
+       "  step(x)"
+      ]
+     },
+     {
+      "id": "c15",
+      "kind": "col",
+      "children": [
+       {
+        "id": "n16",
+        "kind": "note",
+        "label": "Note",
+        "items": [
+         "✓ a"
+        ]
+       },
+       {
+        "id": "n17",
+        "kind": "token_seq",
+        "label": "Tokens",
+        "groups": [
+         {
+          "count": 3,
+          "role": "primary"
+         }
+        ],
+        "frameless": true
+       },
+       {
+        "id": "n18",
+        "kind": "chart_mini",
+        "label": "Loss",
+        "values": [
+         3,
+         2,
+         1
+        ]
+       },
+       {
+        "id": "n19",
+        "kind": "trajectory",
+        "label": "Traj",
+        "variant": "meanflow_chord"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "n20",
+    "kind": "trapezoid",
+    "label": "VAE",
+    "dir": "expand"
+   }
+  ]
+ },
+ "edges": [
+  {
+   "from": "n14",
+   "to": "n2",
+   "kind": "residual",
+   "fromSide": "auto",
+   "toSide": "top"
+  },
+  {
+   "from": "n8",
+   "to": "n14",
+   "kind": "cond",
+   "fromSide": "left",
+   "toSide": "left"
+  },
+  {
+   "from": "n8",
+   "to": "n19",
+   "kind": "cond",
+   "fromSide": "auto",
+   "toSide": "auto"
+  },
+  {
+   "from": "n2",
+   "to": "n14",
+   "kind": "flow",
+   "fromSide": "auto",
+   "toSide": "auto"
+  },
+  {
+   "from": "n8",
+   "to": "n4",
+   "kind": "loss",
+   "fromSide": "left",
+   "toSide": "right"
+  }
+ ]
+}
