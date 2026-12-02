@@ -1,0 +1,16 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "resolveJsonModule": true
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "artifacts",
+    "private",
+    "src/lib/a2f-compiler.bundle.mjs",
+    "src/lib/chunks"
+  ]
+}

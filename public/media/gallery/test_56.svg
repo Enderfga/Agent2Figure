@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1280 720" width="1280" height="720" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 9 8" refX="8" refY="4" markerWidth="9" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L9 4 L0 8 z" fill="context-stroke"/></marker></defs><rect width="1280" height="720" fill="#ffffff"/>
+<rect x="353.0" y="166.0" width="718.0" height="308.0" rx="16" fill="#d8623f" fill-opacity="0.045"/>
+<text x="181.0" y="139.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#3b4e8c" font-weight="700" text-anchor="start">Feature encoding</text>
+<text x="359.0" y="158.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="12" fill="#d8623f" font-weight="700" text-anchor="start">Generative correction core</text>
+<path d="M160.0 192.0 L185.0 192.0" fill="none" stroke="#5c6773" stroke-width="2.0" marker-end="url(#ar)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M158.0 320.0 L163.9 320.0 L163.9 346.0 L185.0 346.0" fill="none" stroke="#5c6773" stroke-width="2.0" marker-end="url(#ar)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M158.0 448.0 L163.9 448.0 L163.9 474.0 L185.0 474.0" fill="none" stroke="#5c6773" stroke-width="2.0" marker-end="url(#ar)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M339.0 230.0 L344.6 230.0 L344.6 270.0 L365.0 270.0" fill="none" stroke="#5c6773" stroke-width="2.0" marker-end="url(#ar)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M339.0 410.0 L344.6 410.0 L344.6 370.0 L365.0 370.0" fill="none" stroke="#5c6773" stroke-width="2.0" marker-end="url(#ar)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M519.0 320.0 L547.0 320.0" fill="none" stroke="#5c6773" stroke-width="2.0" marker-end="url(#ar)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M701.0 320.0 L729.0 320.0" fill="none" stroke="#5c6773" stroke-width="2.0" marker-end="url(#ar)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M883.0 320.0 L911.0 320.0" fill="none" stroke="#5c6773" stroke-width="2.0" marker-end="url(#ar)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1065.0 320.0 L1093.0 320.0" fill="none" stroke="#5c6773" stroke-width="2.0" marker-end="url(#ar)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="37.0" y="144.0" width="120" height="104" rx="10" fill="#26303a" fill-opacity="0.10"/>
+<rect x="34.0" y="140.0" width="120" height="104" rx="10" fill="#e6f1f1" stroke="#2c8c8c" stroke-width="2.6"/>
+<rect x="37.0" y="272.0" width="120" height="104" rx="10" fill="#26303a" fill-opacity="0.10"/>
+<rect x="34.0" y="268.0" width="120" height="104" rx="10" fill="#e6f1f1" stroke="#2c8c8c" stroke-width="2.6"/>
+<rect x="37.0" y="400.0" width="120" height="104" rx="10" fill="#26303a" fill-opacity="0.10"/>
+<rect x="34.0" y="396.0" width="120" height="104" rx="10" fill="#e6f1f1" stroke="#2c8c8c" stroke-width="2.6"/>
+<rect x="188.0" y="159.0" width="150" height="150" rx="12" fill="#26303a" fill-opacity="0.10"/>
+<rect x="185.0" y="155.0" width="150" height="150" rx="12" fill="#e7eaf3" stroke="#3b4e8c" stroke-width="2.6"/>
+<rect x="188.0" y="339.0" width="150" height="150" rx="12" fill="#26303a" fill-opacity="0.10"/>
+<rect x="185.0" y="335.0" width="150" height="150" rx="12" fill="#e7eaf3" stroke="#3b4e8c" stroke-width="2.6"/>
+<rect x="368.0" y="184.0" width="148" height="280" rx="12" fill="#26303a" fill-opacity="0.10"/>
+<rect x="365.0" y="180.0" width="148" height="280" rx="12" fill="#fae6de" stroke="#d8623f" stroke-width="2.6"/>
+<rect x="550.0" y="184.0" width="148" height="280" rx="12" fill="#26303a" fill-opacity="0.10"/>
+<rect x="547.0" y="180.0" width="148" height="280" rx="12" fill="#fae6de" stroke="#d8623f" stroke-width="2.6"/>
+<rect x="732.0" y="184.0" width="148" height="280" rx="12" fill="#26303a" fill-opacity="0.10"/>
+<rect x="729.0" y="180.0" width="148" height="280" rx="12" fill="#fae6de" stroke="#d8623f" stroke-width="2.6"/>
+<rect x="914.0" y="184.0" width="148" height="280" rx="12" fill="#26303a" fill-opacity="0.10"/>
+<rect x="911.0" y="180.0" width="148" height="280" rx="12" fill="#fae6de" stroke="#d8623f" stroke-width="2.6"/>
+<rect x="1096.0" y="184.0" width="148" height="280" rx="12" fill="#26303a" fill-opacity="0.10"/>
+<rect x="1093.0" y="180.0" width="148" height="280" rx="12" fill="#cfe9e9" stroke="#166b6b" stroke-width="3.6"/>
+<rect x="56.0" y="156.0" width="62" height="34" rx="3" fill="#eafafa" stroke="#2c8c8c" stroke-width="1"/>
+<polygon points="74.0,160.0 87.0,160.0 87.0,169.0 74.0,169.0" fill="#8fcaca" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="87.0,160.0 100.0,160.0 100.0,169.0 87.0,169.0" fill="#b6dcdc" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="100.0,160.0 113.0,160.0 113.0,169.0 100.0,169.0" fill="#d6ecec" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="113.0,160.0 126.0,160.0 126.0,169.0 113.0,169.0" fill="#8fcaca" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="67.0,169.0 80.0,169.0 80.0,178.0 67.0,178.0" fill="#b6dcdc" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="80.0,169.0 93.0,169.0 93.0,178.0 80.0,178.0" fill="#d6ecec" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="93.0,169.0 106.0,169.0 106.0,178.0 93.0,178.0" fill="#8fcaca" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="106.0,169.0 119.0,169.0 119.0,178.0 106.0,178.0" fill="#b6dcdc" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="60.0,178.0 73.0,178.0 73.0,187.0 60.0,187.0" fill="#d6ecec" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="73.0,178.0 86.0,178.0 86.0,187.0 73.0,187.0" fill="#8fcaca" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="86.0,178.0 99.0,178.0 99.0,187.0 86.0,187.0" fill="#b6dcdc" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="99.0,178.0 112.0,178.0 112.0,187.0 99.0,187.0" fill="#d6ecec" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<rect x="51.0" y="162.0" width="62" height="34" rx="3" fill="#eafafa" stroke="#2c8c8c" stroke-width="1"/>
+<polygon points="69.0,166.0 82.0,166.0 82.0,175.0 69.0,175.0" fill="#8fcaca" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="82.0,166.0 95.0,166.0 95.0,175.0 82.0,175.0" fill="#b6dcdc" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="95.0,166.0 108.0,166.0 108.0,175.0 95.0,175.0" fill="#d6ecec" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="108.0,166.0 121.0,166.0 121.0,175.0 108.0,175.0" fill="#8fcaca" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="62.0,175.0 75.0,175.0 75.0,184.0 62.0,184.0" fill="#b6dcdc" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="75.0,175.0 88.0,175.0 88.0,184.0 75.0,184.0" fill="#d6ecec" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="88.0,175.0 101.0,175.0 101.0,184.0 88.0,184.0" fill="#8fcaca" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="101.0,175.0 114.0,175.0 114.0,184.0 101.0,184.0" fill="#b6dcdc" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="55.0,184.0 68.0,184.0 68.0,193.0 55.0,193.0" fill="#d6ecec" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="68.0,184.0 81.0,184.0 81.0,193.0 68.0,193.0" fill="#8fcaca" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="81.0,184.0 94.0,184.0 94.0,193.0 81.0,193.0" fill="#b6dcdc" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="94.0,184.0 107.0,184.0 107.0,193.0 94.0,193.0" fill="#d6ecec" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<rect x="46.0" y="168.0" width="62" height="34" rx="3" fill="#eafafa" stroke="#2c8c8c" stroke-width="1"/>
+<polygon points="64.0,172.0 77.0,172.0 77.0,181.0 64.0,181.0" fill="#8fcaca" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="77.0,172.0 90.0,172.0 90.0,181.0 77.0,181.0" fill="#b6dcdc" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="90.0,172.0 103.0,172.0 103.0,181.0 90.0,181.0" fill="#d6ecec" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="103.0,172.0 116.0,172.0 116.0,181.0 103.0,181.0" fill="#8fcaca" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="57.0,181.0 70.0,181.0 70.0,190.0 57.0,190.0" fill="#b6dcdc" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="70.0,181.0 83.0,181.0 83.0,190.0 70.0,190.0" fill="#d6ecec" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="83.0,181.0 96.0,181.0 96.0,190.0 83.0,190.0" fill="#8fcaca" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="96.0,181.0 109.0,181.0 109.0,190.0 96.0,190.0" fill="#b6dcdc" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="50.0,190.0 63.0,190.0 63.0,199.0 50.0,199.0" fill="#d6ecec" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="63.0,190.0 76.0,190.0 76.0,199.0 63.0,199.0" fill="#8fcaca" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="76.0,190.0 89.0,190.0 89.0,199.0 76.0,199.0" fill="#b6dcdc" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<polygon points="89.0,190.0 102.0,190.0 102.0,199.0 89.0,199.0" fill="#d6ecec" stroke="#2c8c8c" stroke-width="0.6" opacity="0.9"/>
+<text x="94.0" y="132.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#2c8c8c" font-weight="700" text-anchor="middle">Gridded forecast</text>
+<text x="146.0" y="158.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#26303a" font-weight="700" text-anchor="end">𝒳</text>
+<text x="94.0" y="231.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10" fill="#5c6773" text-anchor="middle">X<tspan font-size="0.72em" dy="0.28em">t</tspan><tspan dy="-0.28em"> </tspan>∈ℝ<tspan font-size="0.72em" dy="-0.42em">C×H×W</tspan><tspan dy="0.42em"> </tspan>, t=−T<tspan font-size="0.72em" dy="0.28em">1</tspan><tspan dy="-0.28em"> </tspan>…+T<tspan font-size="0.72em" dy="0.28em">2</tspan><tspan dy="-0.28em"> </tspan></text>
+<rect x="54.0" y="298.0" width="80" height="52" rx="4" fill="#f2fafa" stroke="#2c8c8c" stroke-width="1"/>
+<circle cx="70.0" cy="313.6" r="3.2" fill="#2c8c8c"/>
+<circle cx="98.0" cy="308.4" r="3.2" fill="#2c8c8c"/>
+<circle cx="118.0" cy="321.4" r="3.2" fill="#2c8c8c"/>
+<circle cx="82.0" cy="329.2" r="3.2" fill="#2c8c8c"/>
+<circle cx="106.0" cy="337.0" r="3.2" fill="#2c8c8c"/>
+<circle cx="66.0" cy="339.6" r="3.2" fill="#2c8c8c"/>
+<circle cx="126.0" cy="339.6" r="3.2" fill="#2c8c8c"/>
+<text x="94.0" y="260.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#2c8c8c" font-weight="700" text-anchor="middle">Station coords</text>
+<text x="146.0" y="290.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#26303a" font-weight="700" text-anchor="end">𝒫</text>
+<text x="94.0" y="359.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#5c6773" text-anchor="middle">p<tspan font-size="0.72em" dy="0.28em">j</tspan><tspan dy="-0.28em"> </tspan>∈ℝ², j=1…M</text>
+<rect x="50.0" y="426.0" width="88" height="40" rx="3" fill="#f2fafa" stroke="#2c8c8c" stroke-width="0.8"/>
+<polyline points="50.0,446.0 61.0,440.2 72.0,437.2 83.0,438.3 94.0,443.0 105.0,449.1 116.0,453.8 127.0,454.8 138.0,451.7" fill="none" stroke="#1f6f6f" stroke-width="1.6"/>
+<polyline points="50.0,440.0 61.0,439.9 72.0,442.7 83.0,447.0 94.0,450.8 105.0,452.4 116.0,450.9 127.0,447.2 138.0,442.8" fill="none" stroke="#3aa0a0" stroke-width="1.6"/>
+<polyline points="50.0,438.2 61.0,445.5 72.0,453.0 83.0,457.3 94.0,456.2 105.0,450.3 116.0,442.4 127.0,436.2 138.0,434.6" fill="none" stroke="#7fc7c7" stroke-width="1.6"/>
+<text x="94.0" y="388.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#2c8c8c" font-weight="700" text-anchor="middle">History</text>
+<text x="146.0" y="418.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#26303a" font-weight="700" text-anchor="end">ℋ</text>
+<text x="94.0" y="487.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#5c6773" text-anchor="middle">h<tspan font-size="0.72em" dy="0.28em">j</tspan><tspan dy="-0.28em"> </tspan><tspan font-size="0.72em" dy="-0.42em">t</tspan><tspan dy="0.42em"> </tspan>∈ℝ, t=−T<tspan font-size="0.72em" dy="0.28em">1</tspan><tspan dy="-0.28em"> </tspan>…0</text>
+<text x="260.0" y="181.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#3b4e8c" font-weight="700" text-anchor="middle">Forecast Encoder</text>
+<rect x="203.0" y="241.0" width="9" height="14" rx="1.5" fill="#5a6bb0" stroke="#3b4e8c" stroke-width="0.8"/>
+<rect x="216.0" y="229.0" width="9" height="26" rx="1.5" fill="#5a6bb0" stroke="#3b4e8c" stroke-width="0.8"/>
+<rect x="229.0" y="235.0" width="9" height="20" rx="1.5" fill="#5a6bb0" stroke="#3b4e8c" stroke-width="0.8"/>
+<rect x="242.0" y="221.0" width="9" height="34" rx="1.5" fill="#5a6bb0" stroke="#3b4e8c" stroke-width="0.8"/>
+<rect x="255.0" y="231.0" width="9" height="24" rx="1.5" fill="#5a6bb0" stroke="#3b4e8c" stroke-width="0.8"/>
+<rect x="268.0" y="225.0" width="9" height="30" rx="1.5" fill="#5a6bb0" stroke="#3b4e8c" stroke-width="0.8"/>
+<line x1="201.0" y1="257.0" x2="281.0" y2="257.0" stroke="#5c6773" stroke-width="1"/>
+<rect x="285.0" y="223.0" width="40" height="22" rx="6" fill="#dfe4f2" stroke="#3b4e8c" stroke-width="1.4"/>
+<text x="305.0" y="238.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#3b4e8c" font-weight="600" text-anchor="middle">MLP</text>
+<text x="260.0" y="291.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10" fill="#5c6773" font-weight="500" text-anchor="middle">temporal attention → embed</text>
+<text x="260.0" y="361.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#3b4e8c" font-weight="700" text-anchor="middle">GeoLiquidNet</text>
+<polyline points="205.0,383.0 209.8,392.1 214.6,407.7 219.3,417.3 224.1,415.2 228.9,404.8 233.7,394.7 238.5,391.4 243.3,395.7 248.0,402.7 252.8,407.0 257.6,405.9 262.4,401.2 267.2,396.6 272.0,395.2 276.7,397.2 281.5,400.4 286.3,402.3 291.1,401.8 295.9,399.6 300.7,397.6 305.4,397.0 310.2,397.9 315.0,399.3" fill="none" stroke="#3b4e8c" stroke-width="1.8"/>
+<line x1="205.0" y1="405.0" x2="315.0" y2="405.0" stroke="#5c6773" stroke-width="0.8" stroke-dasharray="2 3"/>
+<rect x="227.0" y="443.0" width="66" height="22" rx="6" fill="#dfe4f2" stroke="#3b4e8c" stroke-width="1.4"/>
+<text x="260.0" y="458.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#3b4e8c" font-weight="600" text-anchor="middle">τ(p)</text>
+<text x="260.0" y="471.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10" fill="#5c6773" text-anchor="middle">OU · Δt=τ(p)·Δt<tspan font-size="0.72em" dy="0.28em">base</tspan><tspan dy="-0.28em"> </tspan></text>
+<text x="439.0" y="206.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#d8623f" font-weight="700" text-anchor="middle">Dynamic Edge</text>
+<text x="439.0" y="223.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#d8623f" font-weight="700" text-anchor="middle">Modulator</text>
+<line x1="415.8" y1="266.2" x2="439.0" y2="279.0" stroke="#d8623f" stroke-width="2.4" opacity="0.65"/>
+<line x1="439.0" y1="279.0" x2="464.5" y2="262.8" stroke="#d8623f" stroke-width="1.4" opacity="0.65"/>
+<line x1="439.0" y1="279.0" x2="479.6" y2="281.9" stroke="#d8623f" stroke-width="2.0" opacity="0.65"/>
+<line x1="406.5" y1="286.0" x2="439.0" y2="279.0" stroke="#d8623f" stroke-width="1.0" opacity="0.65"/>
+<line x1="439.0" y1="279.0" x2="452.9" y2="295.2" stroke="#d8623f" stroke-width="2.6" opacity="0.65"/>
+<line x1="415.8" y1="266.2" x2="406.5" y2="286.0" stroke="#d8623f" stroke-width="1.2" opacity="0.65"/>
+<circle cx="415.8" cy="266.2" r="4.2" fill="#fff" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="464.5" cy="262.8" r="4.2" fill="#fff" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="479.6" cy="281.9" r="4.2" fill="#fff" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="439.0" cy="279.0" r="4.2" fill="#fff" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="406.5" cy="286.0" r="4.2" fill="#fff" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="452.9" cy="295.2" r="4.2" fill="#fff" stroke="#d8623f" stroke-width="1.8"/>
+<rect x="381.0" y="322.0" width="116" height="20" rx="6" fill="#fbeee7" stroke="#d8623f" stroke-width="1.4"/>
+<text x="439.0" y="335.8" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#d8623f" font-weight="600" text-anchor="middle">edge gating  g̃</text>
+<rect x="381.0" y="346.0" width="116" height="20" rx="6" fill="#fbeee7" stroke="#d8623f" stroke-width="1.4"/>
+<text x="439.0" y="359.8" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#d8623f" font-weight="600" text-anchor="middle">attention  α</text>
+<rect x="381.0" y="370.0" width="116" height="20" rx="6" fill="#fbeee7" stroke="#d8623f" stroke-width="1.4"/>
+<text x="439.0" y="383.8" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#d8623f" font-weight="600" text-anchor="middle">geo-decay  κ</text>
+<text x="439.0" y="446.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="middle">w<tspan font-size="0.72em" dy="0.28em">ij</tspan><tspan dy="-0.28em"> </tspan>=g̃<tspan font-size="0.72em" dy="0.28em">ij</tspan><tspan dy="-0.28em"> </tspan>·κ<tspan font-size="0.72em" dy="0.28em">ij</tspan><tspan dy="-0.28em"> </tspan>·α<tspan font-size="0.72em" dy="0.28em">ij</tspan><tspan dy="-0.28em"> </tspan></text>
+<text x="621.0" y="206.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#d8623f" font-weight="700" text-anchor="middle">Probabilistic</text>
+<text x="621.0" y="223.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#d8623f" font-weight="700" text-anchor="middle">Forecast Diffuser</text>
+<rect x="577" y="256.0" width="78" height="40" rx="5" fill="#fbe7de" stroke="#d8623f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="586" y="265.0" width="78" height="40" rx="5" fill="#fbe7de" stroke="#d8623f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="595" y="274.0" width="78" height="40" rx="5" fill="#fbe7de" stroke="#d8623f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<rect x="604" y="283.0" width="78" height="40" rx="5" fill="#fbe7de" stroke="#d8623f" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="643.0" y="309.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#d8623f" font-weight="700" text-anchor="middle">N samples</text>
+<text x="621.0" y="344.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="middle">+ ε ~ 𝒩(0,σ²I)</text>
+<rect x="577.0" y="358.0" width="108" height="22" rx="6" fill="#fbeee7" stroke="#d8623f" stroke-width="1.4"/>
+<text x="631.0" y="372.8" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#d8623f" font-weight="600" text-anchor="middle">graph U-Net</text>
+<text x="621.0" y="430.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#5c6773" text-anchor="middle">ensemble {s<tspan font-size="0.72em" dy="0.28em">1</tspan><tspan dy="-0.28em"> </tspan>…s<tspan font-size="0.72em" dy="0.28em">N</tspan><tspan dy="-0.28em"> </tspan>}</text>
+<text x="621.0" y="446.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#5c6773" text-anchor="middle">uncertainty u<tspan font-size="0.72em" dy="0.28em">j</tspan><tspan dy="-0.28em"> </tspan>=Var<tspan font-size="0.72em" dy="0.28em">i</tspan><tspan dy="-0.28em"> </tspan>(s<tspan font-size="0.72em" dy="0.28em">i,j</tspan><tspan dy="-0.28em"> </tspan>)</text>
+<text x="803.0" y="206.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#d8623f" font-weight="700" text-anchor="middle">Multi-Criteria</text>
+<text x="803.0" y="223.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#d8623f" font-weight="700" text-anchor="middle">Forecast Selector</text>
+<text x="745.0" y="263.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="9.5" fill="#26303a" font-weight="600" text-anchor="start">semantic consensus</text>
+<rect x="745" y="266.0" width="116" height="7" rx="3.5" fill="#e2ddd5"/>
+<rect x="745" y="266.0" width="81.2" height="7" rx="3.5" fill="#7a8593"/>
+<text x="745.0" y="289.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="9.5" fill="#26303a" font-weight="600" text-anchor="start">spatial coherence</text>
+<rect x="745" y="292.0" width="116" height="7" rx="3.5" fill="#e2ddd5"/>
+<rect x="745" y="292.0" width="63.8" height="7" rx="3.5" fill="#7a8593"/>
+<text x="745.0" y="315.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="9.5" fill="#26303a" font-weight="600" text-anchor="start">extreme-value</text>
+<rect x="745" y="318.0" width="116" height="7" rx="3.5" fill="#e2ddd5"/>
+<rect x="745" y="318.0" width="98.6" height="7" rx="3.5" fill="#7a8593"/>
+<text x="803.0" y="342.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="9.5" fill="#5c6773" font-weight="500" text-anchor="middle">aggregate scores → q</text>
+<circle cx="755" cy="362.0" r="7" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.4"/>
+<text x="755.0" y="384.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="8.5" fill="#5c6773" font-weight="500" text-anchor="middle">0.4</text>
+<circle cx="787" cy="362.0" r="7" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.4"/>
+<text x="787.0" y="384.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="8.5" fill="#5c6773" font-weight="500" text-anchor="middle">0.6</text>
+<circle cx="819" cy="362.0" r="10" fill="#26303a" stroke="#26303a" stroke-width="2.4"/>
+<path d="M815,362.0 l3,3 l6,-7" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="819.0" y="384.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="8.5" fill="#26303a" font-weight="700" text-anchor="middle">0.9</text>
+<circle cx="851" cy="362.0" r="7" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.4"/>
+<text x="851.0" y="384.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="8.5" fill="#5c6773" font-weight="500" text-anchor="middle">0.5</text>
+<text x="803.0" y="446.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#26303a" font-weight="600" text-anchor="middle">pick argmax q<tspan font-size="0.72em" dy="0.28em">i</tspan><tspan dy="-0.28em"> </tspan>  (softmax-fuse)</text>
+<text x="985.0" y="206.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#d8623f" font-weight="700" text-anchor="middle">Station Bias</text>
+<text x="985.0" y="223.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#d8623f" font-weight="700" text-anchor="middle">Module</text>
+<line x1="933" y1="298.0" x2="1037" y2="298.0" stroke="#5c6773" stroke-width="1.2"/>
+<circle cx="941.0" cy="298.0" r="2.6" fill="#7a8593"/>
+<line x1="941.0" y1="298.0" x2="941.0" y2="284.0" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="941.0" cy="284.0" r="3" fill="#d8623f"/>
+<circle cx="963.0" cy="298.0" r="2.6" fill="#7a8593"/>
+<line x1="963.0" y1="298.0" x2="963.0" y2="306.0" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="963.0" cy="306.0" r="3" fill="#d8623f"/>
+<circle cx="985.0" cy="298.0" r="2.6" fill="#7a8593"/>
+<line x1="985.0" y1="298.0" x2="985.0" y2="292.0" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="985.0" cy="292.0" r="3" fill="#d8623f"/>
+<circle cx="1007.0" cy="298.0" r="2.6" fill="#7a8593"/>
+<line x1="1007.0" y1="298.0" x2="1007.0" y2="310.0" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="1007.0" cy="310.0" r="3" fill="#d8623f"/>
+<circle cx="1029.0" cy="298.0" r="2.6" fill="#7a8593"/>
+<line x1="1029.0" y1="298.0" x2="1029.0" y2="288.0" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="1029.0" cy="288.0" r="3" fill="#d8623f"/>
+<text x="985.0" y="266.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#26303a" font-weight="600" text-anchor="middle">+ δⱼ  (site-specific)</text>
+<rect x="945.0" y="352.0" width="80" height="24" rx="6" fill="#fbeee7" stroke="#d8623f" stroke-width="1.4"/>
+<text x="985.0" y="368.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#d8623f" font-weight="600" text-anchor="middle">output MLP</text>
+<text x="985.0" y="446.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="10" fill="#5c6773" font-weight="500" text-anchor="middle">refine selected prediction</text>
+<text x="1167.0" y="202.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#166b6b" font-weight="700" text-anchor="middle">Final forecast</text>
+<rect x="1111" y="214.0" width="112" height="156" rx="5" fill="#eef8f8" stroke="#166b6b" stroke-width="1.4"/>
+<circle cx="1133.4" cy="260.8" r="5" fill="#e79a6b" stroke="#3a4652" stroke-width="1.1"/>
+<circle cx="1172.6" cy="248.3" r="5" fill="#dff0d8" stroke="#3a4652" stroke-width="1.1"/>
+<circle cx="1200.6" cy="292.0" r="5" fill="#f6e2b3" stroke="#3a4652" stroke-width="1.1"/>
+<circle cx="1150.2" cy="310.7" r="5" fill="#cf5a4a" stroke="#3a4652" stroke-width="1.1"/>
+<circle cx="1184.9" cy="335.7" r="5" fill="#e79a6b" stroke="#3a4652" stroke-width="1.1"/>
+<circle cx="1128.9" cy="341.9" r="5" fill="#8bbf6a" stroke="#3a4652" stroke-width="1.1"/>
+<circle cx="1211.8" cy="338.8" r="5" fill="#cf5a4a" stroke="#3a4652" stroke-width="1.1"/>
+<rect x="1111.0" y="378.0" width="23.0" height="9" fill="#8bbf6a" stroke="none"/>
+<rect x="1133.4" y="378.0" width="23.0" height="9" fill="#dff0d8" stroke="none"/>
+<rect x="1155.8" y="378.0" width="23.0" height="9" fill="#f6e2b3" stroke="none"/>
+<rect x="1178.2" y="378.0" width="23.0" height="9" fill="#e79a6b" stroke="none"/>
+<rect x="1200.6" y="378.0" width="23.0" height="9" fill="#cf5a4a" stroke="none"/>
+<rect x="1111.0" y="378.0" width="112.0" height="9" rx="1" fill="none" stroke="#5c6773" stroke-width="0.8"/>
+<text x="1111.0" y="400.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="8.5" fill="#5c6773" font-weight="500" text-anchor="start">precip  low</text>
+<text x="1223.0" y="400.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="8.5" fill="#5c6773" font-weight="500" text-anchor="end">high</text>
+<text x="1167.0" y="422.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13.5" fill="#26303a" font-weight="700" text-anchor="middle">Ŷ = { ŷ<tspan baseline-shift="sub" font-size="0.72em">j</tspan> }<tspan baseline-shift="sub" font-size="0.72em">j=1</tspan><tspan baseline-shift="super" font-size="0.72em">M</tspan></text>
+<text x="1167.0" y="444.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#5c6773" text-anchor="middle">ŷ<tspan baseline-shift="sub" font-size="0.72em">j</tspan> ≈ y<tspan baseline-shift="sub" font-size="0.72em">j</tspan><tspan baseline-shift="super" font-size="0.72em">(+T₂)</tspan></text>
+<text x="34.0" y="52.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="22" fill="#26303a" font-weight="700" text-anchor="start">DiffLiG</text>
+<text x="132.0" y="52.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="13" fill="#5c6773" font-weight="500" text-anchor="start">· grid-to-station precipitation correction</text>
+<rect x="659.0" y="40" width="16" height="16" rx="4" fill="#e6f1f1" stroke="#2c8c8c" stroke-width="2" />
+<text x="681.0" y="53.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#26303a" font-weight="600" text-anchor="start">Data / tensor</text>
+<rect x="788.8" y="40" width="16" height="16" rx="4" fill="#e7eaf3" stroke="#3b4e8c" stroke-width="2" />
+<text x="810.8" y="53.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#26303a" font-weight="600" text-anchor="start">Encoder module</text>
+<rect x="925.2" y="40" width="16" height="16" rx="4" fill="#fae6de" stroke="#d8623f" stroke-width="2" />
+<text x="947.2" y="53.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#26303a" font-weight="600" text-anchor="start">Core correction module</text>
+<rect x="1114.4" y="40" width="16" height="16" rx="4" fill="#ffffff" stroke="#d8623f" stroke-width="2" stroke-dasharray="4 3" />
+<text x="1136.4" y="53.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#26303a" font-weight="600" text-anchor="start">Perturbed sample</text>
+<line x1="34" y1="546" x2="1246" y2="546" stroke="#5c6773" stroke-width="1" stroke-opacity="0.4"/>
+<text x="34.0" y="564.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#26303a" font-weight="700" text-anchor="start">Key operations</text>
+<rect x="34.0" y="582" width="291.0" height="96" rx="10" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.8" stroke-opacity="0.85"/>
+<text x="48.0" y="604.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#3b4e8c" font-weight="700" text-anchor="start">GeoLiquidNet</text>
+<text x="48.0" y="630.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="500">τ(p)=Sigmoid(W<tspan font-size="0.72em" dy="0.28em">2</tspan><tspan dy="-0.28em"> </tspan>·tanh(W<tspan font-size="0.72em" dy="0.28em">1</tspan><tspan dy="-0.28em"> </tspan>·p))+0.5</text>
+<text x="48.0" y="654.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="500">Δz<tspan font-size="0.72em" dy="0.28em">t</tspan><tspan dy="-0.28em"> </tspan>=Δt[γ(Θ(z)−z<tspan font-size="0.72em" dy="0.28em">t</tspan><tspan dy="-0.28em"> </tspan>)+σε]</text>
+<rect x="341.0" y="582" width="291.0" height="96" rx="10" fill="#ffffff" stroke="#d8623f" stroke-width="1.8" stroke-opacity="0.85"/>
+<text x="355.0" y="604.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#d8623f" font-weight="700" text-anchor="start">Edge Modulator</text>
+<text x="355.0" y="630.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="500">κ<tspan font-size="0.72em" dy="0.28em">ij</tspan><tspan dy="-0.28em"> </tspan>=exp(−β·d<tspan font-size="0.72em" dy="0.28em">ij</tspan><tspan dy="-0.28em"> </tspan>²)</text>
+<text x="355.0" y="654.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="500">g̃<tspan font-size="0.72em" dy="0.28em">ij</tspan><tspan dy="-0.28em"> </tspan>~Bernoulli(g<tspan font-size="0.72em" dy="0.28em">ij</tspan><tspan dy="-0.28em"> </tspan>) ,  α = multi-head attn</text>
+<rect x="648.0" y="582" width="291.0" height="96" rx="10" fill="#ffffff" stroke="#d8623f" stroke-width="1.8" stroke-opacity="0.85"/>
+<text x="662.0" y="604.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#d8623f" font-weight="700" text-anchor="start">Forecast Diffuser</text>
+<text x="662.0" y="630.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="500">s<tspan font-size="0.72em" dy="0.28em">i</tspan><tspan dy="-0.28em"> </tspan>=λx+(1−λ)(x+ε<tspan font-size="0.72em" dy="0.28em">i</tspan><tspan dy="-0.28em"> </tspan>−f<tspan font-size="0.72em" dy="0.28em">UNet</tspan><tspan dy="-0.28em"> </tspan>(x+ε<tspan font-size="0.72em" dy="0.28em">i</tspan><tspan dy="-0.28em"> </tspan>+φ(p)))</text>
+<text x="662.0" y="654.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="500">u<tspan font-size="0.72em" dy="0.28em">j</tspan><tspan dy="-0.28em"> </tspan>=(1/N)Σ<tspan font-size="0.72em" dy="0.28em">i</tspan><tspan dy="-0.28em"> </tspan>(s<tspan font-size="0.72em" dy="0.28em">ij</tspan><tspan dy="-0.28em"> </tspan>−s̄<tspan font-size="0.72em" dy="0.28em">j</tspan><tspan dy="-0.28em"> </tspan>)²</text>
+<rect x="955.0" y="582" width="291.0" height="96" rx="10" fill="#ffffff" stroke="#d8623f" stroke-width="1.8" stroke-opacity="0.85"/>
+<text x="969.0" y="604.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11.5" fill="#d8623f" font-weight="700" text-anchor="start">Score Selector</text>
+<text x="969.0" y="630.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="500">q<tspan font-size="0.72em" dy="0.28em">i</tspan><tspan dy="-0.28em"> </tspan>=MLP(consensus, coherence, extreme)</text>
+<text x="969.0" y="654.0" font-family="'Avenir Next','Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="500">ŝ = argmax / softmax-fuse  over  q<tspan font-size="0.72em" dy="0.28em">i</tspan><tspan dy="-0.28em"> </tspan></text></svg>

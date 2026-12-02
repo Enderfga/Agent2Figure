@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1089 555" width="1089" height="555" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" viewBox="0 0 10 10" refX="9.2" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs><rect width="1089" height="555" fill="#ffffff"/><rect x="18.0" y="89.0" width="132.0" height="70.0" rx="7" fill="#eef1f5" stroke="#8b95a3" stroke-width="2.2" />
+<rect x="18.0" y="208.0" width="132.0" height="108.0" rx="7" fill="#eef2f0" stroke="#8b95a3" stroke-width="2.2" />
+<rect x="18.0" y="354.0" width="132.0" height="92.0" rx="7" fill="#e1efee" stroke="#2c8c8c" stroke-width="2.2" />
+<rect x="236.0" y="65.0" width="300.0" height="118.0" rx="10" fill="#e7eaf3" stroke="#3b4e8c" stroke-width="2.6" />
+<rect x="236.0" y="203.0" width="300.0" height="118.0" rx="10" fill="#e7eaf3" stroke="#3b4e8c" stroke-width="2.6" />
+<rect x="236.0" y="341.0" width="300.0" height="118.0" rx="10" fill="#e1efee" stroke="#2c8c8c" stroke-width="2.6" />
+<rect x="620.0" y="65.0" width="250.0" height="394.0" rx="10" fill="#fdf6f2" stroke="#d8623f" stroke-width="2.6" />
+<rect x="634.0" y="76.0" width="222.0" height="52.0" rx="7" fill="#f8e6df" stroke="#d8623f" stroke-width="2.0" />
+<rect x="634.0" y="165.0" width="222.0" height="186.0" rx="7" fill="#ffffff" stroke="#d8623f" stroke-width="2.0" />
+<rect x="919.0" y="65.0" width="152.0" height="394.0" rx="10" fill="#f8e6df" stroke="#d8623f" stroke-width="2.6" />
+<clipPath id="vidclip"><rect x="22.0" y="226.0" width="124" height="84" rx="5"/></clipPath>
+<g clip-path="url(#vidclip)">
+<rect x="22.0" y="226.0" width="124" height="84" fill="#dfe7ea"/>
+<rect x="22.0" y="276.0" width="124" height="34" fill="#cdb79a"/>
+<rect x="34.0" y="238.0" width="34" height="24" rx="2" fill="#3a3f45" stroke="#2b2f34"/>
+<rect x="88.0" y="266.0" width="46" height="20" rx="4" fill="#9fb0bd"/>
+<circle cx="110.0" cy="256.0" r="7" fill="#e0a487"/>
+<rect x="103.0" y="263.0" width="14" height="18" rx="5" fill="#6b7f9e"/>
+</g>
+<path d="M25.0 236.0 L25.0 229.0 L32.0 229.0" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<path d="M143.0 236.0 L143.0 229.0 L136.0 229.0" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<path d="M25.0 300.0 L25.0 307.0 L32.0 307.0" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<path d="M143.0 300.0 L143.0 307.0 L136.0 307.0" fill="none" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="134.0" cy="235.0" r="3" fill="#d8623f"/>
+<circle cx="44.0" cy="410.0" r="15" fill="none" stroke="#2c8c8c" stroke-width="1.4"/>
+<circle cx="59.0" cy="410.0" r="2.6" fill="#2c8c8c"/>
+<circle cx="51.5" cy="423.0" r="2.6" fill="#2c8c8c"/>
+<circle cx="36.5" cy="423.0" r="2.6" fill="#2c8c8c"/>
+<circle cx="29.0" cy="410.0" r="2.6" fill="#2c8c8c"/>
+<circle cx="36.5" cy="397.0" r="2.6" fill="#2c8c8c"/>
+<circle cx="51.5" cy="397.0" r="2.6" fill="#2c8c8c"/>
+<circle cx="44.0" cy="410.0" r="2.6" fill="#2c8c8c"/>
+<path d="M70.0 394.0 L76.0 387.0 L82.0 399.0 L88.0 385.0 L94.0 398.0 L100.0 388.0 L106.0 402.0 L112.0 391.0 L118.0 400.0 L124.0 394.0" fill="none" stroke="#2c8c8c" stroke-width="1.5" opacity="0.9"/>
+<path d="M70.0 411.0 L76.0 406.4 L82.0 414.2 L88.0 405.1 L94.0 413.6 L100.0 407.1 L106.0 416.2 L112.0 409.1 L118.0 414.9 L124.0 411.0" fill="none" stroke="#2c8c8c" stroke-width="1.5" opacity="0.72"/>
+<path d="M70.0 428.0 L76.0 422.1 L82.0 432.2 L88.0 420.4 L94.0 431.4 L100.0 422.9 L106.0 434.8 L112.0 425.4 L118.0 433.1 L124.0 428.0" fill="none" stroke="#2c8c8c" stroke-width="1.5" opacity="0.54"/>
+<g stroke-linecap="round"><line x1="423.0" y1="81.0" x2="433.0" y2="81.0" stroke="#3b4e8c" stroke-width="1.5"/><line x1="425.5" y1="76.7" x2="430.5" y2="85.3" stroke="#3b4e8c" stroke-width="1.5"/><line x1="430.5" y1="76.7" x2="425.5" y2="85.3" stroke="#3b4e8c" stroke-width="1.5"/></g>
+<line x1="488.0" y1="126.0" x2="520.0" y2="126.0" stroke="#7a8593" stroke-width="1" opacity="0.5"/>
+<line x1="504.0" y1="112.0" x2="504.0" y2="140.0" stroke="#7a8593" stroke-width="1" opacity="0.5"/>
+<circle cx="504.0" cy="126.0" r="2.2" fill="#26303a"/>
+<circle cx="493.0" cy="119.0" r="2.6" fill="#3b4e8c"/>
+<circle cx="500.0" cy="115.0" r="2.6" fill="#3b4e8c"/>
+<circle cx="509.0" cy="116.0" r="2.6" fill="#3b4e8c"/>
+<circle cx="516.0" cy="122.0" r="2.6" fill="#3b4e8c"/>
+<g stroke-linecap="round"><line x1="499.0" y1="219.0" x2="509.0" y2="219.0" stroke="#3b4e8c" stroke-width="1.5"/><line x1="501.5" y1="214.7" x2="506.5" y2="223.3" stroke="#3b4e8c" stroke-width="1.5"/><line x1="506.5" y1="214.7" x2="501.5" y2="223.3" stroke="#3b4e8c" stroke-width="1.5"/></g>
+<line x1="488.0" y1="264.0" x2="520.0" y2="264.0" stroke="#7a8593" stroke-width="1" opacity="0.5"/>
+<line x1="504.0" y1="250.0" x2="504.0" y2="278.0" stroke="#7a8593" stroke-width="1" opacity="0.5"/>
+<circle cx="504.0" cy="264.0" r="2.2" fill="#26303a"/>
+<circle cx="493.0" cy="257.0" r="2.6" fill="#3b4e8c"/>
+<circle cx="500.0" cy="253.0" r="2.6" fill="#3b4e8c"/>
+<circle cx="509.0" cy="254.0" r="2.6" fill="#3b4e8c"/>
+<circle cx="516.0" cy="260.0" r="2.6" fill="#3b4e8c"/>
+<line x1="488.0" y1="402.0" x2="520.0" y2="402.0" stroke="#7a8593" stroke-width="1" opacity="0.5"/>
+<line x1="504.0" y1="388.0" x2="504.0" y2="416.0" stroke="#7a8593" stroke-width="1" opacity="0.5"/>
+<circle cx="504.0" cy="402.0" r="2.2" fill="#26303a"/>
+<circle cx="493.0" cy="395.0" r="2.6" fill="#2c8c8c"/>
+<circle cx="500.0" cy="391.0" r="2.6" fill="#2c8c8c"/>
+<circle cx="509.0" cy="392.0" r="2.6" fill="#2c8c8c"/>
+<circle cx="516.0" cy="398.0" r="2.6" fill="#2c8c8c"/>
+<line x1="708.0" y1="191.0" x2="708.0" y2="317.0" stroke="#ece5dc" stroke-width="1"/>
+<line x1="664.0" y1="222.5" x2="840.0" y2="222.5" stroke="#ece5dc" stroke-width="1"/>
+<line x1="752.0" y1="191.0" x2="752.0" y2="317.0" stroke="#ece5dc" stroke-width="1"/>
+<line x1="664.0" y1="254.0" x2="840.0" y2="254.0" stroke="#ece5dc" stroke-width="1"/>
+<line x1="796.0" y1="191.0" x2="796.0" y2="317.0" stroke="#ece5dc" stroke-width="1"/>
+<line x1="664.0" y1="285.5" x2="840.0" y2="285.5" stroke="#ece5dc" stroke-width="1"/>
+<rect x="664.0" y="191.0" width="176" height="126" fill="none" stroke="#cbb8a6" stroke-width="1.2"/>
+<path d="M676.0 305.0 C 710.0 279.0, 750.0 217.0, 804.0 221.0" fill="none" stroke="#7a8593" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="700.0" cy="222.0" r="2" fill="#3b4e8c" opacity="0.7"/>
+<circle cx="707.0" cy="221.0" r="2" fill="#3b4e8c" opacity="0.7"/>
+<circle cx="708.0" cy="228.0" r="2" fill="#3b4e8c" opacity="0.7"/>
+<circle cx="701.0" cy="229.0" r="2" fill="#3b4e8c" opacity="0.7"/>
+<circle cx="704.0" cy="225.0" r="2" fill="#3b4e8c" opacity="0.7"/>
+<circle cx="704.0" cy="225.0" r="9" fill="none" stroke="#3b4e8c" stroke-width="1.4" stroke-dasharray="3 2"/>
+<path d="M701.0 225.0L707.0 225.0M704.0 222.0L704.0 228.0" stroke="#3b4e8c" stroke-width="1.6"/>
+<circle cx="792.0" cy="292.0" r="2" fill="#3b4e8c" opacity="0.7"/>
+<circle cx="799.0" cy="291.0" r="2" fill="#3b4e8c" opacity="0.7"/>
+<circle cx="800.0" cy="298.0" r="2" fill="#3b4e8c" opacity="0.7"/>
+<circle cx="793.0" cy="299.0" r="2" fill="#3b4e8c" opacity="0.7"/>
+<circle cx="796.0" cy="295.0" r="2" fill="#3b4e8c" opacity="0.7"/>
+<circle cx="796.0" cy="295.0" r="9" fill="none" stroke="#3b4e8c" stroke-width="1.4" stroke-dasharray="3 2"/>
+<path d="M793.0 295.0L799.0 295.0M796.0 292.0L796.0 298.0" stroke="#3b4e8c" stroke-width="1.6"/>
+<path d="M692.0 299.0 Q 730.0 253.0, 772.0 269.0 T 836.0 257.0" fill="none" stroke="#d8623f" stroke-width="2.4"/>
+<circle cx="692.0" cy="299.0" r="2.8" fill="#d8623f"/>
+<circle cx="734.0" cy="264.0" r="2.8" fill="#d8623f"/>
+<circle cx="776.0" cy="268.0" r="2.8" fill="#d8623f"/>
+<circle cx="836.0" cy="257.0" r="2.8" fill="#d8623f"/>
+<circle cx="995.0" cy="257.0" r="48" fill="#ffffff" stroke="#26303a" stroke-width="1.6"/>
+<line x1="947.0" y1="257.0" x2="1043.0" y2="257.0" stroke="#c3c7cd" stroke-width="1"/>
+<line x1="995.0" y1="209.0" x2="995.0" y2="305.0" stroke="#c3c7cd" stroke-width="1"/>
+<path d="M995.0 251.0 L995.0 196.0" stroke="#26303a" stroke-width="2.4" marker-end="url(#a)"/>
+<circle cx="995.0" cy="257.0" r="3.4" fill="#26303a"/>
+<circle cx="1017.0" cy="279.0" r="6.5" fill="#d8623f" stroke="#ffffff" stroke-width="1.5"/>
+<line x1="226" y1="42" x2="546" y2="42" stroke="#26303a" stroke-width="1.4" opacity="0.55"/>
+<line x1="614" y1="42" x2="876" y2="42" stroke="#26303a" stroke-width="1.4" opacity="0.55"/>
+<rect x="24" y="525" width="16" height="12" rx="3" fill="#3b4e8c" opacity="0.85"/>
+<rect x="215" y="525" width="16" height="12" rx="3" fill="#2c8c8c" opacity="0.85"/>
+<rect x="392" y="525" width="16" height="12" rx="3" fill="#d8623f" opacity="0.85"/>
+<g stroke-linecap="round"><line x1="561.0" y1="531.0" x2="571.0" y2="531.0" stroke="#3b4e8c" stroke-width="1.5"/><line x1="563.5" y1="526.7" x2="568.5" y2="535.3" stroke="#3b4e8c" stroke-width="1.5"/><line x1="568.5" y1="526.7" x2="563.5" y2="535.3" stroke="#3b4e8c" stroke-width="1.5"/></g>
+<path d="M157.0 124.0 L229.0 124.0" fill="none" stroke="#5c6774" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M157.0 262.0 L229.0 262.0" fill="none" stroke="#5c6774" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M157.0 400.0 L229.0 400.0" fill="none" stroke="#5c6774" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M543.0 124.0 L613.0 124.0" fill="none" stroke="#5c6774" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M543.0 262.0 L613.0 262.0" fill="none" stroke="#5c6774" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M543.0 400.0 L613.0 400.0" fill="none" stroke="#5c6774" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M745.0 134.7 L745.0 158.3" fill="none" stroke="#d8623f" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M877.0 262.0 L912.0 262.0" fill="none" stroke="#5c6774" stroke-width="2.2"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="84.0" y="107.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="13" fill="#3b4e8c" font-weight="700" text-anchor="middle" letter-spacing="normal" style="">Query  Q</text>
+<text x="27.0" y="125.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.3" fill="#26303a" font-weight="400" text-anchor="start" letter-spacing="normal" style="">“where is the other</text>
+<text x="27.0" y="138.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.3" fill="#26303a" font-weight="400" text-anchor="start" letter-spacing="normal" style="">person: front-/back-</text>
+<text x="27.0" y="151.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.3" fill="#26303a" font-weight="400" text-anchor="start" letter-spacing="normal" style="">left/right?”</text>
+<text x="84.0" y="221.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="middle" letter-spacing="normal" style="">Egocentric video</text>
+<text x="84.0" y="367.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.6" fill="#2c8c8c" font-weight="700" text-anchor="middle" letter-spacing="normal" style="">Spatial audio  (7-mic)</text>
+<text x="252.0" y="87.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#3b4e8c" font-weight="800" text-anchor="start" letter-spacing="normal" style="">(a)</text>
+<text x="276.0" y="87.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="12.8" fill="#26303a" font-weight="700" text-anchor="start" letter-spacing="normal" style="">“Snapshot” Descriptor</text>
+<text x="438.0" y="85.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.5" fill="#3b4e8c" font-weight="700" text-anchor="start" letter-spacing="normal" style="">AV-LLM</text>
+<text x="252.0" y="107.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.6" fill="#26303a" font-weight="400" text-anchor="start" letter-spacing="normal" style="">prompt AV-LLM once → structured</text>
+<text x="252.0" y="121.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.6" fill="#26303a" font-weight="400" text-anchor="start"><tspan dy="0" font-size="10.6">snapshot:  temporal grounding T</tspan><tspan dy="3" font-size="7.6">q</tspan></text>
+<text x="252.0" y="137.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.6" fill="#26303a" font-weight="400" text-anchor="start" letter-spacing="normal" style="">roles: target / reference / facing</text>
+<text x="252.0" y="151.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.6" fill="#26303a" font-weight="400" text-anchor="start" letter-spacing="normal" style="">+ sparse (t, θ, r) tuples</text>
+<text x="252.0" y="169.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="9.6" fill="#7a8593" font-weight="500" text-anchor="start" letter-spacing="normal" style="font-style:italic;">sparse cues → gaps filled by (b)</text>
+<text x="252.0" y="225.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#3b4e8c" font-weight="800" text-anchor="start" letter-spacing="normal" style="">(b)</text>
+<text x="276.0" y="225.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="12.8" fill="#26303a" font-weight="700" text-anchor="start" letter-spacing="normal" style="">Text-Guided Segmentation</text>
+<text x="252.0" y="245.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.6" fill="#26303a" font-weight="400" text-anchor="start" letter-spacing="normal" style="">CLIPSeg + SAM2 on N frames</text>
+<text x="252.0" y="260.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.6" fill="#26303a" font-weight="400" text-anchor="start" letter-spacing="normal" style="">mask centroid → azimuth θ</text>
+<text x="252.0" y="275.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.6" fill="#26303a" font-weight="400" text-anchor="start" letter-spacing="normal" style="">monocular depth → distance r</text>
+<text x="252.0" y="293.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="9.6" fill="#7a8593" font-weight="500" text-anchor="start" letter-spacing="normal" style="font-style:italic;">recovers missing frames</text>
+<text x="252.0" y="363.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="12.5" fill="#2c8c8c" font-weight="800" text-anchor="start" letter-spacing="normal" style="">(c)</text>
+<text x="276.0" y="363.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="12.8" fill="#26303a" font-weight="700" text-anchor="start" letter-spacing="normal" style="">Spatial Audio Cues</text>
+<text x="252.0" y="383.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.6" fill="#26303a" font-weight="400" text-anchor="start" letter-spacing="normal" style="">SRP-PHAT DoA:  φ̂ = arg max P(φ)</text>
+<text x="252.0" y="398.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.6" fill="#26303a" font-weight="400" text-anchor="start"><tspan dy="0" font-size="10.6">CDR distance:  d̂</tspan><tspan dy="3" font-size="7.6">t</tspan><tspan dy="-3" font-size="10.6">  = √(K / CDR</tspan><tspan dy="3" font-size="7.6">t</tspan><tspan dy="-3" font-size="10.6">)</tspan></text>
+<text x="252.0" y="413.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.6" fill="#26303a" font-weight="400" text-anchor="start" letter-spacing="normal" style="">discard forward [−5°, 5°]</text>
+<text x="252.0" y="431.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="9.6" fill="#7a8593" font-weight="500" text-anchor="start" letter-spacing="normal" style="font-style:italic;">robust for rear / unseen angles</text>
+<text x="578.0" y="198.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10" fill="#7a8593" font-weight="600" text-anchor="middle" letter-spacing="normal" style="">egocentric</text>
+<text x="578.0" y="210.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10" fill="#7a8593" font-weight="600" text-anchor="middle" letter-spacing="normal" style="">tracks {(t,θ,r)}</text>
+<text x="745.0" y="98.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="11.6" fill="#d8623f" font-weight="700" text-anchor="middle" letter-spacing="normal" style="">Egocentric → global coordinates</text>
+<text x="745.0" y="118.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="11.6" fill="#26303a" font-weight="600" text-anchor="middle" letter-spacing="normal" style="">p(t) = L(t) + [ r·cosθ , r·sinθ ]</text>
+<text x="745.0" y="180.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="10.8" fill="#26303a" font-weight="700" text-anchor="middle"><tspan dy="0" font-size="10.8">Dynamic global map  M</tspan><tspan dy="3" font-size="7.8">q</tspan></text>
+<text x="659.0" y="328.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="7.5" fill="#7a8593" font-weight="500" text-anchor="middle" letter-spacing="normal" style="">0</text>
+<text x="752.0" y="328.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="7.5" fill="#7a8593" font-weight="500" text-anchor="middle" letter-spacing="normal" style="">2</text>
+<text x="840.0" y="328.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="7.5" fill="#7a8593" font-weight="500" text-anchor="middle" letter-spacing="normal" style="">4</text>
+<text x="658.0" y="257.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="7.5" fill="#7a8593" font-weight="500" text-anchor="end" letter-spacing="normal" style="">2</text>
+<text x="658.0" y="198.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="7.5" fill="#7a8593" font-weight="500" text-anchor="end" letter-spacing="normal" style="">4</text>
+<text x="644.0" y="187.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="7.2" fill="#7a8593" font-weight="500" text-anchor="start" letter-spacing="normal" style="">y/m</text>
+<text x="843.0" y="320.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="7.2" fill="#7a8593" font-weight="500" text-anchor="start" letter-spacing="normal" style="">x/m</text>
+<text x="804.0" y="213.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="8.4" fill="#7a8593" font-weight="600" text-anchor="middle" letter-spacing="normal" style="">camera L(t)</text>
+<text x="704.0" y="213.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="8.6" fill="#3b4e8c" font-weight="700" text-anchor="middle"><tspan dy="0" font-size="8.6">p</tspan><tspan dy="3" font-size="6.2">ref</tspan></text>
+<text x="796.0" y="281.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="8.6" fill="#3b4e8c" font-weight="700" text-anchor="middle"><tspan dy="0" font-size="8.6">p</tspan><tspan dy="3" font-size="6.2">face</tspan></text>
+<text x="726.0" y="247.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="8.6" fill="#d8623f" font-weight="700" text-anchor="middle"><tspan dy="0" font-size="8.6">target  p</tspan><tspan dy="3" font-size="6.2">sound</tspan><tspan dy="-3" font-size="8.6">(t)</tspan></text>
+<text x="699.0" y="342.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="8.6" fill="#7a8593" font-weight="600" text-anchor="middle" letter-spacing="normal" style="">static → DBSCAN cluster</text>
+<text x="807.0" y="342.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="8.6" fill="#7a8593" font-weight="600" text-anchor="middle" letter-spacing="normal" style="">dynamic → Kalman</text>
+<text x="995.0" y="95.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#d8623f" font-weight="700" text-anchor="middle" letter-spacing="normal" style="">Coordinate</text>
+<text x="995.0" y="112.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="12" fill="#d8623f" font-weight="700" text-anchor="middle" letter-spacing="normal" style="">transform</text>
+<text x="995.0" y="129.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="8.6" fill="#7a8593" font-weight="500" text-anchor="middle" letter-spacing="normal" style="font-style:italic;">align map to viewpoint</text>
+<text x="995.0" y="190.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="8.8" fill="#26303a" font-weight="600" text-anchor="middle" letter-spacing="normal" style="">facing</text>
+<text x="955.0" y="249.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="9" fill="#7a8593" font-weight="600" text-anchor="start" letter-spacing="normal" style="">FL</text>
+<text x="1023.0" y="249.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="9" fill="#7a8593" font-weight="600" text-anchor="start" letter-spacing="normal" style="">FR</text>
+<text x="955.0" y="274.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="9" fill="#7a8593" font-weight="600" text-anchor="start" letter-spacing="normal" style="">BL</text>
+<text x="1022.0" y="274.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="9.4" fill="#d8623f" font-weight="800" text-anchor="start" letter-spacing="normal" style="">BR</text>
+<text x="995.0" y="429.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="14" fill="#d8623f" font-weight="800" text-anchor="middle" letter-spacing="normal" style="">A:  back-right</text>
+<text x="386.0" y="34.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="15" fill="#26303a" font-weight="700" text-anchor="middle" letter-spacing="normal" style="">Stage 1 · Egocentric Spatial Tracks Estimation</text>
+<text x="745.0" y="34.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="15" fill="#26303a" font-weight="700" text-anchor="middle" letter-spacing="normal" style="">Stage 2 · Dynamic Global Map Construction</text>
+<text x="46.0" y="535.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="500" text-anchor="start" letter-spacing="normal" style="">Seeing  (vision / AV-LLM)</text>
+<text x="237.0" y="535.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="500" text-anchor="start" letter-spacing="normal" style="">Hearing  (spatial audio)</text>
+<text x="414.0" y="535.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="500" text-anchor="start" letter-spacing="normal" style="">SAVVY map / answer</text>
+<text x="578.0" y="535.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#26303a" font-weight="500" text-anchor="start" letter-spacing="normal" style="">frozen (training-free)</text>
+<text x="742.0" y="535.0" font-family="Helvetica,'Helvetica Neue',Arial,sans-serif" font-size="11" fill="#7a8593" font-weight="500" text-anchor="start" letter-spacing="normal" style="">θ azimuth (0° front, ±90° L/R)  ·  r distance (m)</text></svg>

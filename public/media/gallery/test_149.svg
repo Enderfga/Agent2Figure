@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1530" height="540" viewBox="0 0 1530 540" xmlns="http://www.w3.org/2000/svg" class="fig" role="img" aria-label="MaNGO decoder: latent and initial state, iterated MPN spatial and Conv1D temporal blocks, position readout, trajectory"><defs><marker id="ar" markerUnits="userSpaceOnUse" viewBox="0 0 12 8" refX="12" refY="4" markerWidth="12" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L12 4 L0 8 z" fill="context-stroke"/></marker><marker id="ars" markerUnits="userSpaceOnUse" viewBox="0 0 8 6" refX="8" refY="3" markerWidth="8" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L8 3 L0 6 z" fill="context-stroke"/></marker></defs>
+<rect width="1530" height="540" fill="#ffffff"/>
+<rect x="441.6" y="42" width="15" height="15" rx="3" fill="#e7ebf4" stroke="#3b4e8c" stroke-width="2"/>
+<text x="463.6" y="54.5" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#69737f" font-weight="500" text-anchor="start">spatial (MPN)</text>
+<rect x="584.3" y="42" width="15" height="15" rx="3" fill="#f8e5df" stroke="#d8623f" stroke-width="2"/>
+<text x="606.3" y="54.5" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#69737f" font-weight="500" text-anchor="start">temporal (Conv1D)</text>
+<rect x="754.6" y="42" width="15" height="15" rx="3" fill="#e0efef" stroke="#2c8c8c" stroke-width="2"/>
+<text x="776.6" y="54.5" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#69737f" font-weight="500" text-anchor="start">readout (f<tspan dy="-4.2" font-size="9.0">θ</tspan><tspan dy="4.2">)</tspan></text>
+<rect x="855.9" y="42" width="15" height="15" rx="3" fill="#eef1f5" stroke="#7a8593" stroke-width="2"/>
+<text x="877.9" y="54.5" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" fill="#69737f" font-weight="500" text-anchor="start">data & features (r, g₀, y)</text>
+<rect x="45.0" y="178.0" width="126.0" height="68.0" rx="9" fill="#eef1f5" stroke="#7a8593" stroke-width="2.2" opacity="1"/>
+<rect x="60.0" y="189.0" width="11" height="30" rx="2" fill="#dfe4ec" stroke="#7a8593" stroke-width="1"/>
+<rect x="77.0" y="189.0" width="11" height="30" rx="2" fill="#dfe4ec" stroke="#7a8593" stroke-width="1"/>
+<rect x="94.0" y="189.0" width="11" height="30" rx="2" fill="#dfe4ec" stroke="#7a8593" stroke-width="1"/>
+<rect x="111.0" y="189.0" width="11" height="30" rx="2" fill="#dfe4ec" stroke="#7a8593" stroke-width="1"/>
+<rect x="128.0" y="189.0" width="11" height="30" rx="2" fill="#dfe4ec" stroke="#7a8593" stroke-width="1"/>
+<rect x="145.0" y="189.0" width="11" height="30" rx="2" fill="#dfe4ec" stroke="#7a8593" stroke-width="1"/>
+<text x="108.0" y="236.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" fill="#26303a" font-weight="700" text-anchor="middle"><tspan dy="0.0" font-size="15.0">r</tspan></text>
+<rect x="45.0" y="304.0" width="126.0" height="112.0" rx="9" fill="#eef1f5" stroke="#7a8593" stroke-width="2.2" opacity="1"/>
+<text x="108.0" y="328.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" fill="#26303a" font-weight="700" text-anchor="middle"><tspan dy="0.0" font-size="14.5">x = g</tspan><tspan dy="4.3" font-size="10.4">0</tspan></text>
+<line x1="82.5" y1="359.5" x2="109.5" y2="349.0" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="109.5" y1="349.0" x2="135.0" y2="370.0" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="135.0" y1="370.0" x2="124.5" y2="398.5" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="124.5" y1="398.5" x2="90.0" y2="394.0" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="90.0" y1="394.0" x2="82.5" y2="359.5" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="82.5" y1="359.5" x2="135.0" y2="370.0" stroke="#9aa4b0" stroke-width="1.6"/>
+<circle cx="82.5" cy="359.5" r="4.2" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="109.5" cy="349.0" r="4.2" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="135.0" cy="370.0" r="4.2" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="124.5" cy="398.5" r="4.2" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="90.0" cy="394.0" r="4.2" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<text x="33.0" y="217.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#69737f" font-weight="600" text-anchor="end">latent</text>
+<text x="33.0" y="365.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#69737f" font-weight="600" text-anchor="end">initial</text>
+<path d="M173.0 212.0 L190.0 212.0" fill="none" stroke="#69737f" stroke-width="1.9" stroke-linecap="round"/>
+<path d="M173.0 360.0 L190.0 360.0" fill="none" stroke="#69737f" stroke-width="1.9" stroke-linecap="round"/>
+<path d="M190.0 212.0 L190.0 360.0" fill="none" stroke="#69737f" stroke-width="1.9" stroke-linecap="round"/>
+<circle cx="190.0" cy="286.0" r="3.4" fill="#69737f"/>
+<path d="M193.0 286.0 L244.0 286.0" fill="none" stroke="#69737f" stroke-width="2.0" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="244.0" y="161.0" width="168.0" height="250.0" rx="9" fill="#ffffff" stroke="#7a8593" stroke-width="2.2" opacity="1"/>
+<text x="328.0" y="195.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#26303a" font-weight="700" text-anchor="middle">Feature</text>
+<text x="328.0" y="216.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#26303a" font-weight="700" text-anchor="middle">construction</text>
+<text x="260.0" y="259.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#69737f" font-weight="700" text-anchor="start">•</text>
+<text x="274.0" y="259.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="12.8" fill="#26303a" font-weight="500" text-anchor="start">copy r → every node</text>
+<text x="260.0" y="293.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#69737f" font-weight="700" text-anchor="start">•</text>
+<text x="274.0" y="293.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="12.8" fill="#26303a" font-weight="500" text-anchor="start">replicate graph × T</text>
+<text x="260.0" y="327.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#69737f" font-weight="700" text-anchor="start">•</text>
+<text x="274.0" y="327.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="12.8" fill="#26303a" font-weight="500" text-anchor="start">+ time embeddings t</text>
+<text x="260.0" y="361.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#69737f" font-weight="700" text-anchor="start">•</text>
+<text x="274.0" y="361.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="12.8" fill="#26303a" font-weight="500" text-anchor="start">+ relative pos. (edges)</text>
+<rect x="466.0" y="159.0" width="100.0" height="176.0" rx="7" fill="#f4f6f9" stroke="#7a8593" stroke-width="1.4" opacity="0.55"/>
+<rect x="466.0" y="172.0" width="100.0" height="176.0" rx="7" fill="#f4f6f9" stroke="#7a8593" stroke-width="1.4" opacity="0.55"/>
+<rect x="466.0" y="185.0" width="100.0" height="176.0" rx="7" fill="#f4f6f9" stroke="#7a8593" stroke-width="1.4" opacity="0.55"/>
+<rect x="466.0" y="198.0" width="100.0" height="176.0" rx="7" fill="#fff" stroke="#7a8593" stroke-width="2.0" opacity="1"/>
+<line x1="487.1" y1="257.8" x2="517.7" y2="238.5" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="517.7" y1="238.5" x2="546.6" y2="277.0" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="546.6" y1="277.0" x2="534.7" y2="329.2" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="534.7" y1="329.2" x2="495.6" y2="321.0" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="495.6" y1="321.0" x2="487.1" y2="257.8" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="487.1" y1="257.8" x2="546.6" y2="277.0" stroke="#9aa4b0" stroke-width="1.6"/>
+<circle cx="487.1" cy="257.8" r="4.2" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="517.7" cy="238.5" r="4.2" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="546.6" cy="277.0" r="4.2" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="534.7" cy="329.2" r="4.2" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="495.6" cy="321.0" r="4.2" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<text x="516.0" y="151.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#69737f" font-weight="600" text-anchor="middle">t = 1 … T</text>
+<text x="516.0" y="398.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" fill="#69737f" font-weight="600" text-anchor="middle"><tspan dy="0.0" font-size="12.5">(m</tspan><tspan dy="-5.5" font-size="9.0">0</tspan><tspan dy="9.2" font-size="9.0">e</tspan><tspan dy="-3.8" font-size="12.5">, m</tspan><tspan dy="-5.5" font-size="9.0">0</tspan><tspan dy="9.2" font-size="9.0">v</tspan><tspan dy="-3.8" font-size="12.5">)</tspan><tspan dy="3.8" font-size="9.0">1:T</tspan></text>
+<rect x="620.0" y="106.0" width="420.0" height="360.0" rx="16" fill="#fbfbfd" stroke="#aeb8c6" stroke-width="2.0" opacity="1"/>
+<text x="638.0" y="136.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#26303a" font-weight="700" text-anchor="start">MaNGO block</text>
+<rect x="636.0" y="186.0" width="150.0" height="200.0" rx="9" fill="#e7ebf4" stroke="#3b4e8c" stroke-width="2.2" opacity="1"/>
+<text x="711.0" y="220.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#3b4e8c" font-weight="700" text-anchor="middle">MPN</text>
+<line x1="668.5" y1="270.5" x2="713.5" y2="253.0" stroke="#9fb0d6" stroke-width="2.0"/>
+<line x1="713.5" y1="253.0" x2="756.0" y2="288.0" stroke="#9fb0d6" stroke-width="2.0"/>
+<line x1="756.0" y1="288.0" x2="738.5" y2="335.5" stroke="#9fb0d6" stroke-width="2.0"/>
+<line x1="738.5" y1="335.5" x2="681.0" y2="328.0" stroke="#9fb0d6" stroke-width="2.0"/>
+<line x1="681.0" y1="328.0" x2="668.5" y2="270.5" stroke="#9fb0d6" stroke-width="2.0"/>
+<line x1="668.5" y1="270.5" x2="756.0" y2="288.0" stroke="#9fb0d6" stroke-width="2.0"/>
+<circle cx="668.5" cy="270.5" r="5.0" fill="#fff" stroke="#3b4e8c" stroke-width="1.8"/>
+<circle cx="713.5" cy="253.0" r="5.0" fill="#fff" stroke="#3b4e8c" stroke-width="1.8"/>
+<circle cx="756.0" cy="288.0" r="5.0" fill="#fff" stroke="#3b4e8c" stroke-width="1.8"/>
+<circle cx="738.5" cy="335.5" r="5.0" fill="#fff" stroke="#3b4e8c" stroke-width="1.8"/>
+<circle cx="681.0" cy="328.0" r="5.0" fill="#fff" stroke="#3b4e8c" stroke-width="1.8"/>
+<path d="M718.9 257.4 L750.6 283.6" fill="none" stroke="#3b4e8c" stroke-width="2.0" stroke-linecap="round" marker-end="url(#ars)"/>
+<path d="M740.9 328.9 L753.6 294.6" fill="none" stroke="#3b4e8c" stroke-width="2.0" stroke-linecap="round" marker-end="url(#ars)"/>
+<path d="M675.4 271.9 L749.1 286.6" fill="none" stroke="#3b4e8c" stroke-width="2.0" stroke-linecap="round" marker-end="url(#ars)"/>
+<text x="711.0" y="368.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#69737f" font-weight="600" text-anchor="middle" font-style="italic">spatial · per timestep</text>
+<rect x="874.0" y="186.0" width="150.0" height="200.0" rx="9" fill="#f8e5df" stroke="#d8623f" stroke-width="2.2" opacity="1"/>
+<text x="949.0" y="220.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#d8623f" font-weight="700" text-anchor="middle">Conv1D</text>
+<rect x="891.5" y="282.0" width="15" height="24" rx="3" fill="#fff" stroke="#d8623f" stroke-width="1.5"/>
+<rect x="911.5" y="282.0" width="15" height="24" rx="3" fill="#fff" stroke="#d8623f" stroke-width="1.5"/>
+<rect x="931.5" y="282.0" width="15" height="24" rx="3" fill="#fff" stroke="#d8623f" stroke-width="1.5"/>
+<rect x="951.5" y="282.0" width="15" height="24" rx="3" fill="#fff" stroke="#d8623f" stroke-width="1.5"/>
+<rect x="971.5" y="282.0" width="15" height="24" rx="3" fill="#fff" stroke="#d8623f" stroke-width="1.5"/>
+<rect x="991.5" y="282.0" width="15" height="24" rx="3" fill="#fff" stroke="#d8623f" stroke-width="1.5"/>
+<rect x="908.5" y="276.0" width="61.0" height="36" rx="5" fill="none" stroke="#d8623f" stroke-width="2.0" stroke-dasharray="4 3"/>
+<path d="M889.5 322.0 L1010.5 322.0" fill="none" stroke="#69737f" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ars)"/>
+<text x="949.0" y="340.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#69737f" font-weight="600" text-anchor="middle">t = 1 … T</text>
+<path d="M899.0 281.0 C 899.0 248.0, 999.0 248.0, 999.0 281.0" fill="none" stroke="#d8623f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#ars)"/>
+<circle cx="949.0" cy="252.0" r="9" fill="#fff" stroke="#d8623f" stroke-width="1.8"/>
+<text x="949.0" y="257.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#d8623f" font-weight="700" text-anchor="middle">+</text>
+<text x="949.0" y="368.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#69737f" font-weight="600" text-anchor="middle" font-style="italic">temporal · residual</text>
+<path d="M949.0 186.0 L949.0 164.0 C 949.0 152.0, 711.0 152.0, 711.0 164.0 L711.0 186.0" fill="none" stroke="#8a93a0" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+<text x="830.0" y="144.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" fill="#26303a" font-weight="700" text-anchor="middle">× K</text>
+<rect x="1094.0" y="181.0" width="170.0" height="210.0" rx="9" fill="#e0efef" stroke="#2c8c8c" stroke-width="2.2" opacity="1"/>
+<text x="1179.0" y="215.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="14.5" fill="#2c8c8c" font-weight="700" text-anchor="middle">Position readout</text>
+<text x="1179.0" y="235.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2c8c8c" font-weight="600" text-anchor="middle">displacement network</text>
+<text x="1179.0" y="289.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" fill="#26303a" font-weight="600" text-anchor="middle"><tspan dy="0.0" font-size="13.5">d</tspan><tspan dy="4.0" font-size="9.7">v,t</tspan><tspan dy="-4.0" font-size="13.5"> = f</tspan><tspan dy="-5.9" font-size="9.7">θ</tspan><tspan dy="5.9" font-size="13.5">(m</tspan><tspan dy="-5.9" font-size="9.7">K</tspan><tspan dy="10.0" font-size="9.7">v,t</tspan><tspan dy="-4.0" font-size="13.5">)</tspan></text>
+<line x1="1114.0" y1="311.0" x2="1244.0" y2="311.0" stroke="#2c8c8c" stroke-width="1" opacity="0.45"/>
+<text x="1179.0" y="345.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" fill="#26303a" font-weight="600" text-anchor="middle"><tspan dy="0.0" font-size="13.5">p</tspan><tspan dy="4.0" font-size="9.7">v,t</tspan><tspan dy="-4.0" font-size="13.5"> = p</tspan><tspan dy="4.0" font-size="9.7">v,0</tspan><tspan dy="-4.0" font-size="13.5"> + d</tspan><tspan dy="4.0" font-size="9.7">v,t</tspan></text>
+<rect x="1318.0" y="168.0" width="180.0" height="236.0" rx="9" fill="#f7f9fb" stroke="#7a8593" stroke-width="2.2" opacity="1"/>
+<text x="1408.0" y="202.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#26303a" font-weight="700" text-anchor="middle">Trajectory y</text>
+<text x="1408.0" y="222.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#69737f" font-weight="500" text-anchor="middle" font-style="italic">dynamic simulation</text>
+<line x1="1340.2" y1="271.7" x2="1359.0" y2="262.6" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1359.0" y1="262.6" x2="1376.9" y2="280.8" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1376.9" y1="280.8" x2="1369.5" y2="305.5" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1369.5" y1="305.5" x2="1345.4" y2="301.6" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1345.4" y1="301.6" x2="1340.2" y2="271.7" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1340.2" y1="271.7" x2="1376.9" y2="280.8" stroke="#9aa4b0" stroke-width="1.6"/>
+<circle cx="1340.2" cy="271.7" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="1359.0" cy="262.6" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="1376.9" cy="280.8" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="1369.5" cy="305.5" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="1345.4" cy="301.6" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<line x1="1394.2" y1="265.7" x2="1413.0" y2="267.6" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1413.0" y1="267.6" x2="1421.9" y2="284.8" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1421.9" y1="284.8" x2="1415.5" y2="300.5" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1415.5" y1="300.5" x2="1400.4" y2="306.6" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1400.4" y1="306.6" x2="1394.2" y2="265.7" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1394.2" y1="265.7" x2="1421.9" y2="284.8" stroke="#9aa4b0" stroke-width="1.6"/>
+<circle cx="1394.2" cy="265.7" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="1413.0" cy="267.6" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="1421.9" cy="284.8" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="1415.5" cy="300.5" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="1400.4" cy="306.6" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<line x1="1449.2" y1="260.7" x2="1466.0" y2="272.6" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1466.0" y1="272.6" x2="1466.9" y2="287.8" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1466.9" y1="287.8" x2="1462.5" y2="295.5" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1462.5" y1="295.5" x2="1455.4" y2="311.6" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1455.4" y1="311.6" x2="1449.2" y2="260.7" stroke="#9aa4b0" stroke-width="1.6"/>
+<line x1="1449.2" y1="260.7" x2="1466.9" y2="287.8" stroke="#9aa4b0" stroke-width="1.6"/>
+<circle cx="1449.2" cy="260.7" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="1466.0" cy="272.6" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="1466.9" cy="287.8" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="1462.5" cy="295.5" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<circle cx="1455.4" cy="311.6" r="3.8" fill="#fff" stroke="#26303a" stroke-width="1.8"/>
+<path d="M1340.0 370.0 L1476.0 370.0" fill="none" stroke="#69737f" stroke-width="1.5" stroke-linecap="round" marker-end="url(#ars)"/>
+<text x="1358.0" y="387.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#69737f" font-weight="500" text-anchor="middle">t = 1</text>
+<text x="1408.0" y="387.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#69737f" font-weight="500" text-anchor="middle">t = ⌈T/2⌉</text>
+<text x="1458.0" y="387.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" font-size="10.5" fill="#69737f" font-weight="500" text-anchor="middle">t = T</text>
+<path d="M415.0 286.0 L466.0 286.0" fill="none" stroke="#69737f" stroke-width="2.0" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M569.0 286.0 L620.0 286.0" fill="none" stroke="#69737f" stroke-width="2.0" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M789.0 286.0 L874.0 286.0" fill="none" stroke="#5b6470" stroke-width="2.0" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="830.0" y="272.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" fill="#69737f" font-weight="600" text-anchor="middle"><tspan dy="0.0" font-size="11.5">(m̃</tspan><tspan dy="3.4" font-size="8.3">e</tspan><tspan dy="-3.4" font-size="11.5">, m̃</tspan><tspan dy="3.4" font-size="8.3">v</tspan><tspan dy="-3.4" font-size="11.5">)</tspan><tspan dy="-5.1" font-size="8.3">k+1</tspan></text>
+<path d="M1043.0 286.0 L1094.0 286.0" fill="none" stroke="#69737f" stroke-width="2.0" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="1067.0" y="272.0" font-family="Calibri, Carlito, 'Helvetica Neue', Arial, sans-serif" fill="#69737f" font-weight="600" text-anchor="middle"><tspan dy="0.0" font-size="11.5">m</tspan><tspan dy="-5.1" font-size="8.3">K</tspan><tspan dy="8.5" font-size="8.3">v,1:T</tspan></text>
+<path d="M1267.0 286.0 L1318.0 286.0" fill="none" stroke="#69737f" stroke-width="2.0" stroke-linecap="round" marker-end="url(#ar)"/></svg>

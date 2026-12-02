@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1120 630" width="1120" height="630" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs><rect width="1120" height="630" fill="#ffffff"/><text x="50.0" y="372.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#26303a" font-weight="700" text-anchor="start">Input processing</text>
+<text x="50.0" y="388.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5b6672" font-weight="500" text-anchor="start">applied to every 50 ms chunk</text>
+<text x="50.0" y="402.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5b6672" font-weight="500" text-anchor="start">(weights shared)</text>
+<rect x="95.5" y="410.5" width="176" height="126" rx="10" fill="#dcd5ca"/>
+<rect x="92.0" y="407.0" width="176" height="126" rx="10" fill="#FAF8F4" stroke="#9aa4b0" stroke-width="2.0"/>
+<line x1="122.0" y1="429.0" x2="254.0" y2="429.0" stroke="#9aa4b0" stroke-width="1.0" opacity="0.7" stroke-linecap="round"/>
+<text x="108.0" y="432.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.5" fill="#5b6672" font-weight="500" text-anchor="middle">u1</text>
+<line x1="122.0" y1="449.0" x2="254.0" y2="449.0" stroke="#9aa4b0" stroke-width="1.0" opacity="0.7" stroke-linecap="round"/>
+<text x="108.0" y="452.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.5" fill="#5b6672" font-weight="500" text-anchor="middle">u2</text>
+<line x1="122.0" y1="469.0" x2="254.0" y2="469.0" stroke="#9aa4b0" stroke-width="1.0" opacity="0.7" stroke-linecap="round"/>
+<text x="108.0" y="472.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.5" fill="#5b6672" font-weight="500" text-anchor="middle">u3</text>
+<line x1="122.0" y1="489.0" x2="254.0" y2="489.0" stroke="#9aa4b0" stroke-width="1.0" opacity="0.7" stroke-linecap="round"/>
+<text x="108.0" y="492.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.5" fill="#5b6672" font-weight="500" text-anchor="middle">u4</text>
+<line x1="122.0" y1="509.0" x2="254.0" y2="509.0" stroke="#9aa4b0" stroke-width="1.0" opacity="0.7" stroke-linecap="round"/>
+<text x="108.0" y="512.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.5" fill="#5b6672" font-weight="500" text-anchor="middle">u5</text>
+<rect x="120.0" y="421.0" width="136.0" height="96.0" rx="4" fill="#dcecec" stroke="none" stroke-width="1.5" opacity="0.5"/>
+<line x1="140.9" y1="423.0" x2="140.9" y2="435.0" stroke="#2c8c8c" stroke-width="2.4" opacity="1.0" stroke-linecap="round"/>
+<line x1="200.4" y1="423.0" x2="200.4" y2="435.0" stroke="#2c8c8c" stroke-width="2.4" opacity="1.0" stroke-linecap="round"/>
+<line x1="160.7" y1="443.0" x2="160.7" y2="455.0" stroke="#2c8c8c" stroke-width="2.4" opacity="1.0" stroke-linecap="round"/>
+<line x1="190.5" y1="443.0" x2="190.5" y2="455.0" stroke="#2c8c8c" stroke-width="2.4" opacity="1.0" stroke-linecap="round"/>
+<line x1="232.6" y1="443.0" x2="232.6" y2="455.0" stroke="#2c8c8c" stroke-width="2.4" opacity="1.0" stroke-linecap="round"/>
+<line x1="180.6" y1="463.0" x2="180.6" y2="475.0" stroke="#2c8c8c" stroke-width="2.4" opacity="1.0" stroke-linecap="round"/>
+<line x1="148.3" y1="483.0" x2="148.3" y2="495.0" stroke="#2c8c8c" stroke-width="2.4" opacity="1.0" stroke-linecap="round"/>
+<line x1="210.3" y1="483.0" x2="210.3" y2="495.0" stroke="#2c8c8c" stroke-width="2.4" opacity="1.0" stroke-linecap="round"/>
+<line x1="237.6" y1="483.0" x2="237.6" y2="495.0" stroke="#2c8c8c" stroke-width="2.4" opacity="1.0" stroke-linecap="round"/>
+<line x1="185.5" y1="503.0" x2="185.5" y2="515.0" stroke="#2c8c8c" stroke-width="2.4" opacity="1.0" stroke-linecap="round"/>
+<line x1="220.2" y1="503.0" x2="220.2" y2="515.0" stroke="#2c8c8c" stroke-width="2.4" opacity="1.0" stroke-linecap="round"/>
+<text x="188.0" y="418.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#2c8c8c" font-weight="700" text-anchor="middle">T_c = 50 ms  (one chunk)</text>
+<text x="180.0" y="548.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#26303a" font-weight="600" text-anchor="middle">streaming neural activity</text>
+<text x="180.0" y="562.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#5b6672" font-weight="500" text-anchor="middle">Nᵗ spikes per chunk (variable)</text>
+<rect x="329.5" y="410.5" width="158" height="126" rx="10" fill="#dcd5ca"/>
+<rect x="326.0" y="407.0" width="158" height="126" rx="10" fill="#ffffff" stroke="#9aa4b0" stroke-width="2.0"/>
+<text x="405.0" y="423.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="middle">spike tokens</text>
+<rect x="340.0" y="433.0" width="130.0" height="20.0" rx="5" fill="#dcecec" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<text x="348.0" y="442.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.2" fill="#26303a" font-weight="700" text-anchor="start">UnitEmb(3)</text>
+<text x="444.0" y="442.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7.4" fill="#5b6672" font-weight="500" text-anchor="middle">t=6ms</text>
+<text x="464.0" y="442.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#d8623f" font-weight="700" text-anchor="middle">✎</text>
+<rect x="340.0" y="459.0" width="130.0" height="20.0" rx="5" fill="#dcecec" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<text x="348.0" y="468.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.2" fill="#26303a" font-weight="700" text-anchor="start">UnitEmb(5)</text>
+<text x="444.0" y="468.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7.4" fill="#5b6672" font-weight="500" text-anchor="middle">t=21ms</text>
+<text x="464.0" y="468.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#d8623f" font-weight="700" text-anchor="middle">✎</text>
+<rect x="340.0" y="485.0" width="130.0" height="20.0" rx="5" fill="#dcecec" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<text x="348.0" y="494.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.2" fill="#26303a" font-weight="700" text-anchor="start">UnitEmb(2)</text>
+<text x="444.0" y="494.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7.4" fill="#5b6672" font-weight="500" text-anchor="middle">t=44ms</text>
+<text x="464.0" y="494.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#d8623f" font-weight="700" text-anchor="middle">✎</text>
+<text x="405.0" y="515.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#5b6672" font-weight="500" text-anchor="middle" font-style="italic">xᵢ = ( UnitEmb(i), t_spike )</text>
+<text x="405.0" y="548.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#26303a" font-weight="600" text-anchor="middle">Nᵗ tokens · x ∈ ℝᴰ</text>
+<text x="405.0" y="562.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#5b6672" font-weight="500" text-anchor="middle">UnitEmb learnable ✎ · t via RoPE</text>
+<rect x="545.5" y="410.5" width="176" height="126" rx="10" fill="#dcd5ca"/>
+<rect x="542.0" y="407.0" width="176" height="126" rx="10" fill="#e3e6f1" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="630.0" y="427.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#3b4e8c" font-weight="700" text-anchor="middle">Input cross-attention</text>
+<text x="630.0" y="442.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#5b6672" font-weight="500" text-anchor="middle">(PerceiverIO · POYO encoder)</text>
+<rect x="554.0" y="453.0" width="152.0" height="62.0" rx="6" fill="#ffffff" stroke="#c7cde0" stroke-width="1.2" opacity="1.0"/>
+<text x="630.0" y="471.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="middle">zᵗ = softmax( q Kᵀ / √D ) V</text>
+<text x="630.0" y="488.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#5b6672" font-weight="500" text-anchor="middle">K = X Wₖ ,  V = X Wᵥ</text>
+<text x="630.0" y="504.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#5b6672" font-weight="500" text-anchor="middle" font-style="italic">learnable query  q ∈ ℝ¹ˣᴹ</text>
+<text x="630.0" y="548.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#5b6672" font-weight="500" text-anchor="middle">variable-length spikes → one latent zᵗ</text>
+<path d="M275.0 470.0 L319.0 470.0" fill="none" stroke="#26303a" stroke-width="2.2"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="297.0" y="452.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#5b6672" font-weight="600" text-anchor="middle">tokenize</text>
+<path d="M491.0 470.0 L535.0 470.0" fill="none" stroke="#26303a" stroke-width="2.2"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M630.0 401.0 L630.0 393.0 L590.0 393.0 L590.0 300.0" fill="none" stroke="#2c8c8c" stroke-width="2.6" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="194.5" y="140.5" width="118" height="66" rx="10" fill="#dcd5ca"/>
+<rect x="191.0" y="137.0" width="118" height="66" rx="10" fill="#e3e6f1" stroke="#3b4e8c" stroke-width="2.4"/>
+<path d="M191.0 154.0 v-7.0 a10 10 0 0 1 10 -10 h98.0 a10 10 0 0 1 10 10 v7.0 z" fill="#2c3a68"/>
+<text x="250.0" y="149.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#ffffff" font-weight="700" text-anchor="middle">chunk t−2</text>
+<text x="243.0" y="179.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#3b4e8c" font-weight="700" text-anchor="middle" font-style="italic">f</text>
+<text x="254.0" y="182.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#3b4e8c" font-weight="700" text-anchor="start">SSM</text>
+<text x="250.0" y="195.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7.8" fill="#5b6672" font-weight="500" text-anchor="middle">recurrent backbone</text>
+<rect x="364.5" y="140.5" width="118" height="66" rx="10" fill="#dcd5ca"/>
+<rect x="361.0" y="137.0" width="118" height="66" rx="10" fill="#e3e6f1" stroke="#3b4e8c" stroke-width="2.4"/>
+<path d="M361.0 154.0 v-7.0 a10 10 0 0 1 10 -10 h98.0 a10 10 0 0 1 10 10 v7.0 z" fill="#2c3a68"/>
+<text x="420.0" y="149.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#ffffff" font-weight="700" text-anchor="middle">chunk t−1</text>
+<text x="413.0" y="179.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#3b4e8c" font-weight="700" text-anchor="middle" font-style="italic">f</text>
+<text x="424.0" y="182.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#3b4e8c" font-weight="700" text-anchor="start">SSM</text>
+<text x="420.0" y="195.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7.8" fill="#5b6672" font-weight="500" text-anchor="middle">recurrent backbone</text>
+<rect x="534.5" y="140.5" width="118" height="66" rx="10" fill="#dcd5ca"/>
+<rect x="531.0" y="137.0" width="118" height="66" rx="10" fill="#e3e6f1" stroke="#3b4e8c" stroke-width="2.4"/>
+<path d="M531.0 154.0 v-7.0 a10 10 0 0 1 10 -10 h98.0 a10 10 0 0 1 10 10 v7.0 z" fill="#2c3a68"/>
+<text x="590.0" y="149.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#ffffff" font-weight="700" text-anchor="middle">chunk t · now</text>
+<text x="583.0" y="179.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="16" fill="#3b4e8c" font-weight="700" text-anchor="middle" font-style="italic">f</text>
+<text x="594.0" y="182.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#3b4e8c" font-weight="700" text-anchor="start">SSM</text>
+<text x="590.0" y="195.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7.8" fill="#5b6672" font-weight="500" text-anchor="middle">recurrent backbone</text>
+<text x="665.0" y="174.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.4" fill="#5b6672" font-weight="500" text-anchor="start">streaming</text>
+<text x="665.0" y="186.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#5b6672" font-weight="700" text-anchor="start">t →</text>
+<rect x="211.0" y="251.0" width="78.0" height="42.0" rx="8" fill="#dcecec" stroke="#2c8c8c" stroke-width="1.6" opacity="0.5"/>
+<text x="250.0" y="274.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#2c8c8c" font-weight="700" text-anchor="middle" font-style="italic">zᵗ⁻²</text>
+<text x="250.0" y="287.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7.0" fill="#5b6672" font-weight="500" text-anchor="middle">earlier</text>
+<path d="M250.0 244.0 L250.0 210.0" fill="none" stroke="#2c8c8c" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="381.0" y="251.0" width="78.0" height="42.0" rx="8" fill="#dcecec" stroke="#2c8c8c" stroke-width="1.6" opacity="0.5"/>
+<text x="420.0" y="274.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#2c8c8c" font-weight="700" text-anchor="middle" font-style="italic">zᵗ⁻¹</text>
+<text x="420.0" y="287.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7.0" fill="#5b6672" font-weight="500" text-anchor="middle">earlier</text>
+<path d="M420.0 244.0 L420.0 210.0" fill="none" stroke="#2c8c8c" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="551.0" y="251.0" width="78.0" height="42.0" rx="8" fill="#dcecec" stroke="#2c8c8c" stroke-width="2.0" opacity="1.0"/>
+<text x="590.0" y="274.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#2c8c8c" font-weight="700" text-anchor="middle" font-style="italic">zᵗ</text>
+<text x="590.0" y="287.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7.0" fill="#5b6672" font-weight="500" text-anchor="middle">latent</text>
+<path d="M590.0 244.0 L590.0 210.0" fill="none" stroke="#2c8c8c" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="335.0" y="309.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#5b6672" font-weight="500" text-anchor="middle" font-style="italic">same shared encoder · earlier chunks</text>
+<path d="M146.0 170.0 L184.0 170.0" fill="none" stroke="#d8623f" stroke-width="2.6" stroke-dasharray="6 5" marker-end="url(#a)" stroke-linecap="round"/>
+<text x="165.0" y="161.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#FAF8F4" stroke="#FAF8F4" stroke-width="3.2" font-weight="700" text-anchor="middle" font-style="italic" paint-order="stroke">hᵗ⁻³</text>
+<text x="165.0" y="161.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#d8623f" font-weight="700" text-anchor="middle" font-style="italic">hᵗ⁻³</text>
+<text x="165.0" y="186.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8" fill="#5b6672" font-weight="500" text-anchor="middle">history</text>
+<path d="M316.0 170.0 L354.0 170.0" fill="none" stroke="#d8623f" stroke-width="2.6"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="335.0" y="161.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#FAF8F4" stroke="#FAF8F4" stroke-width="3.2" font-weight="700" text-anchor="middle" font-style="italic" paint-order="stroke">hᵗ⁻²</text>
+<text x="335.0" y="161.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#d8623f" font-weight="700" text-anchor="middle" font-style="italic">hᵗ⁻²</text>
+<path d="M486.0 170.0 L524.0 170.0" fill="none" stroke="#d8623f" stroke-width="2.6"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="505.0" y="161.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#FAF8F4" stroke="#FAF8F4" stroke-width="3.2" font-weight="700" text-anchor="middle" font-style="italic" paint-order="stroke">hᵗ⁻¹</text>
+<text x="505.0" y="161.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#d8623f" font-weight="700" text-anchor="middle" font-style="italic">hᵗ⁻¹</text>
+<rect x="210.0" y="321.0" width="250.0" height="62.0" rx="9" fill="#ffffff" stroke="#cdd2df" stroke-width="1.6" opacity="1.0"/>
+<text x="335.0" y="342.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#26303a" font-weight="700" text-anchor="middle">hᵗ = f_SSM( zᵗ , hᵗ⁻¹ )</text>
+<text x="335.0" y="359.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#3b4e8c" font-weight="700" text-anchor="middle">f_SSM ∈ { S4D · GRU · Mamba }</text>
+<text x="335.0" y="373.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.2" fill="#5b6672" font-weight="500" text-anchor="middle">local (within-chunk) + global (across-chunk) context</text>
+<line x1="250.0" y1="92.0" x2="848.0" y2="92.0" stroke="#9aa4b0" stroke-width="1.6" opacity="1.0" stroke-linecap="round"/>
+<path d="M250.0 137.0 L250.0 94.0" fill="none" stroke="#9aa4b0" stroke-width="1.7" marker-end="url(#a)" stroke-linecap="round"/>
+<path d="M420.0 137.0 L420.0 94.0" fill="none" stroke="#9aa4b0" stroke-width="1.7" marker-end="url(#a)" stroke-linecap="round"/>
+<path d="M590.0 137.0 L590.0 94.0" fill="none" stroke="#9aa4b0" stroke-width="1.7" marker-end="url(#a)" stroke-linecap="round"/>
+<text x="420.0" y="84.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#26303a" font-weight="600" text-anchor="middle">select k = 3 most recent hidden states  { hᵗ⁻² : ᵗ }</text>
+<path d="M848.0 92.0 L848.0 129.0" fill="none" stroke="#9aa4b0" stroke-width="1.8" marker-end="url(#a)" stroke-linecap="round"/>
+<rect x="772.5" y="132.5" width="158" height="82" rx="10" fill="#dcd5ca"/>
+<rect x="769.0" y="129.0" width="158" height="82" rx="10" fill="#e3e6f1" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="848.0" y="155.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#3b4e8c" font-weight="700" text-anchor="middle">Output cross-attention</text>
+<text x="848.0" y="173.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#5b6672" font-weight="500" text-anchor="middle">query the k = 3</text>
+<text x="848.0" y="187.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#5b6672" font-weight="500" text-anchor="middle">hidden states</text>
+<rect x="760.0" y="276.0" width="176.0" height="48.0" rx="8" fill="#dcecec" stroke="#2c8c8c" stroke-width="1.8" opacity="1.0"/>
+<text x="848.0" y="294.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#2c8c8c" font-weight="700" text-anchor="middle">P output queries</text>
+<text x="848.0" y="309.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#26303a" font-weight="500" text-anchor="middle">query_p = RoPE(t_p) ⊕ session-emb ✎</text>
+<path d="M848.0 269.0 L848.0 218.0" fill="none" stroke="#2c8c8c" stroke-width="2.2"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="848.0" y="337.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.2" fill="#5b6672" font-weight="500" text-anchor="middle">one per timestamp to predict (dense, off-boundary)</text>
+<path d="M933.0 170.0 L980.0 170.0 L980.0 338.0" fill="none" stroke="#26303a" stroke-width="2.4" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="941.0" y="162.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#5b6672" font-weight="600" text-anchor="start">readout</text>
+<rect x="858.5" y="348.5" width="250" height="182" rx="10" fill="#dcd5ca"/>
+<rect x="855.0" y="345.0" width="250" height="182" rx="10" fill="#FAF8F4" stroke="#2c8c8c" stroke-width="2.4"/>
+<text x="980.0" y="365.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2c8c8c" font-weight="700" text-anchor="middle">decoded behaviour  ŷ</text>
+<line x1="877.0" y1="497.0" x2="1087.0" y2="497.0" stroke="#9aa4b0" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="877.0" y1="383.0" x2="877.0" y2="497.0" stroke="#9aa4b0" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<polyline points="877.0,433.1 882.2,429.2 887.5,425.6 892.8,422.4 898.0,419.8 903.2,417.9 908.5,417.0 913.8,417.0 919.0,418.0 924.2,420.0 929.5,423.0 934.8,426.8 940.0,431.3 945.2,436.4 950.5,441.8 955.8,447.4 961.0,452.8 966.2,457.9 971.5,462.4 976.8,466.1 982.0,468.8 987.2,470.4 992.5,470.7 997.8,469.8 1003.0,467.5 1008.2,463.9 1013.5,459.3 1018.8,453.7 1024.0,447.3 1029.2,440.4 1034.5,433.3 1039.8,426.3 1045.0,419.6 1050.2,413.7 1055.5,408.7 1060.8,404.9 1066.0,402.4 1071.2,401.6 1076.5,402.3 1081.8,404.6 1087.0,408.5" fill="none" stroke="#9aa4b0" stroke-width="2.0" stroke-dasharray="4 4" opacity="0.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="877.0,437.8 882.2,433.2 887.5,428.8 892.8,424.5 898.0,420.8 903.2,417.7 908.5,415.5 913.8,414.2 919.0,413.9 924.2,414.8 929.5,416.9 934.8,420.0 940.0,424.1 945.2,429.0 950.5,434.6 955.8,440.6 961.0,446.9 966.2,453.1 971.5,458.9 976.8,464.1 982.0,468.5 987.2,471.8 992.5,473.9 997.8,474.5 1003.0,473.7 1008.2,471.5 1013.5,467.8 1018.8,462.9 1024.0,456.8 1029.2,449.8 1034.5,442.2 1039.8,434.3 1045.0,426.4 1050.2,418.8 1055.5,412.0 1060.8,406.1 1066.0,401.5 1071.2,398.5 1076.5,397.1 1081.8,397.5 1087.0,399.7" fill="none" stroke="#2c8c8c" stroke-width="2.6" opacity="1.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="980.0" y="514.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#5b6672" font-weight="500" text-anchor="middle">P predictions / chunk · online, real-time</text>
+<line x1="885.0" y1="389.0" x2="901.0" y2="389.0" stroke="#2c8c8c" stroke-width="2.4" opacity="1.0" stroke-linecap="round"/>
+<text x="905.0" y="392.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7.6" fill="#5b6672" font-weight="500" text-anchor="start">pred</text>
+<line x1="885.0" y1="401.0" x2="901.0" y2="401.0" stroke="#9aa4b0" stroke-width="2.0" stroke-dasharray="4 4" opacity="1.0" stroke-linecap="round"/>
+<text x="905.0" y="404.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="7.6" fill="#5b6672" font-weight="500" text-anchor="start">target</text>
+<rect x="50.0" y="35.0" width="18.0" height="13.0" rx="3" fill="#dcecec" stroke="#2c8c8c" stroke-width="1.8" opacity="1.0"/>
+<text x="74.0" y="46.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#26303a" font-weight="500" text-anchor="start">neural data (spikes · tokens · z · q)</text>
+<rect x="325.4" y="35.0" width="18.0" height="13.0" rx="3" fill="#e3e6f1" stroke="#3b4e8c" stroke-width="1.8" opacity="1.0"/>
+<text x="349.4" y="46.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#26303a" font-weight="500" text-anchor="start">model module (attn · SSM)</text>
+<rect x="526.4" y="35.0" width="18.0" height="13.0" rx="3" fill="#f6e1d8" stroke="#d8623f" stroke-width="1.8" opacity="1.0"/>
+<text x="550.4" y="46.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#26303a" font-weight="500" text-anchor="start">hidden state hᵗ</text>
+<rect x="665.4" y="35.0" width="18.0" height="13.0" rx="3" fill="#eef1f5" stroke="#9aa4b0" stroke-width="1.8" opacity="1.0"/>
+<text x="689.4" y="46.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#26303a" font-weight="500" text-anchor="start">routing / select</text>
+<text x="810.6" y="46.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#d8623f" font-weight="700" text-anchor="start">✎ = learnable embedding</text></svg>

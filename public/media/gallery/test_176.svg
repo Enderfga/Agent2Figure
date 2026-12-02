@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1100 525" width="1100" height="525" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker><marker id="av" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9a4d8e"/></marker><marker id="ag" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E08A3C"/></marker><marker id="as" markerUnits="userSpaceOnUse" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d8623f"/></marker><clipPath id="cMaze"><rect x="691.0" y="173.0" width="190.0" height="158.0" rx="10"/></clipPath><linearGradient id="gPanel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4f2ee"/></linearGradient><linearGradient id="gStruct" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f8"/><stop offset="1" stop-color="#dde3f1"/></linearGradient><linearGradient id="gStructF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7ecf7"/><stop offset="1" stop-color="#cfd8ec"/></linearGradient><linearGradient id="gTri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7f2f0"/><stop offset="1" stop-color="#d3e8e5"/></linearGradient><linearGradient id="gAct" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeee7"/><stop offset="1" stop-color="#f4ddd1"/></linearGradient><linearGradient id="gDist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e6ef"/><stop offset="1" stop-color="#e8d4e2"/></linearGradient><linearGradient id="gDistF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe0eb"/><stop offset="1" stop-color="#e0c9da"/></linearGradient><linearGradient id="gField" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f7fb"/><stop offset="1" stop-color="#eceff7"/></linearGradient></defs><rect width="1100" height="525" fill="#ffffff"/>
+<rect x="26.0" y="60.0" width="620.0" height="432.0" rx="16" fill="url(#gPanel)" stroke="#d7dde4" stroke-width="1.5"  opacity="1.0"/>
+<rect x="684.0" y="60.0" width="392.0" height="432.0" rx="16" fill="url(#gPanel)" stroke="#d7dde4" stroke-width="1.5"  opacity="1.0"/>
+<text x="30.0" y="50.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#26303a" font-weight="700" text-anchor="start" >(a)  Temporal Metric Distillation — learn the quasimetric distance d<tspan baseline-shift="sub" font-size="0.68em">&#952;</tspan></text>
+<text x="688.0" y="50.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#26303a" font-weight="700" text-anchor="start" >(b)  Extract goal-conditioned policy</text>
+<line x1="665" y1="72" x2="665" y2="480" stroke="#7a8593" stroke-width="1.3" stroke-dasharray="3 5" opacity="0.6"/>
+<rect x="39.0" y="91.0" width="138.0" height="66.0" rx="10" fill="url(#gStruct)" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="108.0" y="115.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#26303a" font-weight="700" text-anchor="middle" >Offline dataset</text>
+<text x="108.0" y="131.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3b4e8c" font-weight="700" text-anchor="middle" >&#119967;</text>
+<rect x="49.0" y="137.0" width="118.0" height="15.0" rx="4" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.0"  opacity="1.0"/>
+<text x="108.0" y="148.0" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#26303a" font-weight="600" text-anchor="middle" >B = {s<tspan baseline-shift="sub" font-size="0.68em">i</tspan>, a<tspan baseline-shift="sub" font-size="0.68em">i</tspan>, s&#8242;<tspan baseline-shift="sub" font-size="0.68em">i</tspan>, g<tspan baseline-shift="sub" font-size="0.68em">i</tspan>}</text>
+<polygon points="254.0,76.0 346.0,87.5 346.0,112.5 254.0,124.0" fill="url(#gStruct)" stroke="#3b4e8c" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="297.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="middle" >&#966;(s, a)</text>
+<text x="297.0" y="111.0" font-family="Helvetica, Arial, sans-serif" font-size="7.6" fill="#5d6b7a" font-weight="500" text-anchor="middle" >state&#8211;action enc.</text>
+<polygon points="254.0,134.0 346.0,145.5 346.0,170.5 254.0,182.0" fill="url(#gStruct)" stroke="#3b4e8c" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="297.0" y="154.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="middle" >&#968;(s), &#968;(g)</text>
+<text x="297.0" y="169.0" font-family="Helvetica, Arial, sans-serif" font-size="7.6" fill="#5d6b7a" font-weight="500" text-anchor="middle" >state / goal enc.</text>
+<rect x="411.0" y="89.0" width="188.0" height="96.0" rx="9" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.3"  opacity="0.4"/>
+<rect x="407.5" y="85.5" width="188.0" height="96.0" rx="9" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.3"  opacity="0.68"/>
+<rect x="404.0" y="82.0" width="188.0" height="96.0" rx="12" fill="url(#gStructF)" stroke="#3b4e8c" stroke-width="3.0"/>
+<text x="498.0" y="104.0" font-family="Helvetica, Arial, sans-serif" font-size="10.6" fill="#3b4e8c" font-weight="700" text-anchor="middle" >Quasimetric MRN embedding</text>
+<rect x="416.0" y="114.0" width="164.0" height="30.0" rx="7" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.2"  opacity="1.0"/>
+<text x="498.0" y="134.0" font-family="Helvetica, Arial, sans-serif" font-size="11.3" fill="#26303a" font-weight="700" text-anchor="middle" >d<tspan baseline-shift="sub" font-size="0.68em">&#952;</tspan>(x,y) = d<tspan baseline-shift="sub" font-size="0.68em">MRN</tspan>(&#966;(x), &#968;(y))</text>
+<text x="498.0" y="161.0" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#5d6b7a" font-weight="500" text-anchor="middle" >learned temporal distance (ensemble)</text>
+<path d="M177.0 124.0 L204.0 124.0" fill="none" stroke="#3b4e8c" stroke-width="2.3"/>
+<path d="M204.0 100.0 L204.0 158.0" fill="none" stroke="#3b4e8c" stroke-width="2.3"/>
+<circle cx="204.0" cy="124.0" r="3.0" fill="#3b4e8c"/>
+<path d="M204.0 100.0 L252.0 100.0" fill="none" stroke="#3b4e8c" stroke-width="2.3" marker-end="url(#a)"/>
+<path d="M204.0 158.0 L252.0 158.0" fill="none" stroke="#3b4e8c" stroke-width="2.3" marker-end="url(#a)"/>
+<path d="M346.0 100.0 L372.0 100.0 L372.0 130.0" fill="none" stroke="#3b4e8c" stroke-width="2.3" stroke-linejoin="round"/>
+<path d="M346.0 158.0 L372.0 158.0 L372.0 130.0" fill="none" stroke="#3b4e8c" stroke-width="2.3" stroke-linejoin="round"/>
+<circle cx="372.0" cy="130.0" r="3.0" fill="#3b4e8c"/>
+<path d="M372.0 130.0 L402.0 130.0" fill="none" stroke="#3b4e8c" stroke-width="2.6" marker-end="url(#a)"/>
+<text x="336.0" y="206.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5d6b7a" font-weight="600" text-anchor="middle" >d<tspan baseline-shift="sub" font-size="0.68em">&#952;</tspan> is trained to enforce three invariances:</text>
+<path d="M498.0 178.0 L498.0 219.0 L336.0 219.0 L336.0 231.0" fill="none" stroke="#3b4e8c" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="336.0" cy="231.0" r="3.2" fill="#3b4e8c"/>
+<path d="M134.7 231.0 L537.3 231.0" fill="none" stroke="#3b4e8c" stroke-width="2.0"/>
+<path d="M134.7 231.0 L134.7 251.0" fill="none" stroke="#3b4e8c" stroke-width="2.0" marker-end="url(#a)"/>
+<path d="M336.0 231.0 L336.0 251.0" fill="none" stroke="#3b4e8c" stroke-width="2.0" marker-end="url(#a)"/>
+<path d="M537.3 231.0 L537.3 251.0" fill="none" stroke="#3b4e8c" stroke-width="2.0" marker-end="url(#a)"/>
+<rect x="37.7" y="255.0" width="194.0" height="122.0" rx="10" fill="url(#gTri)" stroke="#2c8c8c" stroke-width="2.4"/>
+<circle cx="55.7" cy="273.0" r="10.5" fill="#2c8c8c"/>
+<text x="55.7" y="277.5" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >1</text>
+<text x="71.7" y="277.5" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="700" text-anchor="start" >Triangle inequality</text>
+<text x="134.7" y="299.0" font-family="Helvetica, Arial, sans-serif" font-size="9.8" fill="#26303a" font-weight="700" text-anchor="middle" >d(s,g) &#8804; d(s,w) + d(w,g)</text>
+<path d="M77.66666666666669 349.0 L134.66666666666669 317.0 L191.66666666666669 349.0" fill="none" stroke="#2c8c8c" stroke-width="1.7"/>
+<path d="M77.66666666666669 349.0 L191.66666666666669 349.0" fill="none" stroke="#2c8c8c" stroke-width="2.6"/>
+<circle cx="77.66666666666669" cy="349.0" r="4.6" fill="#ffffff" stroke="#2c8c8c" stroke-width="2.0"/>
+<circle cx="134.66666666666669" cy="317.0" r="4.6" fill="#ffffff" stroke="#2c8c8c" stroke-width="2.0"/>
+<circle cx="191.66666666666669" cy="349.0" r="4.6" fill="#ffffff" stroke="#2c8c8c" stroke-width="2.0"/>
+<text x="66.7" y="353.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#26303a" font-weight="700" text-anchor="middle" >s</text>
+<text x="134.7" y="309.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#26303a" font-weight="700" text-anchor="middle" >w</text>
+<text x="202.7" y="353.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#26303a" font-weight="700" text-anchor="middle" >g</text>
+<text x="134.7" y="369.0" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#2c8c8c" font-weight="600" text-anchor="middle" >quasimetric &#119876;  (MRN + relax &#119823;)</text>
+<rect x="239.0" y="255.0" width="194.0" height="122.0" rx="10" fill="url(#gAct)" stroke="#d8623f" stroke-width="2.4"/>
+<circle cx="257.0" cy="273.0" r="10.5" fill="#d8623f"/>
+<text x="257.0" y="277.5" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >2</text>
+<text x="273.0" y="277.5" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="700" text-anchor="start" >Action invariance</text>
+<text x="336.0" y="299.0" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#5d6b7a" font-weight="500" text-anchor="middle" >a state and its own</text>
+<text x="336.0" y="311.0" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#5d6b7a" font-weight="500" text-anchor="middle" >state&#8211;action pair coincide</text>
+<circle cx="310.0" cy="337.0" r="11" fill="#ffffff" stroke="#d8623f" stroke-width="2.2"/>
+<text x="310.0" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="700" text-anchor="middle" >s</text>
+<rect x="344.0" y="328.0" width="38" height="19" rx="5" fill="#ffffff" stroke="#d8623f" stroke-width="1.6"/>
+<text x="363.0" y="340.5" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#26303a" font-weight="700" text-anchor="middle" >(s,a)</text>
+<path d="M322.0 337.0 L341.0 337.0" fill="none" stroke="#d8623f" stroke-width="1.9" marker-end="url(#as)"/>
+<text x="331.0" y="329.0" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#d8623f" font-weight="700" text-anchor="middle" >a</text>
+<text x="336.0" y="367.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="700" text-anchor="middle" >d( s, (s,a) ) = 0   (operator &#8464;)</text>
+<rect x="440.3" y="255.0" width="194.0" height="122.0" rx="10" fill="url(#gDist)" stroke="#9a4d8e" stroke-width="2.4"/>
+<circle cx="458.3" cy="273.0" r="10.5" fill="#9a4d8e"/>
+<text x="458.3" y="277.5" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >3</text>
+<text x="474.3" y="277.5" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="700" text-anchor="start" >Successor consistency</text>
+<text x="537.3" y="307.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="700" text-anchor="middle" >d<tspan baseline-shift="sub" font-size="0.68em">&#952;</tspan>( (s,a), g )   =</text>
+<text x="537.3" y="329.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="700" text-anchor="middle" >&#8722;log &#120124;<tspan baseline-shift="sub" font-size="0.68em">s&#8242;&#8764;P</tspan>[ e<tspan baseline-shift="super" font-size="0.66em">&#8722;d(s&#8242;,g)</tspan> ] &#8722; log &#947;</text>
+<text x="537.3" y="353.0" font-family="Helvetica, Arial, sans-serif" font-size="8.7" fill="#9a4d8e" font-weight="600" text-anchor="middle" >distill the successor distance</text>
+<text x="537.3" y="367.0" font-family="Helvetica, Arial, sans-serif" font-size="8.0" fill="#5d6b7a" font-weight="500" text-anchor="middle" >backward-NCE &#119966;(&#960;)=d<tspan baseline-shift="sub" font-size="0.68em">SD</tspan>  (Bregman D<tspan baseline-shift="sub" font-size="0.68em">T</tspan>)</text>
+<rect x="101.0" y="434.0" width="470.0" height="44.0" rx="10" fill="url(#gDistF)" stroke="#9a4d8e" stroke-width="2.6"/>
+<text x="336.0" y="461.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#26303a" font-weight="700" text-anchor="middle" >&#8466;<tspan baseline-shift="sub" font-size="0.68em">TMD</tspan> = &#8466;<tspan baseline-shift="sub" font-size="0.68em">NCE</tspan> + &#950; ( &#8466;<tspan baseline-shift="sub" font-size="0.68em">&#8464;</tspan>(&#966;,&#968;) + &#8466;<tspan baseline-shift="sub" font-size="0.68em">&#8464;</tspan>(&#966;,&#968;&#772;) )</text>
+<text x="336.0" y="489.0" font-family="Helvetica, Arial, sans-serif" font-size="8.3" fill="#9a4d8e" font-weight="600" text-anchor="middle" >minimized end-to-end by SGD  (Algorithm 1) &#8595;</text>
+<path d="M134.7 377.0 L134.7 431.0" fill="none" stroke="#9a4d8e" stroke-width="2.0" marker-end="url(#a)" opacity="0.9"/>
+<path d="M336.0 377.0 L336.0 431.0" fill="none" stroke="#9a4d8e" stroke-width="2.0" marker-end="url(#a)" opacity="0.9"/>
+<path d="M537.3 377.0 L537.3 431.0" fill="none" stroke="#9a4d8e" stroke-width="2.0" marker-end="url(#a)" opacity="0.9"/>
+<path d="M592.0 130.0 L648.0 130.0 L648.0 102.0 L695.0 102.0" fill="none" stroke="#3b4e8c" stroke-width="3.0" marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="620.0" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#3b4e8c" font-weight="700" text-anchor="middle" >trained d<tspan baseline-shift="sub" font-size="0.68em">&#952;</tspan></text>
+<text x="620.0" y="117.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#3b4e8c" font-weight="600" text-anchor="middle" >(frozen)</text>
+<rect x="700.0" y="74.0" width="356.0" height="56.0" rx="10" fill="url(#gStruct)" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="878.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#3b4e8c" font-weight="700" text-anchor="middle" >Frozen d<tspan baseline-shift="sub" font-size="0.68em">&#952;</tspan>  &#8658;  goal-conditioned policy</text>
+<text x="878.0" y="116.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#26303a" font-weight="700" text-anchor="middle" >&#960;( &#183; | s, g ) = arg min<tspan baseline-shift="sub" font-size="0.68em">a</tspan>  d<tspan baseline-shift="sub" font-size="0.68em">&#952;</tspan>( (s,a), g )</text>
+<rect x="691.0" y="173.0" width="190.0" height="158.0" rx="10" fill="url(#gField)" stroke="#3b4e8c" stroke-width="1.6"  opacity="1.0"/>
+<circle cx="851.0" cy="207.0" r="38" fill="none" stroke="#3b4e8c" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.55" clip-path="url(#cMaze)"/>
+<circle cx="851.0" cy="207.0" r="72" fill="none" stroke="#3b4e8c" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.55" clip-path="url(#cMaze)"/>
+<circle cx="851.0" cy="207.0" r="106" fill="none" stroke="#3b4e8c" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.55" clip-path="url(#cMaze)"/>
+<rect x="763.0" y="203.0" width="12" height="88.0" rx="3" fill="#7a8593"/>
+<path d="M717.0 303.0 L785.0 303.0 L785.0 207.0 L843.0 207.0" fill="none" stroke="#E08A3C" stroke-width="2.8" marker-end="url(#ag)" stroke-linejoin="round"/>
+<circle cx="717.0" cy="303.0" r="6.5" fill="#3b4e8c" stroke="#ffffff" stroke-width="1.6"/>
+<text x="704.0" y="307.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="700" text-anchor="middle" >s</text>
+<polygon points="851.0,197.5 853.5,203.6 860.0,204.1 855.0,208.3 856.6,214.7 851.0,211.2 845.4,214.7 847.0,208.3 842.0,204.1 848.5,203.6" fill="#E08A3C" stroke="#ffffff" stroke-width="1.2"/>
+<text x="853.0" y="194.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#E08A3C" font-weight="700" text-anchor="middle" >g</text>
+<text x="827.0" y="191.0" font-family="Helvetica, Arial, sans-serif" font-size="7.4" fill="#3b4e8c" font-weight="700" text-anchor="middle" >d=1</text>
+<text x="759.0" y="191.0" font-family="Helvetica, Arial, sans-serif" font-size="7.4" fill="#3b4e8c" font-weight="700" text-anchor="middle" >d=2</text>
+<text x="786.0" y="322.0" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#5d6b7a" font-weight="500" text-anchor="middle" >pointmaze distance field</text>
+<text x="893.0" y="213.0" font-family="Helvetica, Arial, sans-serif" font-size="9.6" fill="#26303a" font-weight="600" text-anchor="start" >&#960; picks the action</text>
+<text x="893.0" y="228.0" font-family="Helvetica, Arial, sans-serif" font-size="9.6" fill="#26303a" font-weight="600" text-anchor="start" >that most decreases</text>
+<text x="893.0" y="243.0" font-family="Helvetica, Arial, sans-serif" font-size="9.6" fill="#26303a" font-weight="600" text-anchor="start" >d<tspan baseline-shift="sub" font-size="0.68em">&#952;</tspan> toward g</text>
+<line x1="893.0" y1="265.0" x2="915.0" y2="265.0" stroke="#E08A3C" stroke-width="2.8" marker-end="url(#ag)"/>
+<text x="921.0" y="268.0" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#26303a" font-weight="500" text-anchor="start" >action &#226; = &#960;(s,g)</text>
+<circle cx="904.0" cy="285.0" r="8" fill="none" stroke="#3b4e8c" stroke-width="1.3" stroke-dasharray="4 4"/>
+<text x="921.0" y="288.0" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#26303a" font-weight="500" text-anchor="start" >level sets of d<tspan baseline-shift="sub" font-size="0.68em">&#952;</tspan></text>
+<rect x="700.0" y="351.0" width="356.0" height="42.0" rx="9" fill="url(#gStruct)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="878.0" y="377.0" font-family="Helvetica, Arial, sans-serif" font-size="10.3" fill="#26303a" font-weight="700" text-anchor="middle" >d*<tspan baseline-shift="sub" font-size="0.68em">SD</tspan>((s,a),g) &#8733; &#8722;Q*<tspan baseline-shift="sub" font-size="0.68em">g</tspan>(s,a)   &#8658;   min distance &#8660; max value</text>
+<rect x="700.0" y="410.0" width="356.0" height="44.0" rx="9" fill="url(#gDistF)" stroke="#9a4d8e" stroke-width="2.4"/>
+<text x="878.0" y="428.0" font-family="Helvetica, Arial, sans-serif" font-size="10.3" fill="#26303a" font-weight="700" text-anchor="middle" >&#8466;<tspan baseline-shift="sub" font-size="0.68em">&#960;</tspan>: min  d<tspan baseline-shift="sub" font-size="0.68em">MRN</tspan>(&#966;(s,&#226;), &#968;(g)) + &#945; &#8214; &#226; &#8722; a &#8214;<tspan baseline-shift="super" font-size="0.66em">2</tspan></text>
+<text x="878.0" y="445.0" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#9a4d8e" font-weight="600" text-anchor="middle" >&#226; = &#960;(s, g)   (policy extraction)</text></svg>

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1580" height="800" viewBox="0 0 1580 800" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" viewBox="0 0 10 7" refX="8.5" refY="3.5" markerWidth="10" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 3.5 L0 7 z" fill="context-stroke"/></marker></defs><rect width="1580" height="800" fill="#ffffff"/><rect x="24.0" y="64.0" width="468.0" height="636.0" rx="18" fill="#f6f4ef" stroke="#d7dde4" stroke-width="1.6" stroke-dasharray="8 6"/>
+<rect x="512.0" y="64.0" width="444.0" height="636.0" rx="18" fill="#f6f4ef" stroke="#d7dde4" stroke-width="1.6" stroke-dasharray="8 6"/>
+<rect x="976.0" y="64.0" width="580.0" height="636.0" rx="18" fill="#f6f4ef" stroke="#d7dde4" stroke-width="1.6" stroke-dasharray="8 6"/>
+<text x="258.0" y="50.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" fill="#26303a" font-weight="700" text-anchor="middle" >① Self-Perturbation Time-Series Generation</text>
+<text x="734.0" y="50.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" fill="#26303a" font-weight="700" text-anchor="middle" >② Anomaly-Aware Graph Construction (AAGC)</text>
+<text x="1266.0" y="50.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" fill="#26303a" font-weight="700" text-anchor="middle" >③ Spatio-Temporal Modeling for Anomaly Detection</text>
+<rect x="98.0" y="114.0" width="196.0" height="88.0" rx="8" fill="#ffffff" stroke="#d7dde4" stroke-width="1.6" />
+<polyline points="106.0,131.0 110.0,129.3 114.0,127.8 118.0,126.5 122.0,125.7 126.0,125.2 130.0,125.3 134.0,125.9 138.0,126.9 142.0,128.2 146.0,129.8 150.0,131.5 154.0,133.1 158.0,134.6 162.0,135.8 166.0,136.5 170.0,136.8 174.0,136.6 178.0,135.9 182.0,134.8 186.0,133.4 190.0,131.7 194.0,130.0 198.0,128.4 202.0,127.0 206.0,126.0 210.0,125.4 214.0,125.2 218.0,125.6 222.0,126.4 226.0,127.6 230.0,129.1 234.0,130.8 238.0,132.4 242.0,134.0 246.0,135.3 250.0,136.2 254.0,136.7 258.0,136.7 262.0,136.2 266.0,135.3 270.0,134.0 274.0,132.4 278.0,130.8 282.0,129.1 286.0,127.6" fill="none" stroke="#3b4e8c" stroke-width="1.8" opacity="0.95" />
+<polyline points="106.0,144.5 110.0,144.7 114.0,145.7 118.0,147.3 122.0,149.2 126.0,151.0 130.0,152.5 134.0,153.4 138.0,153.5 142.0,152.9 146.0,151.6 150.0,149.8 154.0,147.9 158.0,146.2 162.0,145.0 166.0,144.5 170.0,144.7 174.0,145.7 178.0,147.3 182.0,149.2 186.0,151.0 190.0,152.5 194.0,153.4 198.0,153.5 202.0,152.9 206.0,151.6 210.0,149.8 214.0,147.9 218.0,146.2 222.0,145.0 226.0,144.5 230.0,144.7 234.0,145.7 238.0,147.3 242.0,149.2 246.0,151.0 250.0,152.5 254.0,153.4 258.0,153.5 262.0,152.9 266.0,151.6 270.0,149.8 274.0,147.9 278.0,146.2 282.0,145.0 286.0,144.5" fill="none" stroke="#9aa6b3" stroke-width="1.3" opacity="0.95" />
+<polyline points="106.0,166.0 110.0,167.6 114.0,169.1 118.0,170.5 122.0,171.8 126.0,172.8 130.0,173.6 134.0,174.0 138.0,174.0 142.0,173.7 146.0,173.1 150.0,172.2 154.0,171.0 158.0,169.6 162.0,168.1 166.0,166.5 170.0,165.0 174.0,163.5 178.0,162.3 182.0,161.2 186.0,160.5 190.0,160.1 194.0,160.0 198.0,160.2 202.0,160.8 206.0,161.8 210.0,162.9 214.0,164.3 218.0,165.8 222.0,167.4 226.0,168.9 230.0,170.4 234.0,171.7 238.0,172.7 242.0,173.5 246.0,173.9 250.0,174.0 254.0,173.8 258.0,173.2 262.0,172.3 266.0,171.1 270.0,169.8 274.0,168.3 278.0,166.7 282.0,165.2 286.0,163.7" fill="none" stroke="#3b4e8c" stroke-width="1.8" opacity="0.95" />
+<polyline points="106.0,189.7 110.0,190.0 114.0,189.5 118.0,188.5 122.0,187.1 126.0,185.3 130.0,183.6 134.0,182.0 138.0,180.8 142.0,180.1 146.0,180.1 150.0,180.7 154.0,181.9 158.0,183.5 162.0,185.3 166.0,187.0 170.0,188.5 174.0,189.5 178.0,190.0 182.0,189.7 186.0,188.9 190.0,187.6 194.0,185.9 198.0,184.1 202.0,182.4 206.0,181.1 210.0,180.3 214.0,180.0 218.0,180.5 222.0,181.5 226.0,183.0 230.0,184.7 234.0,186.5 238.0,188.1 242.0,189.3 246.0,189.9 250.0,189.9 254.0,189.2 258.0,188.0 262.0,186.4 266.0,184.6 270.0,182.9 274.0,181.4 278.0,180.4 282.0,180.0 286.0,180.3" fill="none" stroke="#5d6b7a" stroke-width="1.3" opacity="0.95" />
+<text x="196.0" y="104.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#26303a" font-weight="700" text-anchor="middle" >Input  X ∈ ℝ<tspan baseline-shift="super" font-size="10.5">d×T</tspan></text>
+<text x="145.0" y="218.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >sliding window T</text>
+<path d="M108.0 242.0 L284.0 242.0 L254.0 302.0 L138.0 302.0 Z" fill="#eef1f5" stroke="#3a444e" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="196.0" y="269.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#26303a" font-weight="600" text-anchor="middle" >Transformer Encoder</text>
+<text x="196.0" y="286.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5d6b7a" font-weight="600" text-anchor="middle" >Tran<tspan baseline-shift="sub" font-size="7.7">e</tspan> ( · ; Θ<tspan baseline-shift="sub" font-size="7.7">e</tspan> )</text>
+<rect x="150.0" y="341.0" width="92.0" height="24.0" rx="6" fill="#eef1f5" stroke="#9aa6b3" stroke-width="1.8" />
+<text x="196.0" y="357.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#5d6b7a" font-weight="600" text-anchor="middle" >latent  z</text>
+<path d="M138.0 404.0 L254.0 404.0 L284.0 464.0 L108.0 464.0 Z" fill="#eef1f5" stroke="#3a444e" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="196.0" y="431.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#26303a" font-weight="600" text-anchor="middle" >Transformer Decoder</text>
+<text x="196.0" y="448.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5d6b7a" font-weight="600" text-anchor="middle" >Tran<tspan baseline-shift="sub" font-size="7.7">d</tspan> ( · ; Θ<tspan baseline-shift="sub" font-size="7.7">d</tspan> )</text>
+<rect x="98.0" y="504.0" width="196.0" height="88.0" rx="8" fill="#ffffff" stroke="#d7dde4" stroke-width="1.6" />
+<polyline points="106.0,521.0 110.0,519.3 114.0,517.8 118.0,516.4 122.0,515.2 126.0,513.8 130.0,511.9 134.0,509.1 138.0,505.9 142.0,503.7 146.0,504.1 150.0,507.6 154.0,513.0 158.0,518.6 162.0,522.9 166.0,525.4 170.0,526.4 174.0,526.5 178.0,525.9 182.0,524.8 186.0,523.4 190.0,521.7 194.0,520.0 198.0,518.4 202.0,517.0 206.0,516.0 210.0,515.4 214.0,515.2 218.0,515.5 222.0,516.0 226.0,516.3 230.0,516.3 234.0,516.7 238.0,518.6 242.0,521.5 246.0,524.2 250.0,525.9 254.0,526.7 258.0,526.7 262.0,526.2 266.0,525.3 270.0,524.0 274.0,522.4 278.0,520.8 282.0,519.1 286.0,517.6" fill="none" stroke="#d8623f" stroke-width="1.8" opacity="0.95" stroke-dasharray="4 3"/>
+<polyline points="106.0,534.5 110.0,534.7 114.0,535.7 118.0,537.3 122.0,539.2 126.0,541.0 130.0,542.5 134.0,543.4 138.0,543.5 142.0,542.9 146.0,541.6 150.0,539.8 154.0,537.9 158.0,536.2 162.0,535.0 166.0,534.5 170.0,534.7 174.0,535.7 178.0,537.3 182.0,539.2 186.0,541.0 190.0,542.5 194.0,543.4 198.0,543.5 202.0,542.9 206.0,541.6 210.0,539.8 214.0,537.9 218.0,536.2 222.0,535.0 226.0,534.5 230.0,534.7 234.0,535.7 238.0,537.3 242.0,539.2 246.0,541.0 250.0,542.5 254.0,543.4 258.0,543.5 262.0,542.9 266.0,541.6 270.0,539.8 274.0,537.9 278.0,536.2 282.0,535.0 286.0,534.5" fill="none" stroke="#9aa6b3" stroke-width="1.3" opacity="0.95" />
+<polyline points="106.0,556.0 110.0,557.6 114.0,559.1 118.0,560.7 122.0,562.2 126.0,564.0 130.0,566.4 134.0,569.6 138.0,573.2 142.0,575.9 146.0,576.3 150.0,573.9 154.0,569.5 158.0,564.6 162.0,560.5 166.0,557.5 170.0,555.3 174.0,553.6 178.0,552.3 182.0,551.2 186.0,550.5 190.0,550.1 194.0,550.0 198.0,550.2 202.0,550.8 206.0,551.8 210.0,552.9 214.0,554.3 218.0,555.9 222.0,557.7 226.0,560.0 230.0,562.6 234.0,564.9 238.0,565.8 242.0,565.5 246.0,564.8 250.0,564.3 254.0,563.8 258.0,563.2 262.0,562.3 266.0,561.1 270.0,559.8 274.0,558.3 278.0,556.7 282.0,555.2 286.0,553.7" fill="none" stroke="#d8623f" stroke-width="1.8" opacity="0.95" stroke-dasharray="4 3"/>
+<polyline points="106.0,579.7 110.0,580.0 114.0,579.5 118.0,578.5 122.0,577.1 126.0,575.3 130.0,573.6 134.0,572.0 138.0,570.8 142.0,570.1 146.0,570.1 150.0,570.7 154.0,571.9 158.0,573.5 162.0,575.3 166.0,577.0 170.0,578.5 174.0,579.5 178.0,580.0 182.0,579.7 186.0,578.9 190.0,577.6 194.0,575.9 198.0,574.1 202.0,572.4 206.0,571.1 210.0,570.3 214.0,570.0 218.0,570.5 222.0,571.5 226.0,573.0 230.0,574.7 234.0,576.5 238.0,578.1 242.0,579.3 246.0,579.9 250.0,579.9 254.0,579.2 258.0,578.0 262.0,576.4 266.0,574.6 270.0,572.9 274.0,571.4 278.0,570.4 282.0,570.0 286.0,570.3" fill="none" stroke="#5d6b7a" stroke-width="1.3" opacity="0.95" />
+<rect x="124.0" y="512.0" width="43.2" height="72.0" fill="#d8623f" opacity="0.13"/>
+<text x="196.0" y="610.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#26303a" font-weight="700" text-anchor="middle" >Reconstruction  X<tspan baseline-shift="super" font-size="10.5" dx="-7.8">˜</tspan><tspan dx="2.4">​</tspan> ∈ ℝ<tspan baseline-shift="super" font-size="10.5">d×T</tspan></text>
+<text x="196.0" y="630.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#d8623f" font-weight="600" text-anchor="middle" >ℒ<tspan baseline-shift="sub" font-size="8.8">sp</tspan> = Σ<tspan baseline-shift="sub" font-size="8.8">i</tspan> ‖X<tspan baseline-shift="sub" font-size="8.8">i</tspan> − Tran<tspan baseline-shift="sub" font-size="8.8">d</tspan>(Tran<tspan baseline-shift="sub" font-size="8.8">e</tspan>(X<tspan baseline-shift="sub" font-size="8.8">i</tspan>))‖²<tspan baseline-shift="sub" font-size="8.8">F</tspan></text>
+<text x="310.0" y="300.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="start" >residual X−X<tspan baseline-shift="super" font-size="8.4" dx="-6.2">˜</tspan><tspan dx="1.9">​</tspan></text>
+<text x="310.0" y="320.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#5d6b7a" font-weight="500" text-anchor="start" >= pseudo-</text>
+<text x="310.0" y="336.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#5d6b7a" font-weight="500" text-anchor="start" >  anomalies</text>
+<text x="310.0" y="362.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8623f" font-weight="600" text-anchor="start" >early: large</text>
+<text x="310.0" y="378.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8623f" font-weight="600" text-anchor="start" >→ late: subtle</text>
+<line x1="660.0" y1="120.0" x2="707.6" y2="154.5" stroke="#3b4e8c" stroke-width="1.8" opacity="0.5"/>
+<line x1="707.6" y1="154.5" x2="689.4" y2="210.5" stroke="#3b4e8c" stroke-width="1.8" opacity="0.5"/>
+<line x1="689.4" y1="210.5" x2="630.6" y2="210.5" stroke="#3b4e8c" stroke-width="1.8" opacity="0.5"/>
+<line x1="630.6" y1="210.5" x2="612.4" y2="154.5" stroke="#3b4e8c" stroke-width="1.8" opacity="0.5"/>
+<line x1="612.4" y1="154.5" x2="660.0" y2="120.0" stroke="#3b4e8c" stroke-width="1.8" opacity="0.5"/>
+<line x1="660.0" y1="120.0" x2="689.4" y2="210.5" stroke="#3b4e8c" stroke-width="1.8" opacity="0.5"/>
+<line x1="707.6" y1="154.5" x2="630.6" y2="210.5" stroke="#3b4e8c" stroke-width="1.8" opacity="0.5"/>
+<circle cx="660.0" cy="120.0" r="12" fill="#3b4e8c" stroke="#ffffff" stroke-width="2"/>
+<text x="660.0" y="124.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="8.4">1</tspan></text>
+<circle cx="707.6" cy="154.5" r="12" fill="#3b4e8c" stroke="#ffffff" stroke-width="2"/>
+<text x="707.6" y="158.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="8.4">2</tspan></text>
+<circle cx="689.4" cy="210.5" r="12" fill="#3b4e8c" stroke="#ffffff" stroke-width="2"/>
+<text x="689.4" y="214.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="8.4">3</tspan></text>
+<circle cx="630.6" cy="210.5" r="12" fill="#3b4e8c" stroke="#ffffff" stroke-width="2"/>
+<text x="630.6" y="214.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="8.4">4</tspan></text>
+<circle cx="612.4" cy="154.5" r="12" fill="#3b4e8c" stroke="#ffffff" stroke-width="2"/>
+<text x="612.4" y="158.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="8.4">5</tspan></text>
+<text x="660.0" y="89.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" fill="#26303a" font-weight="700" text-anchor="middle" >Static graph  A</text>
+<text x="624.0" y="275.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >S<tspan baseline-shift="sub" font-size="7.3">ij</tspan>=Sigmoid( ⟨X<tspan baseline-shift="sub" font-size="7.3">i,:</tspan>,X<tspan baseline-shift="sub" font-size="7.3">j,:</tspan>⟩ / ‖X<tspan baseline-shift="sub" font-size="7.3">i,:</tspan>‖‖X<tspan baseline-shift="sub" font-size="7.3">j,:</tspan>‖ )</text>
+<text x="624.0" y="291.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >A<tspan baseline-shift="sub" font-size="7.3">ij</tspan>=S<tspan baseline-shift="sub" font-size="7.3">ij</tspan> if j∈top-K neighbors, else 0</text>
+<line x1="525.0" y1="578.0" x2="675.0" y2="578.0" stroke="#5d6b7a" stroke-width="1.4"/>
+<rect x="530.6" y="544.4" width="18.8" height="33.6" rx="2" fill="#3b4e8c" stroke="none" stroke-width="0" />
+<text x="540.0" y="591.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#5d6b7a" font-weight="500" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="7.0">1</tspan></text>
+<rect x="560.6" y="503.1" width="18.8" height="74.9" rx="2" fill="#d8623f" stroke="none" stroke-width="0" />
+<text x="570.0" y="591.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#5d6b7a" font-weight="500" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="7.0">2</tspan></text>
+<rect x="590.6" y="551.1" width="18.8" height="26.9" rx="2" fill="#3b4e8c" stroke="none" stroke-width="0" />
+<text x="600.0" y="591.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#5d6b7a" font-weight="500" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="7.0">3</tspan></text>
+<rect x="620.6" y="491.6" width="18.8" height="86.4" rx="2" fill="#d8623f" stroke="none" stroke-width="0" />
+<text x="630.0" y="591.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#5d6b7a" font-weight="500" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="7.0">4</tspan></text>
+<rect x="650.6" y="539.6" width="18.8" height="38.4" rx="2" fill="#3b4e8c" stroke="none" stroke-width="0" />
+<text x="660.0" y="591.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#5d6b7a" font-weight="500" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="7.0">5</tspan></text>
+<line x1="525.0" y1="518.5" x2="675.0" y2="518.5" stroke="#d8623f" stroke-width="1.4" stroke-dasharray="4 3"  stroke-linecap="round"/>
+<text x="600.0" y="472.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#26303a" font-weight="700" text-anchor="middle" >Residual score  r<tspan baseline-shift="sub" font-size="9.4">i</tspan></text>
+<text x="600.0" y="610.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >r<tspan baseline-shift="sub" font-size="7.3">i</tspan> = (1/T) Σ<tspan baseline-shift="sub" font-size="7.3">t</tspan> |X<tspan baseline-shift="sub" font-size="7.3">i,t</tspan> − X<tspan baseline-shift="super" font-size="7.3" dx="-5.5">˜</tspan><tspan dx="1.7">​</tspan><tspan baseline-shift="sub" font-size="7.3">i,t</tspan>|</text>
+<text x="600.0" y="626.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#d8623f" font-weight="600" text-anchor="middle" >top-m%  →  candidates 𝓜</text>
+<line x1="820.0" y1="480.0" x2="867.6" y2="514.5" stroke="#d8623f" stroke-width="3.4" opacity="0.9"/>
+<line x1="867.6" y1="514.5" x2="849.4" y2="570.5" stroke="#d8623f" stroke-width="3.4" opacity="0.9"/>
+<line x1="849.4" y1="570.5" x2="790.6" y2="570.5" stroke="#d8623f" stroke-width="3.4" opacity="0.9"/>
+<line x1="790.6" y1="570.5" x2="772.4" y2="514.5" stroke="#d8623f" stroke-width="3.4" opacity="0.9"/>
+<line x1="772.4" y1="514.5" x2="820.0" y2="480.0" stroke="#3b4e8c" stroke-width="1.8" opacity="0.5"/>
+<line x1="820.0" y1="480.0" x2="849.4" y2="570.5" stroke="#3b4e8c" stroke-width="1.8" opacity="0.5"/>
+<line x1="867.6" y1="514.5" x2="790.6" y2="570.5" stroke="#d8623f" stroke-width="3.4" opacity="0.9"/>
+<circle cx="820.0" cy="480.0" r="12" fill="#3b4e8c" stroke="#ffffff" stroke-width="2"/>
+<text x="820.0" y="484.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="8.4">1</tspan></text>
+<circle cx="867.6" cy="514.5" r="12" fill="#d8623f" stroke="#ffffff" stroke-width="2"/>
+<text x="867.6" y="518.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="8.4">2</tspan></text>
+<circle cx="849.4" cy="570.5" r="12" fill="#3b4e8c" stroke="#ffffff" stroke-width="2"/>
+<text x="849.4" y="574.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="8.4">3</tspan></text>
+<circle cx="790.6" cy="570.5" r="12" fill="#d8623f" stroke="#ffffff" stroke-width="2"/>
+<text x="790.6" y="574.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="8.4">4</tspan></text>
+<circle cx="772.4" cy="514.5" r="12" fill="#3b4e8c" stroke="#ffffff" stroke-width="2"/>
+<text x="772.4" y="518.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >v<tspan baseline-shift="sub" font-size="8.4">5</tspan></text>
+<text x="820.0" y="623.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" fill="#26303a" font-weight="700" text-anchor="middle" >Dynamic graph  A<tspan baseline-shift="super" font-size="9.8" dx="-7.3">˜</tspan><tspan dx="2.2">​</tspan></text>
+<text x="820.0" y="642.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#d8623f" font-weight="600" text-anchor="middle" >S<tspan baseline-shift="super" font-size="7.3" dx="-5.5">˜</tspan><tspan dx="1.7">​</tspan><tspan baseline-shift="sub" font-size="7.3">ij</tspan>=S<tspan baseline-shift="sub" font-size="7.3">ij</tspan>+𝕀(i∈𝓜)φ(r<tspan baseline-shift="sub" font-size="7.3">i</tspan>)+𝕀(j∈𝓜)φ(r<tspan baseline-shift="sub" font-size="7.3">j</tspan>)</text>
+<text x="820.0" y="658.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >φ(r)=1/(1+e<tspan baseline-shift="super" font-size="7.3">−r</tspan>),  symmetrize then top-K</text>
+<text x="1145.0" y="127.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#26303a" font-weight="700" text-anchor="middle" >Dual-Graph Spatial Message Propagation</text>
+<rect x="998.0" y="151.0" width="132.0" height="90.0" rx="12" fill="#e5e9f3" stroke="#3b4e8c" stroke-width="2.4" />
+<text x="1064.0" y="188.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#26303a" font-weight="700" text-anchor="middle" >GAT layer</text>
+<text x="1064.0" y="206.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#26303a" font-weight="600" text-anchor="middle" >( H<tspan baseline-shift="super" font-size="8.4">(l)</tspan>,  A )</text>
+<text x="1064.0" y="222.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5d6b7a" font-weight="500" text-anchor="middle" >H<tspan baseline-shift="super" font-size="7.7">(0)</tspan>=X</text>
+<rect x="998.0" y="475.0" width="132.0" height="90.0" rx="12" fill="#fae4dc" stroke="#d8623f" stroke-width="2.4" />
+<text x="1064.0" y="512.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#26303a" font-weight="700" text-anchor="middle" >GAT layer</text>
+<text x="1064.0" y="530.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#26303a" font-weight="600" text-anchor="middle" >( H<tspan baseline-shift="super" font-size="8.4" dx="-6.2">˜</tspan><tspan dx="1.9">​</tspan><tspan baseline-shift="super" font-size="8.4">(l)</tspan>, A<tspan baseline-shift="super" font-size="8.4" dx="-6.2">˜</tspan><tspan dx="1.9">​</tspan> )</text>
+<text x="1064.0" y="546.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5d6b7a" font-weight="500" text-anchor="middle" >H<tspan baseline-shift="super" font-size="7.7" dx="-5.7">˜</tspan><tspan dx="1.8">​</tspan><tspan baseline-shift="super" font-size="7.7">(0)</tspan>=X<tspan baseline-shift="super" font-size="7.7" dx="-5.7">˜</tspan><tspan dx="1.8">​</tspan></text>
+<path d="M988.0 159.0 q-8 0 -8 8 L980.0 350.0 q0 8 -8 8 q8 0 8 8 L980.0 549.0 q0 8 8 8" fill="none" stroke="#5d6b7a" stroke-width="1.8"/>
+<text x="1072.0" y="344.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#26303a" font-weight="700" text-anchor="middle" >shared params  W<tspan baseline-shift="super" font-size="7.7">(l)</tspan>, a<tspan baseline-shift="super" font-size="7.7">(l)</tspan></text>
+<text x="1072.0" y="362.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#3b4e8c" font-weight="600" text-anchor="middle" >α<tspan baseline-shift="sub" font-size="7.3">ij</tspan>=softmax<tspan baseline-shift="sub" font-size="7.3">j</tspan>(</text>
+<text x="1072.0" y="378.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#3b4e8c" font-weight="600" text-anchor="middle" >LeakyReLU( a<tspan baseline-shift="super" font-size="7.3">T</tspan>[h<tspan baseline-shift="sub" font-size="7.3">i</tspan>W ‖ h<tspan baseline-shift="sub" font-size="7.3">j</tspan>W] ) )</text>
+<rect x="1164.0" y="151.0" width="124.0" height="90.0" rx="12" fill="#e5e9f3" stroke="#3b4e8c" stroke-width="2.4" />
+<text x="1226.0" y="143.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="middle" >Chunk-wise TCN  τ</text>
+<rect x="1175.0" y="181.0" width="23.0" height="18.0" rx="3" fill="#3b4e8c" stroke="#ffffff" stroke-width="1" />
+<rect x="1201.0" y="181.0" width="23.0" height="18.0" rx="3" fill="#3b4e8c" stroke="#ffffff" stroke-width="1" />
+<rect x="1227.0" y="181.0" width="23.0" height="18.0" rx="3" fill="#3b4e8c" stroke="#ffffff" stroke-width="1" />
+<rect x="1253.0" y="181.0" width="23.0" height="18.0" rx="3" fill="#3b4e8c" stroke="#ffffff" stroke-width="1" />
+<text x="1187.0" y="194.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle" >1</text>
+<text x="1213.0" y="194.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle" >2</text>
+<text x="1239.0" y="194.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle" >3</text>
+<text x="1265.0" y="194.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle" >4</text>
+<text x="1226.0" y="222.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >T→C chunks → Z<tspan baseline-shift="sub" font-size="7.3">T</tspan></text>
+<rect x="1164.0" y="475.0" width="124.0" height="90.0" rx="12" fill="#fae4dc" stroke="#d8623f" stroke-width="2.4" />
+<text x="1226.0" y="467.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="middle" >Chunk-wise TCN  τ</text>
+<rect x="1175.0" y="505.0" width="23.0" height="18.0" rx="3" fill="#d8623f" stroke="#ffffff" stroke-width="1" />
+<rect x="1201.0" y="505.0" width="23.0" height="18.0" rx="3" fill="#d8623f" stroke="#ffffff" stroke-width="1" />
+<rect x="1227.0" y="505.0" width="23.0" height="18.0" rx="3" fill="#d8623f" stroke="#ffffff" stroke-width="1" />
+<rect x="1253.0" y="505.0" width="23.0" height="18.0" rx="3" fill="#d8623f" stroke="#ffffff" stroke-width="1" />
+<text x="1187.0" y="518.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle" >1</text>
+<text x="1213.0" y="518.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle" >2</text>
+<text x="1239.0" y="518.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle" >3</text>
+<text x="1265.0" y="518.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#ffffff" font-weight="700" text-anchor="middle" >4</text>
+<text x="1226.0" y="546.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >T→C chunks → Z<tspan baseline-shift="super" font-size="7.3" dx="-5.5">˜</tspan><tspan dx="1.7">​</tspan><tspan baseline-shift="sub" font-size="7.3">T</tspan></text>
+<rect x="1320.0" y="292.0" width="90.0" height="132.0" rx="12" fill="#eef1f5" stroke="#3a444e" stroke-width="2.2" />
+<text x="1365.0" y="352.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle" >Stack</text>
+<text x="1365.0" y="371.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#26303a" font-weight="600" text-anchor="middle" >[ Z<tspan baseline-shift="sub" font-size="8.4">T</tspan> ; Z<tspan baseline-shift="super" font-size="8.4" dx="-6.2">˜</tspan><tspan dx="1.9">​</tspan><tspan baseline-shift="sub" font-size="8.4">T</tspan> ]</text>
+<rect x="1437.0" y="316.0" width="96.0" height="84.0" rx="12" fill="#eef1f5" stroke="#3a444e" stroke-width="2.4" />
+<text x="1485.0" y="354.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle" >Predictor</text>
+<text x="1485.0" y="373.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#26303a" font-weight="600" text-anchor="middle" >𝒫(·; Θ<tspan baseline-shift="sub" font-size="8.0">𝒫</tspan>)</text>
+<rect x="1415.0" y="512.0" width="140.0" height="96.0" rx="12" fill="#ffffff" stroke="#3a444e" stroke-width="2.2" />
+<text x="1485.0" y="534.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle" >p̂ ∈ [0,1]<tspan baseline-shift="super" font-size="9.1">2N</tspan></text>
+<line x1="1431.0" y1="556.0" x2="1457.0" y2="556.0" stroke="#3b4e8c" stroke-width="8"   stroke-linecap="round"/>
+<text x="1465.0" y="560.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#3b4e8c" font-weight="600" text-anchor="start" >Normal → 0</text>
+<line x1="1431.0" y1="580.0" x2="1457.0" y2="580.0" stroke="#d8623f" stroke-width="8"   stroke-linecap="round"/>
+<text x="1465.0" y="584.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#d8623f" font-weight="600" text-anchor="start" >Anomaly → 1</text>
+<path d="M196.0 205.0 L196.0 239.0" fill="none" stroke="#3a444e" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M196.0 305.0 L196.0 338.0" fill="none" stroke="#3a444e" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M196.0 368.0 L196.0 401.0" fill="none" stroke="#3a444e" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M196.0 467.0 L196.0 501.0" fill="none" stroke="#3a444e" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M298.0 158.0 L439.5 158.0 L439.5 170.0 L581.0 170.0" fill="none" stroke="#3b4e8c" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="430.1" y="135.0" width="18.8" height="20.0" rx="4" fill="#f6f4ef"/>
+<text x="439.5" y="148.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3b4e8c" font-weight="700" text-anchor="middle" >X</text>
+<path d="M298.0 548.0 L409.5 548.0 L409.5 530.0 L521.0 530.0" fill="none" stroke="#d8623f" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="396.7" y="525.0" width="25.5" height="20.0" rx="4" fill="#f6f4ef"/>
+<text x="409.5" y="538.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#d8623f" font-weight="700" text-anchor="middle" >X<tspan baseline-shift="super" font-size="9.1" dx="-6.8">˜</tspan><tspan dx="2.1">​</tspan></text>
+<path d="M660.0 245.0 L660.0 252.0 L820.0 252.0 L820.0 455.0" fill="none" stroke="#3a444e" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="762.5" y="342.5" width="115.0" height="18.0" rx="4" fill="#f6f4ef"/>
+<text x="820.0" y="353.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5d6b7a" font-weight="600" text-anchor="middle" >dynamic adjustment</text>
+<path d="M679.0 530.0 L741.0 530.0" fill="none" stroke="#d8623f" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="710.0" y="522.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#d8623f" font-weight="700" text-anchor="middle" >𝓜, φ(r)</text>
+<path d="M739.0 170.0 L866.5 170.0 L866.5 196.0 L994.0 196.0" fill="none" stroke="#3b4e8c" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="857.4" y="160.0" width="18.2" height="19.0" rx="4" fill="#faf8f4"/>
+<text x="866.5" y="172.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#3b4e8c" font-weight="700" text-anchor="middle" >A</text>
+<path d="M899.0 530.0 L946.5 530.0 L946.5 520.0 L994.0 520.0" fill="none" stroke="#d8623f" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="934.3" y="500.0" width="24.5" height="19.0" rx="4" fill="#faf8f4"/>
+<text x="946.5" y="512.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#d8623f" font-weight="700" text-anchor="middle" >A<tspan baseline-shift="super" font-size="8.4" dx="-6.2">˜</tspan><tspan dx="1.9">​</tspan></text>
+<path d="M1133.0 196.0 L1161.0 196.0" fill="none" stroke="#3b4e8c" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M1133.0 520.0 L1161.0 520.0" fill="none" stroke="#d8623f" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M1291.0 196.0 L1298.0 196.0 L1298.0 325.0 L1320.0 325.0" fill="none" stroke="#3b4e8c" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1291.0 520.0 L1298.0 520.0 L1298.0 391.0 L1320.0 391.0" fill="none" stroke="#d8623f" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1413.0 358.0 L1434.0 358.0" fill="none" stroke="#3a444e" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M1485.0 403.0 L1485.0 509.0" fill="none" stroke="#3a444e" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="40.0" y="737.0" width="22.0" height="14.0" rx="3" fill="#3b4e8c" stroke="none" stroke-width="0" />
+<text x="68.0" y="748.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#26303a" font-weight="600" text-anchor="start" >Normal stream  (X, A, H)</text>
+<rect x="268.0" y="737.0" width="22.0" height="14.0" rx="3" fill="#d8623f" stroke="none" stroke-width="0" />
+<text x="296.0" y="748.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#26303a" font-weight="600" text-anchor="start" >Self-perturbed / anomalous stream  (X<tspan baseline-shift="super" font-size="9.1" dx="-6.8">˜</tspan><tspan dx="2.1">​</tspan>, A<tspan baseline-shift="super" font-size="9.1" dx="-6.8">˜</tspan><tspan dx="2.1">​</tspan>, H<tspan baseline-shift="super" font-size="9.1" dx="-6.8">˜</tspan><tspan dx="2.1">​</tspan>)</text>
+<rect x="672.0" y="737.0" width="22.0" height="14.0" rx="3" fill="#eef1f5" stroke="#3a444e" stroke-width="2" />
+<text x="700.0" y="748.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#26303a" font-weight="600" text-anchor="start" >Shared / stream-agnostic module</text>
+<line x1="968.0" y1="744.0" x2="1000.0" y2="744.0" stroke="#3a444e" stroke-width="2.4"  marker-end="url(#a)" stroke-linecap="round"/>
+<text x="1006.0" y="748.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#26303a" font-weight="600" text-anchor="start" >Data flow</text>
+<text x="1100.0" y="740.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#26303a" font-weight="600" text-anchor="start" >ℒ<tspan baseline-shift="sub" font-size="8.8">ad</tspan> = −(1/2N) Σ<tspan baseline-shift="sub" font-size="8.8">i</tspan> [ y<tspan baseline-shift="sub" font-size="8.8">i</tspan> log p̂<tspan baseline-shift="sub" font-size="8.8">i</tspan> + (1−y<tspan baseline-shift="sub" font-size="8.8">i</tspan>) log(1−p̂<tspan baseline-shift="sub" font-size="8.8">i</tspan>) ]</text>
+<text x="1100.0" y="759.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="start" >Total:  ℒ = ℒ<tspan baseline-shift="sub" font-size="9.1">sp</tspan> + β · ℒ<tspan baseline-shift="sub" font-size="9.1">ad</tspan></text></svg>

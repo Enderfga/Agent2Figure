@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1086 653" width="1086" height="653" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" viewBox="0 0 8 7.5" refX="7.7" refY="3.75" markerWidth="8" markerHeight="7.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L8 3.75 L0 7.5 z" fill="context-stroke"/></marker><linearGradient id="gMdl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f8"/><stop offset="1" stop-color="#dce2f0"/></linearGradient><linearGradient id="gMdl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f3f9"/><stop offset="1" stop-color="#e3e8f3"/></linearGradient><linearGradient id="gQa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f2f0"/><stop offset="1" stop-color="#d3e8e5"/></linearGradient><linearGradient id="gCtl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeee7"/><stop offset="1" stop-color="#f5ddd0"/></linearGradient><linearGradient id="gSkyClear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd6ee"/><stop offset="1" stop-color="#9dbfe0"/></linearGradient><linearGradient id="gSkyHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3dae2"/><stop offset="1" stop-color="#c3ccd6"/></linearGradient></defs><rect width="1086" height="653" fill="#ffffff"/>
+<rect x="20.0" y="48.0" width="508.0" height="538.0" rx="16" fill="#fcfaf7" stroke="#d7dde4" stroke-width="1.6"  opacity="1.0"/>
+<rect x="558.0" y="48.0" width="508.0" height="538.0" rx="16" fill="#fcfaf7" stroke="#d7dde4" stroke-width="1.6"  opacity="1.0"/>
+<text x="38.0" y="74.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#26303a" font-weight="700" text-anchor="start" >(a)</text>
+<text x="72.0" y="72.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#3b4e8c" font-weight="700" text-anchor="start" letter-spacing="0.2">Perturbation-Driven Image Quality Optimization (PIQO)</text>
+<text x="72.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5d6b7a" font-weight="400" text-anchor="start" >Sec 4.1 · GRPO-style group optimization from no-reference quality</text>
+<text x="576.0" y="74.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#26303a" font-weight="700" text-anchor="start" >(b)</text>
+<text x="610.0" y="72.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#d8623f" font-weight="700" text-anchor="start" letter-spacing="0.2">Multi-Agent System</text>
+<text x="610.0" y="88.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5d6b7a" font-weight="400" text-anchor="start" >Sec 4.2 · CLIP meta-controller · bidding by historical success rate</text>
+<clipPath id="sc1"><rect x="44.0" y="97.0" width="92.0" height="54.0" rx="4"/></clipPath>
+<g clip-path="url(#sc1)">
+<rect x="44.0" y="97.0" width="92.0" height="28.1" fill="url(#gSkyHaze)"/>
+<rect x="44.0" y="125.1" width="92.0" height="25.9" fill="#6a7482"/>
+<rect x="53.2" y="108.9" width="12.0" height="16.2" fill="#3f4a5c"/>
+<rect x="67.0" y="103.5" width="9.2" height="21.6" fill="#3f4a5c"/>
+<rect x="78.0" y="112.1" width="13.8" height="13.0" fill="#3f4a5c"/>
+<rect x="93.7" y="106.7" width="8.3" height="18.4" fill="#3f4a5c"/>
+<rect x="103.8" y="110.0" width="11.0" height="15.1" fill="#3f4a5c"/>
+<path d="M60.6 151.0 L85.4 125.1 L94.6 125.1 L119.4 151.0 Z" fill="#828c9b"/>
+<path d="M90.0 151.0 L90.0 125.1" stroke="#eef1f5" stroke-width="0.8" stroke-dasharray="2 2"/>
+<rect x="44.0" y="97.0" width="92.0" height="54.0" fill="#eef1f4" opacity="0.55"/>
+</g>
+<rect x="44.0" y="97.0" width="92.0" height="54.0" rx="4" fill="none" stroke="#8a93a0" stroke-width="2.2"/>
+<text x="90.0" y="164.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >degraded input</text>
+<rect x="250.0" y="100.0" width="172.0" height="48.0" rx="10" fill="url(#gMdl)" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="336.0" y="129.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#26303a" font-weight="700" text-anchor="middle" >Current model  f(&#952;)</text>
+<path d="M139.0 124.0 L247.0 124.0" fill="none" stroke="#3b4e8c" stroke-width="2.2"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M336.0 148.0 L336.0 176.0" fill="none" stroke="#3b4e8c" stroke-width="2.0"/>
+<path d="M112.0 176.0 L436.0 176.0" fill="none" stroke="#3b4e8c" stroke-width="2.0"/>
+<path d="M112.0 176.0 L112.0 197.0" fill="none" stroke="#3b4e8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="77.0" y="203.0" width="78.0" height="38.0" rx="8" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.4"  opacity="0.55"/>
+<rect x="73.0" y="199.0" width="78.0" height="38.0" rx="8" fill="url(#gMdl)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="112.0" y="223.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle" >&#952;<tspan baseline-shift="sub" font-size="0.68em">1</tspan>&#8242;</text>
+<path d="M220.0 176.0 L220.0 197.0" fill="none" stroke="#3b4e8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="185.0" y="203.0" width="78.0" height="38.0" rx="8" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.4"  opacity="0.55"/>
+<rect x="181.0" y="199.0" width="78.0" height="38.0" rx="8" fill="url(#gMdl)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="220.0" y="223.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle" >&#952;<tspan baseline-shift="sub" font-size="0.68em">2</tspan>&#8242;</text>
+<path d="M328.0 176.0 L328.0 197.0" fill="none" stroke="#3b4e8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="293.0" y="203.0" width="78.0" height="38.0" rx="8" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.4"  opacity="0.55"/>
+<rect x="289.0" y="199.0" width="78.0" height="38.0" rx="8" fill="url(#gMdl)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="328.0" y="223.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle" >&#952;<tspan baseline-shift="sub" font-size="0.68em">3</tspan>&#8242;</text>
+<path d="M436.0 176.0 L436.0 197.0" fill="none" stroke="#3b4e8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="401.0" y="203.0" width="78.0" height="38.0" rx="8" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.4"  opacity="0.55"/>
+<rect x="397.0" y="199.0" width="78.0" height="38.0" rx="8" fill="url(#gMdl)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="436.0" y="223.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle" >&#952;<tspan baseline-shift="sub" font-size="0.68em">4</tspan>&#8242;</text>
+<rect x="178.0" y="150.0" width="116.0" height="24.0" rx="5" fill="#fcfaf7" stroke="none"  opacity="1.0"/>
+<text x="236.0" y="160.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#d8623f" font-weight="700" text-anchor="middle" >perturb:  &#952;<tspan baseline-shift="sub" font-size="0.68em">i</tspan>&#8242; = &#952; + &#916;</text>
+<text x="236.0" y="171.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#d8623f" font-weight="700" text-anchor="middle" >&#916; ~ <tspan font-style="italic">N</tspan>(0, &#963;<tspan baseline-shift="super" font-size="0.66em">2</tspan>I)</text>
+<clipPath id="sc2"><rect x="71.0" y="268.0" width="82.0" height="52.0" rx="4"/></clipPath>
+<g clip-path="url(#sc2)">
+<rect x="71.0" y="268.0" width="82.0" height="27.0" fill="url(#gSkyClear)"/>
+<rect x="71.0" y="295.0" width="82.0" height="25.0" fill="#6a7482"/>
+<rect x="79.2" y="279.4" width="10.7" height="15.6" fill="#3f4a5c"/>
+<rect x="91.5" y="274.2" width="8.2" height="20.8" fill="#3f4a5c"/>
+<rect x="101.3" y="282.6" width="12.3" height="12.5" fill="#3f4a5c"/>
+<rect x="115.3" y="277.4" width="7.4" height="17.7" fill="#3f4a5c"/>
+<rect x="124.3" y="280.5" width="9.8" height="14.6" fill="#3f4a5c"/>
+<path d="M85.8 320.0 L107.9 295.0 L116.1 295.0 L138.2 320.0 Z" fill="#828c9b"/>
+<path d="M112.0 320.0 L112.0 295.0" stroke="#eef1f5" stroke-width="0.8" stroke-dasharray="2 2"/>
+</g>
+<rect x="71.0" y="268.0" width="82.0" height="52.0" rx="4" fill="none" stroke="#2e9e44" stroke-width="2.4"/>
+<path d="M112.0 240.0 L112.0 265.0" fill="none" stroke="#3b4e8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="150.0" y="262.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#26303a" font-weight="700" text-anchor="end" >&#206;<tspan baseline-shift="sub" font-size="0.68em">1</tspan></text>
+<rect x="73.0" y="328.0" width="78.0" height="18.0" rx="6" fill="#e2f1e4" stroke="#2e9e44" stroke-width="1.6"  opacity="1.0"/>
+<text x="112.0" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#2e9e44" font-weight="700" text-anchor="middle" >MUSIQ 62 · keep</text>
+<path d="M112.0 346.0 L112.0 364.0" fill="none" stroke="#2e9e44" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<clipPath id="sc3"><rect x="179.0" y="268.0" width="82.0" height="52.0" rx="4"/></clipPath>
+<g clip-path="url(#sc3)">
+<rect x="179.0" y="268.0" width="82.0" height="27.0" fill="url(#gSkyHaze)"/>
+<rect x="179.0" y="295.0" width="82.0" height="25.0" fill="#6a7482"/>
+<rect x="187.2" y="279.4" width="10.7" height="15.6" fill="#3f4a5c"/>
+<rect x="199.5" y="274.2" width="8.2" height="20.8" fill="#3f4a5c"/>
+<rect x="209.3" y="282.6" width="12.3" height="12.5" fill="#3f4a5c"/>
+<rect x="223.3" y="277.4" width="7.4" height="17.7" fill="#3f4a5c"/>
+<rect x="232.3" y="280.5" width="9.8" height="14.6" fill="#3f4a5c"/>
+<path d="M193.8 320.0 L215.9 295.0 L224.1 295.0 L246.2 320.0 Z" fill="#828c9b"/>
+<path d="M220.0 320.0 L220.0 295.0" stroke="#eef1f5" stroke-width="0.8" stroke-dasharray="2 2"/>
+<rect x="179.0" y="268.0" width="82.0" height="52.0" fill="#eef1f4" opacity="0.55"/>
+<rect x="179.0" y="268.0" width="82.0" height="52.0" fill="#f2f3f5" opacity="0.28"/>
+</g>
+<rect x="179.0" y="268.0" width="82.0" height="52.0" rx="4" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+<rect x="178.0" y="267.0" width="84.0" height="54.0" rx="5" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 3"/>
+<path d="M220.0 240.0 L220.0 265.0" fill="none" stroke="#3b4e8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="258.0" y="262.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#26303a" font-weight="700" text-anchor="end" >&#206;<tspan baseline-shift="sub" font-size="0.68em">2</tspan></text>
+<rect x="181.0" y="328.0" width="78.0" height="18.0" rx="6" fill="#f6e2e0" stroke="#c0392b" stroke-width="1.6"  opacity="1.0"/>
+<text x="220.0" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#c0392b" font-weight="700" text-anchor="middle" >MUSIQ 41 · drop</text>
+<path d="M215.0 350.0 L225.0 360.0 M215.0 360.0 L225.0 350.0" stroke="#c0392b" stroke-width="2.4" stroke-linecap="round"/>
+<text x="231.0" y="358.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#c0392b" font-weight="600" text-anchor="start" >excluded</text>
+<clipPath id="sc4"><rect x="287.0" y="268.0" width="82.0" height="52.0" rx="4"/></clipPath>
+<g clip-path="url(#sc4)">
+<rect x="287.0" y="268.0" width="82.0" height="27.0" fill="url(#gSkyHaze)"/>
+<rect x="287.0" y="295.0" width="82.0" height="25.0" fill="#6a7482"/>
+<rect x="295.2" y="279.4" width="10.7" height="15.6" fill="#3f4a5c"/>
+<rect x="307.5" y="274.2" width="8.2" height="20.8" fill="#3f4a5c"/>
+<rect x="317.3" y="282.6" width="12.3" height="12.5" fill="#3f4a5c"/>
+<rect x="331.3" y="277.4" width="7.4" height="17.7" fill="#3f4a5c"/>
+<rect x="340.3" y="280.5" width="9.8" height="14.6" fill="#3f4a5c"/>
+<path d="M301.8 320.0 L323.9 295.0 L332.1 295.0 L354.2 320.0 Z" fill="#828c9b"/>
+<path d="M328.0 320.0 L328.0 295.0" stroke="#eef1f5" stroke-width="0.8" stroke-dasharray="2 2"/>
+<rect x="287.0" y="268.0" width="82.0" height="52.0" fill="#eef1f4" opacity="0.2"/>
+</g>
+<rect x="287.0" y="268.0" width="82.0" height="52.0" rx="4" fill="none" stroke="#2e9e44" stroke-width="2.4"/>
+<path d="M328.0 240.0 L328.0 265.0" fill="none" stroke="#3b4e8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="366.0" y="262.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#26303a" font-weight="700" text-anchor="end" >&#206;<tspan baseline-shift="sub" font-size="0.68em">3</tspan></text>
+<rect x="289.0" y="328.0" width="78.0" height="18.0" rx="6" fill="#e2f1e4" stroke="#2e9e44" stroke-width="1.6"  opacity="1.0"/>
+<text x="328.0" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#2e9e44" font-weight="700" text-anchor="middle" >MUSIQ 55 · keep</text>
+<path d="M328.0 346.0 L328.0 364.0" fill="none" stroke="#2e9e44" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<clipPath id="sc5"><rect x="395.0" y="268.0" width="82.0" height="52.0" rx="4"/></clipPath>
+<g clip-path="url(#sc5)">
+<rect x="395.0" y="268.0" width="82.0" height="27.0" fill="url(#gSkyClear)"/>
+<rect x="395.0" y="295.0" width="82.0" height="25.0" fill="#6a7482"/>
+<rect x="403.2" y="279.4" width="10.7" height="15.6" fill="#3f4a5c"/>
+<rect x="415.5" y="274.2" width="8.2" height="20.8" fill="#3f4a5c"/>
+<rect x="425.3" y="282.6" width="12.3" height="12.5" fill="#3f4a5c"/>
+<rect x="439.3" y="277.4" width="7.4" height="17.7" fill="#3f4a5c"/>
+<rect x="448.3" y="280.5" width="9.8" height="14.6" fill="#3f4a5c"/>
+<path d="M409.8 320.0 L431.9 295.0 L440.1 295.0 L462.2 320.0 Z" fill="#828c9b"/>
+<path d="M436.0 320.0 L436.0 295.0" stroke="#eef1f5" stroke-width="0.8" stroke-dasharray="2 2"/>
+</g>
+<rect x="395.0" y="268.0" width="82.0" height="52.0" rx="4" fill="none" stroke="#2e9e44" stroke-width="2.4"/>
+<path d="M436.0 240.0 L436.0 265.0" fill="none" stroke="#3b4e8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="474.0" y="262.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#26303a" font-weight="700" text-anchor="end" >&#206;<tspan baseline-shift="sub" font-size="0.68em">4</tspan></text>
+<rect x="397.0" y="328.0" width="78.0" height="18.0" rx="6" fill="#e2f1e4" stroke="#2e9e44" stroke-width="1.6"  opacity="1.0"/>
+<text x="436.0" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#2e9e44" font-weight="700" text-anchor="middle" >MUSIQ 68 · keep</text>
+<path d="M436.0 346.0 L436.0 364.0" fill="none" stroke="#2e9e44" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="28.0" y="330.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#26303a" font-weight="700" text-anchor="start" >MUSIQ filter:</text>
+<text x="28.0" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#5d6b7a" font-weight="500" text-anchor="start" >keep &#206;<tspan baseline-shift="sub" font-size="0.68em">i</tspan> if</text>
+<text x="28.0" y="352.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#5d6b7a" font-weight="500" text-anchor="start" >MUSIQ &gt; I<tspan baseline-shift="sub" font-size="0.68em">p</tspan> (50)</text>
+<rect x="40.0" y="366.0" width="468.0" height="42.0" rx="10" fill="url(#gQa)" stroke="#2c8c8c" stroke-width="2.4"/>
+<text x="54.0" y="382.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#2c8c8c" font-weight="700" text-anchor="start" >No-reference reward  (kept set S)</text>
+<text x="494.0" y="382.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="500" text-anchor="end" >w = 0.2, 1, 0.2</text>
+<text x="274.0" y="400.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="middle" >r<tspan baseline-shift="sub" font-size="0.68em">i</tspan> = w<tspan baseline-shift="sub" font-size="0.68em">1</tspan>&#183;LIQE(&#206;<tspan baseline-shift="sub" font-size="0.68em">i</tspan>) + w<tspan baseline-shift="sub" font-size="0.68em">2</tspan>&#183;CLIP-IQA(&#206;<tspan baseline-shift="sub" font-size="0.68em">i</tspan>) + w<tspan baseline-shift="sub" font-size="0.68em">3</tspan>&#183;Q-Align(&#206;<tspan baseline-shift="sub" font-size="0.68em">i</tspan>)</text>
+<rect x="40.0" y="434.0" width="468.0" height="52.0" rx="10" fill="url(#gMdl2)" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="274.0" y="450.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#3b4e8c" font-weight="700" text-anchor="middle" >Group advantage &amp; policy gradient  (over kept set S)</text>
+<text x="274.0" y="467.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="middle" >A<tspan baseline-shift="sub" font-size="0.68em">i</tspan> = (r<tspan baseline-shift="sub" font-size="0.68em">i</tspan> &#8722; r&#772;) / (&#963;<tspan baseline-shift="sub" font-size="0.68em">r</tspan> + &#949;)</text>
+<text x="274.0" y="482.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="middle" >g = &#8722;(1/|S|) &#931;<tspan baseline-shift="sub" font-size="0.68em">i&#8712;S</tspan> A<tspan baseline-shift="sub" font-size="0.68em">i</tspan> (&#952;<tspan baseline-shift="sub" font-size="0.68em">i</tspan>&#8242; &#8722; &#952;)</text>
+<path d="M274.0 411.0 L274.0 431.0" fill="none" stroke="#3b4e8c" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="40.0" y="512.0" width="468.0" height="52.0" rx="10" fill="url(#gMdl2)" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="274.0" y="528.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#3b4e8c" font-weight="700" text-anchor="middle" >KL-scaled parameter update</text>
+<text x="274.0" y="545.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="middle" >&#952; &#8592; &#952; + &#951; &#183; scale &#183; g</text>
+<text x="274.0" y="560.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="middle" >scale = &#8730;(&#964; / KL<tspan baseline-shift="sub" font-size="0.68em">approx</tspan>)  if KL<tspan baseline-shift="sub" font-size="0.68em">approx</tspan> &gt; &#964;,   else  1</text>
+<path d="M274.0 489.0 L274.0 509.0" fill="none" stroke="#3b4e8c" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M508.0 538.0 L514.0 538.0 L514.0 124.0 L422.0 124.0" fill="none" stroke="#3b4e8c" stroke-width="2.0" stroke-dasharray="6 5" marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="468.0" y="116.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#3b4e8c" font-weight="600" text-anchor="middle" >update &amp; repeat</text>
+<clipPath id="sc6"><rect x="583.0" y="97.0" width="90.0" height="54.0" rx="4"/></clipPath>
+<g clip-path="url(#sc6)">
+<rect x="583.0" y="97.0" width="90.0" height="28.1" fill="url(#gSkyHaze)"/>
+<rect x="583.0" y="125.1" width="90.0" height="25.9" fill="#6a7482"/>
+<rect x="592.0" y="108.9" width="11.7" height="16.2" fill="#3f4a5c"/>
+<rect x="605.5" y="103.5" width="9.0" height="21.6" fill="#3f4a5c"/>
+<rect x="616.3" y="112.1" width="13.5" height="13.0" fill="#3f4a5c"/>
+<rect x="631.6" y="106.7" width="8.1" height="18.4" fill="#3f4a5c"/>
+<rect x="641.5" y="110.0" width="10.8" height="15.1" fill="#3f4a5c"/>
+<path d="M599.2 151.0 L623.5 125.1 L632.5 125.1 L656.8 151.0 Z" fill="#828c9b"/>
+<path d="M628.0 151.0 L628.0 125.1" stroke="#eef1f5" stroke-width="0.8" stroke-dasharray="2 2"/>
+<rect x="583.0" y="97.0" width="90.0" height="54.0" fill="#eef1f4" opacity="0.55"/>
+</g>
+<rect x="583.0" y="97.0" width="90.0" height="54.0" rx="4" fill="none" stroke="#8a93a0" stroke-width="2.2"/>
+<text x="628.0" y="164.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >input image</text>
+<rect x="733.0" y="99.0" width="150.0" height="50.0" rx="10" fill="url(#gCtl)" stroke="#d8623f" stroke-width="2.4"/>
+<text x="808.0" y="120.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#26303a" font-weight="700" text-anchor="middle" >Meta-Controller</text>
+<text x="808.0" y="137.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5d6b7a" font-weight="400" text-anchor="middle" >CLIP · detect degradation</text>
+<rect x="911.0" y="101.0" width="150.0" height="46.0" rx="10" fill="url(#gCtl)" stroke="#d8623f" stroke-width="2.4"/>
+<text x="986.0" y="122.0" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#26303a" font-weight="700" text-anchor="middle" >Weather Desc.</text>
+<text x="986.0" y="139.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5d6b7a" font-weight="400" text-anchor="middle" >&#8220;dense haze + rain&#8221;</text>
+<path d="M676.0 124.0 L730.0 124.0" fill="none" stroke="#d8623f" stroke-width="2.2"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M886.0 124.0 L908.0 124.0" fill="none" stroke="#d8623f" stroke-width="2.2"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M986.0 147.0 L986.0 174.0 L716.0 174.0" fill="none" stroke="#d8623f" stroke-width="1.6" stroke-dasharray="6 5"  stroke-linejoin="round"/>
+<text x="828.0" y="167.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#d8623f" font-weight="600" text-anchor="middle" >broadcast weather description to registered agents</text>
+<rect x="670.0" y="202.0" width="100.0" height="52.0" rx="9" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.3"  opacity="0.5"/>
+<rect x="666.0" y="198.0" width="100.0" height="52.0" rx="9" fill="url(#gMdl)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="716.0" y="219.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#26303a" font-weight="700" text-anchor="middle" >Derain agent</text>
+<text x="716.0" y="236.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >success 0.71</text>
+<path d="M716.0 174.0 L716.0 196.0" fill="none" stroke="#d8623f" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="760.0" y="191.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#d8623f" font-weight="700" text-anchor="end" >bid &#8593;</text>
+<path d="M716.0 250.0 L716.0 290.0" fill="none" stroke="#d8623f" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="782.0" y="202.0" width="100.0" height="52.0" rx="9" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.3"  opacity="0.5"/>
+<rect x="778.0" y="198.0" width="100.0" height="52.0" rx="9" fill="url(#gMdl)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="828.0" y="219.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#26303a" font-weight="700" text-anchor="middle" >Dehaze agent</text>
+<text x="828.0" y="236.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >success 0.88</text>
+<path d="M828.0 174.0 L828.0 196.0" fill="none" stroke="#d8623f" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="872.0" y="191.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#d8623f" font-weight="700" text-anchor="end" >bid &#8593;</text>
+<path d="M828.0 250.0 L828.0 290.0" fill="none" stroke="#d8623f" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="894.0" y="202.0" width="100.0" height="52.0" rx="9" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.3"  opacity="0.5"/>
+<rect x="890.0" y="198.0" width="100.0" height="52.0" rx="9" fill="url(#gMdl)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="940.0" y="219.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#26303a" font-weight="700" text-anchor="middle" >Desnow agent</text>
+<text x="940.0" y="236.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >success 0.34</text>
+<path d="M940.0 174.0 L940.0 196.0" fill="none" stroke="#d8623f" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="984.0" y="191.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#7a8593" font-weight="700" text-anchor="end" >no bid</text>
+<rect x="613.0" y="292.0" width="430.0" height="40.0" rx="10" fill="url(#gCtl)" stroke="#d8623f" stroke-width="2.4"/>
+<text x="828.0" y="316.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="middle" >rank bidders by success rate  &#8594;  select top-1:  <tspan font-weight="700" fill="#2e9e44">Dehaze (0.88)</tspan>   (&#8804; 3 agents)</text>
+<path d="M828.0 335.0 L828.0 366.0" fill="none" stroke="#2c8c8c" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="722.0" y="354.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#26303a" font-weight="600" text-anchor="middle" >selected agent restores image</text>
+<rect x="613.0" y="369.0" width="430.0" height="46.0" rx="10" fill="url(#gQa)" stroke="#2c8c8c" stroke-width="2.4"/>
+<text x="828.0" y="387.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#2c8c8c" font-weight="700" text-anchor="middle" >Two-step evaluation of restored image</text>
+<text x="828.0" y="406.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="600" text-anchor="middle" >(i) CLIP re-checks target degradation      (ii) IQA score  (PIQO reward, Eq. 1)</text>
+<path d="M828.0 440.0 L903.0 482.0 L828.0 524.0 L753.0 482.0 Z" fill="url(#gCtl)" stroke="#d8623f" stroke-width="2.4"/>
+<text x="828.0" y="473.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="middle" >IQA &#8593;  and</text>
+<text x="828.0" y="487.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="middle" >degradation</text>
+<text x="828.0" y="501.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="middle" >cleared?</text>
+<path d="M828.0 418.0 L828.0 437.0" fill="none" stroke="#2c8c8c" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<clipPath id="sc7"><rect x="945.0" y="451.0" width="118.0" height="62.0" rx="4"/></clipPath>
+<g clip-path="url(#sc7)">
+<rect x="945.0" y="451.0" width="118.0" height="32.2" fill="url(#gSkyClear)"/>
+<rect x="945.0" y="483.2" width="118.0" height="29.8" fill="#6a7482"/>
+<rect x="956.8" y="464.6" width="15.3" height="18.6" fill="#3f4a5c"/>
+<rect x="974.5" y="458.4" width="11.8" height="24.8" fill="#3f4a5c"/>
+<rect x="988.7" y="468.4" width="17.7" height="14.9" fill="#3f4a5c"/>
+<rect x="1008.7" y="462.2" width="10.6" height="21.1" fill="#3f4a5c"/>
+<rect x="1021.7" y="465.9" width="14.2" height="17.4" fill="#3f4a5c"/>
+<path d="M966.2 513.0 L998.1 483.2 L1009.9 483.2 L1041.8 513.0 Z" fill="#828c9b"/>
+<path d="M1004.0 513.0 L1004.0 483.2" stroke="#eef1f5" stroke-width="0.8" stroke-dasharray="2 2"/>
+</g>
+<rect x="945.0" y="451.0" width="118.0" height="62.0" rx="4" fill="none" stroke="#2e9e44" stroke-width="2.8"/>
+<text x="1004.0" y="444.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#2e9e44" font-weight="700" text-anchor="middle" >final restored image</text>
+<path d="M903.0 482.0 L943.0 482.0" fill="none" stroke="#2e9e44" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="924.0" y="475.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#2e9e44" font-weight="700" text-anchor="middle" >yes</text>
+<text x="1058.0" y="530.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#5d6b7a" font-weight="600" text-anchor="end" >stop: &#8804;3 agents · 3 fails &#8594; return best-IQA image</text>
+<path d="M828.0 524.0 L828.0 540.0 L574.0 540.0 L574.0 312.0 L613.0 312.0" fill="none" stroke="#c0392b" stroke-width="2.0" stroke-dasharray="6 5" marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="690.0" y="534.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#c0392b" font-weight="700" text-anchor="middle" >no · IQA drop</text>
+<path d="M753.0 482.0 L598.0 482.0 L598.0 270.0 L690.0 270.0 L690.0 292.0" fill="none" stroke="#d8623f" stroke-width="2.0" stroke-dasharray="6 5" marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="672.0" y="476.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#d8623f" font-weight="700" text-anchor="middle" >no · degrad. remains</text>
+<rect x="678.0" y="548.0" width="10" height="10" rx="2" fill="#c0392b"/>
+<text x="694.0" y="557.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#26303a" font-weight="500" text-anchor="start" >IQA drop &#8594; revert image, remove agent, retry next-ranked</text>
+<rect x="678.0" y="565.0" width="10" height="10" rx="2" fill="#d8623f"/>
+<text x="694.0" y="574.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#26303a" font-weight="500" text-anchor="start" >degradation remains &#8594; next round, re-bid (excl. this agent)</text>
+<rect x="209.0" y="602.0" width="17.0" height="11.0" rx="3" fill="#e9edf1" stroke="#8a93a0" stroke-width="1.6"  opacity="1.0"/>
+<text x="231.0" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#26303a" font-weight="500" text-anchor="start" >input image</text>
+<rect x="294.0" y="602.0" width="17.0" height="11.0" rx="3" fill="#3b4e8c" stroke="#3b4e8c" stroke-width="1.2"  opacity="0.32"/>
+<rect x="294.0" y="602.0" width="17.0" height="11.0" rx="3" fill="none" stroke="#3b4e8c" stroke-width="1.6"  opacity="1.0"/>
+<text x="316.0" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#26303a" font-weight="500" text-anchor="start" >model / agent</text>
+<rect x="393.0" y="602.0" width="17.0" height="11.0" rx="3" fill="#2c8c8c" stroke="#2c8c8c" stroke-width="1.2"  opacity="0.32"/>
+<rect x="393.0" y="602.0" width="17.0" height="11.0" rx="3" fill="none" stroke="#2c8c8c" stroke-width="1.6"  opacity="1.0"/>
+<text x="415.0" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#26303a" font-weight="500" text-anchor="start" >quality assessment</text>
+<rect x="516.0" y="602.0" width="17.0" height="11.0" rx="3" fill="#d8623f" stroke="#d8623f" stroke-width="1.2"  opacity="0.32"/>
+<rect x="516.0" y="602.0" width="17.0" height="11.0" rx="3" fill="none" stroke="#d8623f" stroke-width="1.6"  opacity="1.0"/>
+<text x="538.0" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#26303a" font-weight="500" text-anchor="start" >control / orchestration</text>
+<rect x="657.0" y="602.0" width="17.0" height="11.0" rx="3" fill="none" stroke="#2e9e44" stroke-width="2.2"  opacity="1.0"/>
+<text x="679.0" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#26303a" font-weight="500" text-anchor="start" >keep / select / success</text>
+<rect x="792.0" y="602" width="17" height="11" rx="3" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="3 2"/>
+<text x="814.0" y="612.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#26303a" font-weight="500" text-anchor="start" >filtered / failed</text>
+<text x="543.0" y="638.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5d6b7a" font-weight="600" text-anchor="middle" >Dual-level RL &#8212;  local level: PIQO refines each per-weather restoration model   &#8594;   global level: those models register as the specialized agents in (b)   (Sec 4.3)</text></svg>

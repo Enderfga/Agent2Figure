@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1280 650" width="1280" height="650" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs><rect width="1280" height="650" fill="#ffffff"/>
+<rect x="103.0" y="405.0" width="1074.0" height="190.0" rx="14" fill="#fbf6ef" stroke="#efe7da" stroke-width="1.4" opacity="1.0"/>
+<text x="117.0" y="420.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#5b6672" font-weight="700" text-anchor="start">Multi-level Pixel &amp; Token Density Control</text>
+<rect x="48.5" y="87.0" width="185" height="150" rx="9" fill="#d9d2c7"/>
+<rect x="44.5" y="83.0" width="185" height="150" rx="9" fill="#eef1f5" stroke="#2c8c8c" stroke-width="2.5"/>
+<rect x="303.5" y="87.0" width="178" height="150" rx="9" fill="#d9d2c7"/>
+<rect x="299.5" y="83.0" width="178" height="150" rx="9" fill="#ffffff" stroke="#7a8593" stroke-width="2.5"/>
+<rect x="551.5" y="87.0" width="178" height="150" rx="9" fill="#d9d2c7"/>
+<rect x="547.5" y="83.0" width="178" height="150" rx="9" fill="#f7e4dc" stroke="#d8623f" stroke-width="2.5"/>
+<rect x="799.5" y="87.0" width="198" height="150" rx="9" fill="#d9d2c7"/>
+<rect x="795.5" y="83.0" width="198" height="150" rx="9" fill="#f7e4dc" stroke="#d8623f" stroke-width="2.5"/>
+<rect x="1067.5" y="87.0" width="172" height="150" rx="9" fill="#d9d2c7"/>
+<rect x="1063.5" y="83.0" width="172" height="150" rx="9" fill="#e0efef" stroke="#2c8c8c" stroke-width="2.5"/>
+<text x="137.0" y="105.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#26303a" font-weight="700" text-anchor="middle">Monocular video + poses</text>
+<rect x="80.5" y="129.0" width="74.0" height="50.0" rx="4" fill="#ffffff" stroke="#7a8593" stroke-width="1.4" opacity="1.0"/>
+<rect x="73.5" y="123.0" width="74.0" height="50.0" rx="4" fill="#ffffff" stroke="#7a8593" stroke-width="1.4" opacity="1.0"/>
+<clipPath id="fclip"><rect x="66.5" y="117.0" width="74" height="50" rx="4"/></clipPath>
+<g clip-path="url(#fclip)">
+<rect x="66.5" y="117.0" width="74.0" height="30.0" rx="0" fill="#cfe0e8" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="66.5" y="147.0" width="74.0" height="20.0" rx="0" fill="#cdbfa6" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<path d="M76.5 147.0 L92.5 134.0 L108.5 147.0 Z" fill="#8a9bab"/>
+<circle cx="122.5" cy="130.0" r="7.0" fill="#e8c98a" stroke="none" stroke-width="0" opacity="1.0"/>
+</g>
+<rect x="66.5" y="117.0" width="74.0" height="50.0" rx="4" fill="none" stroke="#7a8593" stroke-width="1.6" opacity="1.0"/>
+<path d="M74.5 195.0 L90.5 186.0 L90.5 204.0 Z" fill="none" stroke="#2c8c8c" stroke-width="2"/>
+<circle cx="74.5" cy="195.0" r="2.4" fill="#2c8c8c" stroke="none" stroke-width="0" opacity="1.0"/>
+<line x1="102.5" y1="195.0" x2="194.5" y2="195.0" stroke="#7a8593" stroke-width="1.6" opacity="1.0" stroke-linecap="round"/>
+<line x1="110.5" y1="192.0" x2="110.5" y2="198.0" stroke="#7a8593" stroke-width="1.6" opacity="1.0" stroke-linecap="round"/>
+<line x1="136.5" y1="192.0" x2="136.5" y2="198.0" stroke="#7a8593" stroke-width="1.6" opacity="1.0" stroke-linecap="round"/>
+<line x1="162.5" y1="192.0" x2="162.5" y2="198.0" stroke="#7a8593" stroke-width="1.6" opacity="1.0" stroke-linecap="round"/>
+<line x1="188.5" y1="192.0" x2="188.5" y2="198.0" stroke="#7a8593" stroke-width="1.6" opacity="1.0" stroke-linecap="round"/>
+<text x="194.5" y="199.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5b6672" font-weight="500" text-anchor="start" font-style="italic">t</text>
+<text x="137.0" y="227.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#5b6672" font-weight="500" text-anchor="middle" font-style="italic">{ Iᵢ , Pᵢ , Tᵢ } i=1…N</text>
+<text x="388.5" y="105.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#26303a" font-weight="700" text-anchor="middle">Patchify + Fuse</text>
+<text x="388.5" y="119.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5b6672" font-weight="500" text-anchor="middle">patch size p = 14</text>
+<text x="388.5" y="129.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.2" fill="#2c8c8c" font-weight="600" text-anchor="middle">Iᵢⱼ  RGB</text>
+<text x="388.5" y="153.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.2" fill="#2c8c8c" font-weight="600" text-anchor="middle">Tᵢⱼ  time</text>
+<text x="388.5" y="177.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.2" fill="#2c8c8c" font-weight="600" text-anchor="middle">Pᵢⱼ  Plücker</text>
+<text x="388.5" y="201.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.2" fill="#3b4e8c" font-weight="600" text-anchor="middle">Fᵢⱼ  DINOv2</text>
+<line x1="441.5" y1="194.5" x2="441.5" y2="203.5" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="441.5" y1="203.5" x2="442.9" y2="202.4" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="441.5" y1="194.5" x2="440.1" y2="195.6" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="437.6" y1="196.8" x2="445.4" y2="201.2" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="445.4" y1="201.2" x2="445.1" y2="199.5" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="437.6" y1="196.8" x2="437.9" y2="198.5" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="445.4" y1="196.8" x2="437.6" y2="201.2" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="437.6" y1="201.2" x2="439.3" y2="201.9" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="445.4" y1="196.8" x2="443.7" y2="196.1" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<text x="388.5" y="142.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5b6672" font-weight="700" text-anchor="middle">⊕</text>
+<text x="388.5" y="166.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5b6672" font-weight="700" text-anchor="middle">⊕</text>
+<text x="388.5" y="190.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5b6672" font-weight="700" text-anchor="middle">⊕</text>
+<path d="M388.5 208.0 L388.5 215.5" fill="none" stroke="#7a8593" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="388.5" y="228.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#26303a" font-weight="700" text-anchor="middle" font-style="italic">fused token  Xᵢⱼ</text>
+<text x="636.5" y="107.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#d8623f" font-weight="700" text-anchor="middle">4DGT Transformer</text>
+<text x="636.5" y="123.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5b6672" font-weight="500" text-anchor="middle" font-style="italic">𝓕 · all-to-all self-attn</text>
+<rect x="573.5" y="133.0" width="126.0" height="7.0" rx="2" fill="#ffffff" stroke="#d8623f" stroke-width="1.3" opacity="0.9"/>
+<rect x="573.5" y="144.0" width="126.0" height="7.0" rx="2" fill="#ffffff" stroke="#d8623f" stroke-width="1.3" opacity="0.9"/>
+<rect x="573.5" y="155.0" width="126.0" height="7.0" rx="2" fill="#ffffff" stroke="#d8623f" stroke-width="1.3" opacity="0.9"/>
+<text x="636.5" y="222.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.4" fill="#5b6672" font-weight="500" text-anchor="middle">multi-level space-time attn · L=3, M=4</text>
+<text x="894.5" y="105.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#d8623f" font-weight="700" text-anchor="middle">MLP Decoder  𝒟</text>
+<rect x="811.5" y="123.0" width="166.0" height="46.0" rx="6" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<text x="894.5" y="139.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.6" fill="#26303a" font-weight="600" text-anchor="middle" font-style="italic">geom (2DGS):  x, s, q, o</text>
+<text x="894.5" y="157.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.6" fill="#26303a" font-weight="600" text-anchor="middle" font-style="italic">motion:  c, ℓ, v, ω</text>
+<rect x="811.5" y="179.0" width="79.0" height="19.0" rx="5" fill="#eef1f5" stroke="#7a8593" stroke-width="1.2" opacity="1.0"/>
+<text x="851.0" y="192.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#26303a" font-weight="600" text-anchor="middle">static  ℓ→∞</text>
+<rect x="898.5" y="179.0" width="79.0" height="19.0" rx="5" fill="#eef1f5" stroke="#7a8593" stroke-width="1.2" opacity="1.0"/>
+<text x="938.0" y="192.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#26303a" font-weight="600" text-anchor="middle">dynamic  ℓ→0</text>
+<text x="1149.5" y="103.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#2c8c8c" font-weight="700" text-anchor="middle">2DGS Rasterizer</text>
+<text x="1149.5" y="117.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#5b6672" font-weight="500" text-anchor="middle">real-time render</text>
+<clipPath id="rclip"><rect x="1079.5" y="125.0" width="62" height="46" rx="4"/></clipPath>
+<g clip-path="url(#rclip)">
+<rect x="1079.5" y="125.0" width="62.0" height="26.7" rx="0" fill="#cfe0e8" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="1079.5" y="151.7" width="62.0" height="19.3" rx="0" fill="#cdbfa6" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<path d="M1105.5 151.7 L1123.5 137.0 L1139.5 151.7 Z" fill="#8a9bab"/>
+<circle cx="1092.5" cy="136.0" r="6.0" fill="#e8c98a" stroke="none" stroke-width="0" opacity="1.0"/>
+<circle cx="1099.5" cy="158.1" r="3.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="1.0"/>
+<line x1="1091.5" y1="158.1" x2="1099.5" y2="158.1" stroke="#d8623f" stroke-width="1.4" opacity="1.0" stroke-linecap="round"/>
+</g>
+<rect x="1079.5" y="125.0" width="62.0" height="46.0" rx="4" fill="none" stroke="#2c8c8c" stroke-width="1.6" opacity="1.0"/>
+<text x="1110.5" y="182.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#5b6672" font-weight="500" text-anchor="middle">novel view</text>
+<rect x="1149.5" y="127.0" width="66.0" height="18.0" rx="5" fill="#eef1f5" stroke="#7a8593" stroke-width="1.2" opacity="1.0"/>
+<text x="1182.5" y="139.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#26303a" font-weight="600" text-anchor="middle">depth  D</text>
+<rect x="1149.5" y="149.0" width="66.0" height="18.0" rx="5" fill="#eef1f5" stroke="#7a8593" stroke-width="1.2" opacity="1.0"/>
+<text x="1182.5" y="161.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#26303a" font-weight="600" text-anchor="middle">normal  N</text>
+<line x1="1079.5" y1="219.0" x2="1219.5" y2="219.0" stroke="#7a8593" stroke-width="1.5" opacity="1.0" stroke-linecap="round"/>
+<circle cx="1149.5" cy="219.0" r="3.2" fill="#2c8c8c" stroke="none" stroke-width="0" opacity="1.0"/>
+<text x="1149.5" y="213.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#2c8c8c" font-weight="700" text-anchor="middle" font-style="italic">tₛ</text>
+<path d="M237.5 158.0 L291.5 158.0" fill="none" stroke="#26303a" stroke-width="2.6"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M485.5 158.0 L539.5 158.0" fill="none" stroke="#26303a" stroke-width="2.6"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M733.5 158.0 L787.5 158.0" fill="none" stroke="#26303a" stroke-width="2.6"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M1001.5 158.0 L1055.5 158.0" fill="none" stroke="#26303a" stroke-width="2.6"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="863.0" y="17.0" width="407.0" height="31" rx="8" fill="#ffffff" stroke="#e6ddcf" stroke-width="1.3"/>
+<rect x="877.0" y="28.0" width="16.0" height="11.0" rx="3" fill="#d8623f" stroke="#d8623f" stroke-width="1.6" opacity="1.0"/>
+<text x="899.0" y="37.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="start">trainable</text>
+<rect x="977.5" y="28.0" width="16.0" height="11.0" rx="3" fill="#3b4e8c" stroke="#3b4e8c" stroke-width="1.6" opacity="1.0"/>
+<text x="999.5" y="37.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="start">frozen</text>
+<line x1="1045.5" y1="29.0" x2="1045.5" y2="38.0" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="1045.5" y1="38.0" x2="1046.9" y2="36.9" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="1045.5" y1="29.0" x2="1044.1" y2="30.1" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="1041.6" y1="31.2" x2="1049.4" y2="35.8" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="1049.4" y1="35.8" x2="1049.1" y2="34.0" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="1041.6" y1="31.2" x2="1041.9" y2="33.0" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="1049.4" y1="31.2" x2="1041.6" y2="35.8" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="1041.6" y1="35.8" x2="1043.3" y2="36.4" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="1049.4" y1="31.2" x2="1047.7" y2="30.6" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<rect x="1068.5" y="28.0" width="16.0" height="11.0" rx="3" fill="#2c8c8c" stroke="#2c8c8c" stroke-width="1.6" opacity="1.0"/>
+<text x="1090.5" y="37.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="start">data / tensor</text>
+<rect x="1195.0" y="28.0" width="16.0" height="11.0" rx="3" fill="#ffffff" stroke="#9aa4b0" stroke-width="1.6" stroke-dasharray="3 2" opacity="1.0"/>
+<text x="1217.0" y="37.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="start">pruned</text>
+<line x1="636.5" y1="233.0" x2="636.5" y2="245.0" stroke="#9aa4b0" stroke-width="1.8" stroke-dasharray="5 4" opacity="1.0" stroke-linecap="round"/>
+<line x1="894.5" y1="233.0" x2="894.5" y2="245.0" stroke="#9aa4b0" stroke-width="1.8" stroke-dasharray="5 4" opacity="1.0" stroke-linecap="round"/>
+<line x1="636.5" y1="245.0" x2="894.5" y2="245.0" stroke="#9aa4b0" stroke-width="1.8" stroke-dasharray="5 4" opacity="1.0" stroke-linecap="round"/>
+<line x1="636.5" y1="245.0" x2="636.5" y2="401.0" stroke="#9aa4b0" stroke-width="1.8" stroke-dasharray="5 4" opacity="1.0" stroke-linecap="round"/>
+<rect x="201.5" y="267.0" width="420.0" height="56.0" rx="9" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<text x="215.5" y="285.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#d8623f" font-weight="700" text-anchor="start">Training</text>
+<text x="283.5" y="285.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.4" fill="#26303a" font-weight="500" text-anchor="start">self-supervised on all input frames</text>
+<text x="215.5" y="304.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.4" fill="#26303a" font-weight="500" text-anchor="start" font-style="italic">ℒ = MSE + λ·LPIPS + λ·SSIM  +  depth · normal</text>
+<text x="215.5" y="318.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.4" fill="#5b6672" font-weight="500" text-anchor="start">pseudo-GT: DepthAnythingV2 · StableNormal</text>
+<rect x="651.5" y="267.0" width="420.0" height="56.0" rx="9" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<text x="665.5" y="285.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#2c8c8c" font-weight="700" text-anchor="start">Inference</text>
+<text x="747.5" y="285.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.4" fill="#26303a" font-weight="500" text-anchor="start">stage-two network, one forward pass</text>
+<text x="665.5" y="304.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.4" fill="#26303a" font-weight="500" text-anchor="start">dense video frames · high resolution</text>
+<text x="665.5" y="318.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.4" fill="#5b6672" font-weight="500" text-anchor="start">real-time rendering</text>
+<rect x="506.5" y="355.0" width="260.0" height="21.0" rx="6" fill="#fbf6ef" stroke="#9aa4b0" stroke-width="1.2" opacity="1.0"/>
+<text x="636.5" y="370.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#5b6672" font-weight="600" text-anchor="middle">same 𝓕, 𝒟 — only space-time sampling changes</text>
+<rect x="123.0" y="429.0" width="206" height="150" rx="9" fill="#d9d2c7"/>
+<rect x="119.0" y="425.0" width="206" height="150" rx="9" fill="#ffffff" stroke="#7a8593" stroke-width="2.5"/>
+<rect x="371.0" y="429.0" width="252" height="150" rx="9" fill="#d9d2c7"/>
+<rect x="367.0" y="425.0" width="252" height="150" rx="9" fill="#ffffff" stroke="#7a8593" stroke-width="2.5"/>
+<rect x="665.0" y="429.0" width="206" height="150" rx="9" fill="#d9d2c7"/>
+<rect x="661.0" y="425.0" width="206" height="150" rx="9" fill="#ffffff" stroke="#7a8593" stroke-width="2.5"/>
+<rect x="913.0" y="429.0" width="252" height="150" rx="9" fill="#d9d2c7"/>
+<rect x="909.0" y="425.0" width="252" height="150" rx="9" fill="#e0efef" stroke="#2c8c8c" stroke-width="2.5"/>
+<text x="222.0" y="447.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle">Stage 1 · coarse</text>
+<text x="222.0" y="462.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#5b6672" font-weight="500" text-anchor="middle">pixel-aligned Gaussians, from scratch</text>
+<rect x="170.0" y="471.0" width="104.0" height="16.0" rx="4" fill="#eef1f5" stroke="#7a8593" stroke-width="1.2" opacity="1.0"/>
+<text x="222.0" y="482.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.4" fill="#26303a" font-weight="600" text-anchor="middle">16 input frames</text>
+<text x="222.0" y="503.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.8" fill="#5b6672" font-weight="500" text-anchor="middle">coarse Gaussian field · low-res</text>
+<circle cx="157.2" cy="524.7" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="157.2" cy="536.0" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="157.2" cy="547.3" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="189.6" cy="524.7" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="189.6" cy="536.0" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="189.6" cy="547.3" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="222.0" cy="524.7" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="222.0" cy="536.0" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="222.0" cy="547.3" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="254.4" cy="524.7" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="254.4" cy="536.0" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="254.4" cy="547.3" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="286.8" cy="524.7" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="286.8" cy="536.0" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="286.8" cy="547.3" r="3.6" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<text x="493.0" y="447.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle">Prune</text>
+<text x="493.0" y="462.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#5b6672" font-weight="500" text-anchor="middle">per-patch opacity activation histogram</text>
+<text x="493.0" y="477.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#26303a" font-weight="500" text-anchor="middle" font-style="italic">mₖ = 1  if  oₖ > μ(o)+σ(o)</text>
+<rect x="385.8" y="499.3" width="3.9" height="43.7" rx="1" fill="#d8623f" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="391.2" y="502.1" width="3.9" height="40.9" rx="1" fill="#d8623f" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="396.6" y="504.8" width="3.9" height="38.2" rx="1" fill="#d8623f" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="402.0" y="507.6" width="3.9" height="35.4" rx="1" fill="#d8623f" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="407.4" y="510.3" width="3.9" height="32.7" rx="1" fill="#d8623f" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="412.8" y="513.1" width="3.9" height="29.9" rx="1" fill="#d8623f" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="418.2" y="515.9" width="3.9" height="27.1" rx="1" fill="#d8623f" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="423.6" y="518.6" width="3.9" height="24.4" rx="1" fill="#d8623f" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="429.0" y="521.4" width="3.9" height="21.6" rx="1" fill="#d8623f" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="434.4" y="524.1" width="3.9" height="18.9" rx="1" fill="#d8623f" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="439.8" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="445.2" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="450.6" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="456.0" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="461.4" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="466.8" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="472.2" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="477.6" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="483.0" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="488.4" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="493.8" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="499.2" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="504.6" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="510.0" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="515.4" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="520.8" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="526.2" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="531.6" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="537.0" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="542.4" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="547.8" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="553.2" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="558.6" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="564.0" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="569.4" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="574.8" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="580.2" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="585.6" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="591.0" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<rect x="596.4" y="540.2" width="3.9" height="2.8" rx="1" fill="#9aa4b0" stroke="#9aa4b0" stroke-width="0.6" stroke-dasharray="1.5 1.5" opacity="0.8"/>
+<line x1="385.0" y1="543.0" x2="601.0" y2="543.0" stroke="#26303a" stroke-width="1.4" opacity="1.0" stroke-linecap="round"/>
+<text x="385.0" y="554.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.2" fill="#5b6672" font-weight="500" text-anchor="start">196 channels / patch</text>
+<line x1="385.0" y1="517.7" x2="601.0" y2="517.7" stroke="#5b6672" stroke-width="1.0" stroke-dasharray="4 3" opacity="1.0" stroke-linecap="round"/>
+<text x="601.0" y="514.7" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#5b6672" font-weight="500" text-anchor="end" font-style="italic">μ+σ</text>
+<text x="493.0" y="565.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#d8623f" font-weight="700" text-anchor="middle">keep  S = 10  of  p² = 196  channels</text>
+<text x="764.0" y="447.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle">Densify</text>
+<text x="764.0" y="462.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#5b6672" font-weight="500" text-anchor="middle">more space-time tokens</text>
+<rect x="677.0" y="471.0" width="78.0" height="16.0" rx="4" fill="#e0efef" stroke="#2c8c8c" stroke-width="1.2" opacity="1.0"/>
+<text x="716.0" y="482.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.3" fill="#2c8c8c" font-weight="600" text-anchor="middle">space ×Rs=2</text>
+<rect x="763.0" y="471.0" width="78.0" height="16.0" rx="4" fill="#e0efef" stroke="#2c8c8c" stroke-width="1.2" opacity="1.0"/>
+<text x="802.0" y="482.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.3" fill="#2c8c8c" font-weight="600" text-anchor="middle">time ×Rt=4</text>
+<circle cx="687.9" cy="507.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="687.9" cy="515.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="687.9" cy="523.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="687.9" cy="532.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="687.9" cy="540.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="687.9" cy="548.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="701.8" cy="507.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="701.8" cy="515.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="701.8" cy="523.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="701.8" cy="532.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="701.8" cy="540.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="701.8" cy="548.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="715.6" cy="507.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="715.6" cy="515.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="715.6" cy="523.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="715.6" cy="532.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="715.6" cy="540.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="715.6" cy="548.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="729.4" cy="507.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="729.4" cy="515.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="729.4" cy="523.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="729.4" cy="532.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="729.4" cy="540.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="729.4" cy="548.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="743.2" cy="507.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="743.2" cy="515.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="743.2" cy="523.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="743.2" cy="532.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="743.2" cy="540.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="743.2" cy="548.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="757.1" cy="507.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="757.1" cy="515.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="757.1" cy="523.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="757.1" cy="532.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="757.1" cy="540.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="757.1" cy="548.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="770.9" cy="507.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="770.9" cy="515.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="770.9" cy="523.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="770.9" cy="532.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="770.9" cy="540.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="770.9" cy="548.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="784.8" cy="507.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="784.8" cy="515.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="784.8" cy="523.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="784.8" cy="532.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="784.8" cy="540.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="784.8" cy="548.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="798.6" cy="507.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="798.6" cy="515.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="798.6" cy="523.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="798.6" cy="532.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="798.6" cy="540.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="798.6" cy="548.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="812.4" cy="507.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="812.4" cy="515.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="812.4" cy="523.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="812.4" cy="532.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="812.4" cy="540.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="812.4" cy="548.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="826.2" cy="507.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="826.2" cy="515.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="826.2" cy="523.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="826.2" cy="532.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="826.2" cy="540.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="826.2" cy="548.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="840.1" cy="507.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="840.1" cy="515.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="840.1" cy="523.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="840.1" cy="532.2" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="840.1" cy="540.5" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="840.1" cy="548.8" r="2.1" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<text x="1035.0" y="447.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#2c8c8c" font-weight="700" text-anchor="middle">Stage 2 → Inference</text>
+<text x="1035.0" y="462.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#5b6672" font-weight="500" text-anchor="middle">dense video · high-res · real-time</text>
+<rect x="927.0" y="473.0" width="104.0" height="16.0" rx="4" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.2" opacity="1.0"/>
+<text x="979.0" y="484.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.4" fill="#2c8c8c" font-weight="600" text-anchor="middle">64 input frames</text>
+<text x="1043.0" y="484.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.8" fill="#5b6672" font-weight="500" text-anchor="start">dense field</text>
+<circle cx="1049.8" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1049.8" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1049.8" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1059.3" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1059.3" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1059.3" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1068.9" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1068.9" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1068.9" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1078.4" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1078.4" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1078.4" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1088.0" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1088.0" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1088.0" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1097.6" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1097.6" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1097.6" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1107.1" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1107.1" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1107.1" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1116.7" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1116.7" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1116.7" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1126.2" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1126.2" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1126.2" cy="505.0" r="2.0" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<rect x="927.0" y="533.0" width="216.0" height="32.0" rx="8" fill="#FAF8F4" stroke="#26303a" stroke-width="1.6" opacity="1.0"/>
+<text x="1035.0" y="548.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#26303a" font-weight="700" text-anchor="middle">≈ 80% of the stage-1 Gaussian count</text>
+<text x="1035.0" y="562.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#26303a" font-weight="700" text-anchor="middle">yet 16× denser space-time sampling</text>
+<path d="M332.6 500.0 L359.4 500.0" fill="none" stroke="#26303a" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M626.6 500.0 L653.4 500.0" fill="none" stroke="#26303a" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M874.6 500.0 L901.4 500.0" fill="none" stroke="#26303a" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/></svg>

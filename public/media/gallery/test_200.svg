@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1078 594" width="1078" height="594" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 8" refX="9.2" refY="4" markerWidth="8.5" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 4 L0 8 z" fill="context-stroke"/></marker><linearGradient id="gTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4f0ef"/><stop offset="1" stop-color="#d2e6e4"/></linearGradient><linearGradient id="gInd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6e9f3"/><stop offset="1" stop-color="#d6dcee"/></linearGradient><linearGradient id="gCor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e2da"/><stop offset="1" stop-color="#f2d2c6"/></linearGradient><linearGradient id="gVio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe1ec"/><stop offset="1" stop-color="#e6d0e0"/></linearGradient><linearGradient id="gInkF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#41548f"/><stop offset="1" stop-color="#33447a"/></linearGradient><linearGradient id="gFin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5194"/><stop offset="1" stop-color="#2e3f78"/></linearGradient><linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4f2ee"/></linearGradient><linearGradient id="gPanelT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f7f6"/><stop offset="1" stop-color="#eef4f3"/></linearGradient><linearGradient id="gPanelI" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0f2f8"/><stop offset="1" stop-color="#edeff6"/></linearGradient><linearGradient id="gPanelC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9efea"/><stop offset="1" stop-color="#f6ebe4"/></linearGradient><linearGradient id="gPanelV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecf2"/><stop offset="1" stop-color="#f1e6ef"/></linearGradient></defs><rect width="1078" height="594" fill="#ffffff"/>
+<rect x="128.0" y="40.0" width="244.0" height="430.0" rx="14" fill="url(#gPanelT)" stroke="#2c8c8c" stroke-width="1.6"  opacity="1.0"/>
+<circle cx="150.0" cy="64.0" r="12.5" fill="#2c8c8c"/>
+<text x="150.0" y="68.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle" >1</text>
+<text x="170.0" y="59.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="start" >Entropy-Calibrated</text>
+<text x="170.0" y="74.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="start" >Frame Selection</text>
+<text x="362.0" y="59.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2c8c8c" font-weight="700" text-anchor="end" >§2.1</text>
+<rect x="406.0" y="40.0" width="172.0" height="430.0" rx="14" fill="url(#gPanelI)" stroke="#3b4e8c" stroke-width="1.6"  opacity="1.0"/>
+<circle cx="428.0" cy="64.0" r="12.5" fill="#3b4e8c"/>
+<text x="428.0" y="68.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle" >2</text>
+<text x="448.0" y="59.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="start" >Tool-Augmented</text>
+<text x="448.0" y="74.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="start" >Reasoning</text>
+<text x="568.0" y="59.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#3b4e8c" font-weight="700" text-anchor="end" >§2.2</text>
+<rect x="612.0" y="40.0" width="404.0" height="430.0" rx="14" fill="url(#gPanelC)" stroke="#d8623f" stroke-width="1.6"  opacity="1.0"/>
+<circle cx="634.0" cy="64.0" r="12.5" fill="#d8623f"/>
+<text x="634.0" y="68.5" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle" >3</text>
+<text x="654.0" y="59.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="start" >Evaluation &amp;</text>
+<text x="654.0" y="74.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="start" >Multi-Perspective Reflection</text>
+<text x="1006.0" y="59.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#d8623f" font-weight="700" text-anchor="end" >§2.3</text>
+<rect x="20.0" y="93.0" width="96.0" height="58.0" rx="6" fill="#d7dde4" stroke="#2c8c8c" stroke-width="1.6"  opacity="0.55"/>
+<rect x="15.0" y="88.0" width="96.0" height="58.0" rx="6" fill="#d7dde4" stroke="#2c8c8c" stroke-width="1.6"  opacity="0.55"/>
+<rect x="10.0" y="83.0" width="96.0" height="58.0" rx="6" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.6"  opacity="1.0"/>
+<clipPath id="vclip"><rect x="18.0" y="83.0" width="96.0" height="58.0" rx="6"/></clipPath>
+<g clip-path="url(#vclip)">
+<rect x="18.0" y="83.0" width="96.0" height="58.0" rx="6" fill="#eef3f2" stroke="none"  opacity="1.0"/>
+<rect x="18.0" y="119.0" width="96.0" height="22.0" rx="0" fill="#dfe8e6" stroke="none"  opacity="1.0"/>
+<circle cx="52.6" cy="105.0" r="6" fill="#2c8c8c" opacity="0.75"/>
+<path d="M44.6 132.9 L46.6 112.0 Q52.6 108.5 58.6 112.0 L60.6 132.9 Z" fill="#2c8c8c" opacity="0.75"/>
+<rect x="85.2" y="116.6" width="11" height="14" rx="2" fill="#d8623f" opacity="0.85"/>
+</g>
+<text x="68.0" y="163.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="middle">Video V = {f<tspan baseline-shift="sub" font-size="0.68em">1</tspan>,…,f<tspan baseline-shift="sub" font-size="0.68em">N</tspan>}</text>
+<rect x="16.0" y="186.0" width="110.0" height="74.0" rx="9" fill="#26303a" stroke="none"  opacity="0.16"/>
+<rect x="13.0" y="183.0" width="110.0" height="74.0" rx="9" fill="url(#gCard)" stroke="#26303a" stroke-width="1.8"/>
+<text x="22.0" y="199.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#d8623f" font-weight="700" text-anchor="start" >Query Q</text>
+<text x="22.0" y="213.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="400" text-anchor="start" font-style="italic" >“Does the person</text>
+<text x="22.0" y="224.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="400" text-anchor="start" font-style="italic" >wash their hands</text>
+<text x="22.0" y="235.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="400" text-anchor="start" font-style="italic" >before or after</text>
+<text x="22.0" y="246.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="400" text-anchor="start" font-style="italic" >placing the cup?”</text>
+<rect x="148.0" y="94.0" width="102.0" height="54.0" rx="6" fill="#2c8c8c" stroke="none"  opacity="0.16"/>
+<path d="M145.0 91.0 L247.0 101.8 L247.0 134.2 L145.0 145.0 Z" fill="url(#gTeal)" stroke="#2c8c8c" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="190.0" y="114.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f6d6d" font-weight="700" text-anchor="middle" >CLIP encoder</text>
+<text x="190.0" y="129.0" font-family="Helvetica, Arial, sans-serif" font-size="9.2" fill="#5d6b7a" font-weight="500" text-anchor="middle">e<tspan baseline-shift="sub" font-size="0.68em">i</tspan>, q = T<tspan baseline-shift="sub" font-size="0.68em">CLIP</tspan>(·)</text>
+<rect x="275.0" y="94.0" width="96.0" height="54.0" rx="9" fill="#2c8c8c" stroke="none"  opacity="0.16"/>
+<rect x="272.0" y="91.0" width="96.0" height="54.0" rx="9" fill="url(#gTeal)" stroke="#2c8c8c" stroke-width="2.4"/>
+<rect x="286.0" y="100.0" width="20.0" height="22.0" rx="3" fill="#ffffff" stroke="#c8372c" stroke-width="2.0"  opacity="1.0"/>
+<circle cx="296.0" cy="108.8" r="3.4" fill="#2c8c8c" opacity="0.7"/>
+<rect x="312.0" y="100.0" width="20.0" height="22.0" rx="3" fill="#ffffff" stroke="#c8372c" stroke-width="2.0"  opacity="1.0"/>
+<circle cx="322.0" cy="108.8" r="3.4" fill="#2c8c8c" opacity="0.7"/>
+<text x="332.0" y="136.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f6d6d" font-weight="700" text-anchor="middle" >frames F</text>
+<rect x="143.0" y="220.0" width="214.0" height="96.0" rx="8" fill="#ffffff" stroke="#d7dde4" stroke-width="1.4"  opacity="1.0"/>
+<text x="250.0" y="236.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5d6b7a" font-weight="700" text-anchor="middle" >CLIP score vs. ECRS across frames</text>
+<line x1="173.0" y1="272.0" x2="345.0" y2="272.0" stroke="#8a94a1" stroke-width="1.2"/>
+<line x1="173.0" y1="246.0" x2="173.0" y2="272.0" stroke="#8a94a1" stroke-width="1.2"/>
+<text x="167.0" y="259.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#8a94a1" font-weight="600" text-anchor="middle" transform="rotate(-90 167.0 259.0)">score</text>
+<line x1="251.8" y1="246.0" x2="251.8" y2="272.0" stroke="#c8372c" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.9"/>
+<line x1="309.2" y1="246.0" x2="309.2" y2="272.0" stroke="#c8372c" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.9"/>
+<rect x="177.0" y="275.0" width="6.4" height="7" rx="1.2" fill="#d7dde4"/>
+<rect x="191.3" y="275.0" width="6.4" height="7" rx="1.2" fill="#d7dde4"/>
+<rect x="205.6" y="275.0" width="6.4" height="7" rx="1.2" fill="#d7dde4"/>
+<rect x="220.0" y="275.0" width="6.4" height="7" rx="1.2" fill="#d7dde4"/>
+<rect x="234.3" y="275.0" width="6.4" height="7" rx="1.2" fill="#d7dde4"/>
+<rect x="248.6" y="275.0" width="6.4" height="7" rx="1.2" fill="#d7dde4"/>
+<rect x="263.0" y="275.0" width="6.4" height="7" rx="1.2" fill="#d7dde4"/>
+<rect x="277.3" y="275.0" width="6.4" height="7" rx="1.2" fill="#d7dde4"/>
+<rect x="291.6" y="275.0" width="6.4" height="7" rx="1.2" fill="#d7dde4"/>
+<rect x="306.0" y="275.0" width="6.4" height="7" rx="1.2" fill="#d7dde4"/>
+<rect x="320.3" y="275.0" width="6.4" height="7" rx="1.2" fill="#d7dde4"/>
+<rect x="334.6" y="275.0" width="6.4" height="7" rx="1.2" fill="#d7dde4"/>
+<path d="M180.2 259.0 L194.5 259.8 L208.8 258.5 L223.2 259.4 L237.5 260.1 L251.8 259.2 L266.2 259.6 L280.5 258.9 L294.8 259.9 L309.2 259.4 L323.5 259.8 L337.8 259.0" fill="none" stroke="#8a94a1" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M180.2 268.4 L194.5 269.1 L208.8 267.7 L223.2 266.6 L237.5 268.0 L251.8 256.5 L266.2 265.7 L280.5 267.0 L294.8 267.7 L309.2 257.6 L323.5 266.6 L337.8 268.0" fill="none" stroke="#d8623f" stroke-width="2.6"/>
+<circle cx="180.2" cy="268.4" r="2.3" fill="#d8623f"/>
+<circle cx="194.5" cy="269.1" r="2.3" fill="#d8623f"/>
+<circle cx="208.8" cy="267.7" r="2.3" fill="#d8623f"/>
+<circle cx="223.2" cy="266.6" r="2.3" fill="#d8623f"/>
+<circle cx="237.5" cy="268.0" r="2.3" fill="#d8623f"/>
+<circle cx="251.8" cy="256.5" r="2.3" fill="#d8623f"/>
+<circle cx="266.2" cy="265.7" r="2.3" fill="#d8623f"/>
+<circle cx="280.5" cy="267.0" r="2.3" fill="#d8623f"/>
+<circle cx="294.8" cy="267.7" r="2.3" fill="#d8623f"/>
+<circle cx="309.2" cy="257.6" r="2.3" fill="#d8623f"/>
+<circle cx="323.5" cy="266.6" r="2.3" fill="#d8623f"/>
+<circle cx="337.8" cy="268.0" r="2.3" fill="#d8623f"/>
+<line x1="157.0" y1="292.0" x2="177.0" y2="292.0" stroke="#8a94a1" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="179.0" y="295.5" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#5d6b7a" font-weight="600" text-anchor="start">CLIP s<tspan baseline-shift="sub" font-size="0.68em">i</tspan></text>
+<line x1="235.0" y1="292.0" x2="255.0" y2="292.0" stroke="#d8623f" stroke-width="2.6"/>
+<text x="259.0" y="295.5" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#b44a2c" font-weight="700" text-anchor="start" >ECRS</text>
+<line x1="299.0" y1="294.0" x2="299.0" y2="285.0" stroke="#c8372c" stroke-width="1.8" stroke-dasharray="3 3"/>
+<text x="305.0" y="295.5" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#c8372c" font-weight="600" text-anchor="start" >selected</text>
+<text x="143.0" y="332.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="600" text-anchor="start">ECRS<tspan baseline-shift="sub" font-size="0.68em">i</tspan> = s<tspan baseline-shift="sub" font-size="0.68em">i</tspan>·H<tspan baseline-shift="sub" font-size="0.68em">i</tspan> / Σ<tspan baseline-shift="sub" font-size="0.68em">k</tspan> H<tspan baseline-shift="sub" font-size="0.68em">k</tspan></text>
+<text x="143.0" y="348.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5d6b7a" font-weight="500" text-anchor="start">select f<tspan baseline-shift="sub" font-size="0.68em">i</tspan> if  ECRS<tspan baseline-shift="sub" font-size="0.68em">i</tspan> &gt; k·α<tspan baseline-shift="super" font-size="0.66em">m</tspan>·τ   (iterate m↑)</text>
+<rect x="420.0" y="86.0" width="150.0" height="46.0" rx="8" fill="#3b4e8c" stroke="none"  opacity="0.16"/>
+<rect x="417.0" y="83.0" width="150.0" height="46.0" rx="8" fill="url(#gInd)" stroke="#3b4e8c" stroke-width="2.0"/>
+<text x="492.0" y="98.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#2c3c6e" font-weight="700" text-anchor="middle" >Tool Factory</text>
+<rect x="423.0" y="105.0" width="30.0" height="16.0" rx="4" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.4"  opacity="1.0"/>
+<text x="438.0" y="116.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#2c3c6e" font-weight="700" text-anchor="middle" >OCR</text>
+<rect x="459.0" y="105.0" width="30.0" height="16.0" rx="4" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.4"  opacity="1.0"/>
+<text x="474.0" y="116.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#2c3c6e" font-weight="700" text-anchor="middle" >ASR</text>
+<rect x="495.0" y="105.0" width="30.0" height="16.0" rx="4" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.4"  opacity="1.0"/>
+<text x="510.0" y="116.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#2c3c6e" font-weight="700" text-anchor="middle" >DET</text>
+<rect x="531.0" y="105.0" width="30.0" height="16.0" rx="4" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.4"  opacity="1.0"/>
+<text x="546.0" y="116.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#2c3c6e" font-weight="700" text-anchor="middle" >…</text>
+<rect x="420.0" y="152.0" width="150.0" height="66.0" rx="10" fill="#2c3c6e" stroke="none"  opacity="0.16"/>
+<rect x="417.0" y="149.0" width="150.0" height="66.0" rx="10" fill="url(#gInkF)" stroke="#2c3c6e" stroke-width="2.6"/>
+<circle cx="435.0" cy="175.8" r="3.6" fill="none" stroke="#ffffff" stroke-width="2"/>
+<path d="M429.7 184.7 a5.3 5.1 0 0 1 10.5 0" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+<text x="500.0" y="180.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#ffffff" font-weight="700" text-anchor="middle" >Target Agent</text>
+<text x="500.0" y="197.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#dfe4f2" font-weight="500" text-anchor="middle">select T′⊆τ · R<tspan baseline-shift="sub" font-size="0.68em">i</tspan>=T<tspan baseline-shift="sub" font-size="0.68em">i</tspan>(Q,F)</text>
+<rect x="419.0" y="266.0" width="152.0" height="58.0" rx="9" fill="#3b4e8c" stroke="none"  opacity="0.16"/>
+<rect x="416.0" y="263.0" width="152.0" height="58.0" rx="9" fill="url(#gInd)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="426.0" y="280.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#2c3c6e" font-weight="700" text-anchor="start">Initial answer A<tspan baseline-shift="sub" font-size="0.68em">0</tspan></text>
+<text x="426.0" y="299.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="400" text-anchor="start" font-style="italic" >“After placing the cup.”</text>
+<rect x="633.0" y="86.0" width="140.0" height="62.0" rx="9" fill="#d8623f" stroke="none"  opacity="0.16"/>
+<rect x="630.0" y="83.0" width="140.0" height="62.0" rx="9" fill="url(#gCor)" stroke="#d8623f" stroke-width="2.4"/>
+<circle cx="648.0" cy="107.8" r="3.6" fill="none" stroke="#b44a2c" stroke-width="2"/>
+<path d="M642.7 116.7 a5.3 5.1 0 0 1 10.5 0" fill="none" stroke="#b44a2c" stroke-width="2" stroke-linecap="round"/>
+<text x="708.0" y="110.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#b44a2c" font-weight="700" text-anchor="middle" >Critic Agent</text>
+<text x="708.0" y="126.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >evaluate A₀ · score</text>
+<rect x="624.0" y="185.0" width="158.0" height="116.0" rx="9" fill="#d8623f" stroke="none"  opacity="0.16"/>
+<rect x="621.0" y="182.0" width="158.0" height="116.0" rx="9" fill="url(#gCard)" stroke="#d8623f" stroke-width="2.2"/>
+<text x="631.0" y="200.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#b44a2c" font-weight="700" text-anchor="start" >Evaluation report E</text>
+<rect x="631.0" y="208.0" width="138.0" height="20.0" rx="5" fill="#f6ddd3" stroke="#d8623f" stroke-width="1.4"  opacity="1.0"/>
+<text x="637.0" y="222.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#b44a2c" font-weight="700">reward score  r = 0.42</text>
+<text x="631.0" y="244.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="400" text-anchor="start" >feedback: temporal order</text>
+<text x="631.0" y="256.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="400" text-anchor="start" >unverified → inspect</text>
+<text x="631.0" y="269.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="400" text-anchor="start" >hand-wash frames</text>
+<text x="631.0" y="281.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="500" text-anchor="start" >sub-questions {q₁, q₂}</text>
+<text x="631.0" y="294.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="500" text-anchor="start" >extra tools → R_update</text>
+<rect x="813.0" y="81.0" width="176.0" height="52.0" rx="8" fill="#3b4e8c" stroke="none"  opacity="0.16"/>
+<rect x="810.0" y="78.0" width="176.0" height="52.0" rx="8" fill="url(#gInd)" stroke="#3b4e8c" stroke-width="2.0"/>
+<rect x="932.0" y="86.0" width="46.0" height="15.0" rx="6" fill="#e6e9f3" stroke="#3b4e8c" stroke-width="1.2"  opacity="1.0"/>
+<text x="955.0" y="97.0" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#2c3c6e" font-weight="700" text-anchor="middle">p=0.71</text>
+<text x="820.0" y="96.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#2c3c6e" font-weight="700" text-anchor="start">Conservative <tspan font-style="italic">(t<tspan baseline-shift="sub" font-size="0.68em">c</tspan>)</tspan></text>
+<text x="820.0" y="110.0" font-family="Helvetica, Arial, sans-serif" font-size="8.7" fill="#5d6b7a" font-weight="500" text-anchor="start" >adjust final answer only</text>
+<text x="820.0" y="124.0" font-family="Helvetica, Arial, sans-serif" font-size="8.7" fill="#26303a" font-weight="400" text-anchor="start">A<tspan baseline-shift="super" font-size="0.66em">(c)</tspan>: “Before”</text>
+<rect x="813.0" y="149.0" width="176.0" height="52.0" rx="8" fill="#3b4e8c" stroke="none"  opacity="0.16"/>
+<rect x="810.0" y="146.0" width="176.0" height="52.0" rx="8" fill="url(#gInd)" stroke="#3b4e8c" stroke-width="2.0"/>
+<rect x="932.0" y="154.0" width="46.0" height="15.0" rx="6" fill="#e6e9f3" stroke="#3b4e8c" stroke-width="1.2"  opacity="1.0"/>
+<text x="955.0" y="165.0" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#2c3c6e" font-weight="700" text-anchor="middle">p=0.68</text>
+<text x="820.0" y="164.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#2c3c6e" font-weight="700" text-anchor="start">Neutral <tspan font-style="italic">(t<tspan baseline-shift="sub" font-size="0.68em">n</tspan>)</tspan></text>
+<text x="820.0" y="178.0" font-family="Helvetica, Arial, sans-serif" font-size="8.7" fill="#5d6b7a" font-weight="500" text-anchor="start" >update relevant entities</text>
+<text x="820.0" y="192.0" font-family="Helvetica, Arial, sans-serif" font-size="8.7" fill="#26303a" font-weight="400" text-anchor="start">A<tspan baseline-shift="super" font-size="0.66em">(n)</tspan>: “Before”</text>
+<rect x="813.0" y="217.0" width="176.0" height="52.0" rx="8" fill="#3b4e8c" stroke="none"  opacity="0.16"/>
+<rect x="810.0" y="214.0" width="176.0" height="52.0" rx="8" fill="url(#gInd)" stroke="#3b4e8c" stroke-width="2.0"/>
+<rect x="932.0" y="222.0" width="46.0" height="15.0" rx="6" fill="#e6e9f3" stroke="#3b4e8c" stroke-width="1.2"  opacity="1.0"/>
+<text x="955.0" y="233.0" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#2c3c6e" font-weight="700" text-anchor="middle">p=0.83</text>
+<text x="820.0" y="232.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#2c3c6e" font-weight="700" text-anchor="start">Aggressive <tspan font-style="italic">(t<tspan baseline-shift="sub" font-size="0.68em">a</tspan>)</tspan></text>
+<text x="820.0" y="246.0" font-family="Helvetica, Arial, sans-serif" font-size="8.7" fill="#5d6b7a" font-weight="500" text-anchor="start" >revise reasoning + entities</text>
+<text x="820.0" y="260.0" font-family="Helvetica, Arial, sans-serif" font-size="8.7" fill="#26303a" font-weight="400" text-anchor="start">A<tspan baseline-shift="super" font-size="0.66em">(a)</tspan>: “Before placing the cup”</text>
+<rect x="759.0" y="306.0" width="200.0" height="46.0" rx="8" fill="#26303a" stroke="none"  opacity="0.16"/>
+<rect x="756.0" y="303.0" width="200.0" height="46.0" rx="8" fill="url(#gCard)" stroke="#26303a" stroke-width="2.0"/>
+<text x="856.0" y="324.0" font-family="Helvetica, Arial, sans-serif" font-size="9.6" fill="#26303a" font-weight="600" text-anchor="middle">if min(p<tspan baseline-shift="super" font-size="0.66em">(t)</tspan>) &gt; 0.6 : merge reliable parts</text>
+<text x="856.0" y="339.0" font-family="Helvetica, Arial, sans-serif" font-size="9.6" fill="#5d6b7a" font-weight="500" text-anchor="middle">else : A<tspan baseline-shift="sub" font-size="0.68em">final</tspan> ← argmax<tspan baseline-shift="sub" font-size="0.68em">t</tspan> p<tspan baseline-shift="super" font-size="0.66em">(t)</tspan></text>
+<rect x="759.0" y="377.0" width="200.0" height="56.0" rx="10" fill="#2c3c6e" stroke="none"  opacity="0.16"/>
+<rect x="756.0" y="374.0" width="200.0" height="56.0" rx="10" fill="url(#gFin)" stroke="#2c3c6e" stroke-width="2.8"/>
+<text x="856.0" y="395.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#cdd6ee" font-weight="700" text-anchor="middle">Final answer A<tspan baseline-shift="sub" font-size="0.68em">final</tspan></text>
+<text x="856.0" y="416.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" font-weight="700" text-anchor="middle" >“Before placing the cup.”</text>
+<rect x="128.0" y="502.0" width="888.0" height="80.0" rx="14" fill="url(#gPanelV)" stroke="#9a4d8e" stroke-width="1.6"  opacity="1.0"/>
+<text x="140.0" y="518.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#7c3c73" font-weight="700" text-anchor="start">Training-time data flywheel <tspan fill="#5d6b7a" font-weight="500">· high-scoring reflection data (r ≥ threshold) → SFT / DPO / GRPO</tspan></text>
+<rect x="637.0" y="534.0" width="132.0" height="50.0" rx="9" fill="#9a4d8e" stroke="none"  opacity="0.16"/>
+<rect x="634.0" y="531.0" width="132.0" height="50.0" rx="9" fill="url(#gVio)" stroke="#9a4d8e" stroke-width="2.2"/>
+<text x="700.0" y="553.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#7c3c73" font-weight="700" text-anchor="middle" >Data Store</text>
+<text x="700.0" y="568.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5d6b7a" font-weight="500" text-anchor="middle" >curated data</text>
+<rect x="356.0" y="534.0" width="230.0" height="46.0" rx="10" fill="#ffffff" stroke="#9a4d8e" stroke-width="1.6"  opacity="0.6"/>
+<text x="471.0" y="530.0" font-family="Helvetica, Arial, sans-serif" font-size="8.4" fill="#7c3c73" font-weight="600" text-anchor="middle" >offline optimization (parallel)</text>
+<rect x="366.0" y="542.0" width="62.0" height="32.0" rx="7" fill="url(#gVio)" stroke="#9a4d8e" stroke-width="2.0"  opacity="1.0"/>
+<text x="397.0" y="562.2" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#9a4d8e" font-weight="700" text-anchor="middle" >SFT</text>
+<rect x="440.0" y="542.0" width="62.0" height="32.0" rx="7" fill="url(#gVio)" stroke="#9a4d8e" stroke-width="2.0"  opacity="1.0"/>
+<text x="471.0" y="562.2" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#9a4d8e" font-weight="700" text-anchor="middle" >DPO</text>
+<rect x="514.0" y="542.0" width="62.0" height="32.0" rx="7" fill="url(#gVio)" stroke="#9a4d8e" stroke-width="2.0"  opacity="1.0"/>
+<text x="545.0" y="562.2" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#9a4d8e" font-weight="700" text-anchor="middle" >GRPO</text>
+<rect x="142.0" y="534.0" width="150.0" height="50.0" rx="9" fill="#9a4d8e" stroke="none"  opacity="0.16"/>
+<rect x="139.0" y="531.0" width="150.0" height="50.0" rx="9" fill="url(#gVio)" stroke="#9a4d8e" stroke-width="2.2"/>
+<text x="214.0" y="553.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#7c3c73" font-weight="700" text-anchor="middle" >Enhanced</text>
+<text x="214.0" y="568.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#7c3c73" font-weight="700" text-anchor="middle" >target model</text>
+<path d="M114.0 118.0 L143.0 118.0" fill="none" stroke="#3a4654" stroke-width="2.2"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M123.0 220.0 L134.0 220.0 L134.0 126.0 L143.0 126.0" fill="none" stroke="#3a4654" stroke-width="2.2"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M247.0 118.0 L270.0 118.0" fill="none" stroke="#3a4654" stroke-width="2.2"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250.0 220.0 L250.0 168.0 L320.0 168.0 L320.0 147.0" fill="none" stroke="#3a4654" stroke-width="2.0"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="279.0" y="161.0" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#2c8c8c" font-weight="700" text-anchor="middle" >iterative select</text>
+<path d="M368.0 118.0 L396.0 118.0 L396.0 165.0 L415.0 165.0" fill="none" stroke="#3a4654" stroke-width="2.2"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="389.0" y="107.0" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#5d6b7a" font-weight="700" text-anchor="middle" >F, Q</text>
+<path d="M492.0 129.0 L492.0 147.0" fill="none" stroke="#3a4654" stroke-width="2.2"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M492.0 215.0 L492.0 261.0" fill="none" stroke="#3a4654" stroke-width="2.2"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M568.0 292.0 L595.0 292.0 L595.0 114.0 L628.0 114.0" fill="none" stroke="#3a4654" stroke-width="2.2"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M700.0 145.0 L700.0 180.0" fill="none" stroke="#3a4654" stroke-width="2.2"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M779.0 240.0 L794.5 240.0 L794.5 104.0 L808.0 104.0" fill="none" stroke="#3a4654" stroke-width="2.2"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M779.0 240.0 L794.5 240.0 L794.5 172.0 L808.0 172.0" fill="none" stroke="#3a4654" stroke-width="2.2"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M779.0 240.0 L794.5 240.0 L794.5 240.0 L808.0 240.0" fill="none" stroke="#3a4654" stroke-width="2.2"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M986.0 104.0 L1000.0 104.0" fill="none" stroke="#3a4654" stroke-width="2.0"   stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M986.0 172.0 L1000.0 172.0" fill="none" stroke="#3a4654" stroke-width="2.0"   stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M986.0 240.0 L1000.0 240.0" fill="none" stroke="#3a4654" stroke-width="2.0"   stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1000.0 104.0 L1000.0 326.0 L958.0 326.0" fill="none" stroke="#3a4654" stroke-width="2.2"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M856.0 349.0 L856.0 372.0" fill="none" stroke="#3a4654" stroke-width="2.6"  marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M700.0 298.0 L700.0 529.0" fill="none" stroke="#9a4d8e" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="690.0" y="338.0" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#7c3c73" font-weight="600" text-anchor="end" >high-scoring</text>
+<text x="690.0" y="349.0" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#7c3c73" font-weight="600" text-anchor="end" >data</text>
+<path d="M634.0 556.0 L591.0 556.0" fill="none" stroke="#9a4d8e" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M353.0 556.0 L291.0 556.0" fill="none" stroke="#9a4d8e" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M139.0 556.0 L135.0 556.0 L135.0 488.0 L383.0 488.0 L383.0 205.0 L415.0 205.0" fill="none" stroke="#9a4d8e" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="259.0" y="482.0" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#7c3c73" font-weight="700" text-anchor="middle" >policy update → Target Agent</text>
+<line x1="402.0" y1="26.0" x2="428.0" y2="26.0" stroke="#3a4654" stroke-width="2.6" marker-end="url(#ah)"/>
+<text x="434.0" y="29.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="600" text-anchor="start" >inference dataflow</text>
+<line x1="570.0" y1="26.0" x2="596.0" y2="26.0" stroke="#9a4d8e" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#ah)"/>
+<text x="602.0" y="29.5" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="600" text-anchor="start" >training-time data / model update</text></svg>

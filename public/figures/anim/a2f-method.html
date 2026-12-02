@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Agent2Figure method</title>
+<style>
+:root{--ink:#13232b;--ink2:#44555d;--ink3:#7a878c;--line:#e0e5e9;--e1:#2866a8;--e2:#b07a22;--e3:#2f8475;--e4:#c0533a;--ok:#2f8475}
+*{box-sizing:border-box}
+html,body{margin:0;width:960px;height:540px;overflow:hidden;background:#f5f7f9;font-family:Mulish,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--ink)}
+#stage{position:relative;width:960px;height:540px}
+.card{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px -24px rgba(19,35,43,.5);overflow:hidden}
+.card h5{margin:0;padding:11px 14px 9px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef1f3}
+.card h5 span{letter-spacing:.02em;text-transform:none;font-weight:600}
+.paper{left:20px;top:20px;width:310px;height:226px}
+.ev{position:relative;margin:5px 12px;padding:4px 8px 4px 30px;font-size:12px;line-height:1.45;color:var(--ink2);border-radius:7px;border-left:3px solid transparent;transition:background .4s,border-color .4s,color .4s}
+.ev b{position:absolute;left:7px;top:5px;font:700 10px ui-monospace,Menlo,monospace;color:var(--c)}
+.ev.e1{--c:var(--e1)}.ev.e2{--c:var(--e2)}.ev.e3{--c:var(--e3)}.ev.e4{--c:var(--e4)}
+.s1 .ev.e1,.s1 .ev.e2,.s1 .ev.e3{background:color-mix(in srgb,var(--c) 10%,#fff);border-left-color:var(--c);color:var(--ink);transition-delay:var(--d)}
+.ev .tag{position:absolute;right:6px;bottom:-9px;font:700 9.5px ui-monospace,Menlo,monospace;padding:2px 6px;border-radius:5px;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.ev .t-miss{background:var(--e4);color:#fff}.ev .t-ok{background:var(--ok);color:#fff}
+.s4 .ev.e4{background:#fbece8;border-left-color:var(--e4);color:var(--ink);transition-delay:1.3s}
+.s4 .ev.e4 .t-miss{opacity:1;transform:none;transition-delay:1.3s}
+.s5 .ev.e4{background:#e6f3f0;border-left-color:var(--ok);transition-delay:1.6s}
+.s5 .ev.e4 .t-miss{opacity:0;transition-delay:1.4s}
+.s5 .ev.e4 .t-ok{opacity:1;transform:none;transition-delay:1.6s}
+.spec{left:20px;top:258px;width:310px;height:262px}
+.code{position:relative;height:226px;overflow:hidden;padding:8px 0 0}
+.scroll{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.s5 .scroll{transform:translateY(-82px)}
+.ln{position:relative;height:17px;padding:0 12px;font:10.6px/17px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;color:var(--ink2);opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s}
+.s1 .ln{opacity:1;transform:none;transition-delay:calc(var(--i) * 120ms)}
+.ln .k{color:#8a5bb0}.ln .s{color:#2f8475}.ln .id{color:var(--ink);font-weight:700}.ln .op{color:#b07a22;font-weight:700}
+.chip{position:absolute;right:10px;top:2px;font:700 9.5px/13px ui-monospace,Menlo,monospace;padding:0 5px;border-radius:4px;color:#fff;background:var(--c)}
+.patch{margin-top:10px;border-top:1px dashed #cfd6da;padding-top:6px}
+.patch .ln{background:transparent;opacity:0}
+.patch .ln.add{color:#1f6b5c}.patch .ln.add::before{content:"+";position:absolute;left:3px;color:#2f8475;font-weight:700}
+.patch .hd{color:var(--ink3);font-weight:700}
+.s5 .patch .ln{opacity:1;transform:none;transition-delay:calc(.3s + var(--j) * 170ms)}
+.s5 .patch .ln.add{background:#e9f5f2}
+.nocoord-unused{position:absolute;left:12px;right:12px;bottom:8px;font-size:10.5px;color:var(--ink3);display:flex;gap:6px;align-items:center;opacity:0;transition:opacity .4s}
+.nocoord i{font-style:normal;font-family:ui-monospace,Menlo,monospace;text-decoration:line-through;color:#b9c2c6}
+.s1 .nocoord-unused{opacity:1;transition-delay:1.8s}.s5 .nocoord-unused{opacity:0;transition-delay:0s}
+.fig{left:346px;top:20px;width:594px;height:500px}
+.round{font:700 10.5px ui-monospace,Menlo,monospace;letter-spacing:0;padding:3px 8px;border-radius:6px;background:#eef1f3;color:var(--ink2);text-transform:none;position:relative}
+.round b{font-weight:700}.round .r1{position:absolute;left:8px;opacity:0}.round .r0{transition:opacity .3s}
+.s5 .round .r0{opacity:0;transition-delay:2.3s}.s5 .round .r1{opacity:1;transition:opacity .3s 2.3s}
+svg{position:absolute;left:0;top:38px;overflow:visible}
+.bx{opacity:0;transform-box:fill-box;transform-origin:center;transform:translate(var(--px),calc(var(--py) - 14px)) rotate(var(--pr));transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.s1 .bx:not(.lossbox){opacity:1;transform:translate(var(--px),var(--py)) rotate(var(--pr));transition-delay:calc(1.4s + var(--k) * 70ms)}
+.s2 .bx:not(.lossbox){transform:translate(var(--x0),var(--y0)) rotate(0deg);transition-delay:calc(var(--k) * 80ms)}
+.s5 .bx.mv{transform:translate(var(--x1),var(--y1)) rotate(0deg);transition-delay:.9s}
+.lossbox{transform:translate(508px,205px)}
+.s5 .lossbox{opacity:1;transform:translate(508px,247px);transition-delay:1.3s}
+.bx rect{stroke-width:1.6}
+.bx text{font-size:11.5px;font-weight:700;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}
+.io rect{fill:#f4f6f8;stroke:#8a979e}
+.enc rect{fill:#e8f0fa;stroke:var(--e1)}
+.hero rect{fill:#fbf1dc;stroke:#c08a2e;stroke-width:2.2}
+.dec rect{fill:#e3f2ef;stroke:var(--e3)}
+.lossbox rect{fill:#fbece8;stroke:var(--e4);stroke-dasharray:4 3}
+.lossbox text{font-size:10.5px}
+.pile{opacity:0;transition:opacity .4s}
+.s1 .pile{opacity:1;transition-delay:1.3s}.s2 .pile{opacity:0;transition-delay:.2s}
+.pile rect{fill:none;stroke:#c9d1d5;stroke-dasharray:5 5}
+.pile text{font-size:10.5px;fill:var(--ink3);font-weight:600}
+.guide{fill:none;stroke:var(--e3);stroke-width:1.2;stroke-dasharray:4 4;opacity:0;transition:opacity .4s}
+.guide-t{font-size:9.5px;font-weight:700;fill:var(--e3);opacity:0;transition:opacity .4s}
+.s2 .guide,.s2 .guide-t{opacity:.9;transition-delay:1.1s}
+.s3 .guide,.s3 .guide-t{opacity:0;transition-delay:0s}
+.edge{fill:none;stroke:#4c5d66;stroke-width:1.7;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease,opacity .3s}
+.s3 .edge.r0{stroke-dashoffset:0;transition-delay:var(--d)}
+.s5 .edge.old,.s5 .ah.old{opacity:0;transition-delay:.75s}
+.s5 .edge.r1{stroke-dashoffset:0;transition-delay:calc(1.9s + var(--d))}
+.edge.lossedge{stroke:var(--e4);stroke-width:1.8}
+.ah{fill:#4c5d66;opacity:0;transition:opacity .2s}
+.s3 .ah.r0{opacity:1;transition-delay:calc(var(--d) + .3s)}
+.s5 .ah.old.r0{opacity:0;transition-delay:.75s}
+.s5 .ah.r1{opacity:1;transition-delay:calc(2.2s + var(--d))}
+.ah.la{fill:var(--e4)}
+.scan{opacity:0}
+.s4:not(.full) .scan{animation:scan 1.5s cubic-bezier(.4,0,.2,1) .1s 1 both}
+@keyframes scan{0%{opacity:0;transform:translateX(-40px)}10%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateX(594px)}}
+.ring{fill:none;stroke:var(--e4);stroke-width:2.4;opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .3s}
+.s4 .ring{opacity:1;transition-delay:.5s;animation:pulse 1.1s ease-in-out .5s infinite}
+.s5 .ring{opacity:0;animation:none;transition-delay:.4s}
+.ring-t{font-size:10px;font-weight:800;fill:var(--e4);opacity:0;transition:opacity .3s}
+.s4 .ring-t{opacity:1;transition-delay:.6s}.s5 .ring-t{opacity:0;transition-delay:.4s}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.status{position:absolute;left:0;right:0;bottom:0;height:62px;border-top:1px solid #eef1f3;background:#fafbfc}
+.msg{position:absolute;left:14px;right:14px;font-size:11.6px;line-height:16px;display:flex;gap:8px;align-items:center;opacity:0;transform:translateY(5px);transition:opacity .3s,transform .3s}
+.msg b{font:700 10px ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:#eef1f3;color:var(--ink2);flex:none;width:68px;text-align:center}
+.msg.a{top:12px}.msg.b{top:34px}
+.msg.bad b{background:var(--e4);color:#fff}.msg.warn b{background:#e3a43c;color:#3a2604}.msg.good b{background:var(--ok);color:#fff}
+.msg.bad{color:#8a3523}.msg.warn{color:#6b4a12}.msg.good{color:#1f5c50;font-weight:700}
+.s1:not(.s2) .m1,.s2:not(.s3) .m2,.s3:not(.s4) .m3{opacity:1;transform:none;transition-delay:.9s}
+.s1:not(.s2) .m1{transition-delay:1.9s}
+.s4:not(.s5) .m4a{opacity:1;transform:none;transition-delay:.7s}
+.s4:not(.s5) .m4b{opacity:1;transform:none;transition-delay:1.4s}
+.s5 .m5a,.s5 .m5b{opacity:1;transform:none;transition-delay:2.4s}
+.s5 .m5b{transition-delay:2.6s}
+.instant *,.instant *::before{transition:none!important;animation:none!important}
+.full .scan{display:none}
+</style></head>
+<body><div id="stage">
+<section class="card paper"><h5>Method section <span>4 evidence units</span></h5>
+  <p class="ev e1" style="--d:.84s"><b>e1</b>An image encoder and a text encoder embed the two inputs.</p>
+  <p class="ev e2" style="--d:.36s"><b>e2</b>A fusion module combines the two embeddings.</p>
+  <p class="ev e3" style="--d:.48s"><b>e3</b>A decoder maps the fused code to the output.</p>
+  <p class="ev e4"><b>e4</b>The decoder is trained with a reconstruction loss.<span class="tag t-miss">not in the figure</span><span class="tag t-ok">now drawn</span></p>
+</section>
+<section class="card spec"><h5>FigureSpec <span>abridged, no coordinates</span></h5>
+  <div class="code"><div class="scroll">
+    <div class="ln" style="--i:0"><span class="k">row</span> <span class="id">main</span></div>
+    <div class="ln" style="--i:1">  <span class="k">col</span> inputs    [text, image]</div>
+    <div class="ln" style="--i:2">  <span class="k">col</span> encoders  [img_enc, txt_enc]</div>
+    <div class="ln" style="--i:3">  <span class="k">module</span> <span class="id">fuse</span> <span class="s">"Fusion"</span><span class="chip" style="--c:var(--e2)">e2</span></div>
+    <div class="ln" style="--i:4">  <span class="k">module</span> <span class="id">dec</span>  <span class="s">"Decoder"</span><span class="chip" style="--c:var(--e3)">e3</span></div>
+    <div class="ln" style="--i:5">  <span class="k">col</span> outputs   [out]</div>
+    <div class="ln" style="--i:6"><span class="k">module</span> <span class="id">img_enc</span> <span class="s">"Image encoder"</span><span class="chip" style="--c:var(--e1)">e1</span></div>
+    <div class="ln" style="--i:7"><span class="k">module</span> <span class="id">txt_enc</span> <span class="s">"Text encoder"</span><span class="chip" style="--c:var(--e1)">e1</span></div>
+    <div class="ln" style="--i:8"><span class="k">io</span> <span class="id">text</span>, <span class="id">image</span>, <span class="id">out</span></div>
+    <div class="ln" style="--i:9"><span class="k">edges</span> image→img_enc  text→txt_enc</div>
+    <div class="ln" style="--i:10">      img_enc→fuse   txt_enc→fuse</div>
+    <div class="ln" style="--i:11">      fuse→dec       dec→out</div>
+    <div class="patch">
+      <div class="ln hd" style="--j:0">patch, round 1</div>
+      <div class="ln add" style="--j:1"> <span class="op">move_node</span> image → inputs[0]</div>
+      <div class="ln add" style="--j:2"> <span class="op">add_node</span>  <span class="id">loss</span> <span class="s">"Recon. loss"</span><span class="chip" style="--c:var(--e4)">e4</span></div>
+      <div class="ln add" style="--j:3"> <span class="op">add_edge</span>  out→loss  kind: loss</div>
+    </div>
+  </div></div>
+</section>
+<section class="card fig"><h5>Compiled SVG <span class="round"><span class="r0">round 0</span><span class="r1">round 1</span></span></h5>
+<svg width="594" height="400" viewBox="0 0 594 400" aria-hidden="true">
+  <defs><linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#5fbfae" stop-opacity="0"/><stop offset=".7" stop-color="#5fbfae" stop-opacity=".22"/><stop offset="1" stop-color="#5fbfae" stop-opacity=".7"/></linearGradient></defs>
+  <g class="pile"><rect x="14" y="20" width="566" height="150" rx="12"/><text x="26" y="38">declared in FigureSpec, not yet placed</text></g>
+  <g class="guides">
+    <path class="guide" d="M282,230 H582"/><text class="guide-t" x="282" y="226" text-anchor="end">row axis</text>
+    <path class="guide" d="M18,140 V318"/><path class="guide" d="M142,140 V318"/><text class="guide-t" x="22" y="332">column edges</text>
+  </g>
+  <!-- connectors, round 0 -->
+  <path class="edge r0 old" style="--d:0s" pathLength="1" d="M98,274 H126 V176 H142"/>
+  <path class="edge r0 old" style="--d:.18s" pathLength="1" d="M98,186 H114 V284 H142"/>
+  <path class="edge r0" style="--d:.36s" pathLength="1" d="M250,176 H270 V215 H290"/>
+  <path class="edge r0" style="--d:.54s" pathLength="1" d="M250,284 H270 V245 H290"/>
+  <path class="edge r0" style="--d:.72s" pathLength="1" d="M370,230 H406"/>
+  <path class="edge r0 old" style="--d:.9s" pathLength="1" d="M480,230 H510"/>
+  <path class="ah r0 old" style="--d:0s" d="M134,172 L142,176 L134,180Z"/>
+  <path class="ah r0 old" style="--d:.18s" d="M134,280 L142,284 L134,288Z"/>
+  <path class="ah r0" style="--d:.36s" d="M282,211 L290,215 L282,219Z"/>
+  <path class="ah r0" style="--d:.54s" d="M282,241 L290,245 L282,249Z"/>
+  <path class="ah r0" style="--d:.72s" d="M398,226 L406,230 L398,234Z"/>
+  <path class="ah r0 old" style="--d:.9s" d="M502,226 L510,230 L502,234Z"/>
+  <!-- connectors, round 1 -->
+  <path class="edge r1" style="--d:0s" pathLength="1" d="M98,186 H120 V176 H142"/>
+  <path class="edge r1" style="--d:.15s" pathLength="1" d="M98,274 H120 V284 H142"/>
+  <path class="edge r1" style="--d:.3s" pathLength="1" d="M480,230 H495 V196 H510"/>
+  <path class="edge r1 lossedge" style="--d:.45s" pathLength="1" d="M540,217 V247"/>
+  <path class="ah r1" style="--d:0s" d="M134,172 L142,176 L134,180Z"/>
+  <path class="ah r1" style="--d:.15s" d="M134,280 L142,284 L134,288Z"/>
+  <path class="ah r1" style="--d:.3s" d="M502,192 L510,196 L502,200Z"/>
+  <path class="ah r1 la" style="--d:.45s" d="M536,239 L540,247 L544,239Z"/>
+  <!-- boxes: pile position (px,py,pr), round 0 (x0,y0), round 1 (x1,y1) -->
+  <g class="bx io mv" style="--k:0;--px:30px;--py:56px;--pr:-7deg;--x0:18px;--y0:165px;--x1:18px;--y1:253px"><rect width="80" height="42" rx="8"/><text x="40" y="21">Text</text></g>
+  <g class="bx io mv" style="--k:1;--px:118px;--py:96px;--pr:5deg;--x0:18px;--y0:253px;--x1:18px;--y1:165px"><rect width="80" height="42" rx="8"/><text x="40" y="21">Image</text></g>
+  <g class="bx enc" style="--k:2;--px:212px;--py:52px;--pr:-4deg;--x0:142px;--y0:150px"><rect width="108" height="52" rx="9"/><text x="54" y="26">Image encoder</text></g>
+  <g class="bx enc" style="--k:3;--px:300px;--py:98px;--pr:6deg;--x0:142px;--y0:258px"><rect width="108" height="52" rx="9"/><text x="54" y="26">Text encoder</text></g>
+  <g class="bx hero" style="--k:4;--px:424px;--py:48px;--pr:-5deg;--x0:290px;--y0:200px"><rect width="80" height="60" rx="10"/><text x="40" y="30">Fusion</text></g>
+  <g class="bx dec" style="--k:5;--px:494px;--py:104px;--pr:7deg;--x0:406px;--y0:206px"><rect width="74" height="48" rx="9"/><text x="37" y="24">Decoder</text></g>
+  <g class="bx io mv" style="--k:6;--px:30px;--py:112px;--pr:4deg;--x0:510px;--y0:209px;--x1:510px;--y1:175px"><rect width="60" height="42" rx="8"/><text x="30" y="21">Output</text></g>
+  <g class="bx lossbox"><rect width="64" height="42" rx="8"/><text x="32" y="21">Recon. loss</text></g>
+  <!-- checker -->
+  <rect class="scan" x="0" y="130" width="40" height="200" fill="url(#sg)"/>
+  <circle class="ring" cx="114" cy="274" r="9"/><text class="ring-t" x="62" y="306">crossing</text>
+</svg>
+<div class="status">
+  <div class="msg a m1"><b>spec</b>Valid. Seven nodes and six edges, none with a coordinate.</div>
+  <div class="msg a m2"><b>solver</b>All hard constraints satisfied, whitespace balanced.</div>
+  <div class="msg a m3"><b>router</b>Six orthogonal paths between ports on box edges.</div>
+  <div class="msg a bad m4a"><b>checker</b>1 crossing: text→txt_enc crosses image→img_enc.</div>
+  <div class="msg b warn m4b"><b>reviewer</b>e4 names a reconstruction loss that the figure does not show.</div>
+  <div class="msg a good m5a"><b>checker</b>0 hard violations.</div>
+  <div class="msg b good m5b"><b>reviewer</b>PASS.</div>
+</div>
+</section>
+</div>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), cur = -1;
+  function upto(k) { var c = []; for (var i = 1; i <= k; i++) c.push('s' + i); return c.join(' '); }
+  function reset(k) {
+    stage.className = 'instant ' + upto(k);
+    void stage.offsetWidth;
+    stage.classList.remove('instant');
+  }
+  // k = 0: the whole figure, settled; k = 1..5: play step k from the end of step k - 1
+  window.show = function (k) {
+    if (k === 0) { stage.className = 'instant full ' + upto(5); cur = 0; return; }
+    if (cur >= 1 && k === cur + 1) { stage.classList.add('s' + k); cur = k; return; }
+    reset(k - 1);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.add('s' + k); }); });
+    cur = k;
+  };
+  if (window.top === window) window.show(1);
+})();
+</script>
+</body></html>

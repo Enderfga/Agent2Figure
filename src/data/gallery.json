@@ -1,0 +1,402 @@
+[
+ {
+  "id": "test_3",
+  "n": 3,
+  "category": "vision_perception",
+  "categoryLabel": "Vision and perception",
+  "title": "4DGT: Learning a 4D Gaussian Transformer Using Real-World Monocular Videos",
+  "caption": "An overview of our method in training and rendering. 4DGT takes a series of monocular frames with poses as input. During training, we subsample the temporal frames at different granularity and use all images in training. We first train 4DGT to predict pixel-aligned Gaussians at coarse resolution in stage one. In stage two training, we pruned a majority of non-activated Gaussians according to the histograms of per-patch activation channels, and densify the Gaussian prediction by increasing the input token samples in both space and time. At inference time, we run the 4DGT network trained after stage two. It can support dense video frames input at high resolution.",
+  "w": 1600,
+  "h": 814
+ },
+ {
+  "id": "test_4",
+  "n": 4,
+  "category": "science_applications",
+  "categoryLabel": "Science applications",
+  "title": "A Generalist Intracortical Motor Decoder",
+  "caption": "NDT3 Data and Model Design: A. NDT3 models paired neural spiking activity and behavioral covariate timeseries. We plot the distribution of 2000 hours of pretraining data by subjects (top) and covariate dimensionality (bottom). B. Examples of the neural and behavioral data for each of the three types of behavioral covariates in pretraining: kinematics, EMG (electromyography), or forces. Not all modeled dimensions in data are meaningfully task-related (right, grey behavior). C. Neural spiking activity is tokenized in time by binning the number of spikes every 20 ms, and in “space” using patches of channels (usually 32), as in NDT2 [8]. Behavior is low-dimensional in our data, so we use 1 token per behavior dimension, also per 20 ms timestep. NDT3 also pretrains on data from BCI control, which we annotate with two additional tokens. The phase token indicates whether the user is controlling or observing the behavior and the reward token indicates if the BCI task was completed. D. NDT3 models tokens in a single flat stream with linear readins and readouts. Every real-world timestep (shown by the blue cutout) yields several tokens, which we order to allow causal decoding at inference-time. At inference, we omit return and phase tokens and zero-mask behavior tokens.",
+  "w": 1600,
+  "h": 752
+ },
+ {
+  "id": "test_6",
+  "n": 6,
+  "category": "generative_learning",
+  "categoryLabel": "Generative learning",
+  "title": "A Practical Guide for Incorporating Symmetry in Diffusion Policy",
+  "caption": "The difference comparing our method (middle) with the original Diffusion Policy (left) and the Equivariant Diffusion Policy (right). We use only an eye-in-hand image as the input, and use an equivariant encoder to acquire symmetry-aware features from the input image. In policy denoising, the noisy action and the noise-free action output are both in the gripper frame. Other components remain identical to the original Diffusion Policy. Compared with Equivariant Diffusion Policy (right), our approach is significantly simpler while maintaining a comparable experimental performance.",
+  "w": 1600,
+  "h": 1009
+ },
+ {
+  "id": "test_10",
+  "n": 10,
+  "category": "agent_reasoning",
+  "categoryLabel": "Agents and reasoning",
+  "title": "A*-Thought: Efficient Reasoning via Bidirectional Compression for Low-Resource Settings",
+  "caption": "Illustration of A*-Thought, a long-CoT compression method. A*-Thought leverages signals at both the step and path levels. At the step-level, a bidirectional importance score assesses relevance to both the question and the solution. At the path-level, an A* search algorithm is employed, with cost functions designed to consider both current path quality and estimated future cost.",
+  "w": 1600,
+  "h": 1044
+ },
+ {
+  "id": "test_22",
+  "n": 22,
+  "category": "agent_reasoning",
+  "categoryLabel": "Agents and reasoning",
+  "title": "Belief-Calibrated Multi-Agent Consensus Seeking for Complex NLP Tasks",
+  "caption": "An illustration of the Belief-Calibrated Consensus Seeking (BCCS) framework. The arrows represent the workflows. After obtaining opinion groups, the belief-calibrated consensus judgment (BCCJ) module judges the consensus state of MAS. If MAS reaches partial consensus, the collaborator assignment (CA) module estimates the conflict levels between each two opinion groups through conflict scores, then assigns the collaborators for agents in each opinion group. If MAS reaches no consensus, the leader selection (LS) module selects leaders for each opinion group. The processes above iterate until reaching full consensus or maximum iteration number.",
+  "w": 1600,
+  "h": 747
+ },
+ {
+  "id": "test_35",
+  "n": 35,
+  "category": "science_applications",
+  "categoryLabel": "Science applications",
+  "title": "CRRL: Learning Channel-invariant Neural Representations for High-performance Cross-day Decoding",
+  "caption": "The framework of CRRL. Top: we plot our two-stage training process. Bottom: we plot the network structure of our permutation network and channel encoder. Right: we plot the evaluation process of CRRL, which needs a well-trained permutation network and channel-based VQ-VAE.",
+  "w": 1600,
+  "h": 884
+ },
+ {
+  "id": "test_36",
+  "n": 36,
+  "category": "generative_learning",
+  "categoryLabel": "Generative learning",
+  "title": "CReFT-CAD: Boosting Orthographic Projection Reasoning for CAD via Reinforcement Fine-Tuning",
+  "caption": "Constraint-driven synthesis pipeline for TriView2CAD.",
+  "w": 1600,
+  "h": 690
+ },
+ {
+  "id": "test_39",
+  "n": 39,
+  "category": "agent_reasoning",
+  "categoryLabel": "Agents and reasoning",
+  "title": "Can LLMs Reason Over Non-Text Modalities in a Training-Free Manner? A Case Study with In-Context Representation Learning",
+  "caption": "Comparison of (a) ICL, (b) multi-modal LLM, and (c) in-context representation learning.",
+  "w": 1600,
+  "h": 921
+ },
+ {
+  "id": "test_46",
+  "n": 46,
+  "category": "vision_perception",
+  "categoryLabel": "Vision and perception",
+  "title": "CroPe: Cross-Modal Semantic Compensation Adaptation for All Adverse Scene Understanding",
+  "caption": "The overview of our proposed CroPe. The CPTG module receives image features [<i>P̄</i><sub>2</sub>, <i>P</i><sub>3</sub>, <i>P</i><sub>4</sub>] from the visual encoder and global text features <i>T</i> from the text encoder. It processes them through Domain-Specific Perception, Domain-Invariant Regularization, and Gated Complementary Fusion to generate multi-level complementary-perceptive text embeddings <i>T̂</i> = [<i>T̂</i><sub>1</sub>, <i>T̂</i><sub>2</sub>, <i>T̂</i><sub>3</sub>]. Next, the RCTVF module fuses <i>T̂</i> into the multi-scale visual features [<i>F</i><sub>1</sub>, <i>F</i><sub>2</sub>, <i>F</i><sub>3</sub>, <i>F</i><sub>4</sub>] through Unified Attention and Reverse Decoding Chain, outputs the multi-scale semantic compensated visual features <i>Q</i>* = [<i>Q</i><sub>1</sub><sup>*</sup>, <i>Q</i><sub>2</sub><sup>*</sup>, <i>Q</i><sub>3</sub><sup>*</sup>, <i>Q</i><sub>4</sub><sup>*</sup>], which are then passed into the segmentation head to obtain the final segmentation predictions.",
+  "w": 1600,
+  "h": 875
+ },
+ {
+  "id": "test_50",
+  "n": 50,
+  "category": "generative_learning",
+  "categoryLabel": "Generative learning",
+  "title": "DUET: Dual-Perspective Pseudo Labeling and Uncertainty-aware Exploration & Exploitation Training for Source-Free Domain Adaptation",
+  "caption": "Overall structure of the proposed method.",
+  "w": 1600,
+  "h": 743
+ },
+ {
+  "id": "test_56",
+  "n": 56,
+  "category": "science_applications",
+  "categoryLabel": "Science applications",
+  "title": "DiffLiG: Diffusion-enhanced Liquid Graph with Attention Propagation for Grid-to-Station Precipitation Correction",
+  "caption": "Overview of DiffLiG.The model takes gridded meteorological forecasts 𝒳, station coordinates 𝒫, and historical station observations ℋ as input. The GeoLiquidNet module encodes temporal features for each station based on ℋ and 𝒫. The Forecast Encoder assigns temporal attention weights across different time steps of 𝒳, followed by an embedding MLP to extract forecast representations. These representations are integrated by the Dynamic Edge Modulator, which constructs adaptive graph edges through edge gating, attention net, and geographic decay. The Probabilistic Forecast Diffuser generates multiple perturbed predictions to capture epistemic uncertainty. A Multi-Criteria Forecast Selector evaluates and selects the most reliable prediction among them. Finally, the selected prediction is refined by the Station Bias Module, which incorporates site-specific adjustments through an output MLP, producing the final forecast 𝒴̂ = {<i>ŷ</i><sub><i>j</i></sub>}<sub><i>j</i>=1</sub><sup><i>M</i></sup>, where <i>ŷ</i><sub><i>j</i></sub> ≈ <i>y</i><sub><i>j</i></sub><sup>(+<i>T</i><sub>2</sub>)</sup>.",
+  "w": 1600,
+  "h": 900
+ },
+ {
+  "id": "test_57",
+  "n": 57,
+  "category": "generative_learning",
+  "categoryLabel": "Generative learning",
+  "title": "Diffusion Model as a Noise-Aware Latent Reward Model for Step-Level Preference Optimization",
+  "caption": "The training pipelines of PRM (a) and LRM (b), and sampling pipelines of SPO (c) and LPO (d). Compared to PRM, LRM can directly process latent images <i>x</i><sub><i>t</i></sub> at various noise levels without requiring <i>x̂</i><sub>0,<i>t</i></sub> prediction and VAE decoding. Therefore, LPO can perform sampling entirely within the noisy latent space throughout the full denoising process, covering <i>t</i> ∈ [0, 950].",
+  "w": 1600,
+  "h": 690
+ },
+ {
+  "id": "test_62",
+  "n": 62,
+  "category": "vision_perception",
+  "categoryLabel": "Vision and perception",
+  "title": "Distil-E2D: Distilling Image-to-Depth Priors for Event-Based Monocular Depth Estimation",
+  "caption": "(Left) Distil-E2D architecture supporting event-only (E) and event+image (E+I) inputs. (Right) Overview of the Confidence-guided Calibrated Depth Loss (CCDL).",
+  "w": 1600,
+  "h": 698
+ },
+ {
+  "id": "test_90",
+  "n": 90,
+  "category": "agent_reasoning",
+  "categoryLabel": "Agents and reasoning",
+  "title": "Fit the Distribution: Cross-Image/Prompt Adversarial Attacks on Multimodal Large Language Models",
+  "caption": "Overall pipeline of our proposed distribution-driven cross-image/prompt attack.",
+  "w": 1600,
+  "h": 562
+ },
+ {
+  "id": "test_94",
+  "n": 94,
+  "category": "vision_perception",
+  "categoryLabel": "Vision and perception",
+  "title": "From Pixels to Views: Learning Angular-Aware and Physics-Consistent Representations for Light Field Microscopy",
+  "caption": "Overview of the Swin-XLFM architecture.",
+  "w": 1600,
+  "h": 759
+ },
+ {
+  "id": "test_98",
+  "n": 98,
+  "category": "science_applications",
+  "categoryLabel": "Science applications",
+  "title": "Generalizable, Real-Time Neural Decoding with Hybrid State-Space Models",
+  "caption": "An architecture for generalizable, real-time neural decoding. POSSM combines individual spike tokenization [12] and input-output cross-attention [22] with a recurrent SSM backbone. In this paper, we typically consider <i>k</i> = 3 and <i>T</i><sub><i>c</i></sub> = 50 ms.",
+  "w": 1600,
+  "h": 901
+ },
+ {
+  "id": "test_100",
+  "n": 100,
+  "category": "generative_learning",
+  "categoryLabel": "Generative learning",
+  "title": "Genesis: Multimodal Driving Scene Generation with Spatio-Temporal and Cross-Modal Consistency",
+  "caption": "Overview of the Genesis architecture for joint video and LiDAR generation. A dual-branch design processes shared semantic conditions via camera and LiDAR pathways, using STDiT blocks for spatiotemporal generation and a BEV encoder for geometric alignment.",
+  "w": 1600,
+  "h": 754
+ },
+ {
+  "id": "test_120",
+  "n": 120,
+  "category": "generative_learning",
+  "categoryLabel": "Generative learning",
+  "title": "Imagine360: Immersive 360 Video Generation from Perspective Anchor",
+  "caption": "Pipeline of Imagine360. Given a perspective anchor video, Imagine360 uses a dual-branch denoising structure across panorama and perspective domains, featuring cross-domain spherical attention with antipodal masking for modeling long-range antipodal motion, and rotation-aware designs to handle varying camera rotations.",
+  "w": 1600,
+  "h": 686
+ },
+ {
+  "id": "test_123",
+  "n": 123,
+  "category": "vision_perception",
+  "categoryLabel": "Vision and perception",
+  "title": "Instant4D: 4D Gaussian Splatting in Minutes",
+  "caption": "Pipeline of INSTANT4D. We use Deep Visual SLAM model and Unidepth [21] to obtain camera parameters, and metric depth. The metric depth would be further optimized to consistent video depth. After that we back project from consistent depth to get dense point cloud, further voxel filtered to sparse point cloud, as discussed in Section 3.2. Based on the 4d Gaussians Initialization, we can reconstruct a scene in 2 minutes. More details about optimization are described in Section 3.3.",
+  "w": 1600,
+  "h": 686
+ },
+ {
+  "id": "test_133",
+  "n": 133,
+  "category": "agent_reasoning",
+  "categoryLabel": "Agents and reasoning",
+  "title": "Learning 3D Persistent Embodied World Models",
+  "caption": "Overview of our framework. (a) Our model takes the current RGB-D observation, action, and 3D memory as input and synthesizes an RGB-D video. (d) The memory is incrementally updated after each video generation. (b, c) We train the memory blocks only and freeze DiT blocks of the video models in the second training stage.",
+  "w": 1600,
+  "h": 850
+ },
+ {
+  "id": "test_149",
+  "n": 149,
+  "category": "science_applications",
+  "categoryLabel": "Science applications",
+  "title": "MaNGO: Adaptable Graph Network Simulators via Meta-Learning",
+  "caption": "MaNGO Decoder: Our simulator takes a latent representation and an initial state as input. The initial state is combined and iteratively processed to generate a trajectory of graphs. By alternating between a message-passing network for spatial processing and a 1D CNN for temporal processing, the simulator produces accurate dynamic simulations.",
+  "w": 1600,
+  "h": 564
+ },
+ {
+  "id": "test_160",
+  "n": 160,
+  "category": "generative_learning",
+  "categoryLabel": "Generative learning",
+  "title": "Multi-Agent Reinforcement Learning with Communication-Constrained Priors",
+  "caption": "The overall framework for communication-constrained MARL. It can be divided into three main steps: ① Distinguishing between lossy and lossless messages by constructing communication link priors; ② Shaping the global reward through learning Du-MIE for constrained communication; ③ Stably optimizing multi-agent policies based on MARL algorithms.",
+  "w": 1600,
+  "h": 754
+ },
+ {
+  "id": "test_164",
+  "n": 164,
+  "category": "agent_reasoning",
+  "categoryLabel": "Agents and reasoning",
+  "title": "Multiverse: Your Language Models Secretly Decide How to Parallelize and Merge Generation",
+  "caption": "Multiverse co-design data (Multiverse 1K), algorithm (Multiverse Attention), and system (Multiverse Engine) to enable real-world reasoning capabilities through a rapid shift from AR-LLMs.",
+  "w": 1600,
+  "h": 674
+ },
+ {
+  "id": "test_166",
+  "n": 166,
+  "category": "vision_perception",
+  "categoryLabel": "Vision and perception",
+  "title": "Neptune-X: Active X-to-Maritime Generation for Universal Maritime Object Detection",
+  "caption": "Architecture of our X-to-Maritime generator. BiOW-Attn serves as the core component for integrating object and water surface conditions.",
+  "w": 1600,
+  "h": 649
+ },
+ {
+  "id": "test_167",
+  "n": 167,
+  "category": "science_applications",
+  "categoryLabel": "Science applications",
+  "title": "NeurIPT: Foundation Model for Neural Interfaces",
+  "caption": "Overview of our NEURIPT, which comprises Amplitude-Aware Masked Pretraining (AAMP), 3D Electrode Embedding, Progressive Mixture-of-Experts (PMoE), and Intra-Inter Lobe Pooling (IILP) for fine-tuning. See Figure 4 for details on the IILP module.",
+  "w": 1600,
+  "h": 686
+ },
+ {
+  "id": "test_176",
+  "n": 176,
+  "category": "generative_learning",
+  "categoryLabel": "Generative learning",
+  "title": "Offline Goal-conditioned Reinforcement Learning with Quasimetric Representations",
+  "caption": "(Left) TMD learns a temporal distance <i>d</i><sub>θ</sub> that satisfies the triangle inequality and action invariance. It does this by minimizing the distance between the learned distance and the distance between the successor features of the states and actions in the dataset. (Right) The learned distance is used to extract a goal-conditioned policy.",
+  "w": 1600,
+  "h": 765
+ },
+ {
+  "id": "test_182",
+  "n": 182,
+  "category": "agent_reasoning",
+  "categoryLabel": "Agents and reasoning",
+  "title": "PANDA: Towards Generalist Video Anomaly Detection via Agentic AI Engineer",
+  "caption": "Overview of the proposed PANDA. As shown in the figure, upon receiving a user-defined query, PANDA first performs environment perception and plans a scene-adaptive detection strategy. PANDA then executes the plan with goal-driven heuristic reasoning. When encountering ambiguous cases, PANDA enters a reflection phase, revising its plan and invoking external tools to refine the decision. Throughout the process, PANDA maintains both short-term and long-term Chain-of-Memory (CoM), enabling it to accumulate experience and continually improve over time.",
+  "w": 1600,
+  "h": 1046
+ },
+ {
+  "id": "test_194",
+  "n": 194,
+  "category": "generative_learning",
+  "categoryLabel": "Generative learning",
+  "title": "Progressive Inference-Time Annealing of Diffusion Models for Sampling from Boltzmann Densities",
+  "caption": "Illustration of the proposed PITA framework combining two complementary processes: temperature annealing of the target Boltzmann density and the diffusion process applied to the collected samples. Annealed inference allows for decreasing the temperature (increasing <i>β</i>) of a trained diffusion model, thus generating samples from the annealed target. These samples can be reused for training a lower-temperature diffusion model.",
+  "w": 1600,
+  "h": 800
+ },
+ {
+  "id": "test_199",
+  "n": 199,
+  "category": "vision_perception",
+  "categoryLabel": "Vision and perception",
+  "title": "RankSEG-RMA: An Efficient Segmentation Algorithm via Reciprocal Moment Approximation",
+  "caption": "Comparison of Argmax-prob and RankSEG-RMA. (a) Argmax-prob: each pixel is predicted to the class with the highest probability. (b) RankSEG-RMA: segmentation masks ℐ̄̂<sub><i>c</i></sub><sup>+</sup> for each class are obtained independently; non-overlapping parts 𝒯̂<sub><i>c</i></sub> are accepted, while overlaps 𝒯̂<sup>overlap</sup> are resolved by applying argmax over RMA-scores.",
+  "w": 1600,
+  "h": 701
+ },
+ {
+  "id": "test_200",
+  "n": 200,
+  "category": "agent_reasoning",
+  "categoryLabel": "Agents and reasoning",
+  "title": "ReAgent-V: A Reward-Driven Multi-Agent Framework for Video Understanding",
+  "caption": "Overview of the ReAgent-V framework: The system first selects relevant video frames based on the input question through the entropy-calibrated frame selection module and invokes various tools from the tool factory to assist in reasoning. The target agent generates an initial answer using the selected tools and input context, which is then critically evaluated by the critic agent through questioning and scoring, ultimately producing a comprehensive feedback report. The target agent can then revise its answer from three perspectives—conservative, neutral, and aggressive—based on the report and updated context. In addition to generating standard reasoning outputs, high-scoring data identified during the reflection process based on the feedback report is stored for training algorithms such as SFT, DPO, and GRPO, thereby further enhancing model performance.",
+  "w": 1600,
+  "h": 882
+ },
+ {
+  "id": "test_202",
+  "n": 202,
+  "category": "generative_learning",
+  "categoryLabel": "Generative learning",
+  "title": "Real-World Adverse Weather Image Restoration via Dual-Level Reinforcement Learning with High-Quality Cold Start",
+  "caption": "Architecture of Perturbation-Driven Image Quality Optimization and Multi-Agent System.",
+  "w": 1600,
+  "h": 962
+ },
+ {
+  "id": "test_211",
+  "n": 211,
+  "category": "generative_learning",
+  "categoryLabel": "Generative learning",
+  "title": "RrED: Black-box Unsupervised Domain Adaptation via Rectifying-reasoning Errors of Diffusion",
+  "caption": "Overview of the whole training of RrED. According to the BUDA setting, (a) the source model is initially trained with standard procedures and transferred to a black-box predictor; (b) the black-box predictor then exposes a restricted API, allowing external clients to query only batches of hard target predictions through iterative requests. In our RrED, (c) DTR guides the target model’s learning by correcting reasoning errors from the diffusion model and leveraging its semantic knowledge; (d) SRM corrects the reasoning error of the target model by leveraging the model’s reasoning from predictive differences across versions.",
+  "w": 1600,
+  "h": 687
+ },
+ {
+  "id": "test_214",
+  "n": 214,
+  "category": "agent_reasoning",
+  "categoryLabel": "Agents and reasoning",
+  "title": "SAVVY: Spatial Awareness via Audio-Visual LLMs through Seeing and Hearing",
+  "caption": "SAVVY consists of two stages: Given a query and video with spatial audio, stage 1 extracts Egocentric Spatial Tracks with (a) “Snapshot” Descriptors via AV-LLMs, (b) Text-Guided Snapshot Segmentation, and (c) Spatial Audio Cues. Stage 2 constructs a dynamic Global Map by converting egocentric tracks to global coordinates, clustering static objects, and smoothing dynamic trajectories.",
+  "w": 1600,
+  "h": 814
+ },
+ {
+  "id": "test_226",
+  "n": 226,
+  "category": "agent_reasoning",
+  "categoryLabel": "Agents and reasoning",
+  "title": "SceneWeaver: All-in-One 3D Scene Synthesis with an Extensible and Self-Reflective Agent",
+  "caption": "The SCENEWEAVER pipeline. Following a reason–act–reflect paradigm, SCENEWEAVER iteratively refines scenes by integrating the strengths of diverse scene synthesis tools.",
+  "w": 1600,
+  "h": 708
+ },
+ {
+  "id": "test_231",
+  "n": 231,
+  "category": "science_applications",
+  "categoryLabel": "Science applications",
+  "title": "Self-Perturbed Anomaly-Aware Graph Dynamics for Multivariate Time-Series Anomaly Detection",
+  "caption": "An illustration of the proposed SPAGD framework, which contains three main components: (1) Self-perturbation time-series generation; (2) Anomaly-aware graph construction; and (3) Spatiotemporal modeling for anomaly detection.",
+  "w": 1600,
+  "h": 810
+ },
+ {
+  "id": "test_235",
+  "n": 235,
+  "category": "science_applications",
+  "categoryLabel": "Science applications",
+  "title": "Semi-supervised Graph Anomaly Detection via Robust Homophily Learning",
+  "caption": "Overview of the proposed RHO framework. The input graph consists of labeled normal nodes and unlabeled normal/abnormal nodes, where nodes <i>v</i><sub><i>i</i></sub>, <i>v</i><sub><i>j</i></sub> ∈ 𝒱<sub><i>l</i></sub> represent normal nodes with high and low homophily, respectively. (a) AdaFreq learns adaptive filters on both cross-channel and channel-wise representations with learnable parameters to different feature channels. (b) GNA aligns the heterogeneous normal patterns learned from the adaptive filters in the two views. (c) The normal nodes with diverse homophily are enforced to project closer to the center of a hypersphere via a widely-used one-class loss, while anomaly nodes being distant from the center.",
+  "w": 1600,
+  "h": 661
+ },
+ {
+  "id": "test_245",
+  "n": 245,
+  "category": "agent_reasoning",
+  "categoryLabel": "Agents and reasoning",
+  "title": "SpecEM: Training-Free LLM Ensembling via Iterative Drafting, Verification, and Online Feedback",
+  "caption": "Overview of SpecEM, a training-free plug-and-play LLM ensemble framework with three components: drafting, verification, and online feedback. The blue solid lines indicate a single iteration; dashed lines denote input refreshing for the next round.",
+  "w": 1600,
+  "h": 678
+ },
+ {
+  "id": "test_253",
+  "n": 253,
+  "category": "generative_learning",
+  "categoryLabel": "Generative learning",
+  "title": "TF-MAS: Training-free Mamba2 Architecture Search",
+  "caption": "Structure of Mamba2 and the corresponding TF-MAS method. To emphasize the key points, we focus primarily on the components related to the computation of the proxy in the Mamba2 structure, while omitting variables such as <i>z</i> and dt.",
+  "w": 1600,
+  "h": 1067
+ },
+ {
+  "id": "test_266",
+  "n": 266,
+  "category": "science_applications",
+  "categoryLabel": "Science applications",
+  "title": "Transformer Brain Encoders Explain Human High-Level Visual Responses",
+  "caption": "A. Brain encoder architecture. The input patches are first encoded using a frozen backbone model. The features are then mapped using a transformer decoder to brain responses. B. The cross attention mechanism showing how learned queries for each ROI can route only the relevant tokens to predict the vertices in the corresponding ROI.",
+  "w": 1600,
+  "h": 661
+ },
+ {
+  "id": "test_268",
+  "n": 268,
+  "category": "agent_reasoning",
+  "categoryLabel": "Agents and reasoning",
+  "title": "Truth over Tricks: Measuring and Mitigating Shortcut Learning in Misinformation Detection",
+  "caption": "TRUTHOVERTRICKS evaluates misinformation detectors under two types of shortcuts: (1) Intrinsic Shortcut Induction, which captures spurious correlations that naturally emerge within existing benchmarks; and (2) Extrinsic Shortcut Injection, which introduces adversarially crafted variations from LLMs designed to obscure misinformation and challenge detector robustness.",
+  "w": 1600,
+  "h": 783
+ }
+]

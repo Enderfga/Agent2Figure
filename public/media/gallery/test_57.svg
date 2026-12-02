@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1300 560" width="1300" height="560" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a9c6e0"/><stop offset="100%" stop-color="#d9e6ee"/></linearGradient><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs><rect width="1300" height="560" fill="#ffffff"/><line x1="655" y1="58" x2="655" y2="548" stroke="#8792a1" stroke-width="1.2" opacity="0.55"/>
+<line x1="40" y1="300" x2="1260" y2="300" stroke="#8792a1" stroke-width="1.2" opacity="0.55"/>
+<text x="345.0" y="34.0" font-family="Helvetica, Arial, sans-serif" font-size="15.5" fill="#5d6773" font-weight="700" text-anchor="middle">Pixel-space methods (baseline)</text>
+<text x="955.0" y="34.0" font-family="Helvetica, Arial, sans-serif" font-size="15.5" fill="#3b4e8c" font-weight="700" text-anchor="middle">Latent-space methods (ours)</text>
+<text x="345.0" y="51.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#8792a1" font-weight="500" text-anchor="middle">score requires a decoded RGB image</text>
+<text x="955.0" y="51.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#8792a1" font-weight="500" text-anchor="middle">score a noisy latent  <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">t</tspan>  directly</text>
+<text x="26" y="179.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#5d6773" font-weight="700" text-anchor="middle" letter-spacing="1.5" transform="rotate(-90 26 179.0)">TRAINING</text>
+<text x="26" y="424.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#5d6773" font-weight="700" text-anchor="middle" letter-spacing="1.5" transform="rotate(-90 26 424.0)">SAMPLING</text>
+<text x="70.0" y="78.0" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#5d6773" font-weight="700" text-anchor="start"><tspan font-style="italic">(a)</tspan>  PRM — pixel-space reward</text>
+<rect x="70.0" y="147.0" width="58" height="58" rx="6" fill="#fff" stroke="#8792a1" stroke-width="1.4" opacity="0.6"/>
+<rect x="76.0" y="153.0" width="58" height="58" rx="6" fill="#ffffff" stroke="#8792a1" stroke-width="1.8"/>
+<rect x="80.0" y="157.0" width="11.5" height="11.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="80.0" y="169.5" width="11.5" height="11.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="80.0" y="182.0" width="11.5" height="11.5" fill="#5f7d86" opacity="0.20"/>
+<rect x="80.0" y="194.5" width="11.5" height="11.5" fill="#88607a" opacity="0.20"/>
+<rect x="92.5" y="157.0" width="11.5" height="11.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="92.5" y="169.5" width="11.5" height="11.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="92.5" y="182.0" width="11.5" height="11.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="92.5" y="194.5" width="11.5" height="11.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="105.0" y="157.0" width="11.5" height="11.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="105.0" y="169.5" width="11.5" height="11.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="105.0" y="182.0" width="11.5" height="11.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="105.0" y="194.5" width="11.5" height="11.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="117.5" y="157.0" width="11.5" height="11.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="117.5" y="169.5" width="11.5" height="11.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="117.5" y="182.0" width="11.5" height="11.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="117.5" y="194.5" width="11.5" height="11.5" fill="#5f7d86" opacity="0.95"/>
+<text x="105.0" y="226.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#26303a" font-weight="600" text-anchor="middle"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="9">t</tspan></text>
+<text x="105.0" y="240.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8792a1" font-weight="400" text-anchor="middle">(w / l pair)</text>
+<text x="105.0" y="142.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#8792a1" font-weight="400" text-anchor="middle">noisy latent</text>
+<rect x="163.5" y="159.5" width="92" height="54" rx="9" fill="#e3ddd2"/>
+<rect x="159.0" y="155.0" width="92" height="54" rx="9" fill="#f7e0e0" stroke="#d85c5c" stroke-width="2.2"/>
+<text x="205.0" y="180.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#d85c5c" font-weight="700" text-anchor="middle">predict</text>
+<text x="205.0" y="197.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#d85c5c" font-weight="700" text-anchor="middle"><tspan font-style="italic">x̂</tspan><tspan baseline-shift="sub" font-size="9">0,t</tspan></text>
+<rect x="280.5" y="159.5" width="84" height="54" rx="9" fill="#e3ddd2"/>
+<rect x="276.0" y="155.0" width="84" height="54" rx="9" fill="#f7e0e0" stroke="#d85c5c" stroke-width="2.2"/>
+<text x="318.0" y="180.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#d85c5c" font-weight="700" text-anchor="middle">VAE</text>
+<text x="318.0" y="196.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#d85c5c" font-weight="700" text-anchor="middle">Decoder</text>
+<clipPath id="clsky385_153"><rect x="385.0" y="153.0" width="58" height="58" rx="6"/></clipPath>
+<g clip-path="url(#clsky385_153)">
+<rect x="385.0" y="153.0" width="58" height="58" fill="url(#gSky)"/>
+<rect x="385.0" y="189.0" width="58" height="22.0" fill="#5f7d5a"/>
+<ellipse cx="414.0" cy="187.8" rx="9.9" ry="11.0" fill="#c06a3a"/>
+<circle cx="414.0" cy="178.5" r="6.4" fill="#d0894f"/>
+</g>
+<rect x="385.0" y="153.0" width="58" height="58" rx="6" fill="none" stroke="#8792a1" stroke-width="1.8"/>
+<text x="414.0" y="226.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#26303a" font-weight="600" text-anchor="middle"><tspan font-style="italic">Î</tspan></text>
+<text x="414.0" y="144.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#8792a1" font-weight="400" text-anchor="middle">RGB image</text>
+<rect x="472.5" y="154.5" width="64" height="64" rx="9" fill="#e3ddd2"/>
+<rect x="468.0" y="150.0" width="64" height="64" rx="9" fill="#f5e7d3" stroke="#c67a2e" stroke-width="2.4"/>
+<text x="500.0" y="187.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#c67a2e" font-weight="700" text-anchor="middle">PRM</text>
+<text x="590.0" y="174.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#3f9b57" font-weight="700" text-anchor="middle"><tspan font-style="italic">r</tspan><tspan baseline-shift="super" font-size="9">w</tspan></text>
+<text x="590.0" y="198.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#d85c5c" font-weight="700" text-anchor="middle"><tspan font-style="italic">r</tspan><tspan baseline-shift="super" font-size="9">l</tspan></text>
+<text x="560.0" y="226.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5d6773" font-weight="500" text-anchor="start">BT loss  −log σ(<tspan font-style="italic">r</tspan><tspan baseline-shift="super" font-size="7">w</tspan>−<tspan font-style="italic">r</tspan><tspan baseline-shift="super" font-size="7">l</tspan>)</text>
+<path d="M157.0 141.0 L157.0 135.0 L362.0 135.0 L362.0 141.0" fill="none" stroke="#d85c5c" stroke-width="1.6"/>
+<text x="259.5" y="130.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#d85c5c" font-weight="700" text-anchor="middle">extra: <tspan font-style="italic">x̂</tspan><tspan baseline-shift="sub" font-size="7">0,t</tspan> prediction + VAE decoding</text>
+<path d="M137.0 182.0 L156.0 182.0" fill="none" stroke="#8792a1" stroke-width="2.0" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M254.0 182.0 L273.0 182.0" fill="none" stroke="#d85c5c" stroke-width="2.0" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M363.0 182.0 L382.0 182.0" fill="none" stroke="#8792a1" stroke-width="2.0" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M446.0 182.0 L465.0 182.0" fill="none" stroke="#8792a1" stroke-width="2.0" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M538.0 182.0 L560.0 182.0" fill="none" stroke="#8792a1" stroke-width="2.0" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="70.0" y="288.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#d85c5c" font-weight="600" text-anchor="start">must reconstruct an RGB image before scoring → costly, blocks high-noise latents</text>
+<text x="700.0" y="78.0" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#3b4e8c" font-weight="700" text-anchor="start"><tspan font-style="italic">(b)</tspan>  LRM — latent-space reward  (ours)</text>
+<rect x="681.0" y="88.0" width="58" height="58" rx="6" fill="#fff" stroke="#8792a1" stroke-width="1.4" opacity="0.6"/>
+<rect x="687.0" y="94.0" width="58" height="58" rx="6" fill="#ffffff" stroke="#8792a1" stroke-width="1.8"/>
+<rect x="691.0" y="98.0" width="11.5" height="11.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="691.0" y="110.5" width="11.5" height="11.5" fill="#88607a" opacity="0.95"/>
+<rect x="691.0" y="123.0" width="11.5" height="11.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="691.0" y="135.5" width="11.5" height="11.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="703.5" y="98.0" width="11.5" height="11.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="703.5" y="110.5" width="11.5" height="11.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="703.5" y="123.0" width="11.5" height="11.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="703.5" y="135.5" width="11.5" height="11.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="716.0" y="98.0" width="11.5" height="11.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="716.0" y="110.5" width="11.5" height="11.5" fill="#88607a" opacity="0.95"/>
+<rect x="716.0" y="123.0" width="11.5" height="11.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="716.0" y="135.5" width="11.5" height="11.5" fill="#88607a" opacity="0.95"/>
+<rect x="728.5" y="98.0" width="11.5" height="11.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="728.5" y="110.5" width="11.5" height="11.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="728.5" y="123.0" width="11.5" height="11.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="728.5" y="135.5" width="11.5" height="11.5" fill="#a88f6f" opacity="0.95"/>
+<text x="679.0" y="127.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#26303a" font-weight="600" text-anchor="end"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="9">t</tspan></text>
+<rect x="672.0" y="161.0" width="120" height="34" rx="7" fill="#eef1f6" stroke="#8792a1" stroke-width="1.8"/>
+<text x="732.0" y="182.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5d6773" font-weight="600" text-anchor="middle">prompt p → text enc → <tspan font-style="italic">T</tspan></text>
+<rect x="857.5" y="102.5" width="130" height="104" rx="12" fill="#e3ddd2"/>
+<rect x="853.0" y="98.0" width="130" height="104" rx="12" fill="#e0e4f0" stroke="#3b4e8c" stroke-width="2.8"/>
+<text x="918.0" y="122.0" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#3b4e8c" font-weight="700" text-anchor="middle">LRM</text>
+<text x="918.0" y="141.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6773" font-weight="400" text-anchor="middle">U-Net feats + VFE</text>
+<text x="918.0" y="156.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6773" font-weight="400" text-anchor="middle">× text feats  T</text>
+<text x="918.0" y="180.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="600" text-anchor="middle"><tspan font-style="italic">S</tspan>(p,<tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">t</tspan>)=τ·<tspan font-style="italic">l</tspan><tspan baseline-shift="sub" font-size="7">2</tspan>(<tspan font-style="italic">V</tspan>)·<tspan font-style="italic">l</tspan><tspan baseline-shift="sub" font-size="7">2</tspan>(<tspan font-style="italic">T</tspan>)</text>
+<text x="918.0" y="217.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8792a1" font-weight="500" text-anchor="middle"><tspan font-style="italic">V</tspan>, <tspan font-style="italic">T</tspan>: visual / text features</text>
+<text x="1088.0" y="144.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#3b4e8c" font-weight="700" text-anchor="middle"><tspan font-style="italic">S</tspan>(p, <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">t</tspan>)</text>
+<text x="1088.0" y="166.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5d6773" font-weight="600" text-anchor="middle">→ <tspan font-style="italic">L</tspan><tspan baseline-shift="sub" font-size="8">LRM</tspan>  (BT)</text>
+<text x="1088.0" y="185.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#8792a1" font-weight="500" text-anchor="middle">over (<tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="6">t</tspan><tspan baseline-shift="super" font-size="6">w</tspan>, <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="6">t</tspan><tspan baseline-shift="super" font-size="6">l</tspan>)</text>
+<path d="M752.0 123.0 L846.0 123.0" fill="none" stroke="#3f9b57" stroke-width="2.6" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="799.0" y="112.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#3f9b57" font-weight="700" text-anchor="middle">directly</text>
+<path d="M799.0 178.0 L846.0 178.0" fill="none" stroke="#8792a1" stroke-width="2.0" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M990.0 150.0 L1035.0 150.0" fill="none" stroke="#3b4e8c" stroke-width="2.0" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="700.0" y="246.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#3f9b57" font-weight="700" text-anchor="start">no  <tspan font-style="italic">x̂</tspan><tspan baseline-shift="sub" font-size="7">0,t</tspan>  prediction, no VAE decoding — LRM scores the latent directly:</text>
+<rect x="752.0" y="264.0" width="96" height="28" rx="7" fill="#fff" stroke="#8792a1" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7"/>
+<text x="800.0" y="282.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#8792a1" font-weight="500" text-anchor="middle">predict <tspan font-style="italic">x̂</tspan><tspan baseline-shift="sub" font-size="7">0,t</tspan></text>
+<line x1="757.0" y1="289.0" x2="843.0" y2="267.0" stroke="#d85c5c" stroke-width="2.2"/>
+<rect x="862.0" y="264.0" width="96" height="28" rx="7" fill="#fff" stroke="#8792a1" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.7"/>
+<text x="910.0" y="282.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#8792a1" font-weight="500" text-anchor="middle">VAE decode</text>
+<line x1="867.0" y1="289.0" x2="953.0" y2="267.0" stroke="#d85c5c" stroke-width="2.2"/>
+<text x="972.0" y="282.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#8792a1" font-weight="500" text-anchor="start">(cf. Fig. 4a)</text>
+<text x="70.0" y="322.0" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#5d6773" font-weight="700" text-anchor="start"><tspan font-style="italic">(c)</tspan>  SPO — sampling in pixel space</text>
+<line x1="74.0" y1="352.0" x2="526.0" y2="352.0" stroke="#5d6773" stroke-width="1.8"/>
+<path d="M71.0 348.0 L63.0 352.0 L71.0 356.0 Z" fill="#5d6773"/>
+<text x="52.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5d6773" font-weight="400" text-anchor="middle" font-style="italic">t</text>
+<text x="544.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5d6773" font-weight="600" text-anchor="middle">0</text>
+<text x="544.0" y="343.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#8792a1" font-weight="400" text-anchor="middle">clean</text>
+<text x="528.0" y="372.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#8792a1" font-weight="500" text-anchor="start">denoising →</text>
+<line x1="74.0" y1="347.0" x2="74.0" y2="357.0" stroke="#5d6773" stroke-width="1.6"/>
+<text x="74.0" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5d6773" font-weight="600" text-anchor="middle">950</text>
+<line x1="169.2" y1="347.0" x2="169.2" y2="357.0" stroke="#5d6773" stroke-width="1.6"/>
+<text x="169.2" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5d6773" font-weight="600" text-anchor="middle">750</text>
+<rect x="169.2" y="364.0" width="356.8" height="15" rx="6" fill="#c67a2e" opacity="0.9"/>
+<clipPath id="clhht74_364"><rect x="74.0" y="364.0" width="95.15789473684208" height="15" rx="6"/></clipPath>
+<g clip-path="url(#clhht74_364)">
+<rect x="74.0" y="364.0" width="95.15789473684208" height="15" fill="#d85c5c" opacity="0.14"/>
+<line x1="59.0" y1="379.0" x2="74.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+<line x1="68.0" y1="379.0" x2="83.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+<line x1="77.0" y1="379.0" x2="92.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+<line x1="86.0" y1="379.0" x2="101.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+<line x1="95.0" y1="379.0" x2="110.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+<line x1="104.0" y1="379.0" x2="119.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+<line x1="113.0" y1="379.0" x2="128.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+<line x1="122.0" y1="379.0" x2="137.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+<line x1="131.0" y1="379.0" x2="146.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+<line x1="140.0" y1="379.0" x2="155.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+<line x1="149.0" y1="379.0" x2="164.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+<line x1="158.0" y1="379.0" x2="173.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+<line x1="167.0" y1="379.0" x2="182.0" y2="364.0" stroke="#d85c5c" stroke-width="1.5" opacity="0.55"/>
+</g>
+<text x="526.0" y="394.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#c67a2e" font-weight="700" text-anchor="end">sampling window  t ∈ [0, 750]</text>
+<text x="121.6" y="409.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#d85c5c" font-weight="700" text-anchor="middle">SPM unreliable</text>
+<text x="121.6" y="420.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#d85c5c" font-weight="600" text-anchor="middle">→ not sampled</text>
+<rect x="65.0" y="441.0" width="58" height="58" rx="6" fill="#ffffff" stroke="#8792a1" stroke-width="1.8"/>
+<rect x="69.0" y="445.0" width="11.5" height="11.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="69.0" y="457.5" width="11.5" height="11.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="69.0" y="470.0" width="11.5" height="11.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="69.0" y="482.5" width="11.5" height="11.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="81.5" y="445.0" width="11.5" height="11.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="81.5" y="457.5" width="11.5" height="11.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="81.5" y="470.0" width="11.5" height="11.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="81.5" y="482.5" width="11.5" height="11.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="94.0" y="445.0" width="11.5" height="11.5" fill="#6f7a94" opacity="0.20"/>
+<rect x="94.0" y="457.5" width="11.5" height="11.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="94.0" y="470.0" width="11.5" height="11.5" fill="#a88f6f" opacity="0.20"/>
+<rect x="94.0" y="482.5" width="11.5" height="11.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="106.5" y="445.0" width="11.5" height="11.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="106.5" y="457.5" width="11.5" height="11.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="106.5" y="470.0" width="11.5" height="11.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="106.5" y="482.5" width="11.5" height="11.5" fill="#7f8aa6" opacity="0.95"/>
+<text x="94.0" y="433.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26303a" font-weight="600" text-anchor="middle"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">t+1</tspan></text>
+<rect x="171.0" y="409.0" width="42" height="34" rx="5" fill="#ffffff" stroke="#8792a1" stroke-width="1.5"/>
+<rect x="175.0" y="413.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="175.0" y="419.5" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="175.0" y="426.0" width="7.5" height="5.5" fill="#7d8f74" opacity="0.20"/>
+<rect x="175.0" y="432.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="183.5" y="413.0" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="183.5" y="419.5" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="183.5" y="426.0" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="183.5" y="432.5" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="192.0" y="413.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="192.0" y="419.5" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="192.0" y="426.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="192.0" y="432.5" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.20"/>
+<rect x="200.5" y="413.0" width="7.5" height="5.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="200.5" y="419.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="200.5" y="426.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="200.5" y="432.5" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="171.0" y="453.0" width="42" height="34" rx="5" fill="#ffffff" stroke="#8792a1" stroke-width="1.5"/>
+<rect x="175.0" y="457.0" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="175.0" y="463.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="175.0" y="470.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="175.0" y="476.5" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="183.5" y="457.0" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.20"/>
+<rect x="183.5" y="463.5" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="183.5" y="470.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="183.5" y="476.5" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="192.0" y="457.0" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="192.0" y="463.5" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="192.0" y="470.0" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="192.0" y="476.5" width="7.5" height="5.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="200.5" y="457.0" width="7.5" height="5.5" fill="#88607a" opacity="0.20"/>
+<rect x="200.5" y="463.5" width="7.5" height="5.5" fill="#7d8f74" opacity="0.20"/>
+<rect x="200.5" y="470.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="200.5" y="476.5" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="171.0" y="497.0" width="42" height="34" rx="5" fill="#ffffff" stroke="#8792a1" stroke-width="1.5"/>
+<rect x="175.0" y="501.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="175.0" y="507.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.20"/>
+<rect x="175.0" y="514.0" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="175.0" y="520.5" width="7.5" height="5.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="183.5" y="501.0" width="7.5" height="5.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="183.5" y="507.5" width="7.5" height="5.5" fill="#6f7a94" opacity="0.20"/>
+<rect x="183.5" y="514.0" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="183.5" y="520.5" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="192.0" y="501.0" width="7.5" height="5.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="192.0" y="507.5" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="192.0" y="514.0" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="192.0" y="520.5" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="200.5" y="501.0" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="200.5" y="507.5" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="200.5" y="514.0" width="7.5" height="5.5" fill="#7d8f74" opacity="0.20"/>
+<rect x="200.5" y="520.5" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<text x="192.0" y="400.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5d6773" font-weight="600" text-anchor="middle">K candidates  <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="7">t</tspan><tspan baseline-shift="super" font-size="7">i</tspan></text>
+<rect x="257.5" y="437.5" width="98" height="74" rx="9" fill="#e3ddd2"/>
+<rect x="253.0" y="433.0" width="98" height="74" rx="9" fill="#f5e7d3" stroke="#c67a2e" stroke-width="2.2"/>
+<text x="302.0" y="456.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#d85c5c" font-weight="700" text-anchor="middle"><tspan font-style="italic">x̂</tspan><tspan baseline-shift="sub" font-size="7">0</tspan> + VAE decode</text>
+<text x="302.0" y="472.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#d85c5c" font-weight="500" text-anchor="middle">each  →</text>
+<text x="302.0" y="489.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c67a2e" font-weight="700" text-anchor="middle">SPM score</text>
+<rect x="401.0" y="429.0" width="42" height="34" rx="5" fill="#ffffff" stroke="#3f9b57" stroke-width="2.2"/>
+<rect x="405.0" y="433.0" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.68"/>
+<rect x="405.0" y="439.5" width="7.5" height="5.5" fill="#88607a" opacity="0.68"/>
+<rect x="405.0" y="446.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.68"/>
+<rect x="405.0" y="452.5" width="7.5" height="5.5" fill="#a88f6f" opacity="0.68"/>
+<rect x="413.5" y="433.0" width="7.5" height="5.5" fill="#88607a" opacity="0.20"/>
+<rect x="413.5" y="439.5" width="7.5" height="5.5" fill="#5f7d86" opacity="0.68"/>
+<rect x="413.5" y="446.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.68"/>
+<rect x="413.5" y="452.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.68"/>
+<rect x="422.0" y="433.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.68"/>
+<rect x="422.0" y="439.5" width="7.5" height="5.5" fill="#6f7a94" opacity="0.68"/>
+<rect x="422.0" y="446.0" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.68"/>
+<rect x="422.0" y="452.5" width="7.5" height="5.5" fill="#5f7d86" opacity="0.68"/>
+<rect x="430.5" y="433.0" width="7.5" height="5.5" fill="#88607a" opacity="0.68"/>
+<rect x="430.5" y="439.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.68"/>
+<rect x="430.5" y="446.0" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.68"/>
+<rect x="430.5" y="452.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.68"/>
+<rect x="401.0" y="477.0" width="42" height="34" rx="5" fill="#ffffff" stroke="#d85c5c" stroke-width="2.2"/>
+<rect x="405.0" y="481.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="405.0" y="487.5" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="405.0" y="494.0" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="405.0" y="500.5" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="413.5" y="481.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="413.5" y="487.5" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="413.5" y="494.0" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="413.5" y="500.5" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="422.0" y="481.0" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="422.0" y="487.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="422.0" y="494.0" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="422.0" y="500.5" width="7.5" height="5.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="430.5" y="481.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="430.5" y="487.5" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="430.5" y="494.0" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="430.5" y="500.5" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<text x="453.0" y="450.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#3f9b57" font-weight="700" text-anchor="start">✓ <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">t</tspan><tspan baseline-shift="super" font-size="8">w</tspan></text>
+<text x="453.0" y="498.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#d85c5c" font-weight="700" text-anchor="start">✗ <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">t</tspan><tspan baseline-shift="super" font-size="8">l</tspan></text>
+<path d="M129.0 470.0 L147.0 470.0 L147.0 426.0 L165.0 426.0" fill="none" stroke="#8792a1" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M219.0 426.0 L233.0 426.0 L233.0 470.0 L247.0 470.0" fill="none" stroke="#8792a1" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M129.0 470.0 L147.0 470.0 L147.0 470.0 L165.0 470.0" fill="none" stroke="#8792a1" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M219.0 470.0 L233.0 470.0 L233.0 470.0 L247.0 470.0" fill="none" stroke="#8792a1" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M129.0 470.0 L147.0 470.0 L147.0 514.0 L165.0 514.0" fill="none" stroke="#8792a1" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M219.0 514.0 L233.0 514.0 L233.0 470.0 L247.0 470.0" fill="none" stroke="#8792a1" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M357.0 470.0 L376.0 470.0 L376.0 446.0 L395.0 446.0" fill="none" stroke="#3f9b57" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M357.0 470.0 L376.0 470.0 L376.0 494.0 L395.0 494.0" fill="none" stroke="#d85c5c" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="70.0" y="545.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#d85c5c" font-weight="600" text-anchor="start">each candidate must be decoded → restricted to  t ∈ [0, 750]</text>
+<text x="700.0" y="322.0" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#3b4e8c" font-weight="700" text-anchor="start"><tspan font-style="italic">(d)</tspan>  LPO — sampling in noisy latent space  (ours)</text>
+<line x1="694.0" y1="352.0" x2="1146.0" y2="352.0" stroke="#5d6773" stroke-width="1.8"/>
+<path d="M691.0 348.0 L683.0 352.0 L691.0 356.0 Z" fill="#5d6773"/>
+<text x="672.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5d6773" font-weight="400" text-anchor="middle" font-style="italic">t</text>
+<text x="1164.0" y="356.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5d6773" font-weight="600" text-anchor="middle">0</text>
+<text x="1164.0" y="343.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#8792a1" font-weight="400" text-anchor="middle">clean</text>
+<text x="1148.0" y="372.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#8792a1" font-weight="500" text-anchor="start">denoising →</text>
+<line x1="694.0" y1="347.0" x2="694.0" y2="357.0" stroke="#5d6773" stroke-width="1.6"/>
+<text x="694.0" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5d6773" font-weight="600" text-anchor="middle">950</text>
+<line x1="789.2" y1="347.0" x2="789.2" y2="357.0" stroke="#5d6773" stroke-width="1.6"/>
+<text x="789.2" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#5d6773" font-weight="600" text-anchor="middle">750</text>
+<rect x="694.0" y="364.0" width="452.0" height="15" rx="6" fill="#3b4e8c" opacity="0.9"/>
+<rect x="694.0" y="364.0" width="95.2" height="15" rx="6" fill="#3f9b57" opacity="0.95"/>
+<text x="1146.0" y="394.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#3b4e8c" font-weight="700" text-anchor="end">sampling window  t ∈ [0, 950]  (full denoising)</text>
+<text x="719.6" y="394.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#3f9b57" font-weight="700" text-anchor="middle">gained: high-noise</text>
+<text x="719.6" y="405.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#3f9b57" font-weight="600" text-anchor="middle">t ∈ (750, 950]</text>
+<rect x="685.0" y="441.0" width="58" height="58" rx="6" fill="#ffffff" stroke="#8792a1" stroke-width="1.8"/>
+<rect x="689.0" y="445.0" width="11.5" height="11.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="689.0" y="457.5" width="11.5" height="11.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="689.0" y="470.0" width="11.5" height="11.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="689.0" y="482.5" width="11.5" height="11.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="701.5" y="445.0" width="11.5" height="11.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="701.5" y="457.5" width="11.5" height="11.5" fill="#88607a" opacity="0.95"/>
+<rect x="701.5" y="470.0" width="11.5" height="11.5" fill="#88607a" opacity="0.95"/>
+<rect x="701.5" y="482.5" width="11.5" height="11.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="714.0" y="445.0" width="11.5" height="11.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="714.0" y="457.5" width="11.5" height="11.5" fill="#88607a" opacity="0.20"/>
+<rect x="714.0" y="470.0" width="11.5" height="11.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="714.0" y="482.5" width="11.5" height="11.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="726.5" y="445.0" width="11.5" height="11.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="726.5" y="457.5" width="11.5" height="11.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="726.5" y="470.0" width="11.5" height="11.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="726.5" y="482.5" width="11.5" height="11.5" fill="#88607a" opacity="0.20"/>
+<text x="714.0" y="433.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26303a" font-weight="600" text-anchor="middle"><tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">t+1</tspan></text>
+<rect x="791.0" y="409.0" width="42" height="34" rx="5" fill="#ffffff" stroke="#8792a1" stroke-width="1.5"/>
+<rect x="795.0" y="413.0" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="795.0" y="419.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="795.0" y="426.0" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="795.0" y="432.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="803.5" y="413.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="803.5" y="419.5" width="7.5" height="5.5" fill="#7d8f74" opacity="0.20"/>
+<rect x="803.5" y="426.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.20"/>
+<rect x="803.5" y="432.5" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="812.0" y="413.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="812.0" y="419.5" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="812.0" y="426.0" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="812.0" y="432.5" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="820.5" y="413.0" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="820.5" y="419.5" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="820.5" y="426.0" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="820.5" y="432.5" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="791.0" y="453.0" width="42" height="34" rx="5" fill="#ffffff" stroke="#8792a1" stroke-width="1.5"/>
+<rect x="795.0" y="457.0" width="7.5" height="5.5" fill="#7d8f74" opacity="0.20"/>
+<rect x="795.0" y="463.5" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="795.0" y="470.0" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="795.0" y="476.5" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="803.5" y="457.0" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="803.5" y="463.5" width="7.5" height="5.5" fill="#88607a" opacity="0.20"/>
+<rect x="803.5" y="470.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="803.5" y="476.5" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="812.0" y="457.0" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="812.0" y="463.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="812.0" y="470.0" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="812.0" y="476.5" width="7.5" height="5.5" fill="#a88f6f" opacity="0.20"/>
+<rect x="820.5" y="457.0" width="7.5" height="5.5" fill="#88607a" opacity="0.20"/>
+<rect x="820.5" y="463.5" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="820.5" y="470.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="820.5" y="476.5" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="791.0" y="497.0" width="42" height="34" rx="5" fill="#ffffff" stroke="#8792a1" stroke-width="1.5"/>
+<rect x="795.0" y="501.0" width="7.5" height="5.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="795.0" y="507.5" width="7.5" height="5.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="795.0" y="514.0" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.20"/>
+<rect x="795.0" y="520.5" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="803.5" y="501.0" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="803.5" y="507.5" width="7.5" height="5.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="803.5" y="514.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="803.5" y="520.5" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="812.0" y="501.0" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.95"/>
+<rect x="812.0" y="507.5" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="812.0" y="514.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.20"/>
+<rect x="812.0" y="520.5" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="820.5" y="501.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="820.5" y="507.5" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="820.5" y="514.0" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="820.5" y="520.5" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<text x="812.0" y="400.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5d6773" font-weight="600" text-anchor="middle">K candidates  <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="7">t</tspan><tspan baseline-shift="super" font-size="7">i</tspan></text>
+<rect x="877.5" y="437.5" width="98" height="74" rx="9" fill="#e3ddd2"/>
+<rect x="873.0" y="433.0" width="98" height="74" rx="9" fill="#e0e4f0" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="922.0" y="455.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#3b4e8c" font-weight="700" text-anchor="middle">LRM</text>
+<text x="922.0" y="474.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#3b4e8c" font-weight="700" text-anchor="middle">scores <tspan font-style="italic">S</tspan><tspan baseline-shift="sub" font-size="7">t</tspan><tspan baseline-shift="super" font-size="7">i</tspan></text>
+<text x="922.0" y="491.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#3f9b57" font-weight="600" text-anchor="middle">(no decode)</text>
+<rect x="1021.0" y="429.0" width="42" height="34" rx="5" fill="#ffffff" stroke="#3f9b57" stroke-width="2.2"/>
+<rect x="1025.0" y="433.0" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.68"/>
+<rect x="1025.0" y="439.5" width="7.5" height="5.5" fill="#6f7a94" opacity="0.68"/>
+<rect x="1025.0" y="446.0" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.68"/>
+<rect x="1025.0" y="452.5" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.68"/>
+<rect x="1033.5" y="433.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.68"/>
+<rect x="1033.5" y="439.5" width="7.5" height="5.5" fill="#88607a" opacity="0.20"/>
+<rect x="1033.5" y="446.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.20"/>
+<rect x="1033.5" y="452.5" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.68"/>
+<rect x="1042.0" y="433.0" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.68"/>
+<rect x="1042.0" y="439.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.68"/>
+<rect x="1042.0" y="446.0" width="7.5" height="5.5" fill="#7d8f74" opacity="0.68"/>
+<rect x="1042.0" y="452.5" width="7.5" height="5.5" fill="#7f8aa6" opacity="0.20"/>
+<rect x="1050.5" y="433.0" width="7.5" height="5.5" fill="#88607a" opacity="0.68"/>
+<rect x="1050.5" y="439.5" width="7.5" height="5.5" fill="#88607a" opacity="0.68"/>
+<rect x="1050.5" y="446.0" width="7.5" height="5.5" fill="#5f7d86" opacity="0.68"/>
+<rect x="1050.5" y="452.5" width="7.5" height="5.5" fill="#7d8f74" opacity="0.68"/>
+<rect x="1021.0" y="477.0" width="42" height="34" rx="5" fill="#ffffff" stroke="#d85c5c" stroke-width="2.2"/>
+<rect x="1025.0" y="481.0" width="7.5" height="5.5" fill="#5f7d86" opacity="0.95"/>
+<rect x="1025.0" y="487.5" width="7.5" height="5.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="1025.0" y="494.0" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="1025.0" y="500.5" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="1033.5" y="481.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="1033.5" y="487.5" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="1033.5" y="494.0" width="7.5" height="5.5" fill="#88607a" opacity="0.95"/>
+<rect x="1033.5" y="500.5" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="1042.0" y="481.0" width="7.5" height="5.5" fill="#b0b6c4" opacity="0.95"/>
+<rect x="1042.0" y="487.5" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<rect x="1042.0" y="494.0" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="1042.0" y="500.5" width="7.5" height="5.5" fill="#7d8f74" opacity="0.95"/>
+<rect x="1050.5" y="481.0" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="1050.5" y="487.5" width="7.5" height="5.5" fill="#a88f6f" opacity="0.95"/>
+<rect x="1050.5" y="494.0" width="7.5" height="5.5" fill="#9aa2b5" opacity="0.95"/>
+<rect x="1050.5" y="500.5" width="7.5" height="5.5" fill="#6f7a94" opacity="0.95"/>
+<text x="1073.0" y="450.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#3f9b57" font-weight="700" text-anchor="start">✓ <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">t</tspan><tspan baseline-shift="super" font-size="8">w</tspan></text>
+<text x="1073.0" y="498.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#d85c5c" font-weight="700" text-anchor="start">✗ <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="8">t</tspan><tspan baseline-shift="super" font-size="8">l</tspan></text>
+<path d="M749.0 470.0 L767.0 470.0 L767.0 426.0 L785.0 426.0" fill="none" stroke="#8792a1" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M839.0 426.0 L853.0 426.0 L853.0 470.0 L867.0 470.0" fill="none" stroke="#8792a1" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M749.0 470.0 L767.0 470.0 L767.0 470.0 L785.0 470.0" fill="none" stroke="#8792a1" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M839.0 470.0 L853.0 470.0 L853.0 470.0 L867.0 470.0" fill="none" stroke="#8792a1" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M749.0 470.0 L767.0 470.0 L767.0 514.0 L785.0 514.0" fill="none" stroke="#8792a1" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M839.0 514.0 L853.0 514.0 L853.0 470.0 L867.0 470.0" fill="none" stroke="#8792a1" stroke-width="1.5" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M977.0 470.0 L996.0 470.0" fill="none" stroke="#8792a1" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M996.0 470.0 L996.0 446.0 L1021.0 446.0" fill="none" stroke="#3f9b57" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M996.0 470.0 L996.0 494.0 L1021.0 494.0" fill="none" stroke="#d85c5c" stroke-width="1.8" marker-end="url(#ah)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1138.0" y="446.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="start">if score gap > <tspan font-style="italic">th</tspan><tspan baseline-shift="sub" font-size="7">t</tspan></text>
+<text x="1138.0" y="462.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8792a1" font-weight="500" text-anchor="start">(SoftMax-normalized,</text>
+<text x="1138.0" y="474.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8792a1" font-weight="500" text-anchor="start"> dynamic threshold)</text>
+<text x="1252.0" y="494.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6773" font-weight="600" text-anchor="end">→ triple (<tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="6">t+1</tspan>, <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="6">t</tspan><tspan baseline-shift="super" font-size="6">w</tspan>, <tspan font-style="italic">x</tspan><tspan baseline-shift="sub" font-size="6">t</tspan><tspan baseline-shift="super" font-size="6">l</tspan>)</text>
+<text x="700.0" y="545.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#3b4e8c" font-weight="600" text-anchor="start">sample & score entirely in latent space → full range  t ∈ [0, 950]</text></svg>

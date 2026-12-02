@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1300 560" width="1300" height="560" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs><rect width="1300" height="560" fill="#ffffff"/><path d="M155.0 250.0 L225.0 250.0" fill="none" stroke="#26303a" stroke-width="2.2"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M519.0 250.0 L585.0 250.0" fill="none" stroke="#26303a" stroke-width="2.2"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M885.0 250.0 L951.0 250.0" fill="none" stroke="#26303a" stroke-width="2.2"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M372.0 379.0 L372.0 459.0" fill="none" stroke="#2c8c8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M728.0 372.0 L707.5 372.0 L707.5 466.0 L687.0 466.0" fill="none" stroke="#2c8c8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M742.0 372.0 L762.5 372.0 L762.5 466.0 L783.0 466.0" fill="none" stroke="#2c8c8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M1095.0 372.0 L1047.0 372.0 L1047.0 466.0 L999.0 466.0" fill="none" stroke="#2c8c8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M1102.0 379.0 L1102.0 459.0" fill="none" stroke="#2c8c8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M1109.0 372.0 L1157.0 372.0 L1157.0 466.0 L1205.0 466.0" fill="none" stroke="#2c8c8c" stroke-width="1.8"  marker-end="url(#a)" stroke-linejoin="round"/>
+<rect x="307.5" y="442.5" width="976.0" height="104.0" rx="14" fill="#ddd6ca"/>
+<rect x="304.0" y="438.0" width="976.0" height="104.0" rx="14" fill="#f0f7f7" stroke="#2c8c8c" stroke-width="1.8"/>
+<rect x="47.5" y="195.5" width="104" height="118" rx="11" fill="#ddd6ca"/>
+<rect x="44.0" y="191.0" width="104" height="118" rx="11" fill="#eef1f5" stroke="#7a8593" stroke-width="2.0"/>
+<rect x="235.5" y="132.5" width="280" height="244" rx="13" fill="#ddd6ca"/>
+<rect x="232.0" y="128.0" width="280" height="244" rx="13" fill="#ffffff" stroke="#3b4e8c" stroke-width="2.4"/>
+<rect x="595.5" y="132.5" width="286" height="244" rx="13" fill="#ddd6ca"/>
+<rect x="592.0" y="128.0" width="286" height="244" rx="13" fill="#ffffff" stroke="#d8623f" stroke-width="2.4"/>
+<rect x="961.5" y="132.5" width="288" height="244" rx="13" fill="#ddd6ca"/>
+<rect x="958.0" y="128.0" width="288" height="244" rx="13" fill="#ffffff" stroke="#d8623f" stroke-width="2.4"/>
+<text x="34.0" y="40.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#26303a" font-weight="800" text-anchor="start" letter-spacing="0">TriView2CAD  ·  constraint-driven synthesis</text>
+<text x="34.0" y="60.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#5b6672" font-weight="500" text-anchor="start" letter-spacing="0">Domain: prefabricated bridge piers — modular, standardized components</text>
+<rect x="816.0" y="26" width="466" height="34" rx="9" fill="#ffffff" stroke="#e4e0d8" stroke-width="1.4"/>
+<rect x="830.0" y="35" width="16" height="16" rx="4" fill="#e4e8f2" stroke="#3b4e8c" stroke-width="2"/>
+<text x="852.0" y="48.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#26303a" font-weight="600" text-anchor="start" letter-spacing="0">Constraint / rule</text>
+<rect x="996.4" y="35" width="16" height="16" rx="4" fill="#f7e4dc" stroke="#d8623f" stroke-width="2"/>
+<text x="1018.4" y="48.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#26303a" font-weight="600" text-anchor="start" letter-spacing="0">Tool · engine</text>
+<rect x="1134.0" y="35" width="16" height="16" rx="4" fill="#e0efef" stroke="#2c8c8c" stroke-width="2"/>
+<text x="1156.0" y="48.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.5" fill="#26303a" font-weight="600" text-anchor="start" letter-spacing="0">Data artifact</text>
+<rect x="66" y="213.0" width="60" height="46" rx="3" fill="#ffffff" stroke="#41505e" stroke-width="1.8"/>
+<rect x="73" y="220.0" width="28" height="22" fill="none" stroke="#41505e" stroke-width="1.4"/>
+<line x1="73" y1="247.0" x2="100" y2="247.0" stroke="#41505e" stroke-width="1"/>
+<line x1="73" y1="251.0" x2="100" y2="251.0" stroke="#41505e" stroke-width="1"/>
+<line x1="73" y1="255.0" x2="100" y2="255.0" stroke="#41505e" stroke-width="1"/>
+<line x1="106" y1="223.0" x2="106" y2="239.0" stroke="#b06a2c" stroke-width="1.2"/>
+<line x1="103" y1="223.0" x2="109" y2="223.0" stroke="#b06a2c" stroke-width="1.2"/>
+<line x1="103" y1="239.0" x2="109" y2="239.0" stroke="#b06a2c" stroke-width="1.2"/>
+<text x="96.0" y="289.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="middle" letter-spacing="0">Real-world</text>
+<text x="96.0" y="303.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="middle" letter-spacing="0">CAD drawings</text>
+<text x="190.0" y="241.0" font-family="'SF Mono','Menlo','Consolas',monospace" font-size="11.5" fill="#5b6672" font-weight="600" text-anchor="middle" letter-spacing="0">analyze</text>
+<circle cx="252.0" cy="150.0" r="14" fill="#d8623f"/>
+<text x="252.0" y="155.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#fff" font-weight="800" text-anchor="middle" letter-spacing="0">1</text>
+<text x="272.0" y="155.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" fill="#26303a" font-weight="800" text-anchor="start" letter-spacing="0">Constraint-Guided</text>
+<text x="272.0" y="171.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" fill="#26303a" font-weight="800" text-anchor="start" letter-spacing="0">Parameter Sampling</text>
+<rect x="250.0" y="186.0" width="244.0" height="50.0" rx="8" fill="#e4e8f2" stroke="#3b4e8c" stroke-width="1.6"/>
+<text x="261.0" y="202.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#3b4e8c" font-weight="800" text-anchor="start" letter-spacing="0">Intra-View Constraints</text>
+<text x="261.0" y="217.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.0" fill="#34405e" font-weight="500" text-anchor="start" letter-spacing="0">gap- &amp; overlap-free contours;</text>
+<text x="261.0" y="231.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.0" fill="#34405e" font-weight="500" text-anchor="start" letter-spacing="0">Pier Spacing &lt; Cap-Beam Cross-Bridge Dim</text>
+<rect x="250.0" y="244.0" width="244.0" height="50.0" rx="8" fill="#e4e8f2" stroke="#3b4e8c" stroke-width="1.6"/>
+<text x="261.0" y="260.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#3b4e8c" font-weight="800" text-anchor="start" letter-spacing="0">Inter-View Constraints</text>
+<text x="261.0" y="275.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.0" fill="#34405e" font-weight="500" text-anchor="start" letter-spacing="0">H / W / D in one view exactly</text>
+<text x="261.0" y="289.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.0" fill="#34405e" font-weight="500" text-anchor="start" letter-spacing="0">match its counterpart across views</text>
+<rect x="250.0" y="304.0" width="244.0" height="40" rx="8" fill="#e0efef" stroke="#2c8c8c" stroke-width="1.8"/>
+<text x="261.0" y="320.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11.5" fill="#2c8c8c" font-weight="800" text-anchor="start" letter-spacing="0">θ = ( p₁ … p₁₅ )   15-D vector</text>
+<line x1="261.0" y1="326.0" x2="261.0" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="276.4" y1="326.0" x2="276.4" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="291.9" y1="326.0" x2="291.9" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="307.3" y1="326.0" x2="307.3" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="322.7" y1="326.0" x2="322.7" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="338.1" y1="326.0" x2="338.1" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="353.6" y1="326.0" x2="353.6" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="369.0" y1="326.0" x2="369.0" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="384.4" y1="326.0" x2="384.4" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="399.9" y1="326.0" x2="399.9" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="415.3" y1="326.0" x2="415.3" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="430.7" y1="326.0" x2="430.7" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="446.1" y1="326.0" x2="446.1" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="461.6" y1="326.0" x2="461.6" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<line x1="477.0" y1="326.0" x2="477.0" y2="335.0" stroke="#2c8c8c" stroke-width="2"/>
+<text x="485.0" y="320.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#5b6672" font-weight="600" text-anchor="end" letter-spacing="0">coherent</text>
+<text x="372.0" y="363.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.3" fill="#5b6672" font-weight="600" text-anchor="middle" letter-spacing="0">6 recognition · 3 counting · 6 composite</text>
+<circle cx="612.0" cy="150.0" r="14" fill="#d8623f"/>
+<text x="612.0" y="155.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#fff" font-weight="800" text-anchor="middle" letter-spacing="0">2</text>
+<text x="632.0" y="155.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" fill="#26303a" font-weight="800" text-anchor="start" letter-spacing="0">2D Drawing &amp; Raster Generation</text>
+<rect x="610.0" y="172.0" width="74.0" height="22.0" rx="11.0" fill="#f7e4dc" stroke="#d8623f" stroke-width="1.8"/>
+<text x="647.0" y="187.0" font-family="'SF Mono','Menlo','Consolas',monospace" font-size="12" fill="#d8623f" font-weight="800" text-anchor="middle" letter-spacing="0">ezdxf</text>
+<text x="692.0" y="180.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.2" fill="#5b6672" font-weight="500" text-anchor="start" letter-spacing="0">dims → lines · circles · arcs</text>
+<text x="692.0" y="192.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.2" fill="#5b6672" font-weight="500" text-anchor="start" letter-spacing="0">semantic layer separation</text>
+<rect x="610.0" y="204.0" width="116.0" height="21.0" rx="10.5" fill="#e0efef" stroke="#2c8c8c" stroke-width="1.8"/>
+<text x="668.0" y="218.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#2c8c8c" font-weight="700" text-anchor="middle" letter-spacing="0">DXF · vector, layered</text>
+<rect x="742.0" y="204.0" width="128.0" height="21.0" rx="10.5" fill="#f7e4dc" stroke="#d8623f" stroke-width="1.8"/>
+<text x="806.0" y="218.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#d8623f" font-weight="700" text-anchor="middle" letter-spacing="0">FreeCAD screenshots</text>
+<rect x="604.0" y="232.0" width="82" height="70" rx="5" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.5"/>
+<rect x="614.0" y="242.0" width="62" height="8" fill="none" stroke="#41505e" stroke-width="1.6"/>
+<rect x="620.0" y="250.0" width="7" height="30" fill="none" stroke="#41505e" stroke-width="1.6"/>
+<rect x="663.0" y="250.0" width="7" height="30" fill="none" stroke="#41505e" stroke-width="1.6"/>
+<rect x="612.0" y="280.0" width="66" height="8" fill="none" stroke="#41505e" stroke-width="1.6"/>
+<line x1="612.0" y1="291.0" x2="678.0" y2="291.0" stroke="#b06a2c" stroke-width="1"/>
+<path d="M612.0 291.0 l4 -2.5 l0 5 z" fill="#b06a2c"/><path d="M678.0 291.0 l-4 -2.5 l0 5 z" fill="#b06a2c"/>
+<text x="645.0" y="313.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#5b6672" font-weight="700" text-anchor="middle" letter-spacing="0">front</text>
+<rect x="694.0" y="232.0" width="82" height="70" rx="5" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.5"/>
+<rect x="706.0" y="246.0" width="58" height="38" fill="none" stroke="#41505e" stroke-width="1.6"/>
+<circle cx="718.6" cy="254.4" r="3.4" fill="none" stroke="#41505e" stroke-width="1.4"/>
+<circle cx="718.6" cy="274.0" r="3.4" fill="none" stroke="#41505e" stroke-width="1.4"/>
+<circle cx="751.4" cy="254.4" r="3.4" fill="none" stroke="#41505e" stroke-width="1.4"/>
+<circle cx="751.4" cy="274.0" r="3.4" fill="none" stroke="#41505e" stroke-width="1.4"/>
+<text x="735.0" y="313.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#5b6672" font-weight="700" text-anchor="middle" letter-spacing="0">top</text>
+<rect x="784.0" y="232.0" width="82" height="70" rx="5" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.5"/>
+<rect x="816.0" y="242.0" width="18" height="8" fill="none" stroke="#41505e" stroke-width="1.6"/>
+<rect x="821.5" y="250.0" width="7" height="30" fill="none" stroke="#41505e" stroke-width="1.6"/>
+<rect x="812.0" y="280.0" width="26" height="8" fill="none" stroke="#41505e" stroke-width="1.6"/>
+<text x="825.0" y="313.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#5b6672" font-weight="700" text-anchor="middle" letter-spacing="0">side</text>
+<text x="735.0" y="364.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.3" fill="#5b6672" font-weight="600" text-anchor="middle" letter-spacing="0">three orthographic views</text>
+<circle cx="978.0" cy="150.0" r="14" fill="#d8623f"/>
+<text x="978.0" y="155.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" fill="#fff" font-weight="800" text-anchor="middle" letter-spacing="0">3</text>
+<text x="998.0" y="155.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14.5" fill="#26303a" font-weight="800" text-anchor="start" letter-spacing="0">3D Model Generation</text>
+<rect x="976.0" y="172.0" width="148.0" height="22.0" rx="11.0" fill="#f7e4dc" stroke="#d8623f" stroke-width="1.8"/>
+<text x="1050.0" y="187.0" font-family="'SF Mono','Menlo','Consolas',monospace" font-size="11" fill="#d8623f" font-weight="800" text-anchor="middle" letter-spacing="0">FreeCAD Python API</text>
+<text x="976.0" y="210.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.3" fill="#5b6672" font-weight="500" text-anchor="start" letter-spacing="0">decompose → scripted commands</text>
+<text x="976.0" y="224.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.0" fill="#5b6672" font-weight="500" text-anchor="start" letter-spacing="0">position primitives under Step-1 constraints</text>
+<path d="M992 244.0 l96 0 l0 12 l-96 0 z" fill="#e9f4f4" stroke="#41505e" stroke-width="1.4"/>
+<path d="M992 244.0 l15.4 -11.0 l96 0 l-15.4 11.0 z" fill="#cfe6e6" stroke="#41505e" stroke-width="1.4"/>
+<path d="M1088 244.0 l15.4 -11.0 l0 12 l-15.4 11.0 z" fill="#a9d3d3" stroke="#41505e" stroke-width="1.4"/>
+<path d="M1006 256.0 l16 0 l0 30 l-16 0 z" fill="#e9f4f4" stroke="#41505e" stroke-width="1.4"/>
+<path d="M1006 256.0 l11.2 -8.0 l16 0 l-11.2 8.0 z" fill="#cfe6e6" stroke="#41505e" stroke-width="1.4"/>
+<path d="M1022 256.0 l11.2 -8.0 l0 30 l-11.2 8.0 z" fill="#a9d3d3" stroke="#41505e" stroke-width="1.4"/>
+<path d="M1056 256.0 l16 0 l0 30 l-16 0 z" fill="#e9f4f4" stroke="#41505e" stroke-width="1.4"/>
+<path d="M1056 256.0 l11.2 -8.0 l16 0 l-11.2 8.0 z" fill="#cfe6e6" stroke="#41505e" stroke-width="1.4"/>
+<path d="M1072 256.0 l11.2 -8.0 l0 30 l-11.2 8.0 z" fill="#a9d3d3" stroke="#41505e" stroke-width="1.4"/>
+<path d="M988 286.0 l108 0 l0 12 l-108 0 z" fill="#e9f4f4" stroke="#41505e" stroke-width="1.4"/>
+<path d="M988 286.0 l18.2 -13.0 l108 0 l-18.2 13.0 z" fill="#cfe6e6" stroke="#41505e" stroke-width="1.4"/>
+<path d="M1096 286.0 l18.2 -13.0 l0 12 l-18.2 13.0 z" fill="#a9d3d3" stroke="#41505e" stroke-width="1.4"/>
+<text x="1226.0" y="258.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2c8c8c" font-weight="800" text-anchor="end" letter-spacing="0">STEP</text>
+<text x="1226.0" y="276.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#2c8c8c" font-weight="800" text-anchor="end" letter-spacing="0">B-Rep</text>
+<text x="1226.0" y="292.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.5" fill="#5b6672" font-weight="600" text-anchor="end" letter-spacing="0">simulation-ready</text>
+<text x="1102.0" y="364.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.0" fill="#5b6672" font-weight="600" text-anchor="middle" letter-spacing="0">closes the loop  ↻  parameter → editable CAD</text>
+<path d="M372.0 128.0 L372.0 112.0 L1102.0 112.0 L1102.0 128.0" fill="none" stroke="#3b4e8c" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="737.0" y="106.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.3" fill="#3b4e8c" font-weight="700" text-anchor="middle" letter-spacing="0">intra-/inter-view constraints govern 3D placement</text>
+<text x="904.8" y="400.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#2c8c8c" font-weight="800" text-anchor="middle" letter-spacing="0">One sample  =</text>
+<text x="904.8" y="418.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#2c8c8c" font-weight="800" text-anchor="middle" letter-spacing="0">6 interconnected data modalities</text>
+<rect x="326.0" y="466.0" width="92" height="60" rx="8" fill="#e0efef" stroke="#2c8c8c" stroke-width="1.8"/>
+<path d="M336.0 477.0 l13 0 l6 6 l0 16 l-19 0 z" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.5"/>
+<path d="M349.0 477.0 l0 6 l6 0" fill="none" stroke="#2c8c8c" stroke-width="1.5"/>
+<text x="360.0" y="491.0" font-family="'SF Mono','Menlo','Consolas',monospace" font-size="13" fill="#2c8c8c" font-weight="800" text-anchor="start" letter-spacing="0">JSON</text>
+<text x="372.0" y="515.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#5b6672" font-weight="600" text-anchor="middle" letter-spacing="0">parameter table</text>
+<rect x="634.0" y="466.0" width="92" height="60" rx="8" fill="#e0efef" stroke="#2c8c8c" stroke-width="1.8"/>
+<path d="M644.0 477.0 l13 0 l6 6 l0 16 l-19 0 z" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.5"/>
+<path d="M657.0 477.0 l0 6 l6 0" fill="none" stroke="#2c8c8c" stroke-width="1.5"/>
+<text x="668.0" y="491.0" font-family="'SF Mono','Menlo','Consolas',monospace" font-size="13" fill="#2c8c8c" font-weight="800" text-anchor="start" letter-spacing="0">DXF</text>
+<text x="680.0" y="515.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#5b6672" font-weight="600" text-anchor="middle" letter-spacing="0">vector CAD</text>
+<rect x="744.0" y="466.0" width="92" height="60" rx="8" fill="#e0efef" stroke="#2c8c8c" stroke-width="1.8"/>
+<path d="M754.0 477.0 l13 0 l6 6 l0 16 l-19 0 z" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.5"/>
+<path d="M767.0 477.0 l0 6 l6 0" fill="none" stroke="#2c8c8c" stroke-width="1.5"/>
+<text x="778.0" y="491.0" font-family="'SF Mono','Menlo','Consolas',monospace" font-size="13" fill="#2c8c8c" font-weight="800" text-anchor="start" letter-spacing="0">PNG</text>
+<text x="790.0" y="515.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#5b6672" font-weight="600" text-anchor="middle" letter-spacing="0">raster image</text>
+<rect x="946.0" y="466.0" width="92" height="60" rx="8" fill="#e0efef" stroke="#2c8c8c" stroke-width="1.8"/>
+<path d="M956.0 477.0 l13 0 l6 6 l0 16 l-19 0 z" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.5"/>
+<path d="M969.0 477.0 l0 6 l6 0" fill="none" stroke="#2c8c8c" stroke-width="1.5"/>
+<text x="980.0" y="491.0" font-family="'SF Mono','Menlo','Consolas',monospace" font-size="13" fill="#2c8c8c" font-weight="800" text-anchor="start" letter-spacing="0">SCRIPT</text>
+<text x="992.0" y="515.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#5b6672" font-weight="600" text-anchor="middle" letter-spacing="0">executable</text>
+<rect x="1056.0" y="466.0" width="92" height="60" rx="8" fill="#e0efef" stroke="#2c8c8c" stroke-width="1.8"/>
+<path d="M1066.0 477.0 l13 0 l6 6 l0 16 l-19 0 z" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.5"/>
+<path d="M1079.0 477.0 l0 6 l6 0" fill="none" stroke="#2c8c8c" stroke-width="1.5"/>
+<text x="1090.0" y="491.0" font-family="'SF Mono','Menlo','Consolas',monospace" font-size="13" fill="#2c8c8c" font-weight="800" text-anchor="start" letter-spacing="0">STEP</text>
+<text x="1102.0" y="515.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#5b6672" font-weight="600" text-anchor="middle" letter-spacing="0">3D geometry</text>
+<rect x="1166.0" y="466.0" width="92" height="60" rx="8" fill="#e0efef" stroke="#2c8c8c" stroke-width="1.8"/>
+<path d="M1176.0 477.0 l13 0 l6 6 l0 16 l-19 0 z" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.5"/>
+<path d="M1189.0 477.0 l0 6 l6 0" fill="none" stroke="#2c8c8c" stroke-width="1.5"/>
+<text x="1200.0" y="491.0" font-family="'SF Mono','Menlo','Consolas',monospace" font-size="13" fill="#2c8c8c" font-weight="800" text-anchor="start" letter-spacing="0">B-Rep</text>
+<text x="1212.0" y="515.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.8" fill="#5b6672" font-weight="600" text-anchor="middle" letter-spacing="0">3D geometry</text></svg>

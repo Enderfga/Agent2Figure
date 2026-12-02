@@ -1,0 +1,1112 @@
+[
+  {
+    "id": "video",
+    "label": "MeanFlow Video DiT",
+    "spec": {
+      "version": "1.0",
+      "meta": {
+        "title": "Causal Spatiotemporal Video World Model with MeanFlow Transport",
+        "claim": "Video clips compress horizontally through a 3D Causal VAE into latent cubes transported by a block-causal MeanFlow DiT and expanded back into coherent video rollouts.",
+        "targetWidthMm": 174,
+        "density": "compact",
+        "palette": "showlab",
+        "customPalette": {
+          "frozen": "#1A2629",
+          "primary": "#004C70",
+          "aux": "#3D6A30"
+        },
+        "direction": "LR"
+      },
+      "root": {
+        "id": "main_row",
+        "kind": "row",
+        "gap": "sm",
+        "align": "stretch",
+        "children": [
+          {
+            "id": "panel_enc",
+            "kind": "panel",
+            "stepTag": "a",
+            "title": "3D Spatiotemporal Encoding",
+            "role": "primary",
+            "frame": "dashed",
+            "layout": "col",
+            "gap": "xs",
+            "align": "center",
+            "children": [
+              {
+                "id": "enc_row",
+                "kind": "row",
+                "gap": "xs",
+                "align": "center",
+                "frame": "none",
+                "children": [
+                  {
+                    "id": "video_in",
+                    "kind": "volume3d",
+                    "label": "Input Video",
+                    "sublabel": "$T \\times H \\times W \\times 3$",
+                    "style": "filmstrip",
+                    "count": 4,
+                    "role": "primary"
+                  },
+                  {
+                    "id": "causal_vae",
+                    "kind": "trapezoid",
+                    "label": "3D Causal\nVAE Enc",
+                    "sublabel": "8×8×4 ↓",
+                    "badge": "frozen",
+                    "dir": "compress",
+                    "variant": "funnel",
+                    "layers": 4,
+                    "role": "frozen"
+                  }
+                ]
+              },
+              {
+                "id": "latent_cube",
+                "kind": "volume3d",
+                "label": "3D Latent Cube",
+                "sublabel": "$z_0$ · $t \\times h \\times w \\times d$",
+                "style": "cube",
+                "role": "aux"
+              }
+            ]
+          },
+          {
+            "id": "panel_dit",
+            "kind": "panel",
+            "stepTag": "b",
+            "title": "Block-Causal MeanFlow DiT",
+            "subtitle": "patchify · 2D RoPE · KV-cached attention",
+            "role": "trainable",
+            "frame": "dashed",
+            "layout": "col",
+            "gap": "xs",
+            "align": "stretch",
+            "children": [
+              {
+                "id": "dit_top",
+                "kind": "row",
+                "gap": "sm",
+                "align": "center",
+                "frame": "none",
+                "divider": "dashed",
+                "children": [
+                  {
+                    "id": "dit_tokens",
+                    "kind": "token_seq",
+                    "label": "Video + Pose + Action Tokens",
+                    "groups": [
+                      {
+                        "count": 4,
+                        "role": "primary",
+                        "tag": "z"
+                      },
+                      {
+                        "count": 2,
+                        "role": "aux",
+                        "tag": "E"
+                      },
+                      {
+                        "count": 2,
+                        "role": "trainable",
+                        "tag": "a"
+                      }
+                    ],
+                    "attentionArcs": true,
+                    "frameless": true,
+                    "role": "trainable"
+                  },
+                  {
+                    "id": "block_mask",
+                    "kind": "matrix",
+                    "label": "Block-Causal",
+                    "rows": 4,
+                    "cols": 4,
+                    "pattern": "causal",
+                    "frameless": true,
+                    "role": "accent"
+                  }
+                ]
+              },
+              {
+                "id": "flow_dit",
+                "kind": "flow_field",
+                "label": "MeanFlow Velocity Field $u_\\theta(z_t, r, t)$",
+                "sublabel": "Instantaneous $v$ vs Average Chord $u$ · $\\times L$ AdaLN DiT Blocks",
+                "style": "meanflow",
+                "frameless": true,
+                "role": "trainable"
+              }
+            ]
+          },
+          {
+            "id": "panel_dec",
+            "kind": "panel",
+            "stepTag": "c",
+            "title": "3D Decoding",
+            "role": "aux",
+            "frame": "dashed",
+            "layout": "col",
+            "gap": "xs",
+            "align": "center",
+            "children": [
+              {
+                "id": "dec_row",
+                "kind": "row",
+                "gap": "xs",
+                "align": "center",
+                "frame": "none",
+                "children": [
+                  {
+                    "id": "vae_dec",
+                    "kind": "trapezoid",
+                    "label": "3D VAE\nDecoder",
+                    "sublabel": "8×8×4 ↑",
+                    "badge": "frozen",
+                    "dir": "expand",
+                    "variant": "funnel",
+                    "layers": 4,
+                    "role": "frozen"
+                  },
+                  {
+                    "id": "video_out",
+                    "kind": "volume3d",
+                    "label": "Rollout Clip",
+                    "sublabel": "future frames · 1–4 NFE",
+                    "style": "filmstrip",
+                    "count": 4,
+                    "role": "primary"
+                  }
+                ]
+              },
+              {
+                "id": "loss_code",
+                "kind": "equation",
+                "title": "MeanFlow Identity",
+                "role": "highlight",
+                "lines": [
+                  "\\begin{aligned} u_{\\mathrm{tgt}} &= v_t - (t - r)\\,\\frac{\\mathrm{d}u}{\\mathrm{d}t} \\\\[4pt] \\mathcal{L}(\\theta) &= \\big\\| u_\\theta(z_t, r, t) - \\mathrm{sg}(u_{\\mathrm{tgt}}) \\big\\|_2^2 \\end{aligned}"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "edges": [
+        {
+          "id": "v1",
+          "from": "video_in",
+          "to": "causal_vae",
+          "kind": "flow"
+        },
+        {
+          "id": "v2",
+          "from": "causal_vae",
+          "to": "latent_cube",
+          "kind": "flow"
+        },
+        {
+          "id": "v3",
+          "from": "latent_cube",
+          "to": "dit_tokens",
+          "kind": "flow",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "v4",
+          "from": "dit_tokens",
+          "to": "flow_dit",
+          "kind": "flow"
+        },
+        {
+          "id": "v5",
+          "from": "flow_dit",
+          "to": "vae_dec",
+          "kind": "flow",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "v6",
+          "from": "vae_dec",
+          "to": "video_out",
+          "kind": "flow"
+        }
+      ],
+      "legend": [
+        {
+          "label": "Video frames",
+          "role": "primary"
+        },
+        {
+          "label": "Latent volume",
+          "role": "aux"
+        },
+        {
+          "label": "Frozen 3D VAE",
+          "role": "frozen"
+        },
+        {
+          "label": "MeanFlow DiT",
+          "role": "trainable"
+        },
+        {
+          "label": "Block-causal mask",
+          "role": "accent"
+        },
+        {
+          "label": "Training objective",
+          "role": "highlight"
+        }
+      ]
+    }
+  },
+  {
+    "id": "pipeline",
+    "label": "Agent2Figure 2×2",
+    "spec": {
+      "version": "1.0",
+      "meta": {
+        "claim": "Agent2Figure separates semantic planning from deterministic geometry compilation and patches FigureSpec via cross-family verification.",
+        "caption": "Planning, compilation and verification stages of the figure pipeline.",
+        "targetWidthMm": 174,
+        "density": "balanced",
+        "palette": "showlab",
+        "direction": "LR"
+      },
+      "root": {
+        "id": "main_grid",
+        "kind": "grid",
+        "columns": 2,
+        "gap": "lg",
+        "align": "stretch",
+        "children": [
+          {
+            "id": "panel_plan",
+            "kind": "panel",
+            "stepTag": "a",
+            "title": "PLAN",
+            "subtitle": "what goes in the figure",
+            "role": "primary",
+            "layout": "col",
+            "gap": "sm",
+            "children": [
+              {
+                "id": "plan_top",
+                "kind": "row",
+                "gap": "sm",
+                "align": "center",
+                "frame": "none",
+                "children": [
+                  {
+                    "id": "paper_io",
+                    "kind": "io",
+                    "label": "Paper Evidence",
+                    "sublabel": "§3.1–§3.3",
+                    "role": "neutral",
+                    "dashed": true
+                  },
+                  {
+                    "id": "planner_agent",
+                    "kind": "module",
+                    "label": "Semantic Planner",
+                    "sublabel": "clawo · Claude/Codex",
+                    "role": "primary",
+                    "emphasis": "hero"
+                  }
+                ]
+              },
+              {
+                "id": "figurespec_code",
+                "kind": "code",
+                "title": "FigureSpec",
+                "badge": "typed JSON",
+                "role": "primary",
+                "lines": [
+                  "element  mha:module · §3.1",
+                  "group    stack(mha, norm, ffn)",
+                  "connect  mha -> ffn [flow]",
+                  "verify   overlap=0, font>=7pt"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "panel_compile",
+            "kind": "panel",
+            "stepTag": "b",
+            "title": "COMPILE",
+            "subtitle": "coordinates are solved, not predicted",
+            "role": "aux",
+            "layout": "row",
+            "gap": "sm",
+            "align": "center",
+            "children": [
+              {
+                "id": "geom_compiler",
+                "kind": "module",
+                "label": "Geometry Compiler",
+                "sublabel": "deterministic",
+                "role": "aux",
+                "emphasis": "hero",
+                "accentBar": true,
+                "lines": [
+                  "1. Carlito glyph metrics",
+                  "2. Hierarchical constraints",
+                  "3. Spread boundary ports",
+                  "4. Orthogonal A* routing"
+                ]
+              },
+              {
+                "id": "compiled_check",
+                "kind": "note",
+                "label": "Guaranteed by Construction",
+                "style": "checklist",
+                "role": "aux",
+                "items": [
+                  "✓ Zero box overlap",
+                  "✓ Exact row/col alignment",
+                  "✓ Anchors on boundaries",
+                  "✓ Vector SVG + PDF + PPTX"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "panel_repair",
+            "kind": "panel",
+            "stepTag": "d",
+            "title": "VERIFY & PATCH",
+            "subtitle": "patch the program, not the pixels",
+            "role": "trainable",
+            "layout": "row",
+            "gap": "sm",
+            "align": "center",
+            "children": [
+              {
+                "id": "contract_audit",
+                "kind": "module",
+                "label": "Acceptance Contract",
+                "sublabel": "SVG Audit + Print Check",
+                "role": "trainable"
+              },
+              {
+                "id": "cross_critic",
+                "kind": "module",
+                "label": "Cross-Family Critic",
+                "sublabel": "Cold Read + Visual Gate",
+                "badge": "fresh",
+                "role": "accent"
+              }
+            ]
+          },
+          {
+            "id": "panel_outputs",
+            "kind": "panel",
+            "stepTag": "c",
+            "title": "EMITTED PRIMITIVES",
+            "subtitle": "rich scientific blocks from one compiler",
+            "role": "neutral",
+            "layout": "row",
+            "gap": "sm",
+            "align": "center",
+            "children": [
+              {
+                "id": "ex_stack",
+                "kind": "stack",
+                "repeat": "×N",
+                "role": "highlight",
+                "gap": "xs",
+                "children": [
+                  {
+                    "id": "ex_attn",
+                    "kind": "module",
+                    "label": "Attn",
+                    "role": "highlight"
+                  },
+                  {
+                    "id": "ex_ffn",
+                    "kind": "module",
+                    "label": "FFN",
+                    "role": "highlight"
+                  }
+                ]
+              },
+              {
+                "id": "ex_mat",
+                "kind": "matrix",
+                "label": "Attention",
+                "rows": 4,
+                "cols": 4,
+                "pattern": "causal",
+                "role": "highlight"
+              },
+              {
+                "id": "ex_chart",
+                "kind": "chart_mini",
+                "label": "Ablation",
+                "chartType": "bar",
+                "values": [
+                  0.42,
+                  0.58,
+                  0.71,
+                  0.91
+                ],
+                "highlightIndex": 3,
+                "role": "highlight"
+              }
+            ]
+          }
+        ]
+      },
+      "edges": [
+        {
+          "id": "e_paper",
+          "from": "paper_io",
+          "to": "planner_agent",
+          "kind": "flow"
+        },
+        {
+          "id": "e_spec",
+          "from": "planner_agent",
+          "to": "figurespec_code",
+          "kind": "flow"
+        },
+        {
+          "id": "e_compile",
+          "from": "panel_plan",
+          "to": "panel_compile",
+          "kind": "flow",
+          "label": "compile",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e_geom",
+          "from": "geom_compiler",
+          "to": "compiled_check",
+          "kind": "flow"
+        },
+        {
+          "id": "e_emit",
+          "from": "panel_compile",
+          "to": "panel_outputs",
+          "kind": "flow",
+          "label": "emit",
+          "fromSide": "bottom",
+          "toSide": "top"
+        },
+        {
+          "id": "e_review",
+          "from": "panel_outputs",
+          "to": "panel_repair",
+          "kind": "cond",
+          "label": "audit + review",
+          "fromSide": "left",
+          "toSide": "right"
+        },
+        {
+          "id": "e_critic",
+          "from": "contract_audit",
+          "to": "cross_critic",
+          "kind": "flow"
+        },
+        {
+          "id": "e_patch",
+          "from": "panel_repair",
+          "to": "panel_plan",
+          "kind": "residual",
+          "label": "JSON patch",
+          "fromSide": "top",
+          "toSide": "bottom"
+        }
+      ],
+      "legend": [
+        {
+          "label": "Semantic planning",
+          "role": "primary"
+        },
+        {
+          "label": "Deterministic geometry",
+          "role": "aux"
+        },
+        {
+          "label": "Runtime checks",
+          "role": "trainable"
+        },
+        {
+          "label": "Cross-family review",
+          "role": "accent"
+        },
+        {
+          "label": "Compiled output",
+          "role": "highlight"
+        },
+        {
+          "label": "Audit feedback",
+          "edgeKind": "cond"
+        },
+        {
+          "label": "Spec patch",
+          "edgeKind": "residual"
+        }
+      ]
+    }
+  },
+  {
+    "id": "transformer",
+    "label": "Multimodal Transformer",
+    "spec": {
+      "version": "1.0",
+      "meta": {
+        "title": "Two-Stream Multimodal Transformer Architecture",
+        "claim": "Separate vision and text encoders fuse via cross-modal attention before autoregressive decoding.",
+        "caption": "Vision and text streams are encoded separately, fused by cross-modal attention, and decoded autoregressively.",
+        "targetWidthMm": 174,
+        "density": "balanced",
+        "palette": "showlab",
+        "direction": "LR",
+        "negativePaths": [
+          "Do not imply image patches bypass the Vision Encoder directly into the Decoder."
+        ]
+      },
+      "evidence": [
+        {
+          "id": "u_1",
+          "kind": "sentence",
+          "section": "§3.1",
+          "text": "Input images are split into 3x3 patches and encoded by an L-layer Vision Encoder."
+        },
+        {
+          "id": "u_2",
+          "kind": "sentence",
+          "section": "§3.1",
+          "text": "Text tokens are embedded and encoded by a parallel L-layer Text Encoder."
+        },
+        {
+          "id": "u_3",
+          "kind": "sentence",
+          "section": "§3.2",
+          "text": "Cross-Modal Fusion aligns visual and textual representations."
+        },
+        {
+          "id": "u_4",
+          "kind": "sentence",
+          "section": "§3.3",
+          "text": "An N-layer autoregressive Decoder with Masked Self-Attention, Cross-Attention, and FFN predicts output tokens via Softmax."
+        }
+      ],
+      "root": {
+        "id": "root_row",
+        "kind": "row",
+        "gap": "md",
+        "align": "center",
+        "children": [
+          {
+            "id": "encoders_col",
+            "kind": "col",
+            "gap": "md",
+            "align": "stretch",
+            "children": [
+              {
+                "id": "vision_panel",
+                "kind": "panel",
+                "layout": "row",
+                "stepTag": "a",
+                "title": "Vision Stream",
+                "badge": "×L",
+                "role": "aux",
+                "frame": "card",
+                "gap": "sm",
+                "align": "center",
+                "children": [
+                  {
+                    "id": "img_patches",
+                    "kind": "tensor",
+                    "label": "Image Patches",
+                    "sublabel": "$H \\times W \\times 3$",
+                    "shape": "patches",
+                    "rows": 3,
+                    "cols": 3,
+                    "role": "aux",
+                    "provenance": {
+                      "status": "explicit",
+                      "evidenceIds": [
+                        "u_1"
+                      ],
+                      "section": "§3.1"
+                    }
+                  },
+                  {
+                    "id": "patch_embed",
+                    "kind": "module",
+                    "label": "Patch Embed",
+                    "role": "aux",
+                    "provenance": {
+                      "status": "explicit",
+                      "evidenceIds": [
+                        "u_1"
+                      ],
+                      "section": "§3.1"
+                    }
+                  },
+                  {
+                    "id": "vis_enc",
+                    "kind": "module",
+                    "label": "Vision Encoder",
+                    "sublabel": "Attn → FFN",
+                    "badge": "frozen",
+                    "role": "frozen",
+                    "provenance": {
+                      "status": "explicit",
+                      "evidenceIds": [
+                        "u_1"
+                      ],
+                      "section": "§3.1"
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "text_panel",
+                "kind": "panel",
+                "layout": "row",
+                "stepTag": "b",
+                "title": "Text Stream",
+                "badge": "×L",
+                "role": "primary",
+                "frame": "card",
+                "gap": "sm",
+                "align": "center",
+                "children": [
+                  {
+                    "id": "text_tokens",
+                    "kind": "tensor",
+                    "label": "Text Tokens",
+                    "sublabel": "$t_1 \\ldots t_m$",
+                    "shape": "tokens",
+                    "count": 4,
+                    "role": "primary",
+                    "provenance": {
+                      "status": "explicit",
+                      "evidenceIds": [
+                        "u_2"
+                      ],
+                      "section": "§3.1"
+                    }
+                  },
+                  {
+                    "id": "tok_embed",
+                    "kind": "module",
+                    "label": "Token Embed",
+                    "role": "primary",
+                    "provenance": {
+                      "status": "explicit",
+                      "evidenceIds": [
+                        "u_2"
+                      ],
+                      "section": "§3.1"
+                    }
+                  },
+                  {
+                    "id": "txt_enc",
+                    "kind": "module",
+                    "label": "Text Encoder",
+                    "sublabel": "Attn → FFN",
+                    "badge": "frozen",
+                    "role": "frozen",
+                    "provenance": {
+                      "status": "explicit",
+                      "evidenceIds": [
+                        "u_2"
+                      ],
+                      "section": "§3.1"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "fusion",
+            "kind": "module",
+            "label": "Cross-Modal\nFusion",
+            "sublabel": "Aligned Latents",
+            "badge": "§3.2",
+            "role": "trainable",
+            "emphasis": "hero",
+            "accentBar": true,
+            "provenance": {
+              "status": "explicit",
+              "evidenceIds": [
+                "u_3"
+              ],
+              "section": "§3.2"
+            }
+          },
+          {
+            "id": "decoder_stack",
+            "kind": "stack",
+            "title": "Decoder",
+            "repeat": "×N",
+            "role": "trainable",
+            "gap": "xs",
+            "align": "stretch",
+            "children": [
+              {
+                "id": "dec_masked",
+                "kind": "module",
+                "label": "Masked Attn",
+                "role": "trainable",
+                "provenance": {
+                  "status": "explicit",
+                  "evidenceIds": [
+                    "u_4"
+                  ],
+                  "section": "§3.3"
+                }
+              },
+              {
+                "id": "dec_cross",
+                "kind": "module",
+                "label": "Cross Attn",
+                "role": "trainable",
+                "provenance": {
+                  "status": "explicit",
+                  "evidenceIds": [
+                    "u_4"
+                  ],
+                  "section": "§3.3"
+                }
+              },
+              {
+                "id": "dec_ffn",
+                "kind": "module",
+                "label": "FFN + Norm",
+                "role": "trainable",
+                "provenance": {
+                  "status": "explicit",
+                  "evidenceIds": [
+                    "u_4"
+                  ],
+                  "section": "§3.3"
+                }
+              }
+            ]
+          },
+          {
+            "id": "output_col",
+            "kind": "col",
+            "gap": "sm",
+            "align": "center",
+            "children": [
+              {
+                "id": "softmax",
+                "kind": "module",
+                "label": "Softmax",
+                "sublabel": "Vocab Head",
+                "role": "accent",
+                "provenance": {
+                  "status": "explicit",
+                  "evidenceIds": [
+                    "u_4"
+                  ],
+                  "section": "§3.3"
+                }
+              },
+              {
+                "id": "output_io",
+                "kind": "io",
+                "label": "Output Tokens",
+                "sublabel": "\"a cat ...\"",
+                "role": "neutral",
+                "dashed": true,
+                "provenance": {
+                  "status": "explicit",
+                  "evidenceIds": [
+                    "u_4"
+                  ],
+                  "section": "§3.3"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "edges": [
+        {
+          "id": "e1",
+          "from": "img_patches",
+          "to": "patch_embed",
+          "kind": "flow"
+        },
+        {
+          "id": "e2",
+          "from": "patch_embed",
+          "to": "vis_enc",
+          "kind": "flow"
+        },
+        {
+          "id": "e3",
+          "from": "text_tokens",
+          "to": "tok_embed",
+          "kind": "flow"
+        },
+        {
+          "id": "e4",
+          "from": "tok_embed",
+          "to": "txt_enc",
+          "kind": "flow"
+        },
+        {
+          "id": "e5",
+          "from": "vis_enc",
+          "to": "fusion",
+          "kind": "flow",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e6",
+          "from": "txt_enc",
+          "to": "fusion",
+          "kind": "flow",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e7",
+          "from": "fusion",
+          "to": "dec_cross",
+          "kind": "cond",
+          "label": "$K, V$",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e8",
+          "from": "dec_masked",
+          "to": "dec_cross",
+          "kind": "flow"
+        },
+        {
+          "id": "e9",
+          "from": "dec_cross",
+          "to": "dec_ffn",
+          "kind": "flow"
+        },
+        {
+          "id": "e10",
+          "from": "dec_ffn",
+          "to": "softmax",
+          "kind": "flow",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "e11",
+          "from": "softmax",
+          "to": "output_io",
+          "kind": "flow"
+        }
+      ],
+      "legend": [
+        {
+          "label": "Vision stream",
+          "role": "aux"
+        },
+        {
+          "label": "Text stream",
+          "role": "primary"
+        },
+        {
+          "label": "Frozen encoder",
+          "role": "frozen"
+        },
+        {
+          "label": "Trainable module",
+          "role": "trainable"
+        },
+        {
+          "label": "Output head",
+          "role": "accent"
+        },
+        {
+          "label": "Cross-attention keys and values",
+          "edgeKind": "cond"
+        }
+      ]
+    }
+  },
+  {
+    "id": "bio_flow",
+    "label": "SE(3) 3D Flow",
+    "spec": {
+      "version": "1.0",
+      "meta": {
+        "title": "Structure-Guided De Novo Ligand Design via SE(3)-Equivariant Flow Matching",
+        "claim": "An equivariant 3D pocket graph encoder guides pocket-conditioned molecular flow transport while steering toward low binding free energy.",
+        "targetWidthMm": 174,
+        "density": "compact",
+        "palette": "showlab",
+        "customPalette": {
+          "frozen": "#1A2629",
+          "primary": "#004C70",
+          "aux": "#3D6A30"
+        },
+        "direction": "LR"
+      },
+      "root": {
+        "id": "bio_row",
+        "kind": "row",
+        "gap": "md",
+        "align": "center",
+        "children": [
+          {
+            "id": "protein_asset",
+            "kind": "asset",
+            "label": "Target Binding Pocket",
+            "sublabel": "3D Residue Graph $G_P$",
+            "src": "__MEDIA_V1__/bio-pocket.webp",
+            "prompt": "Clean Nature journal style 3D molecular visualization of a protein binding pocket, soft pastel slate-blue and lavender alpha-helix ribbons with a semi-transparent molecular surface cavity, crisp pure white background, studio scientific illustration, zero text or labels",
+            "aspect": "4:3",
+            "size": "fit",
+            "role": "primary"
+          },
+          {
+            "id": "panel_equiv",
+            "kind": "panel",
+            "stepTag": "a",
+            "title": "SE(3)-Equivariant Molecular Generator",
+            "role": "trainable",
+            "frame": "dashed",
+            "layout": "grid",
+            "columns": 2,
+            "gap": "lg",
+            "align": "center",
+            "children": [
+              {
+                "id": "egnn_enc",
+                "kind": "graph",
+                "label": "SE(3) Pocket GNN",
+                "sublabel": "Scalar $h_i$ + 3D Vectors $\\mathbf{x}_i$",
+                "style": "gnn",
+                "frameless": true,
+                "role": "frozen"
+              },
+              {
+                "id": "mol_diff",
+                "kind": "flow_field",
+                "label": "Pocket-Conditioned 3D Flow",
+                "sublabel": "Joint Atom Types & Equivariant Coords",
+                "style": "consistency",
+                "leftTag": "noise",
+                "rightTag": "ligand",
+                "frameless": true,
+                "role": "trainable"
+              },
+              {
+                "id": "mol_graph",
+                "kind": "graph",
+                "label": "Generated Ligand Graph",
+                "sublabel": "Valence & Geometry Valid",
+                "style": "molecule",
+                "frameless": true,
+                "role": "aux"
+              },
+              {
+                "id": "energy_dist",
+                "kind": "density",
+                "label": "Binding Free Energy $\\Delta G$",
+                "sublabel": "Low-Energy Mode Guidance",
+                "modes": 2,
+                "frameless": true,
+                "role": "highlight"
+              }
+            ]
+          },
+          {
+            "id": "ligand_asset",
+            "kind": "asset",
+            "label": "Designed 3D Ligand",
+            "sublabel": "Docked High-Affinity Hit",
+            "src": "__MEDIA_V1__/bio-ligand.webp",
+            "prompt": "Clean Nature journal style 3D structural biology illustration of a small organic drug ligand ball-and-stick molecule in rose-coral and teal atoms nestled tightly inside a translucent pastel slate-blue protein pocket with delicate dotted hydrogen-bond interaction lines, pure white background, zero text",
+            "aspect": "4:3",
+            "size": "fit",
+            "role": "aux"
+          }
+        ]
+      },
+      "edges": [
+        {
+          "id": "b1",
+          "from": "protein_asset",
+          "to": "egnn_enc",
+          "kind": "flow",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "b2",
+          "from": "egnn_enc",
+          "to": "mol_diff",
+          "kind": "flow",
+          "fromSide": "right",
+          "toSide": "left"
+        },
+        {
+          "id": "b3",
+          "from": "mol_diff",
+          "to": "mol_graph",
+          "kind": "flow"
+        },
+        {
+          "id": "b4",
+          "from": "energy_dist",
+          "to": "mol_diff",
+          "kind": "cond",
+          "label": "grad $\\nabla\\Delta G$"
+        },
+        {
+          "id": "b5",
+          "from": "mol_diff",
+          "to": "ligand_asset",
+          "kind": "flow",
+          "label": "dock",
+          "fromSide": "right",
+          "toSide": "left"
+        }
+      ],
+      "legend": [
+        {
+          "label": "Target pocket",
+          "role": "primary"
+        },
+        {
+          "label": "Frozen pocket encoder",
+          "role": "frozen"
+        },
+        {
+          "label": "Equivariant flow model",
+          "role": "trainable"
+        },
+        {
+          "label": "Generated ligand",
+          "role": "aux"
+        },
+        {
+          "label": "Free-energy guidance",
+          "role": "highlight"
+        },
+        {
+          "label": "Affinity gradient",
+          "edgeKind": "cond"
+        }
+      ]
+    }
+  }
+]

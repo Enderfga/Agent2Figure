@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1098 462" width="1098" height="462" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1 L11 6 L1 11 z" fill="context-stroke"/></marker><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fbfbfc"/><line x1="0" y1="0" x2="0" y2="5" stroke="#c2c8d2" stroke-width="1"/></pattern><pattern id="hatchT" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#f4f6f6"/><line x1="0" y1="0" x2="0" y2="5" stroke="#bcc7c6" stroke-width="1"/></pattern></defs><rect width="1098" height="462" fill="#ffffff"/><rect x="14.0" y="54.0" width="348.0" height="400.0" rx="14" fill="#fffdfb" stroke="#d8623f" stroke-width="2"/>
+<rect x="14.0" y="54.0" width="348.0" height="30.0" rx="14" fill="#fbeee7" stroke="none" opacity="0.9"/>
+<rect x="14.0" y="72.0" width="348.0" height="12.0" rx="0" fill="#fbeee7" stroke="none" opacity="0.9"/>
+<rect x="375.0" y="54.0" width="348.0" height="400.0" rx="14" fill="#fffdfb" stroke="#3b4e8c" stroke-width="2"/>
+<rect x="375.0" y="54.0" width="348.0" height="30.0" rx="14" fill="#eef1f8" stroke="none" opacity="0.9"/>
+<rect x="375.0" y="72.0" width="348.0" height="12.0" rx="0" fill="#eef1f8" stroke="none" opacity="0.9"/>
+<rect x="736.0" y="54.0" width="348.0" height="400.0" rx="14" fill="#fffdfb" stroke="#2c8c8c" stroke-width="2"/>
+<rect x="736.0" y="54.0" width="348.0" height="30.0" rx="14" fill="#e7f2f0" stroke="none" opacity="0.9"/>
+<rect x="736.0" y="72.0" width="348.0" height="12.0" rx="0" fill="#e7f2f0" stroke="none" opacity="0.9"/>
+<rect x="16.0" y="3.0" width="92.0" height="24.0" rx="12" fill="#eef0f3" stroke="#8a94a0" stroke-width="1.6"/>
+<rect x="928.0" y="3.0" width="156.0" height="24.0" rx="12" fill="#fcefe1" stroke="#e08a3c" stroke-width="2"/>
+<rect x="149.0" y="22.0" width="78.0" height="20.0" rx="10" fill="#fffdfb" stroke="#d8623f" stroke-width="1.8"/>
+<rect x="504.0" y="22.0" width="90.0" height="20.0" rx="10" fill="#fffdfb" stroke="#3b4e8c" stroke-width="1.8"/>
+<rect x="845.0" y="22.0" width="78.0" height="20.0" rx="10" fill="#fffdfb" stroke="#2c8c8c" stroke-width="1.8"/>
+<rect x="22.0" y="59.0" width="16.0" height="16.0" rx="4" fill="#d8623f" stroke="none"/>
+<rect x="28.0" y="88.0" width="232.0" height="24.0" rx="8" fill="#eef0f3" stroke="#8a94a0" stroke-width="1.8"/>
+<rect x="28.0" y="129.5" width="232.0" height="27.0" rx="8" fill="#fbeee7" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="46.0" cy="143.0" r="9" fill="#d8623f"/>
+<rect x="28.0" y="174.0" width="232.0" height="27.0" rx="8" fill="#fbeee7" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="46.0" cy="187.5" r="9" fill="#d8623f"/>
+<rect x="28.0" y="218.5" width="232.0" height="27.0" rx="8" fill="#fbeee7" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="46.0" cy="232.0" r="9" fill="#d8623f"/>
+<rect x="28.0" y="263.0" width="232.0" height="27.0" rx="8" fill="#fbeee7" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="46.0" cy="276.5" r="9" fill="#d8623f"/>
+<rect x="28.0" y="307.5" width="232.0" height="27.0" rx="8" fill="#fbeee7" stroke="#d8623f" stroke-width="1.8"/>
+<circle cx="46.0" cy="321.0" r="9" fill="#d8623f"/>
+<rect x="28.0" y="352.0" width="232.0" height="28.0" rx="8" fill="#fcefe1" stroke="#d8623f" stroke-width="2"/>
+<rect x="282.0" y="261.5" width="58.0" height="30.0" rx="6" fill="#fff" stroke="#d8623f" stroke-width="1.6"/>
+<rect x="282.0" y="306.0" width="58.0" height="30.0" rx="6" fill="#fff" stroke="#d8623f" stroke-width="1.6"/>
+<rect x="28.0" y="397.5" width="320.0" height="52.5" rx="8" fill="#faf6f1" stroke="#c7cdd6" stroke-width="1.2"/>
+<rect x="383.0" y="59.0" width="16.0" height="16.0" rx="4" fill="#3b4e8c" stroke="none"/>
+<rect x="417.6" y="110.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="439.6" y="110.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="461.6" y="110.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="483.6" y="110.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="505.6" y="110.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="527.6" y="110.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="549.6" y="110.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="417.6" y="132.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="439.6" y="132.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="461.6" y="132.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="483.6" y="132.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="505.6" y="132.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="527.6" y="132.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="549.6" y="132.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="417.6" y="154.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="439.6" y="154.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="461.6" y="154.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="483.6" y="154.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="505.6" y="154.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="527.6" y="154.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="549.6" y="154.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="417.6" y="176.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="439.6" y="176.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="461.6" y="176.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="483.6" y="176.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="505.6" y="176.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="527.6" y="176.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="549.6" y="176.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="417.6" y="198.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="439.6" y="198.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="461.6" y="198.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="483.6" y="198.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="505.6" y="198.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="527.6" y="198.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="549.6" y="198.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="417.6" y="220.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="439.6" y="220.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="461.6" y="220.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="483.6" y="220.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="505.6" y="220.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="527.6" y="220.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="549.6" y="220.6" width="20.8" height="20.8" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.5"/>
+<rect x="417.6" y="242.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="439.6" y="242.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="461.6" y="242.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="483.6" y="242.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="505.6" y="242.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="527.6" y="242.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="549.6" y="242.6" width="20.8" height="20.8" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="417.0" y="110.0" width="154.0" height="154.0" rx="2" fill="none" stroke="#3b4e8c" stroke-width="1.6"/>
+<rect x="595.0" y="128.0" width="13.0" height="13.0" rx="2" fill="#8ea3cf" stroke="none"/>
+<rect x="595.0" y="146.0" width="13.0" height="13.0" rx="2" fill="url(#hatch)" stroke="#c7cdd6" stroke-width="0.6"/>
+<circle cx="415.0" cy="320.0" r="6" fill="#fff" stroke="#3b4e8c" stroke-width="1.8"/>
+<circle cx="469.0" cy="320.0" r="6" fill="#fff" stroke="#3b4e8c" stroke-width="1.8"/>
+<circle cx="523.0" cy="302.0" r="6" fill="#fff" stroke="#3b4e8c" stroke-width="1.8"/>
+<circle cx="523.0" cy="338.0" r="6" fill="#fff" stroke="#3b4e8c" stroke-width="1.8"/>
+<circle cx="577.0" cy="302.0" r="6" fill="#fff" stroke="#3b4e8c" stroke-width="1.8"/>
+<circle cx="577.0" cy="338.0" r="6" fill="#fff" stroke="#3b4e8c" stroke-width="1.8"/>
+<circle cx="631.0" cy="320.0" r="6" fill="#fff" stroke="#3b4e8c" stroke-width="1.8"/>
+<rect x="387.0" y="412.0" width="158.0" height="30.0" rx="7" fill="#eef1f8" stroke="#3b4e8c" stroke-width="1.4"/>
+<rect x="553.0" y="412.0" width="158.0" height="30.0" rx="7" fill="#eef1f8" stroke="#3b4e8c" stroke-width="1.4"/>
+<rect x="744.0" y="59.0" width="16.0" height="16.0" rx="4" fill="#2c8c8c" stroke="none"/>
+<rect x="765.0" y="107.0" width="300.0" height="30.0" rx="8" fill="#fff" stroke="#2c8c8c" stroke-width="1.2" opacity="0.45"/>
+<rect x="762.5" y="104.5" width="300.0" height="30.0" rx="8" fill="#fff" stroke="#2c8c8c" stroke-width="1.2" opacity="0.7"/>
+<rect x="760.0" y="102.0" width="300.0" height="30.0" rx="8" fill="#e7f2f0" stroke="#2c8c8c" stroke-width="2"/>
+<rect x="786.0" y="162.0" width="196.0" height="24.0" rx="6" fill="#fff" stroke="#2c8c8c" stroke-width="1.4"/>
+<rect x="842.0" y="168.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="854.0" y="168.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="866.0" y="168.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="878.0" y="168.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="890.0" y="168.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="902.0" y="168.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="786.0" y="202.0" width="196.0" height="24.0" rx="6" fill="#fff" stroke="#2c8c8c" stroke-width="1.4"/>
+<rect x="842.0" y="208.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="854.0" y="208.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="866.0" y="208.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="878.0" y="208.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="890.0" y="208.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="902.0" y="208.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="786.0" y="242.0" width="196.0" height="24.0" rx="6" fill="#fff" stroke="#2c8c8c" stroke-width="1.4"/>
+<rect x="842.0" y="248.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="854.0" y="248.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="866.0" y="248.5" width="10.0" height="11.0" rx="2" fill="#bfe0dd" stroke="#2c8c8c" stroke-width="0.8"/>
+<rect x="878.0" y="248.5" width="10.0" height="11.0" rx="2" fill="url(#hatchT)" stroke="#c7cdd6" stroke-width="0.7"/>
+<rect x="890.0" y="248.5" width="10.0" height="11.0" rx="2" fill="url(#hatchT)" stroke="#c7cdd6" stroke-width="0.7"/>
+<rect x="902.0" y="248.5" width="10.0" height="11.0" rx="2" fill="url(#hatchT)" stroke="#c7cdd6" stroke-width="0.7"/>
+<rect x="1004.0" y="162.0" width="42.0" height="104.0" rx="8" fill="#e7f2f0" stroke="#2c8c8c" stroke-width="2"/>
+<rect x="760.0" y="306.0" width="300.0" height="30.0" rx="8" fill="#e7f2f0" stroke="#2c8c8c" stroke-width="2"/>
+<rect x="790.0" y="404.0" width="108.0" height="22.0" rx="11" fill="#eef4f3" stroke="#2c8c8c" stroke-width="1.2"/>
+<rect x="922.0" y="404.0" width="108.0" height="22.0" rx="11" fill="#eef4f3" stroke="#2c8c8c" stroke-width="1.2"/>
+<text x="62.0" y="19.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="middle">AR-LLM</text>
+<text x="1006.0" y="19.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#9a5a1e" font-weight="700" text-anchor="middle">Multiverse Reasoning</text>
+<path d="M114.0 15.0 L917.0 15.0" fill="none" stroke="#e08a3c" stroke-width="2.4" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="518.0" y="9.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#9a5a1e" font-weight="600" text-anchor="middle">rapid shift  ·  co-design (three parallel axes)</text>
+<line x1="188.0" y1="16.0" x2="188.0" y2="22.0" stroke="#d8623f" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text x="188.0" y="36.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#d8623f" font-weight="700" text-anchor="middle">Data</text>
+<line x1="188.0" y1="42.0" x2="188.0" y2="53.0" stroke="#d8623f" stroke-width="1.2" stroke-dasharray="2 3"/>
+<line x1="549.0" y1="16.0" x2="549.0" y2="22.0" stroke="#3b4e8c" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text x="549.0" y="36.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#3b4e8c" font-weight="700" text-anchor="middle">Algorithm</text>
+<line x1="549.0" y1="42.0" x2="549.0" y2="53.0" stroke="#3b4e8c" stroke-width="1.2" stroke-dasharray="2 3"/>
+<line x1="884.0" y1="16.0" x2="884.0" y2="22.0" stroke="#2c8c8c" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text x="884.0" y="36.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#2c8c8c" font-weight="700" text-anchor="middle">System</text>
+<line x1="884.0" y1="42.0" x2="884.0" y2="53.0" stroke="#2c8c8c" stroke-width="1.2" stroke-dasharray="2 3"/>
+<text x="30.0" y="67.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">a</text>
+<text x="44.0" y="68.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#d8623f" font-weight="700" text-anchor="start">Multiverse Curator</text>
+<text x="170.0" y="68.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5d6b7a" font-weight="600" text-anchor="start">· data</text>
+<text x="188.0" y="80.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5d6b7a" font-weight="500" text-anchor="middle">Gemini 2.5 Pro  ·  5-stage LLM-assisted prompting</text>
+<text x="144.0" y="104.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="600" text-anchor="middle">Sequential CoT   ·   s1K-1.1</text>
+<text x="46.0" y="146.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<text x="62.0" y="140.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="start">Summary Tree</text>
+<text x="62.0" y="152.5" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#5d6b7a" font-weight="500" text-anchor="start">decompose → 2-level step tree</text>
+<text x="46.0" y="191.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="62.0" y="185.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="start">Parallel Groups</text>
+<text x="62.0" y="197.0" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#5d6b7a" font-weight="500" text-anchor="start">find independent steps</text>
+<text x="46.0" y="235.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<text x="62.0" y="229.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="start">Parallelize</text>
+<text x="62.0" y="241.5" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#5d6b7a" font-weight="500" text-anchor="start">wrap in &lt;Parallel&gt;...&lt;/Parallel&gt;</text>
+<text x="46.0" y="280.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="62.0" y="274.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="start">Refill Details</text>
+<text x="62.0" y="286.0" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#5d6b7a" font-weight="500" text-anchor="start">copy original trajectories</text>
+<text x="46.0" y="324.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="62.0" y="318.5" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="start">Add MapReduce</text>
+<text x="62.0" y="330.5" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#5d6b7a" font-weight="500" text-anchor="start">Map / Reduce goals per &lt;Path&gt;</text>
+<text x="144.0" y="364.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#9a5a1e" font-weight="700" text-anchor="middle">Multiverse-1K</text>
+<text x="144.0" y="376.0" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#5d6b7a" font-weight="500" text-anchor="middle">1,000 structured trajectories  (math + science)</text>
+<path d="M144.0 113.5 L144.0 129.5" fill="none" stroke="#d8623f" stroke-width="1.8" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M144.0 158.0 L144.0 174.0" fill="none" stroke="#d8623f" stroke-width="1.8" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M144.0 202.5 L144.0 218.5" fill="none" stroke="#d8623f" stroke-width="1.8" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M144.0 247.0 L144.0 263.0" fill="none" stroke="#d8623f" stroke-width="1.8" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M144.0 291.5 L144.0 307.5" fill="none" stroke="#d8623f" stroke-width="1.8" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M144.0 336.0 L144.0 352.0" fill="none" stroke="#d8623f" stroke-width="1.8" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M144.0 381.5 L188.0 397.5" fill="none" stroke="#d8623f" stroke-width="1.8" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="311.0" y="272.5" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#d8623f" font-weight="700" text-anchor="middle">check</text>
+<text x="311.0" y="281.5" font-family="Helvetica, Arial, sans-serif" font-size="7.4" fill="#26303a" font-weight="600" text-anchor="middle">content</text>
+<text x="311.0" y="290.5" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#5d6b7a" font-weight="500" text-anchor="middle">edit-dist ≤ 0.2</text>
+<text x="311.0" y="317.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#d8623f" font-weight="700" text-anchor="middle">check</text>
+<text x="311.0" y="326.0" font-family="Helvetica, Arial, sans-serif" font-size="7.4" fill="#26303a" font-weight="600" text-anchor="middle">grammar</text>
+<text x="311.0" y="335.0" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#5d6b7a" font-weight="500" text-anchor="middle">MapReduce valid</text>
+<path d="M261.5 276.5 L282.0 276.5" fill="none" stroke="#d8623f" stroke-width="1.6" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M261.5 321.0 L282.0 321.0" fill="none" stroke="#d8623f" stroke-width="1.6" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M340.0 321.0 L348.0 321.0 L348.0 100.0 L260.0 100.0" fill="none" stroke="#d8623f" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="340.0" y1="276.5" x2="348.0" y2="276.5" stroke="#d8623f" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="354.0" y="210.5" font-family="Helvetica, Arial, sans-serif" font-size="7.2" fill="#d8623f" font-weight="600" text-anchor="middle" transform="rotate(-90 354.0 210.5)">regenerate</text>
+<text x="40.0" y="412.5" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#d8623f" font-weight="700" text-anchor="start">Running example</text>
+<text x="40.0" y="428.5" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#26303a" font-weight="600" text-anchor="start">Q: rationals p/q ∈ (0,1),  20! = a·b  →  one &lt;Path&gt; per prime</text>
+<text x="40.0" y="442.5" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#5d6b7a" font-weight="500" text-anchor="start">→  paths merged &amp; counted in a single &lt;Conclusion&gt;</text>
+<text x="391.0" y="67.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">b</text>
+<text x="405.0" y="68.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#3b4e8c" font-weight="700" text-anchor="start">Multiverse Attention</text>
+<text x="539.0" y="68.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5d6b7a" font-weight="600" text-anchor="start">· algorithm</text>
+<text x="549.0" y="80.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5d6b7a" font-weight="500" text-anchor="middle">modify attention mask + position indices (APE)</text>
+<path d="M419.0 99.0 L419.0 94.0 L459.0 94.0 L459.0 99.0" fill="none" stroke="#5d6b7a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="439.0" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="7.8" fill="#5d6b7a" font-weight="700" text-anchor="middle">Prefix</text>
+<path d="M463.0 99.0 L463.0 94.0 L547.0 94.0 L547.0 99.0" fill="none" stroke="#3b4e8c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="505.0" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="7.8" fill="#3b4e8c" font-weight="700" text-anchor="middle">parallel paths</text>
+<path d="M551.0 99.0 L551.0 94.0 L569.0 94.0 L569.0 99.0" fill="none" stroke="#3b4e8c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="428.0" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="700" text-anchor="middle">S<tspan baseline-shift="sub" font-size="6.5">1</tspan></text>
+<text x="408.0" y="124.2" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="700" text-anchor="middle">S<tspan baseline-shift="sub" font-size="6.5">1</tspan></text>
+<text x="450.0" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="700" text-anchor="middle">S<tspan baseline-shift="sub" font-size="6.5">2</tspan></text>
+<text x="408.0" y="146.2" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="700" text-anchor="middle">S<tspan baseline-shift="sub" font-size="6.5">2</tspan></text>
+<text x="472.0" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="700" text-anchor="middle">A<tspan baseline-shift="sub" font-size="6.5">1</tspan></text>
+<text x="408.0" y="168.2" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="700" text-anchor="middle">A<tspan baseline-shift="sub" font-size="6.5">1</tspan></text>
+<text x="494.0" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="700" text-anchor="middle">A<tspan baseline-shift="sub" font-size="6.5">2</tspan></text>
+<text x="408.0" y="190.2" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="700" text-anchor="middle">A<tspan baseline-shift="sub" font-size="6.5">2</tspan></text>
+<text x="516.0" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="700" text-anchor="middle">B<tspan baseline-shift="sub" font-size="6.5">1</tspan></text>
+<text x="408.0" y="212.2" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="700" text-anchor="middle">B<tspan baseline-shift="sub" font-size="6.5">1</tspan></text>
+<text x="538.0" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="700" text-anchor="middle">B<tspan baseline-shift="sub" font-size="6.5">2</tspan></text>
+<text x="408.0" y="234.2" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#26303a" font-weight="700" text-anchor="middle">B<tspan baseline-shift="sub" font-size="6.5">2</tspan></text>
+<text x="560.0" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#3b4e8c" font-weight="700" text-anchor="middle">R</text>
+<text x="408.0" y="256.2" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#3b4e8c" font-weight="700" text-anchor="middle">R</text>
+<line x1="417.0" y1="110.0" x2="571.0" y2="110.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="417.0" y1="110.0" x2="417.0" y2="264.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="417.0" y1="132.0" x2="571.0" y2="132.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="439.0" y1="110.0" x2="439.0" y2="264.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="417.0" y1="154.0" x2="571.0" y2="154.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="461.0" y1="110.0" x2="461.0" y2="264.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="417.0" y1="176.0" x2="571.0" y2="176.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="483.0" y1="110.0" x2="483.0" y2="264.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="417.0" y1="198.0" x2="571.0" y2="198.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="505.0" y1="110.0" x2="505.0" y2="264.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="417.0" y1="220.0" x2="571.0" y2="220.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="527.0" y1="110.0" x2="527.0" y2="264.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="417.0" y1="242.0" x2="571.0" y2="242.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="549.0" y1="110.0" x2="549.0" y2="264.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="417.0" y1="264.0" x2="571.0" y2="264.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="571.0" y1="110.0" x2="571.0" y2="264.0" stroke="#d9dee6" stroke-width="0.8"/>
+<line x1="461.0" y1="110.0" x2="461.0" y2="264.0" stroke="#3b4e8c" stroke-width="1.4"/>
+<line x1="417.0" y1="154.0" x2="571.0" y2="154.0" stroke="#3b4e8c" stroke-width="1.4"/>
+<line x1="549.0" y1="110.0" x2="549.0" y2="264.0" stroke="#3b4e8c" stroke-width="1.4"/>
+<line x1="417.0" y1="242.0" x2="571.0" y2="242.0" stroke="#3b4e8c" stroke-width="1.4"/>
+<text x="408.0" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="7.5" fill="#8a94a0" font-weight="600" text-anchor="middle">q\k</text>
+<text x="595.0" y="120.0" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#3b4e8c" font-weight="700" text-anchor="start">mask key</text>
+<text x="613.0" y="138.0" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#26303a" font-weight="500" text-anchor="start">attend</text>
+<text x="613.0" y="156.0" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#26303a" font-weight="500" text-anchor="start">masked (path-private)</text>
+<text x="595.0" y="174.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#5d6b7a" font-weight="600" text-anchor="start">Prefix: causal  (j ≤ i)</text>
+<text x="595.0" y="186.6" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#5d6b7a" font-weight="500" text-anchor="start">Paths: independent —</text>
+<text x="595.0" y="199.2" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#5d6b7a" font-weight="500" text-anchor="start">  no sibling access</text>
+<text x="595.0" y="211.8" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#5d6b7a" font-weight="600" text-anchor="start">Reduce R: attends</text>
+<text x="595.0" y="224.4" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#5d6b7a" font-weight="500" text-anchor="start">  all paths (converge)</text>
+<text x="391.0" y="288.0" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#3b4e8c" font-weight="700" text-anchor="start">position indices</text>
+<path d="M421.0 320.0 L463.0 320.0" fill="none" stroke="#3b4e8c" stroke-width="1.5" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="475.0" y1="320.0" x2="489.0" y2="320.0" stroke="#3b4e8c" stroke-width="1.5"/>
+<line x1="489.0" y1="302.0" x2="489.0" y2="338.0" stroke="#3b4e8c" stroke-width="1.5"/>
+<path d="M489.0 302.0 L517.0 302.0" fill="none" stroke="#3b4e8c" stroke-width="1.5" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M489.0 338.0 L517.0 338.0" fill="none" stroke="#3b4e8c" stroke-width="1.5" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M529.0 302.0 L571.0 302.0" fill="none" stroke="#3b4e8c" stroke-width="1.5" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M529.0 338.0 L571.0 338.0" fill="none" stroke="#3b4e8c" stroke-width="1.5" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="583.0" y1="302.0" x2="605.0" y2="302.0" stroke="#3b4e8c" stroke-width="1.5"/>
+<line x1="583.0" y1="338.0" x2="605.0" y2="338.0" stroke="#3b4e8c" stroke-width="1.5"/>
+<line x1="605.0" y1="302.0" x2="605.0" y2="338.0" stroke="#3b4e8c" stroke-width="1.5"/>
+<path d="M605.0 320.0 L625.0 320.0" fill="none" stroke="#3b4e8c" stroke-width="1.5" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="415.0" y="323.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#3b4e8c" font-weight="700" text-anchor="middle">1</text>
+<text x="469.0" y="323.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#3b4e8c" font-weight="700" text-anchor="middle">2</text>
+<text x="523.0" y="305.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#3b4e8c" font-weight="700" text-anchor="middle">3</text>
+<text x="523.0" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#3b4e8c" font-weight="700" text-anchor="middle">3</text>
+<text x="577.0" y="305.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#3b4e8c" font-weight="700" text-anchor="middle">4</text>
+<text x="577.0" y="341.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#3b4e8c" font-weight="700" text-anchor="middle">4</text>
+<text x="631.0" y="323.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#3b4e8c" font-weight="700" text-anchor="middle">5</text>
+<text x="413.0" y="362.0" font-family="Helvetica, Arial, sans-serif" font-size="7.6" fill="#5d6b7a" font-weight="600" text-anchor="start">prefix</text>
+<text x="550.0" y="362.0" font-family="Helvetica, Arial, sans-serif" font-size="7.6" fill="#5d6b7a" font-weight="600" text-anchor="middle">reset · same start</text>
+<text x="701.0" y="362.0" font-family="Helvetica, Arial, sans-serif" font-size="7.6" fill="#3b4e8c" font-weight="700" text-anchor="end">converge → max pos</text>
+<text x="397.0" y="424.0" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#3b4e8c" font-weight="700" text-anchor="start">Hardware-efficient</text>
+<text x="397.0" y="436.0" font-family="Helvetica, Arial, sans-serif" font-size="7.2" fill="#5d6b7a" font-weight="500" text-anchor="start">FlexAttention kernel · train parallelism</text>
+<text x="563.0" y="424.0" font-family="Helvetica, Arial, sans-serif" font-size="8.8" fill="#3b4e8c" font-weight="700" text-anchor="start">Data-efficient</text>
+<text x="563.0" y="436.0" font-family="Helvetica, Arial, sans-serif" font-size="7.2" fill="#5d6b7a" font-weight="500" text-anchor="start">rapid post-train on few samples</text>
+<text x="752.0" y="67.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle">c</text>
+<text x="766.0" y="68.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#2c8c8c" font-weight="700" text-anchor="start">Multiverse Engine</text>
+<text x="886.0" y="68.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#5d6b7a" font-weight="600" text-anchor="start">· system</text>
+<text x="910.0" y="80.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5d6b7a" font-weight="500" text-anchor="middle">SGLang  ·  radix attention + continuous batching</text>
+<text x="910.0" y="121.0" font-family="Helvetica, Arial, sans-serif" font-size="9.2" fill="#26303a" font-weight="700" text-anchor="middle">Prefix KV cache  —  shared via radix attention</text>
+<text x="800.0" y="149.0" font-family="Helvetica, Arial, sans-serif" font-size="9.8" fill="#2c8c8c" font-weight="700" text-anchor="start">MAP</text>
+<text x="836.0" y="149.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#5d6b7a" font-weight="600" text-anchor="start">&lt;Parallel&gt; → count &lt;Outline&gt; → N = 3 paths</text>
+<line x1="766.0" y1="132.0" x2="766.0" y2="254.0" stroke="#2c8c8c" stroke-width="1.6"/>
+<path d="M766.0 174.0 L786.0 174.0" fill="none" stroke="#2c8c8c" stroke-width="1.6" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M766.0 214.0 L786.0 214.0" fill="none" stroke="#2c8c8c" stroke-width="1.6" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M766.0 254.0 L786.0 254.0" fill="none" stroke="#2c8c8c" stroke-width="1.6" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="795.0" y="177.5" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#2c8c8c" font-weight="700" text-anchor="start">&lt;Path&gt; 1</text>
+<text x="974.0" y="177.5" font-family="Helvetica, Arial, sans-serif" font-size="7.2" fill="#5d6b7a" font-weight="500" text-anchor="end">decoding...</text>
+<text x="795.0" y="217.5" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#2c8c8c" font-weight="700" text-anchor="start">&lt;Path&gt; 2</text>
+<text x="974.0" y="217.5" font-family="Helvetica, Arial, sans-serif" font-size="7.2" fill="#5d6b7a" font-weight="500" text-anchor="end">decoding...</text>
+<text x="795.0" y="257.5" font-family="Helvetica, Arial, sans-serif" font-size="8.2" fill="#2c8c8c" font-weight="700" text-anchor="start">&lt;Path&gt; 3</text>
+<text x="842.0" y="276.0" font-family="Helvetica, Arial, sans-serif" font-size="7" fill="#8a94a0" font-weight="600" text-anchor="start">finishes &lt;/Path&gt; → zombie: frees KV, waits</text>
+<text x="1025.0" y="211.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#2c8c8c" font-weight="700" text-anchor="middle">merge</text>
+<text x="1025.0" y="222.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#2c8c8c" font-weight="700" text-anchor="middle">KV</text>
+<path d="M983.5 174.0 L1004.0 174.0" fill="none" stroke="#2c8c8c" stroke-width="1.6" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M983.5 214.0 L1004.0 214.0" fill="none" stroke="#2c8c8c" stroke-width="1.6" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M983.5 254.0 L1004.0 254.0" fill="none" stroke="#2c8c8c" stroke-width="1.6" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1025.0 267.5 L1025.0 306.0" fill="none" stroke="#2c8c8c" stroke-width="1.6" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="752.0" y="298.0" font-family="Helvetica, Arial, sans-serif" font-size="9.8" fill="#2c8c8c" font-weight="700" text-anchor="start">REDUCE</text>
+<text x="810.0" y="298.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#5d6b7a" font-weight="600" text-anchor="start">merge KV states — no padding, no copy, no recompute</text>
+<text x="769.0" y="324.5" font-family="Helvetica, Arial, sans-serif" font-size="8.6" fill="#26303a" font-weight="700" text-anchor="start">&lt;Conclusion&gt;</text>
+<text x="1052.0" y="319.0" font-family="Helvetica, Arial, sans-serif" font-size="7.2" fill="#5d6b7a" font-weight="600" text-anchor="end">prefill(combined KV)</text>
+<text x="1052.0" y="330.0" font-family="Helvetica, Arial, sans-serif" font-size="7" fill="#2c8c8c" font-weight="600" text-anchor="end">→ resume decoding</text>
+<text x="844.0" y="418.5" font-family="Helvetica, Arial, sans-serif" font-size="7.6" fill="#2c8c8c" font-weight="700" text-anchor="middle">prefill queue</text>
+<text x="976.0" y="418.5" font-family="Helvetica, Arial, sans-serif" font-size="7.6" fill="#2c8c8c" font-weight="700" text-anchor="middle">decode queue</text>
+<path d="M844.0 337.5 L844.0 404.0" fill="none" stroke="#2c8c8c" stroke-width="1.5" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M899.5 415.0 L922.0 415.0" fill="none" stroke="#2c8c8c" stroke-width="1.5" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="910.0" y="442.0" font-family="Helvetica, Arial, sans-serif" font-size="7.2" fill="#5d6b7a" font-weight="500" text-anchor="middle">continuous batching · dynamic scheduling</text></svg>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1092 514" width="1092" height="514" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7.2" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 4 L0 8 z" fill="context-stroke"/></marker><linearGradient id="gStruct" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f8"/><stop offset="1" stop-color="#dbe1f0"/></linearGradient><linearGradient id="gStruct2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f4fa"/><stop offset="1" stop-color="#e6eaf5"/></linearGradient><linearGradient id="gLoss0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7f2f0"/><stop offset="1" stop-color="#d3e8e5"/></linearGradient><linearGradient id="gLoss1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeee7"/><stop offset="1" stop-color="#f4ddd1"/></linearGradient><linearGradient id="gRew" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e6ef"/><stop offset="1" stop-color="#e6d2e2"/></linearGradient></defs><rect width="1092" height="514" fill="#ffffff"/><g transform="translate(0,-40)"><rect x="198.0" y="112.0" width="264.0" height="300.0" rx="14" fill="url(#gStruct)" stroke="none" opacity="0.55"/>
+<rect x="471.0" y="112.0" width="262.0" height="300.0" rx="14" fill="url(#gStruct2)" stroke="none" opacity="0.55"/>
+<rect x="778.0" y="112.0" width="260.0" height="300.0" rx="14" fill="url(#gStruct)" stroke="none" opacity="0.55"/>
+<circle cx="218.0" cy="132.0" r="12.5" fill="#3b4e8c"/>
+<text x="218.0" y="137.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" >1</text>
+<text x="236.0" y="137.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="700" text-anchor="start" >Communication-Constrained Priors</text>
+<circle cx="491.0" cy="132.0" r="12.5" fill="#3b4e8c"/>
+<text x="491.0" y="137.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" >2</text>
+<text x="509.0" y="137.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="700" text-anchor="start" >Du-MIE (Dual MI Estimator)</text>
+<circle cx="798.0" cy="132.0" r="12.5" fill="#3b4e8c"/>
+<text x="798.0" y="137.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle" >3</text>
+<text x="816.0" y="137.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="700" text-anchor="start" >Communication-Constrained MARL</text>
+<rect x="16.0" y="112.0" width="156.0" height="300.0" rx="12" fill="url(#gStruct)" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="94.0" y="134.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#26303a" font-weight="700" text-anchor="middle" >Multi-Agent Env</text>
+<text x="94.0" y="150.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >comm. links:</text>
+<line x1="38.0" y1="164.0" x2="58.0" y2="164.0" stroke="#2c8c8c" stroke-width="2.2"/>
+<text x="62.0" y="167.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#2c8c8c" font-weight="600" text-anchor="start" >reliable</text>
+<line x1="38.0" y1="178.0" x2="58.0" y2="178.0" stroke="#d8623f" stroke-width="2.2" stroke-dasharray="4 3"/>
+<text x="62.0" y="181.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#d8623f" font-weight="600" text-anchor="start" >lossy</text>
+<line x1="94.0" y1="230.0" x2="144.0" y2="280.0" stroke="#2c8c8c" stroke-width="2.1"  opacity="0.92"/>
+<line x1="144.0" y1="280.0" x2="94.0" y2="330.0" stroke="#d8623f" stroke-width="2.1" stroke-dasharray="5 4" opacity="0.92"/>
+<line x1="94.0" y1="330.0" x2="44.0" y2="280.0" stroke="#2c8c8c" stroke-width="2.1"  opacity="0.92"/>
+<line x1="44.0" y1="280.0" x2="94.0" y2="230.0" stroke="#d8623f" stroke-width="2.1" stroke-dasharray="5 4" opacity="0.92"/>
+<line x1="94.0" y1="230.0" x2="94.0" y2="330.0" stroke="#d8623f" stroke-width="2.1" stroke-dasharray="5 4" opacity="0.92"/>
+<circle cx="94.0" cy="230.0" r="14" fill="url(#gStruct)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="94.0" y="235.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#3b4e8c" font-weight="700" text-anchor="middle" >a<tspan baseline-shift="super" font-size="0.66em">1</tspan></text>
+<circle cx="144.0" cy="280.0" r="14" fill="url(#gStruct)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="144.0" y="285.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#3b4e8c" font-weight="700" text-anchor="middle" >a<tspan baseline-shift="super" font-size="0.66em">2</tspan></text>
+<circle cx="94.0" cy="330.0" r="14" fill="url(#gStruct)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="94.0" y="335.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#3b4e8c" font-weight="700" text-anchor="middle" >a<tspan baseline-shift="super" font-size="0.66em">3</tspan></text>
+<circle cx="44.0" cy="280.0" r="14" fill="url(#gStruct)" stroke="#3b4e8c" stroke-width="2.2"/>
+<text x="44.0" y="285.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#3b4e8c" font-weight="700" text-anchor="middle" >a<tspan baseline-shift="super" font-size="0.66em">4</tspan></text>
+<text x="94.0" y="380.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5d6b7a" font-weight="500" text-anchor="middle" >obs o<tspan baseline-shift="sub" font-size="0.68em">i</tspan> &#183; msg M<tspan baseline-shift="sub" font-size="0.68em">i</tspan></text>
+<text x="94.0" y="396.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#5d6b7a" font-weight="500" text-anchor="middle" >team reward r<tspan baseline-shift="sub" font-size="0.68em">t</tspan></text>
+<rect x="241.0" y="147.0" width="178.0" height="58.0" rx="10" fill="url(#gStruct)" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="330.0" y="173.0" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#26303a" font-weight="700" text-anchor="middle" >&#953;<tspan baseline-shift="super" font-size="0.66em">ij</tspan> = f<tspan baseline-shift="sub" font-size="0.68em">&#952;e</tspan>(s<tspan baseline-shift="super" font-size="0.66em">ij</tspan>)</text>
+<text x="330.0" y="193.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="400" text-anchor="middle" >binary link prior &#183; &#952;<tspan baseline-shift="sub" font-size="0.68em">e</tspan> from env</text>
+<rect x="258.0" y="251.0" width="152.0" height="50.0" rx="9" fill="#ffffff" stroke="#2c8c8c" stroke-width="1.1"  opacity="0.5"/>
+<rect x="254.0" y="247.0" width="152.0" height="50.0" rx="9" fill="url(#gLoss0)" stroke="#2c8c8c" stroke-width="2.4"/>
+<text x="330.0" y="268.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle" >lossless  M<tspan baseline-shift="super" font-size="0.66em">+</tspan></text>
+<text x="330.0" y="286.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2c8c8c" font-weight="600" text-anchor="middle" >&#953; = 1  (reliable)</text>
+<rect x="258.0" y="341.0" width="152.0" height="50.0" rx="9" fill="#ffffff" stroke="#d8623f" stroke-width="1.1"  opacity="0.5"/>
+<rect x="254.0" y="337.0" width="152.0" height="50.0" rx="9" fill="url(#gLoss1)" stroke="#d8623f" stroke-width="2.4"/>
+<text x="330.0" y="358.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle" >lossy  M<tspan baseline-shift="super" font-size="0.66em">&#8722;</tspan></text>
+<text x="330.0" y="376.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#d8623f" font-weight="600" text-anchor="middle" >&#953; = 0  (corrupted)</text>
+<text x="330.0" y="398.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#7a8593" font-weight="500" text-anchor="middle" >message-dropout: randomly mask w.p. p</text>
+<text x="602.0" y="166.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#26303a" font-weight="700" text-anchor="middle" >I(m<tspan baseline-shift="super" font-size="0.66em">ji</tspan>; a<tspan baseline-shift="super" font-size="0.66em">i</tspan>) = H(a<tspan baseline-shift="super" font-size="0.66em">i</tspan>) &#8722; H(a<tspan baseline-shift="super" font-size="0.66em">i</tspan> | m<tspan baseline-shift="super" font-size="0.66em">ji</tspan>)</text>
+<text x="602.0" y="182.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="400" text-anchor="middle" >message&#8211;behavior correlation</text>
+<rect x="495.0" y="196.0" width="218.0" height="72.0" rx="10" fill="url(#gLoss0)" stroke="#2c8c8c" stroke-width="2.4"/>
+<text x="604.0" y="217.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#26303a" font-weight="700" text-anchor="middle" >JSD   I<tspan baseline-shift="sub" font-size="0.68em">JSD</tspan>(m<tspan baseline-shift="super" font-size="0.66em">ji</tspan>; a<tspan baseline-shift="super" font-size="0.66em">i</tspan>)</text>
+<text x="604.0" y="234.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="400" text-anchor="middle" >discriminator T<tspan baseline-shift="sub" font-size="0.68em">&#952;1</tspan> &#183; on M<tspan baseline-shift="super" font-size="0.66em">+</tspan></text>
+<text x="604.0" y="252.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#2c8c8c" font-weight="700" text-anchor="middle" >lower bound &#8594; maximize &#8593;</text>
+<rect x="495.0" y="326.0" width="218.0" height="72.0" rx="10" fill="url(#gLoss1)" stroke="#d8623f" stroke-width="2.4"/>
+<text x="604.0" y="347.0" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#26303a" font-weight="700" text-anchor="middle" >CLUB   I<tspan baseline-shift="sub" font-size="0.68em">CLUB</tspan>(m<tspan baseline-shift="super" font-size="0.66em">ji</tspan>; a<tspan baseline-shift="super" font-size="0.66em">i</tspan>)</text>
+<text x="604.0" y="364.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="400" text-anchor="middle" >variational T<tspan baseline-shift="sub" font-size="0.68em">&#952;2</tspan> &#183; on M<tspan baseline-shift="super" font-size="0.66em">&#8722;</tspan></text>
+<text x="604.0" y="382.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#d8623f" font-weight="700" text-anchor="middle" >upper bound &#8594; minimize &#8595;</text>
+<text x="602.0" y="296.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="700" text-anchor="middle" >L<tspan baseline-shift="sub" font-size="0.68em">CC</tspan>(&#952;<tspan baseline-shift="sub" font-size="0.68em">1</tspan>,&#952;<tspan baseline-shift="sub" font-size="0.68em">2</tspan>) = &#931;<tspan baseline-shift="sub" font-size="0.68em">i</tspan> &#931;<tspan baseline-shift="sub" font-size="0.68em">j&#8800;i</tspan> &#953;<tspan baseline-shift="super" font-size="0.66em">ji</tspan>L<tspan baseline-shift="super" font-size="0.66em">ji</tspan>(&#952;<tspan baseline-shift="sub" font-size="0.68em">1</tspan>) + (1&#8722;&#953;<tspan baseline-shift="super" font-size="0.66em">ji</tspan>)L<tspan baseline-shift="super" font-size="0.66em">ji</tspan>(&#952;<tspan baseline-shift="sub" font-size="0.68em">2</tspan>)</text>
+<text x="602.0" y="310.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#5d6b7a" font-weight="400" text-anchor="middle" >combined Du-MIE loss (eq. 5)</text>
+<rect x="808.0" y="196.0" width="200.0" height="72.0" rx="10" fill="url(#gRew)" stroke="#9a4d8e" stroke-width="2.4"/>
+<text x="908.0" y="215.0" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#9a4d8e" font-weight="700" text-anchor="middle" >Reward Shaping</text>
+<text x="908.0" y="236.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="700" text-anchor="middle" >r&#771;<tspan baseline-shift="sub" font-size="0.68em">t</tspan> = r<tspan baseline-shift="sub" font-size="0.68em">t</tspan> + &#931; &#945;&#953;<tspan baseline-shift="super" font-size="0.66em">ji</tspan>I<tspan baseline-shift="sub" font-size="0.68em">JSD</tspan> &#8722; &#946;(1&#8722;&#953;<tspan baseline-shift="super" font-size="0.66em">ji</tspan>)I<tspan baseline-shift="sub" font-size="0.68em">CLUB</tspan></text>
+<text x="908.0" y="254.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#5d6b7a" font-weight="400" text-anchor="middle" >&#945;,&#946; weight coefficients</text>
+<rect x="808.0" y="298.0" width="200.0" height="100.0" rx="10" fill="url(#gStruct)" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="908.0" y="319.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="middle" >CTDE MARL</text>
+<text x="908.0" y="337.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >global Q  Q<tspan baseline-shift="sub" font-size="0.68em">&#952;Q</tspan> &#183; target Q<tspan baseline-shift="sub" font-size="0.68em">&#952;Q&#8722;</tspan></text>
+<text x="908.0" y="353.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#5d6b7a" font-weight="500" text-anchor="middle" >policy &#960;<tspan baseline-shift="sub" font-size="0.68em">&#952;&#960;</tspan> (actor) &#183; TD loss L<tspan baseline-shift="sub" font-size="0.68em">MARL</tspan>(&#952;<tspan baseline-shift="sub" font-size="0.68em">Q</tspan>)</text>
+<rect x="824.0" y="364.0" width="168.0" height="22.0" rx="6" fill="#ffffff" stroke="#3b4e8c" stroke-width="1.4"  opacity="1.0"/>
+<text x="908.0" y="379.0" font-family="Helvetica, Arial, sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="middle" >max  J&#771;(&#960;) = E<tspan baseline-shift="sub" font-size="0.68em">&#960;</tspan>[&#931; &#947;<tspan baseline-shift="super" font-size="0.66em">t</tspan> r&#771;<tspan baseline-shift="sub" font-size="0.68em">t</tspan>]</text>
+<path d="M172.0 262.0 L185 262.0 L185 176.0 L241.0 176.0" fill="none" stroke="#3b4e8c" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="192.0" y="169.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#3b4e8c" font-weight="700" text-anchor="middle" >m<tspan baseline-shift="super" font-size="0.66em">ji</tspan></text>
+<path d="M330.0 205.0 L330.0 247.0" fill="none" stroke="#2c8c8c" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M250.0 205.0 L250.0 312.0 L330.0 312.0 L330.0 337.0" fill="none" stroke="#d8623f" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="343.0" y="233.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#2c8c8c" font-weight="700" text-anchor="start" >&#953;=1</text>
+<text x="238.0" y="261.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#d8623f" font-weight="700" text-anchor="end" >&#953;=0</text>
+<path d="M406.0 272.0 L450.0 272.0 L450.0 232.0 L495.0 232.0" fill="none" stroke="#2c8c8c" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M406.0 362.0 L495.0 362.0" fill="none" stroke="#d8623f" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M713.0 232.0 L808.0 232.0" fill="none" stroke="#2c8c8c" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<path d="M713.0 362.0 L745.0 362.0 L745.0 256.0 L808.0 256.0" fill="none" stroke="#d8623f" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="755.5" y="222.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#2c8c8c" font-weight="700" text-anchor="middle" >+&#945; I<tspan baseline-shift="sub" font-size="0.68em">JSD</tspan></text>
+<text x="755.5" y="384.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#d8623f" font-weight="700" text-anchor="middle" >&#8722;&#946; I<tspan baseline-shift="sub" font-size="0.68em">CLUB</tspan></text>
+<path d="M908.0 268.0 L908.0 298.0" fill="none" stroke="#9a4d8e" stroke-width="2.4"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="920.0" y="287.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#9a4d8e" font-weight="700" text-anchor="start" >r&#771;<tspan baseline-shift="sub" font-size="0.68em">t</tspan></text>
+<rect x="459.0" y="435.0" width="66.0" height="34.0" rx="8" fill="#eef0f3" stroke="#7a8593" stroke-width="1.8"/>
+<text x="492.0" y="457.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#26303a" font-weight="700" text-anchor="middle" >replay D</text>
+<path d="M908.0 398.0 L908.0 452.0 L525.0 452.0" fill="none" stroke="#3b4e8c" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="716.5" y="444.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#3b4e8c" font-weight="600" text-anchor="middle" >store rollouts &#965;</text>
+<path d="M459.0 452.0 L94.0 452.0 L94.0 412.0" fill="none" stroke="#3b4e8c" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="276.5" y="444.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#3b4e8c" font-weight="600" text-anchor="middle" >act with &#960;<tspan baseline-shift="sub" font-size="0.68em">&#952;&#960;</tspan></text>
+<path d="M492.0 435.0 L492.0 412.0" fill="none" stroke="#7a8593" stroke-width="2.0"  marker-end="url(#a)" stroke-linejoin="round"/>
+<text x="584.0" y="426.5" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#7a8593" font-weight="600" text-anchor="middle" >update Du-MIE every k</text>
+<rect x="40.0" y="491.0" width="20.0" height="13.0" rx="3" fill="#2c8c8c" stroke="#2c8c8c" stroke-width="1.2"  opacity="0.32"/>
+<rect x="40.0" y="491.0" width="20.0" height="13.0" rx="3" fill="none" stroke="#2c8c8c" stroke-width="1.8"  opacity="1.0"/>
+<text x="70.0" y="504.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="500" text-anchor="start" >lossless M&#8314; (max MI &#8593;)</text>
+<rect x="208.0" y="491.0" width="20.0" height="13.0" rx="3" fill="#d8623f" stroke="#d8623f" stroke-width="1.2"  opacity="0.32"/>
+<rect x="208.0" y="491.0" width="20.0" height="13.0" rx="3" fill="none" stroke="#d8623f" stroke-width="1.8"  opacity="1.0"/>
+<text x="238.0" y="504.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="500" text-anchor="start" >lossy M&#8315; (min MI &#8595;)</text>
+<rect x="366.0" y="491.0" width="20.0" height="13.0" rx="3" fill="#3b4e8c" stroke="#3b4e8c" stroke-width="1.2"  opacity="0.32"/>
+<rect x="366.0" y="491.0" width="20.0" height="13.0" rx="3" fill="none" stroke="#3b4e8c" stroke-width="1.8"  opacity="1.0"/>
+<text x="396.0" y="504.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="500" text-anchor="start" >framework</text>
+<rect x="458.0" y="491.0" width="20.0" height="13.0" rx="3" fill="#9a4d8e" stroke="#9a4d8e" stroke-width="1.2"  opacity="0.32"/>
+<rect x="458.0" y="491.0" width="20.0" height="13.0" rx="3" fill="none" stroke="#9a4d8e" stroke-width="1.8"  opacity="1.0"/>
+<text x="488.0" y="504.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="500" text-anchor="start" >shaped reward r&#771;</text>
+<line x1="588" y1="498" x2="612" y2="498" stroke="#3b4e8c" stroke-width="2.4" marker-end="url(#a)"/>
+<text x="618.0" y="504.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="500" text-anchor="start" >message / MI flow</text>
+<line x1="720" y1="498" x2="744" y2="498" stroke="#3b4e8c" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="750.0" y="504.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="500" text-anchor="start" >RL training loop</text>
+<line x1="848" y1="498" x2="872" y2="498" stroke="#7a8593" stroke-width="2.4" marker-end="url(#a)"/>
+<text x="878.0" y="504.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#26303a" font-weight="500" text-anchor="start" >aux: D &#8594; Du-MIE</text></g></svg>

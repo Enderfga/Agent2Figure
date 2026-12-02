@@ -1,0 +1,323 @@
+---
+import '../styles/global.css';
+import '../styles/page.css';
+import '../styles/results.css';
+import Hero from '../components/Hero';
+import Gallery from '../components/Gallery';
+import Citation from '../components/Citation';
+import StepFigure from '../components/StepFigure';
+import Playground from '../components/Playground';
+import paper from '../data/paper.json';
+import gallery from '../data/gallery.json';
+import results from '../data/results.json';
+import playgroundPresets from '../data/playground-presets.json';
+import { asset, media } from '../lib/assets';
+import { fontFaceCss } from '../lib/a2f-compiler.bundle.mjs';
+import mulishFontUrl from '../assets/Mulish-Variable.woff2?url';
+
+const figures = gallery.map(f => ({ ...f, thumb: media(`media/gallery/${f.id}-t.webp`), full: media(`media/gallery/${f.id}.webp`), svg: media(`media/gallery/${f.id}.svg`) }));
+const categories = [
+  { key: 'agent_reasoning', label: 'Agents and reasoning' },
+  { key: 'generative_learning', label: 'Generative learning' },
+  { key: 'science_applications', label: 'Science applications' },
+  { key: 'vision_perception', label: 'Vision and perception' },
+];
+// hero wall: dense, colourful figures first; each row is drawn twice for the endless slide
+const heroIds = ['test_46', 'test_10', 'test_160', 'test_200', 'test_3', 'test_164', 'test_56', 'test_6', 'test_133', 'test_22', 'test_166', 'test_226',
+  'test_182', 'test_35', 'test_57', 'test_231', 'test_100', 'test_176', 'test_36', 'test_50', 'test_120', 'test_202', 'test_268', 'test_245', 'test_199', 'test_214', 'test_39'];
+const heroTiles = heroIds.map(id => figures.find(f => f.id === id)!).map(f => ({ src: f.thumb, w: f.w, h: f.h }));
+
+const methodSteps = [
+  { title: 'Declare', text: 'The planner indexes the paper into evidence units and writes FigureSpec: elements, groups and relations, each tied to the sentence it comes from. There are no coordinates.' },
+  { title: 'Solve the layout', text: 'A Cassowary solver places every box under hard constraints for containment, padding, nesting, readable size and non-overlap, then balances whitespace inside that feasible region.' },
+  { title: 'Route connectors', text: 'Each relation becomes an orthogonal path between ports on box edges, found by a shortest-path search around the inflated boxes.' },
+  { title: 'Look', text: 'A geometry checker parses the SVG, and a vision-language reviewer, starting each round from a fresh session, reads the rendered figure against the paper.' },
+  { title: 'Patch and recompile', text: 'Findings become typed patches to FigureSpec, such as reordering a group or adding a node, and the figure is compiled again.' },
+];
+
+// Leaderboards. Quality: higher is better, bars on a 30 to 80 scale with the author figure at 50. Structure: lower is better.
+const q = results.quality;
+const qLo = 30, qHi = 80;
+const qBoards = q.dims.map(d => {
+  const rows = q.rows.filter(r => (r.v as Record<string, number>)[d.key] !== undefined)
+    .map(r => ({ ...r, val: (r.v as Record<string, number>)[d.key] }))
+    .sort((a, b) => b.val - a.val);
+  return { ...d, rows: rows.map(r => ({ ...r, place: 1 + rows.filter(o => o.val > r.val).length, w: Math.max(2, (r.val - qLo) / (qHi - qLo) * 100) })) };
+});
+const refPos = (q.reference - qLo) / (qHi - qLo) * 100;
+const s = results.structure;
+const sBoards = s.metrics.map(m => {
+  const rows = s.rows.filter(r => (r.v as Record<string, number>)[m.key] !== undefined)
+    .map(r => ({ ...r, val: (r.v as Record<string, number>)[m.key] }));
+  const max = Math.max(...rows.map(r => r.val));
+  return { ...m, rows: rows.map(r => ({ ...r, place: 1 + rows.filter(o => o.val < r.val).length, w: Math.max(1.5, r.val / max * 100) })) };
+});
+const pct = (v: number) => v === 0 ? '0' : `${(v * 100).toFixed(1)}%`;
+const g = results.grounding;
+
+const pageUrl = Astro.site ? new URL(import.meta.env.BASE_URL, Astro.site).href : import.meta.env.BASE_URL;
+const ogImage = Astro.site ? new URL(media('media/fig/teaser.webp'), Astro.site).href : media('media/fig/teaser.webp');
+const mark = asset('brand/a2f-mark.svg');
+// Every face the Playground's compiler draws with (three font profiles, symbol fallback, mono), from its own registry
+const figureFontCss = fontFaceCss(file => asset(`fonts/${file}`));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0c1418" />
+    <link rel="icon" type="image/svg+xml" href={mark} />
+    <link rel="apple-touch-icon" href={asset('brand/a2f-mark-180.png')} />
+    <title>{paper.title}</title>
+    <meta name="description" content={paper.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:title" content={paper.title} />
+    <meta property="og:description" content={paper.description} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={paper.title} />
+    <meta name="twitter:description" content={paper.tagline} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=swap" />
+    <link rel="preload" href={mulishFontUrl} as="font" type="font/woff2" crossorigin />
+    <style set:html={figureFontCss} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="site-header">
+      <a class="wordmark" href="#home" aria-label="Agent2Figure home"><img src={mark} alt="" /><b>Agent<span>2</span>Figure</b></a>
+      <nav id="site-nav" aria-label="Main navigation">
+        <a href="#overview">Overview</a><a href="#method">Method</a><a href="#playground">Playground</a><a href="#gallery">Gallery</a><a href="#results">Results</a><a href="#toolkit">Toolkit</a><a href="#citation">Citation</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i></i><i></i><i></i></button>
+      <a class="nav-lab" href="https://sites.google.com/view/showlab" target="_blank" rel="noreferrer" aria-label="Show Lab"><img class="lab-dark" src={asset('brand/a2f-showlab-dark.png')} alt="Show Lab" /><img class="lab-light" src={asset('brand/a2f-showlab-light.png')} alt="" aria-hidden="true" /></a>
+    </header>
+    <main id="main">
+      <div id="home"><Hero tiles={heroTiles} title={paper.title} venue={paper.venue} tagline={paper.tagline} paperUrl={paper.paperPath || undefined} codeUrl={paper.codeUrl || undefined} client:load /></div>
+
+      <div class="paper-body">
+        <section id="overview" class="block content-width">
+          <div class="head-row reveal"><div><h2>Overview</h2></div></div>
+          <div class="abstract reveal">
+            <p>Agent2Figure draws the method figure of a paper. A language model reads the method section and writes <em class="hl-a">FigureSpec</em>, a typed description of the elements of the figure, how they group and connect, and the sentence of the paper each element comes from. FigureSpec contains no coordinates.</p>
+            <p>A <em class="hl-b">deterministic compiler</em> measures the text, solves rows, columns, grids and nesting with a constraint solver, and routes every connector orthogonally between ports on box edges. Alignment, non-overlap and port-to-port connection therefore hold for every object the compiler constrains and every relation FigureSpec declares.</p>
+            <p>A geometry checker and a vision-language reviewer then look at the rendered figure. What they find becomes a <em class="hl-c">patch to FigureSpec</em>, and the figure is compiled again instead of being edited as pixels. The output is an SVG whose boxes, labels and arrows can each be moved or retyped.</p>
+          </div>
+          <figure class="paper-figure reveal">
+            <img src={media('media/fig/teaser.webp')} alt="One FigureSpec shown as the delivered vector figure and as the compiler's structural view, with five further examples" width="2400" height="1260" loading="lazy" />
+            <figcaption>Top, one FigureSpec seen two ways, as the delivered figure and as the compiler's view of boxes, anchors and checks. Bottom, five more layouts from the same compiler. This figure was drawn by Agent2Figure.</figcaption>
+          </figure>
+          <div class="highlights reveal">
+            <article class="hl-a"><h4>Quality</h4><strong>63.9</strong><p>overall score against 57.4 for PaperBanana under the same judge, on a scale where the author's own figure scores 50</p></article>
+            <article class="hl-b"><h4>Geometry</h4><strong>0</strong><p>non-orthogonal or crossing connectors among those the compiler routes, which are {s.scope.connectors}% of all connectors</p></article>
+            <article class="hl-c"><h4>Grounding</h4><strong>{g.consistent}%</strong><p>of {g.elements.toLocaleString('en-US')} generated elements are consistent with the paper they illustrate</p></article>
+          </div>
+        </section>
+
+        <section id="method" class="block band">
+          <div class="content-width">
+            <div class="head-row reveal">
+              <div><h2>Method</h2></div>
+              <p>The language model decides what the figure contains, a compiler decides where everything goes, and every repair is an edit to the specification followed by a fresh compile.</p>
+            </div>
+            <StepFigure client:visible src={asset('figures/anim/a2f-method.html')} width={960} height={540} label="Agent2Figure method: declare FigureSpec, solve the layout, route connectors, look, patch and recompile" steps={methodSteps} dwell={3400} />
+            <figure class="paper-figure method-figure reveal">
+              <img src={media('media/fig/method.webp')} alt="Method figure of the paper: planning FigureSpec from the paper, compiling it, one compiler for several figure types, and the check, review and patch loop" width="2400" height="1477" loading="lazy" />
+              <figcaption>The method figure of the paper, also drawn by Agent2Figure.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="playground" class="block">
+          <div class="wide-width">
+            <div class="head-row reveal">
+              <div><h2>Live Compiler Playground</h2></div>
+              <p>Try the open-source TypeScript geometry compiler directly in your browser. Switch presets, test custom paper or institution colors, toggle Compiler X-Ray, or attempt adding raw coordinates to see schema rejection live.</p>
+            </div>
+            <Playground
+              presets={JSON.parse(JSON.stringify(playgroundPresets).replaceAll('__MEDIA_V1__', media('media/v1')))}
+              fontsBaseUrl={asset('fonts')}
+              client:visible
+            />
+          </div>
+        </section>
+
+        <section id="gallery" class="block dark-section">
+          <div class="wide-width">
+            <div class="head-row reveal">
+              <div><h2>Gallery</h2></div>
+              <p>Forty figures from the PaperBananaBench test split, each drawn from the method section and the target caption of a published paper. Open one to see the caption the system was given and to download the SVG.</p>
+            </div>
+            <Gallery figures={figures} categories={categories} client:visible />
+          </div>
+        </section>
+
+        <section id="results" class="block">
+          <div class="content-width">
+            <div class="head-row reveal">
+              <div><h2>Results</h2></div>
+              <p>All results are on the 292 method figures of the PaperBananaBench test split unless a row says otherwise.</p>
+            </div>
+
+            <div class="res-group reveal">
+              <h3>Quality against the author's figure</h3>
+              <p>A judge ({q.judge}) compares each generated figure with the author's own figure in both presentation orders. A win scores 100, a tie 50 and a loss 0, so the author's figure scores 50. Every row below is judged with the same prompts.</p>
+              <div class="lb-tabs">
+                {qBoards.map((b, i) => <input type="radio" name="lb-q" id={`lb-q-${b.key}`} class={`lb-radio lb-radio-q-${b.key}`} checked={i === 0} />)}
+                <div class="lb-tablist" role="tablist" aria-label="Quality dimension">{qBoards.map(b => <label for={`lb-q-${b.key}`} class={`lb-tab lb-tab-q-${b.key}`}>{b.label}</label>)}</div>
+                {qBoards.map(b => <div class={`lb-board lb-board-q-${b.key}`}>
+                  {b.rows.map(r => <div class={`lb-row${r.ours ? ' lb-ours' : ''}`}>
+                    <span class="lb-name">{r.name}<small>{r.sub}</small></span>
+                    <span class="lb-cell">{r.place <= 3 ? <i class={`medal medal-${r.place}`}>{r.place}</i> : <i class="medal-none"></i>}<b>{r.val.toFixed(1)}</b></span>
+                    <span class="lb-track"><i style={`--w:${r.w}%`}></i><em class="lb-ref" style={`left:${refPos}%`}></em></span>
+                  </div>)}
+                  <div class="lb-row lb-refrow"><span class="lb-name">Author's figure<small>Reference, by construction</small></span><span class="lb-cell"><i class="medal-none"></i><b>{q.reference.toFixed(1)}</b></span><span class="lb-track"><em class="lb-ref lb-ref-label" style={`left:${refPos}%`}></em></span></div>
+                </div>)}
+              </div>
+              <p class="bars-note">{q.published}</p>
+            </div>
+
+            <div class="res-group reveal">
+              <h3>Structural errors</h3>
+              <p>An independent checker parses each final SVG and reports, per figure, the rate of overlapping shapes, connectors with an unattached end, misaligned elements, non-orthogonal connectors and crossing connectors. Raster outputs are traced by hand into SVG and scored by the same checker. Lower is better.</p>
+              <div class="lb-tabs">
+                {sBoards.map((b, i) => <input type="radio" name="lb-s" id={`lb-s-${b.key}`} class={`lb-radio lb-radio-s-${b.key}`} checked={i === 0} />)}
+                <div class="lb-tablist" role="tablist" aria-label="Error type">{sBoards.map(b => <label for={`lb-s-${b.key}`} class={`lb-tab lb-tab-s-${b.key}`}>{b.label}</label>)}</div>
+                {sBoards.map(b => <div class={`lb-board lb-board-s-${b.key}`}>
+                  {b.rows.map(r => <div class={`lb-row${r.ours ? ' lb-ours' : ''}`}>
+                    <span class="lb-name">{r.name}<small>{r.sub}</small></span>
+                    <span class="lb-cell">{r.place <= 3 ? <i class={`medal medal-${r.place}`}>{r.place}</i> : <i class="medal-none"></i>}<b>{pct(r.val)}</b></span>
+                    <span class="lb-track lb-err"><i style={`--w:${r.w}%`}></i></span>
+                  </div>)}
+                </div>)}
+              </div>
+              <div class="scope reveal">
+                <p>Annotations and imported assets are placed by anchor and sit outside the overlap and routing constraints. Counting only the objects the compiler constrains, {s.scope.shapes}% of shapes and {s.scope.connectors}% of connectors, no connector bends off the grid and none cross.</p>
+                <div class="scope-grid">
+                  {s.scope.pairs.map(p => <div class="scope-item">
+                    <h4>{p.label}</h4>
+                    <div class="scope-bar"><span>Whole figure</span><i style={`--w:${p.all / 0.08 * 100}%`}></i><b>{pct(p.all)}</b></div>
+                    <div class="scope-bar scope-in"><span>Compiler-constrained</span><i style={`--w:${p.constrained / 0.08 * 100}%`}></i><b>{pct(p.constrained)}</b></div>
+                  </div>)}
+                </div>
+              </div>
+            </div>
+
+            <div class="res-group reveal">
+              <h3>Pairwise preference</h3>
+              <p>The same judge sees two generated figures and picks the one closer to publication quality. Each pair is judged in both orders, agreement keeps the outcome and disagreement counts as a tie. Sign tests are Holm-corrected across the four comparisons.</p>
+              <div class="pw">
+                {results.pairwise.rows.map(r => <div class="pw-row">
+                  <span class="pw-name"><small>Agent2Figure against</small>{r.name}</span>
+                  <div class="wtl-track">
+                    <i class="w" style={`--f:${r.win}`}><span>{r.win} wins</span></i>
+                    <i class="t" style={`--f:${r.tie}`}><span>{r.tie}</span></i>
+                    <i class="l" style={`--f:${r.loss}`}><span>{r.loss}</span></i>
+                  </div>
+                  <span class="pw-p">{r.p}</span>
+                </div>)}
+                <p class="pw-legend"><i class="w"></i>Agent2Figure preferred<i class="t"></i>Tie<i class="l"></i>Opponent preferred</p>
+              </div>
+            </div>
+
+            <div class="res-group reveal">
+              <h3>Grounding</h3>
+              <p>Every non-decorative element of FigureSpec records the evidence it comes from. Auditing {g.elements.toLocaleString('en-US')} elements against their papers, {g.consistent}% are consistent with the paper. Removing evidence extraction and source spans lowers faithfulness from {g.ablation.faithfulness[0]} to {g.ablation.faithfulness[1]} and the overall score from {g.ablation.overall[0]} to {g.ablation.overall[1]}.</p>
+              <div class="gr-bar">{g.split.map((x, i) => <i class={`gr-${i}`} style={`--f:${x.v}`}><span>{x.v}%</span></i>)}</div>
+              <p class="gr-legend">{g.split.map((x, i) => <span><i class={`gr-${i}`}></i>{x.label}</span>)}</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="toolkit" class="block band">
+          <div class="wide-width">
+            <div class="head-row reveal">
+              <div><h2>Open-Source Toolkit</h2></div>
+              <p>The maintained TypeScript release on <a href={paper.codeUrl} target="_blank" rel="noreferrer">Claw Orchestrator</a> extends the paper's prototype with panoramic layout primitives, hybrid visual-vector assets, custom paper/institution palettes, live watch preview, native PPTX export, multi-panel data charts, and an MCP server.</p>
+            </div>
+            <div class="tk-grid reveal">
+              <figure class="tk-card">
+                <img src={media('media/v1/hero-world-policy.webp')} alt="Embodied World-Model Policy hybrid visual-vector teaser" loading="lazy" />
+                <figcaption><b>Hybrid Visual-Vector Teaser</b> · studio visual assets embedded inside compiled orthogonal vectors</figcaption>
+              </figure>
+              <figure class="tk-card">
+                <img src={media('media/v1/video-world-model.webp')} alt="Causal Spatiotemporal Video World Model with MeanFlow Transport" loading="lazy" />
+                <figcaption><b>Panoramic Vector Architecture</b> · layered 3D VAE funnels, MeanFlow ODE field, and TeX equation card</figcaption>
+              </figure>
+              <figure class="tk-card">
+                <img src={media('media/v1/bio-protein-design.webp')} alt="Structure-Guided De Novo Ligand Design via SE(3)-Equivariant Flow Matching" loading="lazy" />
+                <figcaption><b>Scientific Hybrid Bio-AI</b> · SE(3) pocket graph, 3D flow transport, and Nature-style protein renders</figcaption>
+              </figure>
+              <figure class="tk-card">
+                <img src={media('media/v1/multipanel-eval.webp')} alt="Multi-panel publication data chart" loading="lazy" />
+                <figcaption><b>Quantitative Charts</b> · multi-panel vector PDF/SVG charts sharing the same paper palette and Carlito font</figcaption>
+              </figure>
+            </div>
+            <div class="tk-cmds reveal">
+              <div>
+                <h4>CLI &amp; Live Watch</h4>
+                <pre><code>npm i -g @enderfga/agent2figure
+a2f init flow -o fig.spec.json
+a2f compile fig.spec.json --pdf --pptx --audit --strict
+a2f watch fig.spec.json</code></pre>
+              </div>
+              <div>
+                <h4>Paper-Specific Workflow &amp; Theme</h4>
+                <pre><code>a2f init config   # set custom paper/institution colors in a2f.config.json
+a2f generate --paper paper.tex --caption "Overview of our method." \
+  --ref-image sketch.png --hybrid-assets --interactive --max-budget 3.0</code></pre>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="citation" class="block">
+          <div class="content-width">
+            <div class="citation-heading reveal"><h2>Citation</h2></div>
+            <div class="citation-area reveal"><Citation bibtex={paper.bibtex} client:visible /></div>
+            <div class="related-pub reveal">
+              <h3>Workshop version</h3>
+              <p>The coordinate-free layout recipe at the core of Agent2Figure was presented as an oral at the {paper.workshop.venue}, under the title <a href={paper.workshop.url} target="_blank" rel="noreferrer"><em>{paper.workshop.title}</em></a>.</p>
+              <Citation bibtex={paper.workshop.bibtex} client:visible />
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="content-width footer-main">
+        <div class="footer-brand">
+          <a class="wordmark footer-logo" href="#home"><img src={mark} alt="" /><b>Agent<span>2</span>Figure</b></a>
+          <p>{paper.tagline}</p>
+          <div class="footer-links">{paper.paperPath && <a href={paper.paperPath} target="_blank" rel="noreferrer">Paper</a>}<a href={paper.codeUrl} target="_blank" rel="noreferrer">Code</a><a href="#gallery">Gallery</a><a href="#citation">Citation</a></div>
+        </div>
+        <div class="footer-authors">
+          <h2>Authors</h2>
+          <p class="footer-names">{paper.authors.map(a => <span>{a.name}{a.aff.length > 0 && <sup>{a.aff.join(',')}{(a as { corresponding?: boolean }).corresponding ? '✉' : ''}</sup>}</span>)}</p>
+          <p class="footer-affiliations">{paper.affiliations.map((n, i) => <span><sup>{i + 1}</sup>{n}</span>)}{paper.authors.some(a => (a as { corresponding?: boolean }).corresponding) && <span><sup>✉</sup>Corresponding author</span>}</p>
+          <p class="footer-note">Contact: <a href={`mailto:${paper.contact}`}>{paper.contact}</a></p>
+        </div>
+      </div>
+      <div class="content-width footer-bottom"><span>© 2026 Agent2Figure authors · every figure in the gallery was generated by Agent2Figure · layout started from the ORBIA project page</span><a href="#home">Back to top ↑</a></div>
+    </footer>
+    <script>
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const reveal = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('in'); reveal.unobserve(entry.target); } }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => reduce ? el.classList.add('in') : reveal.observe(el));
+      const header = document.getElementById('site-header')!;
+      const dark = ['home', 'gallery'].map(id => document.getElementById(id)!);
+      const onScroll = () => {
+        const over = dark.some(el => { const r = el.getBoundingClientRect(); return r.top <= 66 && r.bottom > 64; });
+        header.classList.toggle('is-dark', over);
+        header.classList.toggle('is-top', window.scrollY < 10);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+      const toggle = document.getElementById('nav-toggle')!;
+      const setOpen = (open: boolean) => { header.classList.toggle('nav-open', open); toggle.setAttribute('aria-expanded', String(open)); };
+      toggle.addEventListener('click', () => setOpen(!header.classList.contains('nav-open')));
+      document.querySelectorAll('#site-nav a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "title": "Agent2Figure: Evidence-Grounded Scientific Figure Generation via Geometry Compilation to Editable Vectors",
+  "short": "Agent2Figure",
+  "venue": "AAAI 2027",
+  "tagline": "The model decides what to draw. The compiler decides where.",
+  "description": "Agent2Figure draws the method figure of a paper as an editable vector graphic. A language model declares what the figure contains and the sentence each element comes from, and a deterministic compiler solves the geometry.",
+  "authors": [
+    {
+      "name": "Guian Fang",
+      "aff": [
+        1
+      ]
+    },
+    {
+      "name": "Mengsha Liu",
+      "aff": [
+        2
+      ]
+    },
+    {
+      "name": "Mike Zheng Shou",
+      "aff": [
+        1
+      ],
+      "corresponding": true
+    }
+  ],
+  "affiliations": [
+    "Show Lab, National University of Singapore",
+    "Nanyang Technological University"
+  ],
+  "paperPath": "https://arxiv.org/abs/2612.02439",
+  "codeUrl": "https://github.com/Enderfga/Agent2Figure",
+  "contact": "guianfang@u.nus.edu",
+  "bibtex": "@misc{fang2026agent2figure,\n  title         = {Agent2Figure: Evidence-Grounded Scientific Figure Generation via\n                   Geometry Compilation to Editable Vectors},\n  author        = {Fang, Guian and Liu, Mengsha and Shou, Mike Zheng},\n  year          = {2026},\n  eprint        = {2612.02439},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.CV}\n}",
+  "workshop": {
+    "title": "Declare, Compile, Look: Coordinate-Free Layout Generation with Vision-in-the-Loop Repair",
+    "venue": "ECCV 2026 Multimodal Digital Agents Workshop",
+    "url": "https://openreview.net/forum?id=Romd50Ce0w",
+    "bibtex": "@inproceedings{fang2026declare,\n  title     = {Declare, Compile, Look: Coordinate-Free Layout Generation\n               with Vision-in-the-Loop Repair},\n  author    = {Fang, Guian and Liu, Mengsha and Shou, Mike Zheng},\n  booktitle = {ECCV 2026 Multimodal Digital Agents Workshop},\n  year      = {2026},\n  url       = {https://openreview.net/forum?id=Romd50Ce0w}\n}"
+  }
+}

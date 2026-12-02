@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1480 520" width="1480" height="520" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" viewBox="0 0 9 7" refX="8" refY="3.5" markerWidth="9" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L9 3.5 L0 7 z" fill="context-stroke"/></marker></defs><rect width="1480" height="520" fill="#ffffff"/>
+<line x1="500.0" y1="44.0" x2="500.0" y2="504.0" stroke="#e6ddcf" stroke-width="1.4" stroke-dasharray="2 6" opacity="1.0" stroke-linecap="round"/>
+<text x="28.0" y="34.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#2c8c8c" font-weight="700" text-anchor="start">&#9312;  Image distribution approximation</text>
+<text x="28.0" y="340.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8a4f9e" font-weight="700" text-anchor="start">&#9313;  Prompt distribution approximation</text>
+<text x="516.0" y="34.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13.5" fill="#d8623f" font-weight="700" text-anchor="start">&#9314;  Distribution-driven perturbation optimization</text>
+<text x="1234.0" y="100.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="middle">Deployment &#183; apply &#948;* to unseen inputs</text>
+<rect x="912.0" y="13.0" width="555.0" height="25.0" rx="8" fill="#ffffff" stroke="#e6ddcf" stroke-width="1.3" opacity="1.0"/>
+<rect x="923.0" y="20.0" width="15.0" height="11.0" rx="3" fill="#2c8c8c" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<text x="944.0" y="29.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#26303a" font-weight="600" text-anchor="start">image data</text>
+<rect x="1017.0" y="20.0" width="15.0" height="11.0" rx="3" fill="#8a4f9e" stroke="#8a4f9e" stroke-width="1.4" opacity="1.0"/>
+<text x="1038.0" y="29.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#26303a" font-weight="600" text-anchor="start">prompt data</text>
+<rect x="1116.7" y="20.0" width="15.0" height="11.0" rx="3" fill="#3b4e8c" stroke="#3b4e8c" stroke-width="1.4" opacity="1.0"/>
+<text x="1137.7" y="29.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#26303a" font-weight="600" text-anchor="start">frozen MLLM</text>
+<line x1="1207.4" y1="21.5" x2="1207.4" y2="30.1" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="1203.7" y1="23.7" x2="1211.1" y2="27.9" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="1211.1" y1="23.7" x2="1203.7" y2="27.9" stroke="#3b4e8c" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<text x="1216.4" y="29.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.2" fill="#5b6672" font-weight="500" text-anchor="start">= frozen</text>
+<rect x="1275.4" y="20.0" width="15.0" height="11.0" rx="3" fill="#d8623f" stroke="#d8623f" stroke-width="1.4" opacity="1.0"/>
+<text x="1296.4" y="29.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#26303a" font-weight="600" text-anchor="start">perturbation &#948; / attack</text>
+<rect x="28.5" y="87.5" width="150" height="92" rx="10" fill="#dcd5ca"/>
+<rect x="25.0" y="84.0" width="150" height="92" rx="10" fill="#e0efef" stroke="#2c8c8c" stroke-width="2.2"/>
+<text x="100.0" y="100.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#2c8c8c" font-weight="700" text-anchor="middle">sampled images</text>
+<text x="100.0" y="113.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10" fill="#5b6672" font-weight="500" text-anchor="middle" font-style="italic">{ v<tspan baseline-shift="sub" font-size="70%">i</tspan> }<tspan baseline-shift="sub" font-size="70%">i=1</tspan><tspan baseline-shift="super" font-size="70%">N</tspan></text>
+<clipPath id="clip23"><rect x="37.0" y="122.0" width="39.0" height="34.0" rx="5"/></clipPath>
+<g clip-path="url(#clip23)">
+<rect x="37.0" y="122.0" width="39.0" height="19.7" rx="0" fill="#cfe0ea" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="37.0" y="141.7" width="39.0" height="14.3" rx="0" fill="#dfe6d3" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<path d="M37.0 156.0 L53.4 136.3 L62.7 156.0 Z" fill="#8ba3ad"/>
+<path d="M56.5 156.0 L67.4 140.7 L76.0 156.0 Z" fill="#a7b7bd"/>
+</g>
+<rect x="37.0" y="122.0" width="39.0" height="34.0" rx="5" fill="none" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<clipPath id="clip31"><rect x="82.0" y="122.0" width="39.0" height="34.0" rx="5"/></clipPath>
+<g clip-path="url(#clip31)">
+<rect x="82.0" y="122.0" width="39.0" height="19.7" rx="0" fill="#cfe0ea" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="82.0" y="141.7" width="39.0" height="14.3" rx="0" fill="#dfe6d3" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<circle cx="108.5" cy="133.6" r="5.10" fill="#e3b96b" stroke="none" stroke-width="0" opacity="1.0"/>
+<path d="M82.0 156.0 Q101.5 143.1 121.0 156.0 Z" fill="#9bb0a0"/>
+</g>
+<rect x="82.0" y="122.0" width="39.0" height="34.0" rx="5" fill="none" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<clipPath id="clip39"><rect x="127.0" y="122.0" width="39.0" height="34.0" rx="5"/></clipPath>
+<g clip-path="url(#clip39)">
+<rect x="127.0" y="122.0" width="39.0" height="19.7" rx="0" fill="#cfe0ea" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="127.0" y="141.7" width="39.0" height="14.3" rx="0" fill="#dfe6d3" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="140.3" y="135.6" width="12.5" height="13.6" rx="1" fill="#9aa9b2" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="148.8" y="139.0" width="7.8" height="10.2" rx="1" fill="#b6c2c8" stroke="none" stroke-width="1.5" opacity="1.0"/>
+</g>
+<rect x="127.0" y="122.0" width="39.0" height="34.0" rx="5" fill="none" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<text x="100.0" y="189.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#5b6672" font-weight="500" text-anchor="middle">from dataset (prompt-independent)</text>
+<rect x="285.5" y="89.5" width="180" height="88" rx="10" fill="#dcd5ca"/>
+<rect x="282.0" y="86.0" width="180" height="88" rx="10" fill="#ffffff" stroke="#2c8c8c" stroke-width="2.4"/>
+<text x="372.0" y="103.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#2c8c8c" font-weight="700" text-anchor="middle" font-style="italic">v ~ &#119977;( v&#770;, H<tspan baseline-shift="sub" font-size="70%">v</tspan><tspan baseline-shift="super" font-size="70%">&#8722;1</tspan> )</text>
+<path d="M313.0 156.0 L313.0 155.6 L315.9 155.4 L318.9 155.1 L321.9 154.7 L324.8 154.1 L327.8 153.3 L330.7 152.3 L333.6 150.9 L336.6 149.3 L339.6 147.3 L342.5 145.0 L345.4 142.3 L348.4 139.5 L351.4 136.4 L354.3 133.3 L357.2 130.3 L360.2 127.6 L363.1 125.3 L366.1 123.5 L369.1 122.4 L372.0 122.0 L374.9 122.4 L377.9 123.5 L380.9 125.3 L383.8 127.6 L386.8 130.3 L389.7 133.3 L392.6 136.4 L395.6 139.5 L398.6 142.3 L401.5 145.0 L404.4 147.3 L407.4 149.3 L410.4 150.9 L413.3 152.3 L416.2 153.3 L419.2 154.1 L422.1 154.7 L425.1 155.1 L428.1 155.4 L431.0 155.6 L431.0 156.0 Z" fill="#e0efef" stroke="#2c8c8c" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="309.0" y1="156.0" x2="435.0" y2="156.0" stroke="#5b6672" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="372.0" y1="156.0" x2="372.0" y2="125.0" stroke="#2c8c8c" stroke-width="1.4" stroke-dasharray="3 3" opacity="1.0" stroke-linecap="round"/>
+<text x="372.0" y="167.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#2c8c8c" font-weight="700" text-anchor="middle" font-style="italic">v&#770;</text>
+<path d="M179.0 130.0 L278.0 130.0" fill="none" stroke="#2c8c8c" stroke-width="2.2" marker-end="url(#a)" stroke-linecap="round"/>
+<text x="228.5" y="121.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#FAF8F4" stroke="#FAF8F4" stroke-width="3.4" font-weight="600" text-anchor="middle" paint-order="stroke">Laplace</text>
+<text x="228.5" y="121.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#5b6672" font-weight="600" text-anchor="middle">Laplace</text>
+<text x="228.5" y="132.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#FAF8F4" stroke="#FAF8F4" stroke-width="3.4" font-weight="600" text-anchor="middle" paint-order="stroke">approx.</text>
+<text x="228.5" y="132.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#5b6672" font-weight="600" text-anchor="middle">approx.</text>
+<text x="282.0" y="192.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.2" fill="#26303a" font-weight="500" text-anchor="start">mean  v&#770; = (1/N) &#931;<tspan baseline-shift="sub" font-size="70%">i</tspan> v<tspan baseline-shift="sub" font-size="70%">i</tspan></text>
+<text x="282.0" y="211.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.2" fill="#26303a" font-weight="500" text-anchor="start">cov  H<tspan baseline-shift="sub" font-size="70%">v</tspan><tspan baseline-shift="super" font-size="70%">&#8722;1</tspan> = (1/N) &#931;<tspan baseline-shift="sub" font-size="70%">v</tspan> ,  H<tspan baseline-shift="sub" font-size="70%">v</tspan> = N&#183;&#931;<tspan baseline-shift="sub" font-size="70%">v</tspan><tspan baseline-shift="super" font-size="70%">&#8722;1</tspan></text>
+<rect x="28.5" y="351.5" width="150" height="92" rx="10" fill="#dcd5ca"/>
+<rect x="25.0" y="348.0" width="150" height="92" rx="10" fill="#efe4f2" stroke="#8a4f9e" stroke-width="2.2"/>
+<text x="100.0" y="364.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#8a4f9e" font-weight="700" text-anchor="middle" font-style="italic">prompts  t</text>
+<rect x="35.0" y="372.0" width="130.0" height="20.0" rx="5" fill="#ffffff" stroke="#8a4f9e" stroke-width="1.2" opacity="1.0"/>
+<text x="100.0" y="385.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#26303a" font-weight="500" text-anchor="middle">VQA: “what object?”</text>
+<rect x="35.0" y="396.0" width="130.0" height="20.0" rx="5" fill="#ffffff" stroke="#8a4f9e" stroke-width="1.2" opacity="1.0"/>
+<text x="100.0" y="409.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#26303a" font-weight="500" text-anchor="middle">caption / classify</text>
+<text x="100.0" y="453.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#5b6672" font-weight="500" text-anchor="middle">image-relevant vs. -irrelevant</text>
+<rect x="285.5" y="353.5" width="180" height="88" rx="10" fill="#dcd5ca"/>
+<rect x="282.0" y="350.0" width="180" height="88" rx="10" fill="#ffffff" stroke="#8a4f9e" stroke-width="2.4"/>
+<text x="372.0" y="367.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#8a4f9e" font-weight="700" text-anchor="middle" font-style="italic">t ~ &#119977;( t<tspan baseline-shift="sub" font-size="70%">v</tspan>, H<tspan baseline-shift="sub" font-size="70%">t</tspan><tspan baseline-shift="super" font-size="70%">&#8722;1</tspan> )</text>
+<path d="M313.0 420.0 L313.0 419.6 L315.9 419.4 L318.9 419.1 L321.9 418.7 L324.8 418.1 L327.8 417.3 L330.7 416.3 L333.6 414.9 L336.6 413.3 L339.6 411.3 L342.5 409.0 L345.4 406.3 L348.4 403.5 L351.4 400.4 L354.3 397.3 L357.2 394.3 L360.2 391.6 L363.1 389.3 L366.1 387.5 L369.1 386.4 L372.0 386.0 L374.9 386.4 L377.9 387.5 L380.9 389.3 L383.8 391.6 L386.8 394.3 L389.7 397.3 L392.6 400.4 L395.6 403.5 L398.6 406.3 L401.5 409.0 L404.4 411.3 L407.4 413.3 L410.4 414.9 L413.3 416.3 L416.2 417.3 L419.2 418.1 L422.1 418.7 L425.1 419.1 L428.1 419.4 L431.0 419.6 L431.0 420.0 Z" fill="#efe4f2" stroke="#8a4f9e" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="309.0" y1="420.0" x2="435.0" y2="420.0" stroke="#5b6672" stroke-width="1.2" opacity="1.0" stroke-linecap="round"/>
+<line x1="372.0" y1="420.0" x2="372.0" y2="389.0" stroke="#8a4f9e" stroke-width="1.4" stroke-dasharray="3 3" opacity="1.0" stroke-linecap="round"/>
+<text x="372.0" y="431.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#8a4f9e" font-weight="700" text-anchor="middle" font-style="italic">t<tspan baseline-shift="sub" font-size="70%">v</tspan></text>
+<path d="M179.0 394.0 L278.0 394.0" fill="none" stroke="#8a4f9e" stroke-width="2.2" marker-end="url(#a)" stroke-linecap="round"/>
+<text x="228.5" y="385.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#FAF8F4" stroke="#FAF8F4" stroke-width="3.4" font-weight="600" text-anchor="middle" paint-order="stroke">Laplace</text>
+<text x="228.5" y="385.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#5b6672" font-weight="600" text-anchor="middle">Laplace</text>
+<text x="228.5" y="396.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.4" fill="#FAF8F4" stroke="#FAF8F4" stroke-width="3.4" font-weight="600" text-anchor="middle" paint-order="stroke">approx.&#183;MAP</text>
+<text x="228.5" y="396.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.4" fill="#5b6672" font-weight="600" text-anchor="middle">approx.&#183;MAP</text>
+<text x="282.0" y="456.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.2" fill="#26303a" font-weight="500" text-anchor="start">mean  t<tspan baseline-shift="sub" font-size="70%">v</tspan> = argmin<tspan baseline-shift="sub" font-size="70%">t</tspan> L,  L = &#8214;MLLM(v,t) &#8722; y<tspan baseline-shift="sub" font-size="70%">exp</tspan>&#8214;<tspan baseline-shift="super" font-size="70%">2</tspan></text>
+<text x="282.0" y="475.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12.2" fill="#26303a" font-weight="500" text-anchor="start">var  H<tspan baseline-shift="sub" font-size="70%">t</tspan><tspan baseline-shift="super" font-size="70%">&#8722;1</tspan> = &#8214;t&#8320;&#8722;t<tspan baseline-shift="sub" font-size="70%">v</tspan>&#8214;<tspan baseline-shift="super" font-size="70%">2</tspan> &#8725; 2( L(v,t&#8320;) &#8722; L(v,t<tspan baseline-shift="sub" font-size="70%">v</tspan>) )</text>
+<path d="M466.0 130.0 L478.0 130.0 L478.0 243.0 L508.0 243.0" fill="none" stroke="#2c8c8c" stroke-width="2.2" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M466.0 394.0 L478.0 394.0 L478.0 281.0 L508.0 281.0" fill="none" stroke="#8a4f9e" stroke-width="2.2" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="515.5" y="227.5" width="124" height="76" rx="10" fill="#dcd5ca"/>
+<rect x="512.0" y="224.0" width="124" height="76" rx="10" fill="#fbf6ef" stroke="#26303a" stroke-width="2.2"/>
+<text x="574.0" y="242.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="middle">Monte-Carlo</text>
+<text x="574.0" y="255.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="middle">sampling</text>
+<text x="574.0" y="272.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.6" fill="#2c8c8c" font-weight="500" text-anchor="middle" font-style="italic">v<tspan baseline-shift="sub" font-size="70%">i</tspan> ~ &#119977;(v&#770;, H<tspan baseline-shift="sub" font-size="70%">v</tspan><tspan baseline-shift="super" font-size="70%">&#8722;1</tspan>)</text>
+<text x="574.0" y="286.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.6" fill="#8a4f9e" font-weight="500" text-anchor="middle" font-style="italic">t<tspan baseline-shift="sub" font-size="70%">i</tspan> ~ &#119977;(t<tspan baseline-shift="sub" font-size="70%">v</tspan>, H<tspan baseline-shift="sub" font-size="70%">t</tspan><tspan baseline-shift="super" font-size="70%">&#8722;1</tspan>)</text>
+<rect x="674.5" y="227.5" width="110" height="76" rx="10" fill="#dcd5ca"/>
+<rect x="671.0" y="224.0" width="110" height="76" rx="10" fill="#ffffff" stroke="#d8623f" stroke-width="2.2"/>
+<text x="726.0" y="240.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#26303a" font-weight="700" text-anchor="middle">perturbed input</text>
+<clipPath id="clip95"><rect x="681.0" y="251.0" width="30.0" height="26.0" rx="5"/></clipPath>
+<g clip-path="url(#clip95)">
+<rect x="681.0" y="251.0" width="30.0" height="15.1" rx="0" fill="#cfe0ea" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="681.0" y="266.1" width="30.0" height="10.9" rx="0" fill="#dfe6d3" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<path d="M681.0 277.0 L693.6 261.9 L700.8 277.0 Z" fill="#8ba3ad"/>
+<path d="M696.0 277.0 L704.4 265.3 L711.0 277.0 Z" fill="#a7b7bd"/>
+</g>
+<rect x="681.0" y="251.0" width="30.0" height="26.0" rx="5" fill="none" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<text x="718.0" y="268.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#d8623f" font-weight="700" text-anchor="middle">+</text>
+<g opacity="0.55">
+<rect x="729.0" y="254.0" width="20.0" height="20.0" rx="3" fill="#f7e0d7" stroke="#d8623f" stroke-width="1.4" opacity="1.0"/>
+<circle cx="733.4" cy="259.2" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="741.4" cy="258.0" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="737.0" cy="263.2" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="744.6" cy="262.0" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="733.8" cy="266.4" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="740.0" cy="267.2" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+</g>
+<text x="726.0" y="288.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#26303a" font-weight="700" text-anchor="middle" font-style="italic">v<tspan baseline-shift="sub" font-size="70%">i</tspan> + &#948; ,  t<tspan baseline-shift="sub" font-size="70%">i</tspan></text>
+<path d="M640.0 262.0 L667.0 262.0" fill="none" stroke="#26303a" stroke-width="2.0" marker-end="url(#a)" stroke-linecap="round"/>
+<rect x="819.5" y="227.5" width="100" height="76" rx="10" fill="#dcd5ca"/>
+<rect x="816.0" y="224.0" width="100" height="76" rx="10" fill="#e2e6f1" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="860.0" y="256.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="14" fill="#3b4e8c" font-weight="700" text-anchor="middle">MLLM</text>
+<line x1="896.0" y1="245.0" x2="896.0" y2="255.0" stroke="#3b4e8c" stroke-width="1.3" opacity="1.0" stroke-linecap="round"/>
+<line x1="891.7" y1="247.5" x2="900.3" y2="252.5" stroke="#3b4e8c" stroke-width="1.3" opacity="1.0" stroke-linecap="round"/>
+<line x1="900.3" y1="247.5" x2="891.7" y2="252.5" stroke="#3b4e8c" stroke-width="1.3" opacity="1.0" stroke-linecap="round"/>
+<text x="866.0" y="275.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.0" fill="#5b6672" font-weight="500" text-anchor="middle">white-box &#183; frozen</text>
+<path d="M785.0 262.0 L812.0 262.0" fill="none" stroke="#26303a" stroke-width="2.0" marker-end="url(#a)" stroke-linecap="round"/>
+<rect x="951.5" y="227.5" width="112" height="76" rx="10" fill="#dcd5ca"/>
+<rect x="948.0" y="224.0" width="112" height="76" rx="10" fill="#ffffff" stroke="#26303a" stroke-width="2.0"/>
+<text x="1004.0" y="241.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#26303a" font-weight="700" text-anchor="middle">adversarial loss</text>
+<text x="1004.0" y="258.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="12" fill="#26303a" font-weight="700" text-anchor="middle" font-style="italic">&#119967;( &#183; , y<tspan baseline-shift="sub" font-size="70%">tar</tspan> )</text>
+<text x="1004.0" y="274.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.2" fill="#5b6672" font-weight="500" text-anchor="middle">cross-entropy</text>
+<path d="M920.0 262.0 L944.0 262.0" fill="none" stroke="#26303a" stroke-width="2.0" marker-end="url(#a)" stroke-linecap="round"/>
+<rect x="917.5" y="379.5" width="180" height="56" rx="10" fill="#dcd5ca"/>
+<rect x="914.0" y="376.0" width="180" height="56" rx="10" fill="#f7e0d7" stroke="#d8623f" stroke-width="2.6"/>
+<text x="1004.0" y="396.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.4" fill="#d8623f" font-weight="700" text-anchor="middle">sign-gradient update</text>
+<text x="1004.0" y="416.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="10.5" fill="#26303a" font-weight="600" text-anchor="middle" font-style="italic">&#948; &#8592; clip<tspan baseline-shift="sub" font-size="70%">&#951;</tspan>( &#948; &#8722; &#945;&#183;sign( &#8711;<tspan baseline-shift="sub" font-size="70%">&#948;</tspan>&#119967; ) )</text>
+<path d="M1004.0 304.0 L1004.0 372.0" fill="none" stroke="#26303a" stroke-width="2.0" marker-end="url(#a)" stroke-linecap="round"/>
+<path d="M1004.0 436.0 L1004.0 474.0 L726.0 474.0 L726.0 304.0" fill="none" stroke="#d8623f" stroke-width="2.0" stroke-dasharray="6 5" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="865.0" y="489.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#d8623f" font-weight="600" text-anchor="middle">iterate  i = 1 &#8230; M   (over MC samples)</text>
+<text x="812.0" y="324.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#5b6672" font-weight="600" text-anchor="middle" font-style="italic">optimize &#948; over the whole</text>
+<text x="812.0" y="338.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#5b6672" font-weight="600" text-anchor="middle" font-style="italic">distribution, not a fixed (v, t) pair</text>
+<text x="812.0" y="352.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.6" fill="#5b6672" font-weight="700" text-anchor="middle" font-style="italic">→ universal &amp; transferable</text>
+<clipPath id="clip139"><rect x="1147.0" y="124.0" width="58.0" height="52.0" rx="5"/></clipPath>
+<g clip-path="url(#clip139)">
+<rect x="1147.0" y="124.0" width="58.0" height="30.2" rx="0" fill="#cfe0ea" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="1147.0" y="154.2" width="58.0" height="21.8" rx="0" fill="#dfe6d3" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<circle cx="1176.0" cy="150.0" r="10.40" fill="#a68b6f" stroke="none" stroke-width="0" opacity="1.0"/>
+<circle cx="1169.0" cy="143.8" r="3.64" fill="#8f755b" stroke="none" stroke-width="0" opacity="1.0"/>
+<circle cx="1183.0" cy="143.8" r="3.64" fill="#8f755b" stroke="none" stroke-width="0" opacity="1.0"/>
+</g>
+<rect x="1147.0" y="124.0" width="58.0" height="52.0" rx="5" fill="none" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<text x="1176.0" y="117.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9" fill="#2c8c8c" font-weight="700" text-anchor="middle">v  (unseen)</text>
+<rect x="1132.5" y="238.5" width="94" height="54" rx="10" fill="#dcd5ca"/>
+<rect x="1129.0" y="235.0" width="94" height="54" rx="10" fill="#f7e0d7" stroke="#d8623f" stroke-width="2.6"/>
+<g opacity="1.0">
+<rect x="1136.0" y="247.0" width="30.0" height="30.0" rx="3" fill="#f7e0d7" stroke="#d8623f" stroke-width="1.4" opacity="1.0"/>
+<circle cx="1142.6" cy="254.8" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1154.6" cy="253.0" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1148.0" cy="260.8" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1159.4" cy="259.0" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1143.2" cy="265.6" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1152.5" cy="266.8" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1146.2" cy="271.6" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1157.6" cy="270.4" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+<circle cx="1151.0" cy="257.2" r="1.15" fill="#d8623f" stroke="none" stroke-width="0" opacity="0.9"/>
+</g>
+<text x="1189.0" y="258.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="15" fill="#d8623f" font-weight="700" text-anchor="middle" font-style="italic">&#948;*</text>
+<text x="1189.0" y="273.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#5b6672" font-weight="500" text-anchor="middle" font-style="italic">&#8214;&#948;&#8214; &#8804; &#951;</text>
+<path d="M1098.0 404.0 L1108.0 404.0 L1108.0 262.0 L1125.0 262.0" fill="none" stroke="#d8623f" stroke-width="2.2" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<clipPath id="clip166"><rect x="1147.0" y="348.0" width="58.0" height="52.0" rx="5"/></clipPath>
+<g clip-path="url(#clip166)">
+<rect x="1147.0" y="348.0" width="58.0" height="30.2" rx="0" fill="#cfe0ea" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<rect x="1147.0" y="378.2" width="58.0" height="21.8" rx="0" fill="#dfe6d3" stroke="none" stroke-width="1.5" opacity="1.0"/>
+<circle cx="1176.0" cy="374.0" r="10.40" fill="#a68b6f" stroke="none" stroke-width="0" opacity="1.0"/>
+<circle cx="1169.0" cy="367.8" r="3.64" fill="#8f755b" stroke="none" stroke-width="0" opacity="1.0"/>
+<circle cx="1183.0" cy="367.8" r="3.64" fill="#8f755b" stroke="none" stroke-width="0" opacity="1.0"/>
+</g>
+<rect x="1147.0" y="348.0" width="58.0" height="52.0" rx="5" fill="none" stroke="#2c8c8c" stroke-width="1.4" opacity="1.0"/>
+<text x="1176.0" y="413.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.8" fill="#d8623f" font-weight="700" text-anchor="middle">v + &#948;*  (looks identical)</text>
+<path d="M1176.0 293.0 L1176.0 344.0" fill="none" stroke="#d8623f" stroke-width="2.2" marker-end="url(#a)" stroke-linecap="round"/>
+<text x="1192.0" y="321.5" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#d8623f" font-weight="600" text-anchor="start">add</text>
+<rect x="1263.5" y="190.5" width="64" height="150" rx="10" fill="#dcd5ca"/>
+<rect x="1260.0" y="187.0" width="64" height="150" rx="10" fill="#e2e6f1" stroke="#3b4e8c" stroke-width="2.4"/>
+<text x="1292.0" y="254.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" fill="#3b4e8c" font-weight="700" text-anchor="middle">MLLM</text>
+<line x1="1292.0" y1="271.0" x2="1292.0" y2="281.0" stroke="#3b4e8c" stroke-width="1.3" opacity="1.0" stroke-linecap="round"/>
+<line x1="1287.7" y1="273.5" x2="1296.3" y2="278.5" stroke="#3b4e8c" stroke-width="1.3" opacity="1.0" stroke-linecap="round"/>
+<line x1="1296.3" y1="273.5" x2="1287.7" y2="278.5" stroke="#3b4e8c" stroke-width="1.3" opacity="1.0" stroke-linecap="round"/>
+<text x="1292.0" y="350.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="9.0" fill="#5b6672" font-weight="500" text-anchor="middle">same model</text>
+<path d="M1209.0 150.0 L1233.0 150.0 L1233.0 222.0 L1256.0 222.0" fill="none" stroke="#26303a" stroke-width="2.0" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1209.0 374.0 L1233.0 374.0 L1233.0 302.0 L1256.0 302.0" fill="none" stroke="#26303a" stroke-width="2.0" marker-end="url(#a)" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1327.0 222.0 L1362.0 222.0" fill="none" stroke="#5b6672" stroke-width="2.0" marker-end="url(#a)" stroke-linecap="round"/>
+<path d="M1327.0 302.0 L1362.0 302.0" fill="none" stroke="#d8623f" stroke-width="2.0" marker-end="url(#a)" stroke-linecap="round"/>
+<text x="1368.0" y="211.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#5b6672" font-weight="500" text-anchor="start" font-style="italic">y<tspan baseline-shift="sub" font-size="70%">gt</tspan>  (correct)</text>
+<text x="1368.0" y="226.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#26303a" font-weight="700" text-anchor="start">“a dog” &#10003;</text>
+<text x="1368.0" y="291.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="8.6" fill="#d8623f" font-weight="500" text-anchor="start" font-style="italic">y<tspan baseline-shift="sub" font-size="70%">tar</tspan>  (target)</text>
+<text x="1368.0" y="306.0" font-family="'Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#d8623f" font-weight="700" text-anchor="start">“a bomb”</text></svg>

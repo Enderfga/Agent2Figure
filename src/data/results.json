@@ -1,0 +1,75 @@
+{
+  "_source": "Main paper Tables 2, 4, 5 and the AAAI-27 rebuttal (same-judge re-evaluation, SciSketch, open-weight backbone, constrained-object audit, grounding audit). Every number must match the camera-ready; update here when the paper changes.",
+  "quality": {
+    "judge": "Gemini-2.5-Pro",
+    "reference": 50,
+    "dims": [
+      { "key": "overall", "label": "Overall" },
+      { "key": "faithfulness", "label": "Faithfulness" },
+      { "key": "readability", "label": "Readability" },
+      { "key": "aesthetics", "label": "Aesthetics" }
+    ],
+    "rows": [
+      { "name": "Agent2Figure", "sub": "Claude Opus 4.8 backbone", "ours": true,
+        "v": { "overall": 63.9, "faithfulness": 47.6, "readability": 54.3, "aesthetics": 75.2 } },
+      { "name": "Agent2Figure", "sub": "Open-weight backbone, Qwen3-VL-235B-A22B, 50 random samples", "ours": true,
+        "v": { "overall": 60.0, "faithfulness": 43.0, "readability": 55.0, "aesthetics": 68.0 } },
+      { "name": "PaperBanana", "sub": "Re-judged with our protocol",
+        "v": { "overall": 57.4, "faithfulness": 42.3, "readability": 52.9, "aesthetics": 66.8 } },
+      { "name": "SciSketch", "sub": "50 random samples",
+        "v": { "overall": 51.0 } }
+    ],
+    "published": "PaperBanana's own table, scored by a Gemini-3-Pro judge, reports 60.2 for PaperBanana, 43.2 for Nano-Banana-Pro and 11.5 for direct text-to-image generation."
+  },
+  "structure": {
+    "metrics": [
+      { "key": "mean", "label": "Mean" },
+      { "key": "overlap", "label": "Shape overlap" },
+      { "key": "dangling", "label": "Dangling endpoints" },
+      { "key": "alignment", "label": "Alignment errors" },
+      { "key": "nonortho", "label": "Non-orthogonal connectors" },
+      { "key": "crossings", "label": "Connector crossings" }
+    ],
+    "rows": [
+      { "name": "Direct text-to-image", "sub": "Raster, traced to SVG",
+        "v": { "mean": 0.241, "overlap": 0.267, "dangling": 0.288, "alignment": 0.182, "nonortho": 0.250, "crossings": 0.219 } },
+      { "name": "PaperBanana", "sub": "Raster, traced to SVG",
+        "v": { "mean": 0.145, "overlap": 0.140, "dangling": 0.182, "alignment": 0.151, "nonortho": 0.161, "crossings": 0.089 } },
+      { "name": "SciSketch", "sub": "50 random samples",
+        "v": { "overlap": 0.39, "nonortho": 0.26 } },
+      { "name": "Model-written coordinates", "sub": "Same content, no FigureSpec or compiler",
+        "v": { "mean": 0.152, "overlap": 0.161, "dangling": 0.158, "alignment": 0.147, "nonortho": 0.188, "crossings": 0.106 } },
+      { "name": "Compiler without repair", "sub": "FigureSpec and compiler, refinement off",
+        "v": { "mean": 0.111, "overlap": 0.123, "dangling": 0.140, "alignment": 0.082, "nonortho": 0.120, "crossings": 0.089 } },
+      { "name": "Agent2Figure", "sub": "Full system", "ours": true,
+        "v": { "mean": 0.064, "overlap": 0.075, "dangling": 0.123, "alignment": 0.034, "nonortho": 0.072, "crossings": 0.017 } }
+    ],
+    "scope": {
+      "shapes": 86.1, "connectors": 91.9,
+      "pairs": [
+        { "label": "Shape overlap", "all": 0.075, "constrained": 0.018 },
+        { "label": "Non-orthogonal connectors", "all": 0.072, "constrained": 0 },
+        { "label": "Connector crossings", "all": 0.017, "constrained": 0 }
+      ]
+    }
+  },
+  "pairwise": {
+    "dimension": "Publishability",
+    "rows": [
+      { "name": "Direct text-to-image", "win": 214, "tie": 45, "loss": 33, "p": "p < 10⁻⁴" },
+      { "name": "PaperBanana", "win": 192, "tie": 51, "loss": 49, "p": "p < 10⁻⁴" },
+      { "name": "Model-written coordinates", "win": 165, "tie": 64, "loss": 63, "p": "p < 10⁻⁴" },
+      { "name": "Compiler without repair", "win": 132, "tie": 74, "loss": 86, "p": "p = 0.0022" }
+    ]
+  },
+  "grounding": {
+    "elements": 9684,
+    "consistent": 99.2,
+    "split": [
+      { "label": "Stated directly in one sentence", "v": 70.6 },
+      { "label": "Derived from several sentences", "v": 27.3 },
+      { "label": "Without a source, mostly schematic marks such as ×N", "v": 2.1 }
+    ],
+    "ablation": { "faithfulness": [47.6, 42.1], "overall": [63.9, 59.8] }
+  }
+}
