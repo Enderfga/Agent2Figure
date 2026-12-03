@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Seo from '../components/Seo.astro';
 import '../styles/page.css';
 import '../styles/results.css';
 import Hero from '../components/Hero';
@@ -83,6 +84,7 @@ const figureFontCss = fontFaceCss(file => asset(`fonts/${file}`));
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@800&display=swap" />
     <link rel="preload" href={mulishFontUrl} as="font" type="font/woff2" crossorigin />
     <style set:html={figureFontCss} />
+      <Seo paper={paper} ogImage={ogImage} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
