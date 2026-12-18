@@ -60,7 +60,9 @@ export type AuditCode =
   | 'large_empty_region'
   | 'unbalanced_whitespace'
   | 'tinted_background'
-  | 'awkward_aspect_ratio';
+  | 'awkward_aspect_ratio'
+  | 'gray_ink'
+  | 'bold_overuse';
 
 export interface AuditIssue {
   code: AuditCode;

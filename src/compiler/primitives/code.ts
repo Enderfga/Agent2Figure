@@ -2,6 +2,7 @@ import { roleStyle } from '../emit/common.js';
 import { emitMicroIcon } from '../emit/icons.js';
 import type { LayoutScale, LeafOf, PrimitiveDef } from './index.js';
 import {
+  LABEL_BOLD,
   CAP_MIDDLE,
   ICON_RADIUS,
   INLINE_ICON_W,
@@ -85,7 +86,7 @@ export const codePrimitive: PrimitiveDef<'code'> = {
         parts.push(emitMicroIcon(node.icon, tx + ICON_RADIUS, baseline - CAP_MIDDLE * ts.title, rs.stroke, ICON_RADIUS));
         tx += hd.iconW;
       }
-      if (node.title) parts.push(textLine(tx, baseline, node.title, { fontSize: ts.title, fill: rs.text, bold: true }));
+      if (node.title) parts.push(textLine(tx, baseline, node.title, { fontSize: ts.title, fill: rs.text, bold: LABEL_BOLD }));
       if (node.badge) {
         // The badge is secondary to the title: smaller and regular weight
         parts.push(textLine(x + w - PAD_X, y + hd.hl.badgeBaseline, node.badge, { fontSize: ts.small, fill: rs.subtext, anchor: 'end' }));

@@ -15,13 +15,23 @@ import type { LayoutScale } from './index.js';
 // size, one caption size and one small size (ticks, chips, token tags).
 
 export interface TypeScale {
-  /** Node titles and box labels (bold). */
+  /** Node titles and box labels (measured bold, drawn regular: see LABEL_BOLD). */
   title: number;
   /** Sublabels, captions, list items and code lines. */
   caption: number;
   /** Tick labels, chips, token tags and placeholder text. */
   small: number;
 }
+
+/**
+ * Whether leaf labels and card titles are drawn bold. They are not: a figure where every box label
+ * is bold reads as a web page, and bold stops marking anything once a whole category of text
+ * carries it. Size and colour separate a label from its sublabel; container and figure titles stay
+ * bold. Labels are still measured as bold (their blocks keep `bold: true`), so boxes, line breaks
+ * and ports are what they were and only the drawn weight changes: regular text sits in a slightly
+ * roomier box.
+ */
+export const LABEL_BOLD = false;
 
 export function typeScale(scale: LayoutScale): TypeScale {
   return { title: scale.baseFontPx, caption: scale.subFontPx, small: scale.badgeFontPx };
@@ -345,9 +355,9 @@ export function emitCenteredBlock(
       const lineW = measureTextWidth(line, block.fontSize, { bold: block.bold });
       const left = cx - (INLINE_ICON_W + lineW) / 2;
       out.push(emitMicroIcon(icon.icon, left + ICON_RADIUS, ty - CAP_MIDDLE * block.fontSize, icon.color, ICON_RADIUS));
-      out.push(textLine(left + INLINE_ICON_W + lineW / 2, ty, line, { fontSize: block.fontSize, fill, bold: block.bold, anchor: 'middle' }));
+      out.push(textLine(left + INLINE_ICON_W + lineW / 2, ty, line, { fontSize: block.fontSize, fill, bold: block.bold && LABEL_BOLD, anchor: 'middle' }));
     } else {
-      out.push(textLine(cx, ty, line, { fontSize: block.fontSize, fill, bold: block.bold, anchor: 'middle' }));
+      out.push(textLine(cx, ty, line, { fontSize: block.fontSize, fill, bold: block.bold && LABEL_BOLD, anchor: 'middle' }));
     }
     ty += block.lineHeight;
   });
@@ -358,7 +368,7 @@ export function emitCenteredBlock(
 export function emitLeftBlock(out: string[], block: ComputedTextBlock, x: number, baseline: number, fill: string): number {
   let ty = baseline;
   for (const line of block.lines) {
-    out.push(textLine(x, ty, line, { fontSize: block.fontSize, fill, bold: block.bold, mono: block.mono }));
+    out.push(textLine(x, ty, line, { fontSize: block.fontSize, fill, bold: block.bold && LABEL_BOLD, mono: block.mono }));
     ty += block.lineHeight;
   }
   return ty;

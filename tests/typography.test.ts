@@ -24,6 +24,7 @@ import {
 } from '../src/index.js';
 import { EDGE_CLEARANCE, edgeLabelBox } from '../src/compiler/edge-geometry.js';
 import { operatorWords } from '../src/compiler/primitives/equation.js';
+import { LABEL_BOLD } from '../src/compiler/primitives/shared.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -299,11 +300,12 @@ describe('TeX math', () => {
     expect(texts(r.svg).join(' ')).toContain('$\\foo{x} + \\undefinedmacro{y}$');
     // Every drawn label line, measured as drawn, fits inside the module's frame
     const node = r.layout.nodes.get('a')!;
-    const group = r.svg.slice(r.svg.indexOf('data-a2f-id="a"'));
-    const lines = [...group.matchAll(/<text\b[^>]*font-size="([\d.]+)" font-weight="700"[^>]*>([^<]*)<\/text>/g)];
+    const start = r.svg.indexOf('data-a2f-id="a"');
+    const group = r.svg.slice(start, r.svg.indexOf('</g>', start));
+    const lines = [...group.matchAll(/<text\b[^>]*font-size="([\d.]+)"[^>]*>([^<]*)<\/text>/g)];
     expect(lines.length).toBeGreaterThan(0);
     for (const [, size, text] of lines) {
-      expect(measureTextWidth(text, parseFloat(size), { bold: true })).toBeLessThanOrEqual(node.rect.w - 16);
+      expect(measureTextWidth(text, parseFloat(size), { bold: LABEL_BOLD })).toBeLessThanOrEqual(node.rect.w - 16);
     }
   });
 

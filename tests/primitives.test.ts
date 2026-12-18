@@ -456,7 +456,7 @@ describe('badges, icons and card headers', () => {
 
   it('keeps a module label on one line when it is barely wider than its sublabel', () => {
     const res = compileOk(spec({ id: 'geo', kind: 'module', label: 'Geometry Checker C_{geo}', sublabel: 'residual overflow · overlap', role: 'aux' }));
-    const lines = leaf(res.svg, 'geo').marks.filter((m) => m.tag === 'text' && /font-weight="700"/.test(m.attrs));
+    const lines = leaf(res.svg, 'geo').marks.filter((m) => m.tag === 'text' && !/residual|overflow|overlap/.test(m.text ?? ''));
     expect(lines.length).toBe(1);
   });
 
@@ -659,9 +659,9 @@ describe('row and panel alignment', () => {
     expect(mid('g')).toBeCloseTo(mid('f'), 0);
   });
 
-  /** Baseline of a leaf's title: its first bold line whose text is the given label. */
+  /** Baseline of a leaf's title: its first line whose text is the given label. */
   const titleBaseline = (svg: string, id: string, label: string): number => {
-    const mark = leaf(svg, id).marks.find((m) => m.tag === 'text' && m.text === label && /font-weight="700"/.test(m.attrs));
+    const mark = leaf(svg, id).marks.find((m) => m.tag === 'text' && m.text === label);
     if (!mark) throw new Error(`no title ${label} on ${id}`);
     return parseFloat(/\by="([-\d.]+)"/.exec(mark.attrs)![1]);
   };

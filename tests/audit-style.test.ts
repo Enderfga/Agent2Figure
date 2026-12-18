@@ -25,7 +25,7 @@ const TRAINABLE = { fill: '#FCEEE8', stroke: '#D8623F' };
 /** A dense grid of cards that fills its canvas: no density check fires on it. */
 function denseGrid(): string {
   let body = '';
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) body += node(`n${r}${c}`, 12 + c * 118, 12 + r * 72, 106, 60, { label: `Stage ${r}${c}` });
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) body += node(`n${r}${c}`, 12 + c * 118, 12 + r * 72, 106, 60, { label: `Stage ${r}${c}`, bold: false });
   return doc(body, 600, 228);
 }
 
@@ -86,7 +86,7 @@ describe('audit: legend', () => {
 
   it('legend_swatch_mismatch: a pale swatch for nodes drawn solid, and a solid line for dashed edges', () => {
     const solid = node('enc', 40, 60, 140, 60, { label: 'Encoder', fill: '#3B4E8C', stroke: '#3B4E8C' });
-    const svg = doc(solid + node('dec', 400, 60, 140, 60, { label: 'Decoder', ...TRAINABLE }) + edge('e', 'enc', 'dec', 'M 180.8 90 L 399.4 90', { dash: '5 3.5' }) + legend([{ ...PRIMARY, label: 'Frozen' }, { ...TRAINABLE, label: 'Trained' }, { stroke: '#334E68', label: 'Flow', line: true }]), 600, 240);
+    const svg = doc(solid + node('dec', 400, 60, 140, 60, { label: 'Decoder', ...TRAINABLE }) + edge('e', 'enc', 'dec', 'M 180.8 90 L 399.4 90', { dash: '5 3.5' }) + legend([{ ...PRIMARY, label: 'Frozen' }, { ...TRAINABLE, label: 'Trained' }, { stroke: '#000000', label: 'Flow', line: true }]), 600, 240);
     const msgs = issuesOf(audit(svg), 'legend_swatch_mismatch').map((i) => i.message);
     expect(msgs.some((m) => /"Frozen" is drawn pale/.test(m))).toBe(true);
     expect(msgs.some((m) => /"Flow" is solid/.test(m))).toBe(true);
@@ -120,7 +120,7 @@ describe('audit: legend', () => {
   });
 
   it('legend_missing_entry: not for the plain arrow, still for edge kinds the legend leaves out', () => {
-    // a legend of node roles and one dashed edge kind; the plain flow edges (#334E68, solid) are the
+    // a legend of node roles and one dashed edge kind; the plain flow edges (#000000, solid) are the
     // figure's default arrow and need no entry
     const flowEdge = (id: string, d: string, o: { color?: string; dash?: string } = {}) =>
       edge(id, 'enc', 'dec', d, o).replace('class="a2f-edge l2"', `class="a2f-edge l2" data-a2f-edge-kind="${o.dash ? 'loss' : 'flow'}"`);
@@ -211,5 +211,42 @@ describe('audit: whitespace, density and aspect', () => {
   it('does not fire on a dense clean figure', () => {
     const r = audit(denseGrid(), { runDensityScreen: true });
     expect(r.issues).toEqual([]);
+  });
+});
+
+describe('audit: ink colour and weight (paper-figure conventions)', () => {
+  const row = (opts: { bold?: boolean; color?: string; textFill?: string }) => {
+    let body = '';
+    // six stages in a row, 100 wide with 30 between them
+    for (let c = 0; c < 6; c++) {
+      const label = opts.textFill
+        ? node(`n${c}`, 20 + c * 130, 60, 100, 50, { label: '', extra: `<text x="${70 + c * 130}" y="90" font-family="${FONT}" font-size="16" fill="${opts.textFill}" text-anchor="middle">Stage ${c}</text>` })
+        : node(`n${c}`, 20 + c * 130, 60, 100, 50, { label: `Stage ${c}`, bold: opts.bold });
+      body += label;
+    }
+    for (let c = 0; c < 5; c++) body += edge(`e${c}`, `n${c}`, `n${c + 1}`, `M ${120.8 + c * 130} 85 L ${149.4 + c * 130} 85`, { color: opts.color });
+    return doc(body, 820, 180);
+  };
+
+  it('gray_ink: gray plain arrows', () => {
+    const [i] = issuesOf(audit(row({ bold: false, color: '#627D98' })), 'gray_ink');
+    expect(i).toMatchObject({ severity: 'soft', elementId: 'figure' });
+    expect(i.message).toMatch(/arrows are gray \(#627D98\)/);
+  });
+
+  it('gray_ink: no text darker than gray', () => {
+    const msgs = issuesOf(audit(row({ textFill: '#6B7280' })), 'gray_ink').map((i) => i.message);
+    expect(msgs.some((m) => /darkest text in the figure is gray \(#6B7280, "Stage/.test(m))).toBe(true);
+  });
+
+  it('gray_ink: black or coloured arrows and black text pass', () => {
+    expect(codes(audit(row({ bold: false })))).not.toContain('gray_ink');
+    expect(codes(audit(row({ bold: false, color: '#0F4D92' })))).not.toContain('gray_ink');
+  });
+
+  it('bold_overuse: every label bold, and not when labels are regular', () => {
+    const [i] = issuesOf(audit(row({ bold: true })), 'bold_overuse');
+    expect(i).toMatchObject({ severity: 'soft', elementId: 'figure' });
+    expect(codes(audit(row({ bold: false })))).not.toContain('bold_overuse');
   });
 });

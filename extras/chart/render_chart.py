@@ -17,6 +17,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -250,6 +251,11 @@ def _draw_panel(ax, spec: dict, cycle: list[str]):
         ax.set_ylim(spec["ylim"][0], spec["ylim"][1])
     if spec.get("xlim"):
         ax.set_xlim(spec["xlim"][0], spec["xlim"][1])
+    # Ticks on the value axis step by 1, 2 or 5 times a power of ten (never 2.5 or an odd data
+    # value), so tick labels read as round numbers.
+    value_axis = {"horizontal_bar": ax.xaxis, "heatmap": None, "scaling_law": None}.get(chart_type, ax.yaxis)
+    if value_axis is not None and value_axis.get_scale() == "linear":
+        value_axis.set_major_locator(MaxNLocator(nbins="auto", steps=[1, 2, 5, 10]))
     if spec.get("baseline") is not None:
         bl = spec["baseline"]
         ax.axhline(bl["value"], color="#6E6E6E", linestyle=":", linewidth=1.1)

@@ -38,6 +38,7 @@ import {
   computeStyle,
   grayLevel,
   chroma,
+  overWhite,
   parseColor,
   parseLength,
   resolvePaintServer,
@@ -118,6 +119,8 @@ export interface SceneText {
   bold: boolean;
   mono: boolean;
   isMath: boolean;
+  /** Solid fill colour over white (opacity applied); null when unpainted or unknown (math glyphs). */
+  fill: Rgb | null;
   /** Smallest font size among the runs (root user units); null when unknown. */
   minSize: number | null;
   ctx: Ctx;
@@ -714,6 +717,8 @@ export function buildScene(root: XmlElement, byId: Map<string, XmlElement>): Sce
     }
     const firstRun = runs[0];
     const weight0 = st.props['font-weight'] ?? 'normal';
+    const paint = parseColor(st.props.fill);
+    const textFill = paint.kind === 'color' && paint.rgb ? overWhite(paint.rgb, Math.min(1, paint.alpha * st.opacity)) : null;
     const fam = st.props['font-family'] ?? '';
     const mono = classList(el).includes('mono') || /mono|courier|consolas|menlo/i.test(fam);
     const anchorPt = apply(ctm, { x: first(el.attrs.x) ?? 0, y: first(el.attrs.y) ?? 0 });
@@ -728,6 +733,7 @@ export function buildScene(root: XmlElement, byId: Map<string, XmlElement>): Sce
       bold: weight0 === 'bold' || weight0 === 'bolder' || (/^\d+$/.test(weight0) && parseInt(weight0, 10) >= 600),
       mono,
       isMath: false,
+      fill: textFill,
       minSize: Math.min(...outRuns.map((r) => r.size)),
       ctx,
       idx: order++,
@@ -880,6 +886,7 @@ export function buildScene(root: XmlElement, byId: Map<string, XmlElement>): Sce
       bold: false,
       mono: false,
       isMath: true,
+      fill: null,
       minSize: sizes.length > 0 ? Math.min(...sizes) : null,
       ctx: mg.ctx,
       idx: order++,

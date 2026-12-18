@@ -129,7 +129,7 @@ The coordinate-free layout recipe at the core of Agent2Figure was presented as a
 
 ## Acknowledgement
 
-Agent2Figure runs on [Claw Orchestrator](https://github.com/Enderfga/claw-orchestrator) and bundles the OFL [Carlito](https://fonts.google.com/specimen/Carlito) font family for deterministic glyph metrics. Our data-chart styling and QA workflow are adapted from [nature-skills (`nature-figure`)](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-figure) and its upstream [figures4papers](https://github.com/ChenLiu-1996/figures4papers) conventions. We will keep refining this repository continuously with lessons learned from day-to-day paper writing.
+Agent2Figure runs on [Claw Orchestrator](https://github.com/Enderfga/claw-orchestrator) and bundles the OFL [Carlito](https://fonts.google.com/specimen/Carlito) font family for deterministic glyph metrics. Our data-chart styling and QA workflow are adapted from [nature-skills (`nature-figure`)](https://github.com/Yuan1z0825/nature-skills/tree/main/skills/nature-figure) and its upstream [figures4papers](https://github.com/ChenLiu-1996/figures4papers) conventions. The default diagram style (black text and arrows, regular-weight box labels), the round-number chart ticks, and the `gray_ink` and `bold_overuse` audit checks follow Zhuang Liu's [Figure & Table Guide](https://github.com/zlab-princeton-internal/figure-guide). We will keep refining this repository continuously with lessons learned from day-to-day paper writing.
 
 ## License
 

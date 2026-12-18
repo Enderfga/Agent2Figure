@@ -85,6 +85,8 @@ export function buildFigureSpecGuide(): string {
   lines.push('- Visual aesthetics & proportions (top-venue standard):');
   lines.push('  - For double-column figures (targetWidthMm >= 140), aim for a panoramic aspect ratio of 1.9–3.2:1 (the band the audit accepts): flow stages left to right and keep vertical stacks shallow (at most 2 tiers inside a panel).');
   lines.push('  - Prefer airy frame:"dashed" panels or frame:"none" rows with divider:"dashed" over heavy nested solid boxes.');
+  lines.push('  - One figure, one idea: a reader should get the claim from the figure and its caption alone. Show the core mechanism simply rather than every component; to contrast with a baseline, draw both side by side with the same structure so the difference is what stands out.');
+  lines.push('  - Write labels in plain sentence or title case, never ALL CAPS, and leave weight to the compiler (it bolds titles only); put concrete examples (inputs, outputs, samples) in the figure when they make the idea visible.');
   lines.push(`- Roles: ${t.role}.`);
   lines.push('- Provenance on non-decorative leaves: { "status": "explicit"|"derived", "evidenceIds": ["u_1"], "section": "§3.1" }.');
   lines.push('- Math: write TeX as $...$ in any label ($u_\\theta(z_t, r, t)$, $\\mathcal{L}$, $\\frac{d}{dt}x$); equation lines are display TeX');

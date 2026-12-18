@@ -72,8 +72,10 @@ legend that differ only in hue: outlines or lines less than 7.5 L* apart whose f
 than 4 L* apart, L* being the lightness a grayscale print keeps and the measure the built-in
 palettes are laddered in), `ink_annotation_mismatch` (a declared `data-a2f-ink` box larger
 than the drawing), `unbalanced_whitespace` (cards floating in a taller row; with `--density`, blank
-area spread over the figure), `low_occupancy`, `large_empty_region`, `tinted_background` and
-`awkward_aspect_ratio`.
+area spread over the figure), `low_occupancy`, `large_empty_region`, `tinted_background`,
+`awkward_aspect_ratio`, `gray_ink` (the darkest text, or the plain arrows, are gray rather than
+black: L* above 25 with chroma below 20) and `bold_overuse` (half or more of the figure's text,
+by characters, is bold).
 
 **Issues.** Each issue has a `code`, a `severity`, the `elementId` to fix (a node, container or
 edge id; `legend`; `meta.title`; or `figure` for the whole canvas), optional `relatedIds` and a

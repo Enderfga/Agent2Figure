@@ -141,7 +141,8 @@ describe('physical size', () => {
       execFileSync('pdftoppm', ['-png', '-singlefile', '-scale-to-x', String(pngA.width), '-scale-to-y', '-1', pdfPath, path.join(dir, 'p')]);
       const pngB = PNG.sync.read(fs.readFileSync(path.join(dir, 'p.png')));
       // 2 output px = 1 SVG user unit (CSS px): resvg and Chrome put every glyph within one unit.
-      expect(luminance(pngA).filter((l) => l < 90).length).toBeGreaterThan(2000);
+      // enough dark pixels that the comparison below is about drawn text (regular-weight labels)
+      expect(luminance(pngA).filter((l) => l < 90).length).toBeGreaterThan(1500);
       expect(inkOutside(pngA, pngB, 2)).toBe(0);
       expect(inkOutside(pngB, pngA, 2)).toBe(0);
     } finally {

@@ -20,7 +20,7 @@ import {
   checkUndrawnEdges,
   resolveEndpoints,
 } from './checks-geometry.js';
-import { checkAlignment, checkGrayscale, checkInkAnnotations, checkLegend, checkRowBalance, checkTitleBaselines } from './checks-style.js';
+import { checkAlignment, checkBoldText, checkGrayscale, checkInkAnnotations, checkInkColor, checkLegend, checkRowBalance, checkTitleBaselines } from './checks-style.js';
 import { checkBadges, checkGlyphsAndFonts, checkLabels, checkMarkupAndAssets, checkTexts } from './checks-text.js';
 import { parseXml } from './svg-dom.js';
 import { contains, type Box } from './svg-geometry.js';
@@ -330,6 +330,8 @@ export function auditSvg(svg: string, opts?: AuditOptions): SvgAuditReport {
   checkGrayscale(ctx);
   checkInkAnnotations(ctx);
   checkRowBalance(ctx);
+  checkInkColor(ctx);
+  checkBoldText(ctx);
 
   // pixel density screen
   let density: DensityReport | undefined;

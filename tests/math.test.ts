@@ -77,8 +77,8 @@ describe('TeX definitions stay inside their formula', () => {
     const b = spec({ id: 'm', kind: 'module', label: 'step $\\alpha_{tq7}$' });
     compileOk(spec({ id: 'm', kind: 'module', label: '$\\renewcommand{\\alpha}{\\beta}xq7$' }));
     const after = compileOk(b).svg;
-    // The glyph outline of α (not β) is what the second figure draws (module labels are bold).
-    const glyph = (tex: string) => typeset(freshEngine(), `\\boldsymbol{${tex}}`).match(/d="([^"]+)"/)![1];
+    // The glyph outline of α (not β) is what the second figure draws (module labels are regular weight).
+    const glyph = (tex: string) => typeset(freshEngine(), tex).match(/d="([^"]+)"/)![1];
     expect(after).toContain(glyph('\\alpha'));
     expect(after).not.toContain(glyph('\\beta'));
   });

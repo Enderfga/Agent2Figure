@@ -65,10 +65,11 @@ Writes PDF, SVG, PNG and a grayscale preview, and audits the SVG at its printed 
 a2f audit figure.svg --density --strict   # width and minimum font are read from an Agent2Figure SVG; --width-mm overrides
 ```
 
-## Six Non-Negotiable Rules
+## Seven Non-Negotiable Rules
 1. **One claim per figure**: every node earns its place in `meta.claim`; use `meta.density: "compact"` (or `a2f generate --density compact`) for tight columns.
 2. **Panoramic proportions**: double-column method figures (`174 mm`) should flow horizontally left-to-right (`1.9–3.2:1` aspect ratio, the band the audit accepts), using airy `frame: "dashed"` panels, `divider: "dashed"` rows, `frameless: true` math primitives, and horizontal `trapezoid` funnels rather than tall boxed stacks.
 3. **Print width is real size**: pick the venue (`--venue` or `meta.venue`), or set `meta.targetWidthMm` (`174` full-width, `84` single-column); the command line overrides the spec, the spec overrides `a2f.config.json`. Never ship unreadable tiny labels.
 4. **Never outline text**: vector PDFs must keep selectable TrueType subsets (`pdffonts` shows 0 Type 3).
 5. **One palette, color = role**: keep colors consistent across diagrams and data charts; the palette is `--palette`, else `meta.palette`, else `a2f.config.json`, whose `customPalette` colours apply only with its own palette. Use `emphasis: "solid"` sparingly for 1–2 hero trainable/encoder anchors; check `figure.gray.png`.
-6. **Hybrid when visuals matter**: use `kind: "asset"` for physical scenes/renders and rich vector primitives (`trapezoid`, `flow_field`, `trajectory`, `volume3d`, `graph`, `token_seq`, `density`) for arrows, architecture, and math.
+6. **Black ink, regular labels**: primary text and plain arrows are black, box labels are regular weight and only titles are bold; colour and dashes mark edge kinds that mean something. The audit's `gray_ink` and `bold_overuse` flag a figure that drifts from this.
+7. **Hybrid when visuals matter**: use `kind: "asset"` for physical scenes/renders and rich vector primitives (`trapezoid`, `flow_field`, `trajectory`, `volume3d`, `graph`, `token_seq`, `density`) for arrows, architecture, and math.

@@ -4,7 +4,7 @@ import { typesetMath } from '../math.js';
 import { normalizeText } from '../rich-text.js';
 import { FONT_FAMILY, type RichLine, layoutRichLine } from '../text-measure.js';
 import type { LayoutScale, LeafOf, PrimitiveDef } from './index.js';
-import { anchorShape, cardHeaderLayout } from './shared.js';
+import { LABEL_BOLD, anchorShape, cardHeaderLayout } from './shared.js';
 
 interface EquationLine {
   src: string;
@@ -119,7 +119,7 @@ export const equationPrimitive: PrimitiveDef<'equation'> = {
       }
       if (node.title) {
         parts.push(
-          `<text x="${(x + 12).toFixed(1)}" y="${(y + hd.titleBaseline).toFixed(1)}" font-family="${FONT_FAMILY}" font-size="${scale.baseFontPx}" font-weight="700" fill="${rs.text}">${formatRichText(node.title)}</text>`,
+          `<text x="${(x + 12).toFixed(1)}" y="${(y + hd.titleBaseline).toFixed(1)}" font-family="${FONT_FAMILY}" font-size="${scale.baseFontPx}" font-weight="${LABEL_BOLD ? 700 : 400}" fill="${rs.text}">${formatRichText(node.title)}</text>`,
         );
       }
       if (node.badge) {

@@ -600,3 +600,72 @@ export function checkRowBalance(ctx: CheckContext): void {
     });
   }
 }
+
+/** L* above which the darkest ink of a figure reads as gray rather than black (#333333 ≈ 21, #474747 ≈ 30). */
+const GRAY_INK_L = 25;
+/** Lab chroma below which a dark colour reads as a gray or a grayish slate rather than a hue. */
+const GRAY_INK_CHROMA = 20;
+
+function isGrayInk(c: Rgb): boolean {
+  return toLab(c).L > GRAY_INK_L && chroma(c) < GRAY_INK_CHROMA;
+}
+
+/**
+ * Text and default arrows should be black: a figure whose darkest text is gray, or whose plain
+ * arrows are gray, reads as a web page rather than a paper figure. Gray stays fine for secondary
+ * text (sublabels, captions) as long as something darker carries the primary text.
+ */
+export function checkInkColor(ctx: CheckContext): void {
+  const painted = ctx.scene.texts.filter((t) => t.fill && !t.isMath && t.content.trim());
+  if (painted.length >= 3) {
+    let darkest: SceneText | null = null;
+    for (const t of painted) if (!darkest || toLab(t.fill!).L < toLab(darkest.fill!).L) darkest = t;
+    if (darkest && isGrayInk(darkest.fill!)) {
+      ctx.push({
+        code: 'gray_ink',
+        severity: 'soft',
+        elementId: 'figure',
+        message: `The darkest text in the figure is gray (${rgbHex(darkest.fill!)}, "${snippet(darkest.content)}"): with no black text the figure reads like a web page`,
+        patchHint: 'Draw primary text (labels, titles) in black or near-black; keep gray for secondary text such as sublabels.',
+      });
+    }
+  }
+  const edge = defaultConnectorColor(ctx.scene.connectors);
+  if (edge && ctx.scene.connectors.length >= 2 && isGrayInk(edge)) {
+    ctx.push({
+      code: 'gray_ink',
+      severity: 'soft',
+      elementId: 'figure',
+      message: `The figure's plain arrows are gray (${rgbHex(edge)}): gray arrows read like a web page`,
+      patchHint: 'Draw plain flow arrows in black; colour or dash only the edges whose kind means something (conditioning, loss, gradients).',
+    });
+  }
+}
+
+/**
+ * Bold marks a few words. When most of the text in a figure is bold (every box label, say), bold
+ * stops marking anything and the figure looks heavy.
+ */
+export function checkBoldText(ctx: CheckContext): void {
+  const texts = ctx.scene.texts.filter(
+    // white text sits on a filled chip or a dark box, where weight is part of the chip's look
+    (t) => !t.isMath && !t.mono && t.content.trim() && !(t.fill && grayLevel(t.fill) > 200),
+  );
+  if (texts.length < 6) return;
+  let all = 0;
+  let bold = 0;
+  for (const t of texts) {
+    const n = t.content.trim().length;
+    all += n;
+    if (t.bold) bold += n;
+  }
+  const share = bold / all;
+  if (share < 0.5) return;
+  ctx.push({
+    code: 'bold_overuse',
+    severity: 'soft',
+    elementId: 'figure',
+    message: `${(share * 100).toFixed(0)}% of the figure's text is bold: when whole categories of text are bold, bold no longer marks anything`,
+    patchHint: 'Set box labels and captions in regular weight; keep bold for the figure and panel titles or a few words that need emphasis.',
+  });
+}

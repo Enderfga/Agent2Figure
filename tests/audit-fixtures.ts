@@ -8,7 +8,7 @@ export const FONT = 'Carlito, Calibri, Helvetica, Arial, sans-serif';
 
 const MARKERS =
   '<marker id="arrow" viewBox="0 0 10 8" refX="8.8" refY="4" markerWidth="8.5" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">' +
-  '<path d="M 0 0.6 L 9.5 4 L 0 7.4 L 2.2 4 Z" fill="#334E68"/></marker>' +
+  '<path d="M 0 0.6 L 9.5 4 L 0 7.4 L 2.2 4 Z" fill="#000000"/></marker>' +
   '<marker id="arrow-red" viewBox="0 0 10 8" refX="8.8" refY="4" markerWidth="8.5" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto">' +
   '<path d="M 0 0.6 L 9.5 4 L 0 7.4 L 2.2 4 Z" fill="#D95B5B"/></marker>';
 
@@ -29,6 +29,8 @@ export interface NodeOpts {
   labelY?: number;
   fontSize?: number;
   attrs?: string;
+  /** Bold label (default), as Agent2Figure drew labels before regular weight became the default. */
+  bold?: boolean;
 }
 
 /** A framed module card with a centered bold label. */
@@ -37,7 +39,7 @@ export function node(id: string, x: number, y: number, w: number, h: number, o: 
   const label =
     o.label === ''
       ? ''
-      : `<text x="${x + w / 2}" y="${o.labelY ?? y + h / 2 + fs * 0.33}" font-family="${FONT}" font-size="${fs}" font-weight="700" fill="#1D2B53" text-anchor="middle">${o.label ?? id}</text>`;
+      : `<text x="${x + w / 2}" y="${o.labelY ?? y + h / 2 + fs * 0.33}" font-family="${FONT}" font-size="${fs}"${o.bold === false ? '' : ' font-weight="700"'} fill="#1D2B53" text-anchor="middle">${o.label ?? id}</text>`;
   return (
     `<g class="a2f-node l2" data-a2f-kind="${o.kind ?? 'module'}" data-a2f-id="${id}"${o.attrs ? ` ${o.attrs}` : ''}>` +
     `<rect class="a2f-shape" x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${o.fill ?? '#EBF1FA'}" stroke="${o.stroke ?? '#3B4E8C'}" stroke-width="1.6"/>` +
@@ -57,7 +59,7 @@ export function frameless(id: string, slot: [number, number, number, number], gr
 }
 
 export function edge(id: string, from: string, to: string, d: string, o: { color?: string; dash?: string; marker?: string } = {}): string {
-  const color = o.color ?? '#334E68';
+  const color = o.color ?? '#000000';
   return (
     `<g class="a2f-edge l2" data-a2f-edge="${id}" data-from="${from}" data-to="${to}">` +
     `<path d="${d}" fill="none" stroke="${color}" stroke-width="2"${o.dash ? ` stroke-dasharray="${o.dash}"` : ''} stroke-linecap="round" stroke-linejoin="round" marker-end="url(#${o.marker ?? 'arrow'})"/></g>`
