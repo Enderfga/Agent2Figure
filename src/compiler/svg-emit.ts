@@ -51,12 +51,28 @@ function collectHiddenIds(root: LayoutNode): Set<string> {
   return hidden;
 }
 
+/** Primitives wrap their text again as they draw it, at the reflow step layout chose. */
+const typesettingOf = (spec: FigureSpec, layout: SolvedLayout) => ({
+  profile: spec.meta.font,
+  scriptFloorPx: layout.scale.scriptFloorPx,
+  wrapScale: layout.print.reflow.wrapScale,
+});
+
 export function emitSvg(spec: FigureSpec, layout: SolvedLayout, edges: RoutedEdge[], opts?: EmitSvgOptions): string {
-  // Primitives wrap their text again as they draw it, at the reflow step layout chose.
-  const typesetting = { profile: spec.meta.font, scriptFloorPx: layout.scale.scriptFloorPx, wrapScale: layout.print.reflow.wrapScale };
-  return withTypesetting(typesetting, () => emitDocument(spec, layout, edges, opts));
+  return withTypesetting(typesettingOf(spec, layout), () => finalizeText(emitDocument(spec, layout, edges, opts)));
 }
 
+/**
+ * The drawing as exporters to other formats read it: emitSvg's document before finalizeText, so every
+ * label still carries its source (`data-a2f-rich`) and can be typeset again by another program. Its
+ * images are always inline.
+ */
+export function emitInterchangeSvg(spec: FigureSpec, layout: SolvedLayout, edges: RoutedEdge[], opts?: EmitSvgOptions): string {
+  const plain: EmitSvgOptions = { ...opts, embedAssets: 'inline', hideL3: false, grayscale: false, xray: false, includeMetadata: false };
+  return withTypesetting(typesettingOf(spec, layout), () => emitDocument(spec, layout, edges, plain));
+}
+
+/** Draws the document; the text of its labels is still to be resolved (finalizeText). */
 function emitDocument(spec: FigureSpec, layout: SolvedLayout, edges: RoutedEdge[], opts?: EmitSvgOptions): string {
   const palette = getPalette(spec.meta.palette, spec.meta.customPalette);
   const { width: W, height: H, scale } = layout;
@@ -206,7 +222,7 @@ function emitDocument(spec: FigureSpec, layout: SolvedLayout, edges: RoutedEdge[
   // sizes in pt are what the paper shows. The target it was made for is recorded beside it.
   const widthMm = layout.print.widthMm;
   const heightMm = Math.round(((widthMm * H) / W) * 100) / 100;
-  const doc = [
+  return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${widthMm}mm" height="${heightMm}mm" ` +
       `data-a2f-target-width-mm="${layout.print.targetWidthMm}" data-a2f-font="${spec.meta.font}"${a11yAttrs}>`,
     a11y,
@@ -225,5 +241,4 @@ function emitDocument(spec: FigureSpec, layout: SolvedLayout, edges: RoutedEdge[
   ]
     .filter(Boolean)
     .join('\n');
-  return finalizeText(doc);
 }

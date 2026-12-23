@@ -10,7 +10,7 @@ import { applySpecVenueDefaults } from './figure-theme.js';
 import { resolveSymbolSources } from './primitives/symbol.js';
 import { Rect, SolvedLayout, emptyLayoutHints, gapHintsFrom, solveLayout, updatePrintScale } from './layout.js';
 import { RoutedEdge, RoutingBudget, RoutingDiagnostic, RoutingResult, routeEdgesDetailed, routingBudget } from './router.js';
-import { EmitSvgOptions, emitSvg } from './svg-emit.js';
+import { EmitSvgOptions, emitInterchangeSvg, emitSvg } from './svg-emit.js';
 import { drainTypesetWarnings, withTypesetting } from './text-measure.js';
 
 export interface CompileResult {
@@ -24,6 +24,8 @@ export interface CompileResult {
   svg: string;
   coldSvg: string;
   graySvg: string;
+  /** The drawing with its labels' sources, for exporters (only with `interchange`; see emitInterchangeSvg). */
+  interchangeSvg?: string;
   /** Deterministic alternative text with math as `$…$` TeX (the SVG `<desc>` reads it in Unicode). */
   altText: string;
 }
@@ -36,6 +38,8 @@ export interface CompileError {
 export interface CompileOptions extends EmitSvgOptions {
   /** Where the spec came from: source positions for diagnostics and the component library. */
   source?: ValidateOptions;
+  /** Also return `interchangeSvg`. The other SVGs are the same with or without it. */
+  interchange?: boolean;
 }
 
 /**
@@ -44,7 +48,7 @@ export interface CompileOptions extends EmitSvgOptions {
  * components and styles it uses, so the figure can be extracted and verified later.
  */
 export function compileFigureSpec(rawSpec: unknown, opts?: CompileOptions): CompileResult | CompileError {
-  const { source, ...emitOpts } = opts ?? {};
+  const { source, interchange, ...emitOpts } = opts ?? {};
   const { confineTo } = emitOpts;
   // A spec's own meta.venue sets its width and minimum font unless it states them explicitly.
   const { spec, validation, sourceSpec } = validateFigureSpec(applySpecVenueDefaults(rawSpec), source);
@@ -61,7 +65,7 @@ export function compileFigureSpec(rawSpec: unknown, opts?: CompileOptions): Comp
   const embedded = portableSourceSpec(sourceSpec, emitOpts.assetBaseDir);
   // Layout, routing and emission all measure text in the figure's font profile.
   drainTypesetWarnings();
-  const { layout, routing, svg, coldSvg, graySvg } = withTypesetting({ profile: laidOut.meta.font }, () => {
+  const { layout, routing, svg, coldSvg, graySvg, interchangeSvg } = withTypesetting({ profile: laidOut.meta.font }, () => {
     // One routing budget for the whole compile, the cold-read view included
     const budget = routingBudget();
     const { layout, routing } = layoutAndRoute(laidOut, budget);
@@ -82,7 +86,8 @@ export function compileFigureSpec(rawSpec: unknown, opts?: CompileOptions): Comp
       includeMetadata: false,
     });
     const graySvg = emitOpts.grayscale ? emitSvg(laidOut, layout, edges, { ...sharedOpts, grayscale: true, includeMetadata: false }) : svg;
-    return { layout, routing, svg, coldSvg, graySvg };
+    const interchangeSvg = interchange ? emitInterchangeSvg(laidOut, layout, edges, sharedOpts) : undefined;
+    return { layout, routing, svg, coldSvg, graySvg, interchangeSvg };
   });
   const { edges, diagnostics } = routing;
   // Print-scale overflow, typesetting problems (TeX errors, missing glyphs, fonts not loaded) and
@@ -111,6 +116,7 @@ export function compileFigureSpec(rawSpec: unknown, opts?: CompileOptions): Comp
     svg,
     coldSvg,
     graySvg,
+    ...(interchangeSvg !== undefined ? { interchangeSvg } : {}),
     altText,
   };
 }

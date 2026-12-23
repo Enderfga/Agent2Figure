@@ -27,7 +27,8 @@ function unesc(s: string): string {
     .replace(/&amp;/g, '&');
 }
 
-const RICH_MARKER = 'data-a2f-rich';
+/** Attribute carrying the source of a rich label until finalizeText resolves it. */
+export const RICH_MARKER = 'data-a2f-rich';
 const hasMarkup = (s: string) => s.includes('$') || s.includes('_{') || s.includes('^{');
 
 /**
@@ -90,9 +91,64 @@ function parseAttrs(attrStr: string): [string, string][] {
 
 const attrsToString = (attrs: [string, string][]) => attrs.map(([k, v]) => ` ${k}="${v}"`).join('');
 
-interface Segment {
+/** One stretch of a `<text>` element's content, unescaped: literal text, or a rich source (formatRichText). */
+export interface TextPart {
+  src: string;
+  rich: boolean;
+}
+
+/** A laid-out stretch of a label and its pen offset from the start of the line. */
+export interface TextSegment {
   line: RichLine;
   offset: number;
+}
+
+/** A `<text>` element as drawn: where its line sits, how it is set, and its laid-out content. */
+export interface TextElement {
+  x: number;
+  baseline: number;
+  anchor: string;
+  sizePx: number;
+  bold: boolean;
+  italic: boolean;
+  fill: string;
+  segments: TextSegment[];
+  /** Advance width of the whole line. */
+  width: number;
+}
+
+/**
+ * Reads one line of label text: its attributes and its content, laid out in the face that draws it.
+ * Every output format goes through this, so they agree on what a label says and how wide it is.
+ * Null for text that is not set as a label (monospace, or no font size): it is drawn as written.
+ */
+export function parseTextElement(get: (attr: string) => string | undefined, parts: TextPart[]): TextElement | null {
+  const family = get('font-family') ?? '';
+  if (/Mono|monospace/.test(family) || /\bmono\b/.test(get('class') ?? '')) return null;
+  const sizePx = parseFloat(get('font-size') ?? '');
+  if (!Number.isFinite(sizePx) || sizePx <= 0) return null;
+  const weight = get('font-weight') ?? '400';
+  const bold = weight === 'bold' || (/^\d+$/.test(weight) && Number(weight) >= 600);
+  const italic = get('font-style') === 'italic';
+  const segments: TextSegment[] = [];
+  let width = 0;
+  for (const p of parts) {
+    if (!p.src) continue;
+    const line = layoutRichLine(p.src, sizePx, { bold, italic, literal: !p.rich });
+    segments.push({ line, offset: width });
+    width += line.width;
+  }
+  return {
+    x: parseFloat(get('x') ?? '0'),
+    baseline: parseFloat(get('y') ?? '0') + (parseFloat(get('dy') ?? '0') || 0),
+    anchor: get('text-anchor') ?? 'start',
+    sizePx,
+    bold,
+    italic,
+    fill: get('fill') ?? '#000000',
+    segments,
+    width,
+  };
 }
 
 /** Joins consecutive body-face items of the same size and rise into one run. */
@@ -116,40 +172,32 @@ function inlineRun(r: { text: string; size: number; rise: number; symbol: boolea
   return attrs.length === 0 ? esc(r.text) : `<tspan ${attrs.join(' ')}>${esc(r.text)}</tspan>`;
 }
 
-function finalizeElement(whole: string, attrStr: string, inner: string): string {
-  const attrs = parseAttrs(attrStr);
-  const get = (k: string) => attrs.find(([n]) => n === k)?.[1];
-  const family = get('font-family') ?? '';
-  if (/Mono|monospace/.test(family) || /\bmono\b/.test(get('class') ?? '')) return whole;
-  const size = parseFloat(get('font-size') ?? '');
-  if (!Number.isFinite(size) || size <= 0) return whole;
-
-  // The element's content: escaped plain text and rich markers, nothing else.
-  const parts: { src: string; rich: boolean }[] = [];
+/** The content of a `<text>` element: escaped plain text and rich markers; null when it holds anything else. */
+function textParts(inner: string): TextPart[] | null {
+  const parts: TextPart[] = [];
+  const plain = (escaped: string): boolean => {
+    if (escaped.includes('<')) return false;
+    if (escaped) parts.push({ src: unesc(escaped), rich: false });
+    return true;
+  };
   const markerRe = new RegExp(`<tspan ${RICH_MARKER}="([^"]*)">[^<]*</tspan>`, 'g');
   let last = 0;
   for (const m of inner.matchAll(markerRe)) {
-    if (m.index! > last) parts.push({ src: inner.slice(last, m.index), rich: false });
+    if (!plain(inner.slice(last, m.index))) return null;
     parts.push({ src: unesc(m[1]), rich: true });
     last = m.index! + m[0].length;
   }
-  if (last < inner.length) parts.push({ src: inner.slice(last), rich: false });
-  if (parts.some((p) => !p.rich && p.src.includes('<'))) return whole;
+  return plain(inner.slice(last)) ? parts : null;
+}
 
-  const weight = get('font-weight') ?? '400';
-  const opts: LayoutOpts = {
-    bold: weight === 'bold' || (/^\d+$/.test(weight) && Number(weight) >= 600),
-    italic: get('font-style') === 'italic',
-  };
-  const segments: Segment[] = [];
-  let offset = 0;
-  for (const p of parts) {
-    const src = p.rich ? p.src : unesc(p.src);
-    if (!src) continue;
-    const line = layoutRichLine(src, size, { ...opts, literal: !p.rich });
-    segments.push({ line, offset });
-    offset += line.width;
-  }
+function finalizeElement(whole: string, attrStr: string, inner: string): string {
+  const attrs = parseAttrs(attrStr);
+  const get = (k: string) => attrs.find(([n]) => n === k)?.[1];
+  const parts = textParts(inner);
+  const el = parts && parseTextElement(get, parts);
+  if (!parts || !el) return whole;
+  const { sizePx: size, segments } = el;
+  const opts: LayoutOpts = { bold: el.bold, italic: el.italic };
   const needsSymbol = segments.some((s) => s.line.items.some((it) => it.kind === 'text' && it.symbol));
   const needsScripts = segments.some((s) => s.line.items.some((it) => it.kind === 'text' && (it.rise !== 0 || it.sizePx !== size)));
   const positioned = segments.some((s) => s.line.hasMath || s.line.hasStack);
@@ -161,11 +209,8 @@ function finalizeElement(whole: string, attrStr: string, inner: string): string 
   }
 
   // Math or stacked scripts: every run placed at its own x, left-aligned.
-  const total = offset;
-  const anchor = get('text-anchor') ?? 'start';
-  const x0 = parseFloat(get('x') ?? '0') - (anchor === 'middle' ? total / 2 : anchor === 'end' ? total : 0);
-  const baseline = parseFloat(get('y') ?? '0') + (parseFloat(get('dy') ?? '0') || 0);
-  const fill = get('fill') ?? '#000000';
+  const { width: total, anchor, baseline, fill } = el;
+  const x0 = el.x - (anchor === 'middle' ? total / 2 : anchor === 'end' ? total : 0);
   const transform = get('transform');
   const keep = attrs.filter(([k]) => !['x', 'y', 'dx', 'dy', 'text-anchor', 'transform', 'class'].includes(k));
   const opacityAttrs = attrsToString(attrs.filter(([k]) => k === 'opacity' || k === 'fill-opacity'));

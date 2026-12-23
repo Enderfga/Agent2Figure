@@ -165,7 +165,7 @@ export function typesetMath(tex: string, opts: { display?: boolean; bold?: boole
  * rgb()/rgba() of numbers. `\color` passes any name through to fill and stroke, so `url(…)` (a
  * fetch when the SVG is rendered) or other text would otherwise reach the SVG.
  */
-const SAFE_PAINT = /^(?:[a-zA-Z]+|#[0-9a-fA-F]{3,8}|rgba?\(\s*[0-9.]+%?(?:\s*,\s*[0-9.]+%?){2,3}\s*\))$/;
+export const SAFE_PAINT = /^(?:[a-zA-Z]+|#[0-9a-fA-F]{3,8}|rgba?\(\s*[0-9.]+%?(?:\s*,\s*[0-9.]+%?){2,3}\s*\))$/;
 
 /** Whether `v` is a paint a renderer can draw: of the values above, one whose name or digits make a color. */
 const isPaint = (v: string) => SAFE_PAINT.test(v) && (/^(?:currentcolor|none|transparent)$/i.test(v) || parseColor(v).rgb !== undefined);
