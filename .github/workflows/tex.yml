@@ -1,0 +1,43 @@
+name: TeX
+
+# Compiles the LaTeX/TikZ export with TeX Live. CI has no TeX and skips these tests, so run this by hand
+# after a change to the export: Actions > TeX > Run workflow, or `gh workflow run tex.yml --ref <branch>`.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tikz-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Poppler, to read the PDFs
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: TeX Live, with the fonts and languages the tests use
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/install-tl"
+          curl -fsSL --retry 3 https://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz |
+            tar xz -C "$RUNNER_TEMP/install-tl" --strip-components=1
+          "$RUNNER_TEMP/install-tl/install-tl" --no-interaction --scheme=small --no-doc-install --no-src-install --texdir="$RUNNER_TEMP/texlive"
+          export PATH="$RUNNER_TEMP/texlive/bin/x86_64-linux:$PATH"
+          tlmgr install babel-turkish bbold bbold-type1 carlito cm-super dejavu doublestroke hyphen-turkish sansmathaccent
+          echo "$RUNNER_TEMP/texlive/bin/x86_64-linux" >> "$GITHUB_PATH"
+      - run: npm ci
+      - name: Every example and fixture in pdfLaTeX, LuaLaTeX and XeLaTeX, and every formula command
+        shell: bash
+        env:
+          NO_COLOR: '1'
+        run: |
+          npx vitest run tests/tikz-compile.test.ts tests/tikz-math.test.ts 2>&1 | tee tex.txt
+          if grep -E '^ *(Test Files|Tests) .*skipped' tex.txt; then
+            echo "::error::a test was skipped, so TeX Live or Poppler lacks something it needs"
+            exit 1
+          fi
