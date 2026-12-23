@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { compileFigureSpec } from '../src/index.js';
+import { PNG } from 'pngjs';
+import { compileFigureSpec, renderSvgToPng } from '../src/index.js';
 import { sanitizeSvg } from '../src/compiler/primitives/symbol.js';
 
 const ASSETS = path.resolve(import.meta.dirname, 'assets');
@@ -129,5 +130,40 @@ describe('symbol: sanitized inline SVG', () => {
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe('symbol: a nested <svg> with effects of its own', () => {
+  const VIEW = 'x="4" y="4" width="60" height="60" viewBox="0 0 60 60"';
+  const DEFS =
+    '<style>.faint{opacity:.5}</style><defs><mask id="m"><rect width="100" height="100" fill="#888"/></mask>' +
+    '<filter id="f"><feOffset dx="9" dy="0"/></filter><clipPath id="c"><rect width="30" height="90"/></clipPath></defs>';
+  const RECT = '<rect width="40" height="40" fill="#204080"/>';
+  const draw = (body: string) => {
+    const src = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${DEFS}${body}</svg>`)}`;
+    const r = compileFigureSpec(figure({ src }));
+    if (!r.ok) throw new Error(r.validation.errors.join('; '));
+    return PNG.sync.read(renderSvgToPng(r.svg, { scale: 2 })).data;
+  };
+
+  it('is drawn as the same drawing in a group with those effects', () => {
+    for (const fx of [
+      'opacity="0.5"',
+      'class="faint"',
+      'style="fill:red;opacity:.5"',
+      'transform="translate(20 10)"',
+      'transform="rotate(20)" opacity="0.6"',
+      'mask="url(#m)"',
+      'filter="url(#f)" clip-path="url(#c)"',
+    ]) {
+      expect(draw(`<svg ${VIEW} ${fx}>${RECT}</svg>`).equals(draw(`<g ${fx}><svg ${VIEW}>${RECT}</svg></g>`)), fx).toBe(true);
+    }
+  });
+
+  it('keeps them where a <use> draws it, and leaves an <svg> without them alone', () => {
+    const used = sanitizeSvg(`<svg viewBox="0 0 100 100"><svg id="n" ${VIEW} opacity="0.5">${RECT}</svg><use href="#n" x="30"/></svg>`, 'p')!;
+    expect(used.body).toMatch(/<g id="([^"]+)" opacity="0.5"><svg [^>]*>.*<\/svg><\/g><use [^>]*href="#\1"/);
+    expect(used.body).not.toMatch(/<svg [^>]*opacity/);
+    expect(sanitizeSvg(`<svg viewBox="0 0 100 100"><svg ${VIEW} fill="red">${RECT}</svg></svg>`, 'p')!.body).toMatch(/^<svg [^>]*fill="red"/);
   });
 });

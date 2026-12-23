@@ -1,4 +1,5 @@
 import { createRequire } from 'node:module';
+import { PNG } from 'pngjs';
 import { describe, expect, it } from 'vitest';
 import { compileFigureSpec, normalizeText, parseRich, parseSourceText, renderSvgToPng, stripXmlIllegal, typesetMath } from '../src/index.js';
 import { esc } from '../src/compiler/emit/text.js';
@@ -112,6 +113,20 @@ describe('TeX colors', () => {
     expect(typesetMath('\\color{blue}{x}')!.warnings).toBeUndefined();
   });
 
+  it('takes every CSS color name, and no other word', () => {
+    for (const good of ['tomato', 'rebeccapurple', 'LightGoldenrodYellow', 'transparent']) {
+      const box = typesetMath(`\\color{${good}}{x}`)!;
+      expect(box.body).toContain(`fill="${good}"`);
+      expect(box.warnings).toBeUndefined();
+    }
+    for (const bad of ['foo', 'constructor', '#12345']) {
+      // A renderer would fill this background black, over its text
+      const box = typesetMath(`\\colorbox{${bad}}{x}`)!;
+      expect(box.body).toMatch(/<rect fill="none"[^>]*data-bgcolor="true"/);
+      expect(box.warnings).toEqual([`'${bad}' is not a color (use a name such as red, or \\color[rgb]{1,0,0}); the background is left out`]);
+    }
+  });
+
   it('never writes an external reference into the figure, and says which label holds it', () => {
     const r = compileOk(spec({ id: 'a', kind: 'module', label: 'Loss $\\color{url(http://evil.example/x)}{L}$' }));
     expect(r.svg).not.toMatch(/(?:fill|stroke)="url\(http/);
@@ -119,6 +134,46 @@ describe('TeX colors', () => {
       "root.label [module \"a\"]: TeX math $\\color{url(http://evil.example/x)}{L}$: 'url(http://evil.example/x)' is not a color " +
         '(use a name such as red, or \\color[rgb]{1,0,0}); it is drawn in the text color',
     );
+  });
+});
+
+describe('frames and rules', () => {
+  const figure = (tex: string) => compileOk(spec({ id: 'a', kind: 'module', label: `$${tex}$` })).svg;
+  /** Dark pixels of the figure: a frame that is not drawn adds none. */
+  const ink = (tex: string) => {
+    const png = PNG.sync.read(renderSvgToPng(figure(tex), { scale: 4 }));
+    let n = 0;
+    for (let i = 0; i < png.data.length; i += 4) if (png.data[i] + png.data[i + 1] + png.data[i + 2] < 240) n++;
+    return n;
+  };
+
+  it('draws the frames of boxes and the rules of arrays', () => {
+    const plain = ink('\\mbox{abc}');
+    for (const cmd of ['fbox', 'framebox']) expect(ink(`\\${cmd}{abc}`)).toBeGreaterThan(plain * 1.3);
+    expect(ink('\\boxed{x}')).toBeGreaterThan(ink('x') * 1.5);
+    const cells = 'a&b\\\\';
+    const bare = ink(`\\begin{array}{cc}${cells}c&d\\end{array}`);
+    const solid = ink(`\\begin{array}{c|c}${cells}\\hline c&d\\end{array}`);
+    const dashed = ink(`\\begin{array}{c:c}${cells}\\hdashline c&d\\end{array}`);
+    expect(dashed).toBeGreaterThan(bare * 1.1);
+    expect(solid).toBeGreaterThan(dashed);
+    // A frame on all four sides is one rectangle, and is not filled
+    const framed = ink(`\\begin{array}{|cc|}\\hline ${cells}c&d\\\\\\hline\\end{array}`);
+    expect(framed).toBeGreaterThan(bare * 1.1);
+    expect(framed).toBeLessThan(bare * 4);
+  });
+
+  it('draws them in the color around them, and leaves other formulas as they were', () => {
+    // The group of \\color is inside the one that sets the stroke
+    expect(typesetMath('\\color{red}{\\boxed{x}}')!.body).toMatch(/^<g stroke="currentColor" stroke-width="0">.*stroke="red".*<rect [^>]*fill="none"/s);
+    expect(typesetMath('\\frac{a}{\\sqrt{b}}')!.body).not.toContain('stroke');
+  });
+
+  it('writes well-formed markup for a dashed or dotted outer frame', () => {
+    for (const cols of [':c:c:', '|c|c|', ':c|c:']) {
+      // The renderer refuses markup with an attribute given twice
+      expect(() => renderSvgToPng(figure(`\\begin{array}{${cols}}\\hdashline a&b\\\\ \\hdashline\\end{array}`))).not.toThrow();
+    }
   });
 });
 

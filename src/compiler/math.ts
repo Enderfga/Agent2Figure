@@ -12,6 +12,7 @@
  * SVG's y-down axis, painted with `currentColor`.
  */
 
+import { parseColor } from '../audit/svg-style.js';
 import { stripXmlIllegal } from './rich-text.js';
 
 export interface MathBox {
@@ -166,6 +167,9 @@ export function typesetMath(tex: string, opts: { display?: boolean; bold?: boole
  */
 const SAFE_PAINT = /^(?:[a-zA-Z]+|#[0-9a-fA-F]{3,8}|rgba?\(\s*[0-9.]+%?(?:\s*,\s*[0-9.]+%?){2,3}\s*\))$/;
 
+/** Whether `v` is a paint a renderer can draw: of the values above, one whose name or digits make a color. */
+const isPaint = (v: string) => SAFE_PAINT.test(v) && (/^(?:currentcolor|none|transparent)$/i.test(v) || parseColor(v).rgb !== undefined);
+
 const unescapeAttr = (v: string) =>
   v.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 
@@ -182,7 +186,7 @@ function withSafePaints(box: MathBox): MathBox {
     const kept = attrs
       .replace(/\sstyle="[^"]*"/g, '')
       .replace(/\s(fill|stroke|color)="([^"]*)"/g, (whole, attr: string, value: string) => {
-        if (SAFE_PAINT.test(value)) return whole;
+        if (isPaint(value)) return whole;
         rejected.set(unescapeAttr(value), background ? 'background' : 'text');
         return ` ${attr}="${background ? 'none' : 'currentColor'}"`;
       });
@@ -298,6 +302,29 @@ function definitionRestorePoint(opts: MathJaxParseOptions): () => void {
   };
 }
 
+/** MathJax's dashed and dotted rules. Their look, like that of the lines inside an array and of a frame all around it, is in a style sheet the figure does not carry. */
+const RULE_STYLES: Record<string, string> = {
+  dashed: 'stroke-dasharray="140"',
+  dotted: 'stroke-linecap="round" stroke-dasharray="0,140"',
+};
+
+/**
+ * Formulas with stroked shapes (the frames of `\fbox` and `\boxed`, the rules of an array) get their
+ * stroke from a group around them, so that a `\color` inside still sets its own. Glyphs are filled only.
+ */
+function withStrokes(body: string): string {
+  if (!/<line\b|<rect\b[^>]*\s(?:fill="none"|data-frame=)/.test(body)) return body;
+  const ruled = body.replace(/<(?:line|rect)\b[^>]*\sdata-(?:line|frame)="[^"]*"[^>]*>/g, (tag) => {
+    const looks = [
+      ...(/\sfill=/.test(tag) ? [] : ['fill="none"']),
+      ...(/\sstroke-width=/.test(tag) ? [] : ['stroke-width="67"']),
+      ...[...tag.matchAll(/\sclass="mjx-(dashed|dotted)"/g)].map((m) => RULE_STYLES[m[1]]),
+    ];
+    return tag.replace(/\s(?:class|data-line|data-frame)="[^"]*"/g, '').replace(/^<\w+/, (open) => [open, ...looks].join(' '));
+  });
+  return `<g stroke="currentColor" stroke-width="0">${ruled}</g>`;
+}
+
 function attr(tag: string, name: string): string | null {
   const m = tag.match(new RegExp(`\\s${name}="([^"]*)"`));
   return m ? m[1] : null;
@@ -346,7 +373,7 @@ export function createMathJaxEngine<A extends MathJaxAdaptor>(mods: MathJaxModul
         .replace(/\s(?:data-mml-node|data-c|data-mjx-[a-z-]+|data-latex|data-semantic-[a-z-]+)="[^"]*"/g, '')
         .replace(/\sstroke-width="0"/g, '')
         .replace(/\sstroke="currentColor"/g, '');
-      return { width: w / 1000, ascent: -minY / 1000, depth: (h + minY) / 1000, body, unknownChars };
+      return { width: w / 1000, ascent: -minY / 1000, depth: (h + minY) / 1000, body: withStrokes(body), unknownChars };
     },
   };
 }

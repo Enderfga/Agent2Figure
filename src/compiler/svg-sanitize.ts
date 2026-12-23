@@ -931,7 +931,7 @@ export function sanitizeSvgDocument(text: string, idPrefix: string): SanitizeRes
       }
       const el = newElement(c.name, parent);
       if (!copyAttrs(c, el, false)) continue;
-      parent.children.push(el);
+      parent.children.push(c.name === 'svg' ? withOuterEffects(el) : el);
       build(c, el);
     }
   };
@@ -976,6 +976,38 @@ function nestingDepth(root: XmlElement): number {
     for (const c of el.children) if (c.type === 'element') stack.push([c, d + 1]);
   }
   return max;
+}
+
+/** Effects resvg applies twice when a nested `<svg>` carries them. */
+const DOUBLED_EFFECTS = new Set(['opacity', 'transform', 'mask', 'filter']);
+/** What moves with them, to keep the order in which effects apply and the origin of the transform. */
+const OUTER_EFFECTS = new Set([...DOUBLED_EFFECTS, 'transform-origin', 'transform-box', 'clip-path', 'mix-blend-mode', 'isolation']);
+
+/**
+ * A nested `<svg>` with its effects on a group around it, which draws the same in every renderer. The
+ * group takes the id too, so a `<use>` of the drawing keeps them. An `<svg>` without such effects comes
+ * back as it is.
+ */
+function withOuterEffects(el: XmlElement): XmlElement {
+  // The style is the sanitizer's own: `name:value` pairs, whose values may hold a `;` only in quotes
+  const style = (el.attrs.style?.match(/(?:"[^"]*"|'[^']*'|[^;"'])+/g) ?? []).map((d) => ({ name: d.slice(0, d.indexOf(':')).trim().toLowerCase(), text: d }));
+  if (![...Object.keys(el.attrs), ...style.map((d) => d.name)].some((k) => DOUBLED_EFFECTS.has(k))) return el;
+  const group = newElement('g', el.parent);
+  for (const key of Object.keys(el.attrs)) {
+    if (key !== 'id' && !OUTER_EFFECTS.has(key)) continue;
+    group.attrs[key] = el.attrs[key];
+    delete el.attrs[key];
+  }
+  const outer = style.filter((d) => OUTER_EFFECTS.has(d.name));
+  if (outer.length > 0) {
+    group.attrs.style = outer.map((d) => d.text).join(';');
+    const inner = style.filter((d) => !OUTER_EFFECTS.has(d.name));
+    if (inner.length > 0) el.attrs.style = inner.map((d) => d.text).join(';');
+    else delete el.attrs.style;
+  }
+  el.parent = group;
+  group.children.push(el);
+  return group;
 }
 
 function serialize(n: XmlNode, out: string[]): void {
