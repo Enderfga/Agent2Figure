@@ -8,7 +8,7 @@ import { fontFaceCss } from './compiler/fonts.js';
 import { FONT_DIR } from './compiler/text-measure.js';
 import { THEME_CONFIG_FILE, loadProjectThemeConfig, readSvgPrintTarget, resolveFigureTheme, resolveSpecMinFontPt } from './theme-config.js';
 import { PaletteName, VenuePresetName, printGrayFilter } from './compiler/palettes.js';
-import { hardRoutingProblems, placeholderReasons } from './jobs.js';
+import { hardRoutingProblems, placeholderReasons, writeTikz } from './jobs.js';
 import { formatDiagnostic } from './spec/errors.js';
 import { libraryFilesFromConfig, loadSpecFile } from './spec/load.js';
 import { type FigureSpec, type LayoutNode, isContainerNode } from './spec/schema.js';
@@ -22,13 +22,20 @@ export interface WatchServerOptions {
   venue?: VenuePresetName;
   palette?: PaletteName;
   evidencePath?: string;
-  /** Where `a2f compile --out-dir` wrote: its `.assets` image cache is reused before the spec's own. */
+  /**
+   * Where `a2f compile --out-dir` wrote: its `.assets` image cache is reused before the spec's own, and
+   * `tikz` writes there (default: next to the spec).
+   */
   outDir?: string;
+  /** Write the LaTeX export again after every build that succeeds, as `a2f compile --tikz` does. */
+  tikz?: boolean;
+  /** File name prefix of that export (default "figure"). */
+  prefix?: string;
 }
 
 interface WatchState {
   ok: boolean;
-  /** The figure passes: no hard audit violation and every edge drawn (what --strict would accept). */
+  /** The figure passes: no hard audit violation, every edge drawn and the LaTeX export, if asked for, written. */
   passed?: boolean;
   svg?: string;
   coldSvg?: string;
@@ -114,7 +121,7 @@ async function buildState(opts: WatchServerOptions): Promise<{ state: BuiltState
       refused = last.summary.failed;
       if (withAssets !== pre.spec) spec = withAssets;
     }
-    const compiled = compileFigureSpec(spec, { assetBaseDir: specDir, source });
+    const compiled = compileFigureSpec(spec, { assetBaseDir: specDir, source, interchange: opts.tikz });
     if (!compiled.ok) return failed(compiled.validation.errors, resolved.target.targetWidthMm);
     inputs.push(...referencedFiles(compiled.spec, specDir));
     const xray = compileFigureSpec(spec, { assetBaseDir: specDir, xray: true, source });
@@ -135,6 +142,16 @@ async function buildState(opts: WatchServerOptions): Promise<{ state: BuiltState
       ),
     ];
 
+    let tikzFailed = false;
+    if (opts.tikz) {
+      try {
+        warnings.push(...writeTikz(compiled, path.resolve(opts.outDir ?? specDir), opts.prefix ?? 'figure').warnings);
+      } catch (err) {
+        tikzFailed = true;
+        warnings.push(`TikZ export failed: ${(err as Error).message}`);
+      }
+    }
+
     let evidence = compiled.spec.evidence ?? [];
     const evCand = opts.evidencePath ? path.resolve(opts.evidencePath) : path.join(specDir, 'evidence.json');
     if (evidence.length === 0 && fs.existsSync(evCand)) {
@@ -149,7 +166,7 @@ async function buildState(opts: WatchServerOptions): Promise<{ state: BuiltState
     return {
       state: {
         ok: true,
-        passed: audit.passedHard && routingProblems.length === 0,
+        passed: audit.passedHard && routingProblems.length === 0 && !tikzFailed,
         svg: compiled.svg,
         coldSvg: compiled.coldSvg,
         xraySvg: xray.ok ? xray.svg : compiled.svg,

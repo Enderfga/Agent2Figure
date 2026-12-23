@@ -29,12 +29,13 @@ const cliBinPath = path.join(path.dirname(__filename), 'cli.js');
 const VENUES = Object.keys(VENUE_PRESETS) as [keyof typeof VENUE_PRESETS, ...Array<keyof typeof VENUE_PRESETS>];
 const PALETTE_NAMES = Object.keys(PALETTES) as [keyof typeof PALETTES, ...Array<keyof typeof PALETTES>];
 
-const INSTRUCTIONS = `Agent2Figure compiles coordinate-free FigureSpec JSON into publication figures (SVG, PNG previews, vector PDF, editable PPTX); the compiler does all geometry.
+const INSTRUCTIONS = `Agent2Figure compiles coordinate-free FigureSpec JSON into publication figures (SVG, PNG previews, vector PDF, editable PPTX, LaTeX/TikZ code); the compiler does all geometry.
 Typical loop:
 1. figure_schema once (part "guide", the default): authoring rules, venues, palettes and every node kind's fields; part "spec", "patch" or "kind:<name>" when you need a full JSON Schema or one kind in detail.
 2. Write a FigureSpec file; check it with figure_validate.
 3. figure_compile with a venue (or targetWidthMm) and includeImage to look at the result; read audit.issues.
 4. Fix with figure_patch (typed operations; pass outPath, or overwrite: true to edit the spec in place), then compile again.
+For a LaTeX paper, pass exportTikz to figure_compile: \\input the .tikz file it writes, whose text and math TeX typesets.
 Optional: figure_index_evidence to ground the figure in a paper, figure_chart for data charts (figure_schema part "chart" lists their fields), figure_generate/figure_status to run the full multi-agent workflow on a local Claw Orchestrator server.
 All file paths must be absolute. Printed width: targetWidthMm, else venue, else the spec, else a2f.config.json, else 174 mm.`;
 
@@ -164,13 +165,17 @@ server.registerTool(
   {
     title: 'Compile a FigureSpec',
     description:
-      'Compiles a FigureSpec JSON file into editable SVG, 2x PNG previews (color, grayscale, cold-read), optional vector PDF/PPTX, and a structural + print-size audit (audit.json). Writes figure.* into outDir.',
+      'Compiles a FigureSpec JSON file into editable SVG, 2x PNG previews (color, grayscale, cold-read), optional vector PDF, PPTX and LaTeX/TikZ code, and a structural + print-size audit (audit.json). Writes figure.* into outDir.',
     inputSchema: {
       specPath: absolutePath('the FigureSpec JSON file'),
       outDir: absolutePath('the output directory (default: the spec directory)').optional(),
       exportPdf: z.boolean().optional().describe('Also export a vector PDF with selectable text (needs Chrome or Chromium)'),
       trimPdf: z.boolean().optional().describe('Crop the PDF to its ink (needs exportPdf, Ghostscript and the Python module pikepdf)'),
       exportPptx: z.boolean().optional().describe('Also export an editable PowerPoint file (needs python3)'),
+      exportTikz: z
+        .boolean()
+        .optional()
+        .describe('Also export LaTeX code (no TeX needed): figure.tikz to \\input in a paper, figure-standalone.tex to compile it alone, and a2f-tikz.sty, which the paper loads'),
       resolveAssets: z
         .boolean()
         .optional()
@@ -178,7 +183,7 @@ server.registerTool(
       targetWidthMm: z.number().min(50).max(260).optional().describe('Printed width in mm (50-260); overrides venue and the spec'),
       venue: z.enum(VENUES).optional().describe('Venue preset: sets printed width and minimum font size, overriding the spec'),
       palette: z.enum(PALETTE_NAMES).optional().describe('Palette override'),
-      strict: z.boolean().optional().describe('Report ok:false on hard audit violations and on asset placeholders (default true)'),
+      strict: z.boolean().optional().describe('Report ok:false on hard audit violations, on asset placeholders and, with exportTikz, on parts of the figure exported as images (default true)'),
       xray: z.boolean().optional().describe('Also write figure.xray.svg/png showing solved boxes and edge ports'),
       includeImage: z.boolean().optional().describe('Return the color PNG preview inline so you can look at it'),
     },
@@ -192,6 +197,7 @@ server.registerTool(
         pdf: args.exportPdf,
         trim: args.trimPdf,
         pptx: args.exportPptx,
+        tikz: args.exportTikz,
         resolveAssets: args.resolveAssets,
         widthMm: args.targetWidthMm,
         venue: args.venue,
@@ -202,7 +208,7 @@ server.registerTool(
       });
       const { png, ...summary } = result;
       // A tool error means the requested files were not produced; audit findings are reported in the result.
-      const isError = Boolean(result.errors || result.pdfError || result.trimError || result.pptxError);
+      const isError = Boolean(result.errors || result.pdfError || result.trimError || result.pptxError || result.tikzError);
       return { content: withImage([{ type: 'text', text: JSON.stringify(summary, null, 2) }], png, args.includeImage), ...(isError ? { isError: true } : {}) };
     }),
 );

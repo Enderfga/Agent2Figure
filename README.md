@@ -10,7 +10,7 @@
   📚 <a href="#citation">Citation</a>
 </p>
 
-**Agent2Figure** turns paper text, a target caption, or a declarative FigureSpec (architecture diagrams, pipelines, hybrid visual scenes, and quantitative data charts) into editable vector SVG, selectable-text PDF, and native PowerPoint figures. It runs on [**Claw Orchestrator**](https://github.com/Enderfga/claw-orchestrator) (`clawo`) by separating semantic planning from deterministic geometry compilation and repairing residual issues at the specification level.
+**Agent2Figure** turns paper text, a target caption, or a declarative FigureSpec (architecture diagrams, pipelines, hybrid visual scenes, and quantitative data charts) into editable vector SVG, selectable-text PDF, native PowerPoint, and LaTeX/TikZ figures. It runs on [**Claw Orchestrator**](https://github.com/Enderfga/claw-orchestrator) (`clawo`) by separating semantic planning from deterministic geometry compilation and repairing residual issues at the specification level.
 
 ## News
 
@@ -23,7 +23,7 @@
 - 📐 **Deterministic geometry compiler**: text measured with the bundled fonts' own glyph metrics, hierarchical constraint layout, port spreading, and orthogonal obstacle-avoiding routing place every box and connector; an independent SVG auditor checks the result and reports any residual overlap or misalignment.
 - 🖼️ **Hybrid visual-vector figures**: embed photorealistic or stylized image assets inside a compiled vector skeleton so visuals stay rich while boxes, math, and arrows remain editable.
 - 🔍 **Cross-family runtime verification**: `clawo` enforces deterministic SVG and print-scale checks alongside fresh-session cold reads and visual reviews on a separate model family, rolling back to the best round automatically.
-- 📦 **Camera-ready vector exports**: instant browser-free PNG previews, searchable TrueType vector PDFs with zero Type 3 fonts, data charts, and native editable PPTX files for co-authors.
+- 📦 **Camera-ready vector exports**: instant browser-free PNG previews, searchable TrueType vector PDFs with zero Type 3 fonts, data charts, native editable PPTX files for co-authors, and LaTeX code (`--tikz`) that a paper can `\input`, set in its own font, relabel and restyle.
 
 ## Gallery
 
@@ -51,6 +51,7 @@ From a clone instead: `npm install && npm run build && npm link` (or run `node d
 | Everything | Node.js 22 or newer |
 | Vector PDF (`--pdf`) | Google Chrome or Chromium (or `A2F_CHROME_BIN` pointing at one) |
 | PowerPoint (`--pptx`) | Python 3; Pillow when the figure embeds raster images |
+| LaTeX code (`--tikz`) | None to export (`a2f doctor` does not look for TeX); a TeX installation with TikZ to typeset it |
 | Data charts (`a2f chart`) | Python 3 with matplotlib and numpy |
 | PDF trimming (`--trim`) | Ghostscript and the Python package pikepdf |
 | Indexing PDF papers | `pdftotext` (poppler) |
@@ -67,9 +68,12 @@ a2f compile fig.spec.json --out-dir out/demo --pdf --pptx --audit --strict --ven
 
 # Live-reloading local workbench (color, grayscale, colorblind, cold-read, X-Ray, 1:1 print ruler)
 a2f watch fig.spec.json
+
+# LaTeX code to \input in a paper: figure.tikz, figure-standalone.tex and the style file a2f-tikz.sty
+a2f compile fig.spec.json --out-dir out/demo --tikz
 ```
 
-This writes `out/demo/figure.svg`, `figure.png`, `figure.gray.png`, `figure.cold.png`, `figure.pdf`, `figure.pptx` and `audit.json`. The figure is laid out and audited at its printed width: `--width-mm` first, then `--venue`, then the spec's `meta.targetWidthMm` and `meta.venue`, then `a2f.config.json`, then 174 mm. `compile` exits 1 when a requested export fails and, with `--strict`, when the audit finds a hard violation, the router could not draw an edge, or an image asset is still a placeholder; bad options or unreadable files exit 2.
+The first `compile` writes `out/demo/figure.svg`, `figure.png`, `figure.gray.png`, `figure.cold.png`, `figure.pdf`, `figure.pptx` and `audit.json`. The figure is laid out and audited at its printed width: `--width-mm` first, then `--venue`, then the spec's `meta.targetWidthMm` and `meta.venue`, then `a2f.config.json`, then 174 mm. `compile` exits 1 when a requested export fails and, with `--strict`, when the audit finds a hard violation, the router could not draw an edge, an image asset is still a placeholder, or (with `--tikz`) a part of the figure was exported as an image; bad options or unreadable files exit 2.
 
 Initialize a paper- or institution-specific theme (`a2f.config.json`) and run the full multi-engine pipeline from a paper file (with optional whiteboard/sketch `--ref-image`) on a local `clawo` server:
 
@@ -85,6 +89,7 @@ a2f generate --paper paper.tex \
 - 🧩 **FigureSpec schema, patching and implementation notes** ([guide](docs/figurespec.md)).
 - 🔁 **Multi-engine `clawo` workflow, `--explore` fan-out and hybrid assets** ([guide](docs/workflow.md)).
 - 📊 **Standalone SVG audit, data charts, PPTX and PDF trimming** ([guide](docs/charts-and-exports.md)).
+- 📝 **LaTeX/TikZ export: fonts, references, colours and line styles from the paper** ([guide](docs/charts-and-exports.md#latex--tikz-export)).
 - 🛠️ **Agent Skill for Claude Code, Codex, Cursor and Antigravity** ([skill](skills/agent2figure/SKILL.md)).
 
 ## Ways to run

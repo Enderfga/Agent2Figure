@@ -1,4 +1,4 @@
-# Data Charts, Auditing, PPTX and PDF Exports
+# Data Charts, Auditing, PPTX, PDF and LaTeX Exports
 
 ## Standalone SVG Auditor
 
@@ -257,6 +257,98 @@ The PDF has the figure's printed size as its page size (the content width, at mo
 python3 extras/trim_pdf.py --pad 2 out/demo/figure.pdf
 ```
 
+## LaTeX / TikZ Export
+
+`--tikz` also writes the figure as LaTeX code: a `tikzpicture` to `\input` in a paper. Boxes, arrows, gradients and icons are TikZ commands, and TeX typesets every label and formula from its source. The export itself needs no TeX and looks like the SVG, in the same fonts.
+
+```bash
+a2f init flow -o fig.spec.json
+a2f compile fig.spec.json --out-dir figures --tikz
+```
+
+| File | What it is |
+|---|---|
+| `figure.tikz` | The figure (named after `--prefix`) |
+| `figure-standalone.tex` | A document that holds only the figure, to look at it alone (not `figure.tex`, whose PDF would replace the one `--pdf` writes) |
+| `a2f-tikz.sty` | The style file, the same for every figure: copy it beside the paper |
+| `figure-images/` | Photos and other images, only when the figure has some; keep it beside `figure.tikz` |
+
+The code compiles with pdfLaTeX, LuaLaTeX and XeLaTeX. The style file loads TikZ, amsmath, amssymb and pifont, and the figures use the LaTeX packages of Carlito and TeX Gyre (both in a full TeX Live). If a font is missing, the figure takes one of the document's and the log says so.
+
+### Use it in a paper
+
+Load `a2f-tikz` after the math fonts and after `xcolor` with options (`\usepackage[table]{xcolor}`), which TikZ would otherwise load first without them, and before `cleveref`. Everything below is optional, and what is said inside a `figure` environment holds for that figure only; said in the preamble, it holds for all. The figure is printed at its own width, so compile it for the paper (`--venue` or `--width-mm`) instead of scaling it.
+
+```latex
+\documentclass{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{hyperref}
+\usepackage{a2f-tikz}
+\begin{document}
+\section{Encoder}\label{sec:encoder}
+The \hyperlink{overview:causal_vae}{video encoder} compresses each clip.
+
+\begin{figure}[ht]
+  \centering
+  \atfset{font=document, min size=6, targets=overview}
+  \atfrelabel{panel_enc/2}{Encoder (\S\ref{sec:encoder})}
+  \atfrecolor{a2fPrimaryFill}{teal!15}
+  \atfrestyle{every panel}{dashed, draw=gray}
+  \input{figures/figure.tikz}
+  \caption{Overview.}
+\end{figure}
+\end{document}
+```
+
+| Command | What it does |
+|---|---|
+| `\atfset{font=document}` | Sets the labels in the font of the text around the figure. `document sans` is the document's sans serif font; `carlito`, `times` and `helvetica` are the bundled ones; `exported` (the default) is the one the figure was laid out in |
+| `\atfset{min size=6}` | A label that another font makes too wide for its place is made smaller, but not below the figure's minimum font size, which this lowers (in bp). The log names each label that still does not fit. `overflow=warn` only names them; `overflow=off` does neither |
+| `\atfrelabel{panel_enc/2}{…}` | Replaces the text of a label, with the paper's own references, citations and macros. Each label in `figure.tikz` carries its name (`a2f label={panel_enc/2}{…}`): the block's id and the number of the line. Lines of one that wraps are `causal_vae/1.1`, `causal_vae/1.2` |
+| `\atfrecolor{a2fPrimaryFill}{teal!15}` | Changes a colour, by its name at the top of `figure.tikz` |
+| `\atfrestyle{causal_vae}{dashed}` | Changes the outline or fill of one block or arrow, by its id in the spec (`fill=none` or `shade=none` leaves a block empty, and a wider line has a larger arrowhead); `every panel`, `every module` or `every flow` changes all of a kind. A legend sample changes with them while the blocks or arrows it stands for still look alike (none of them has a restyle of its own, or all have the same); `legend/1` names an entry itself. A block drawn in several parts, like the 3D shapes, has no single outline and is not restyled |
+| `\atfset{targets=overview}` | Makes each block a link target for `\hyperlink{overview:causal_vae}{…}` (needs `hyperref`; see the limits for French and Turkish, and for TikZ's `external` library) |
+
+These live in the paper, so they survive a new export, and a label name that a new export no longer has is reported in the log. They do not show in the SVG and PNG. Edits to `figure.tikz` itself are overwritten: change wording in the spec. A reference can also be written there, as `"label": "Encoder $\\ref{sec:encoder}$"`.
+
+`a2f watch fig.spec.json --tikz --out-dir figures` writes the code again after every change of the spec, and `latexmk -pvc` then updates the paper. `a2f patch` does not write it: compile again after a patch.
+
+### From a program
+
+```ts
+import { compileFigureSpec, exportTikz } from '@enderfga/agent2figure';
+
+const figure = compileFigureSpec(spec, { interchange: true });
+if (figure.ok) {
+  const { tikz, style, standalone, images, warnings } = exportTikz(figure, { prefix: 'overview' });
+}
+```
+
+`exportTikz` writes no files; it returns their contents. `style` goes into `a2f-tikz.sty` (`TIKZ_STYLE_FILE`), and each image has its `path` and `data`.
+
+### Limits
+
+- **Another font is a fit, not a new layout.** Boxes keep the size they were given for the exported font. For a paper in Times, compile with `meta.font` set to `times` and then use `font=document`.
+- **Symbols and formulas.** Greek letters, arrows and operators typed as Unicode are set in Computer Modern math, so they differ slightly from the SVG. In a class that changes how math looks (acmart, beamer, the Springer classes) formulas follow the class. A matrix or a long script letter can be up to about 6 pt wider than planned. A formula with a command that only MathJax knows (`\oldstyle`, `\symbf`, the plain TeX `\matrix{…}`) or a letter LaTeX's fonts lack (`\mathscr{a}`) makes its block an image, with a warning that names it. Double-struck small letters and digits (`\mathbb{1}`, `\mathbb{h}`) come from the dsfont and bbold packages, both in a full TeX Live; without them they are bold, and the log says so.
+- **Commands in formulas.** Only commands MathJax knows reach the `.tikz` file, so a label cannot make LaTeX read or write a file: a formula with any other, even in the body of a `\def` or the argument of a `\ref`, makes its block an image. A command the formula defines gets a name of its own (`\R` becomes `\atfownR`), and what LaTeX or the paper has under that name stays as it is. Dashed rules in an array make an image too. Text given to `\atfrelabel` in the paper is the paper's own and is not checked.
+- **amsmath.** In a paper that did not load amsmath, loading it can change the spacing of displayed formulas.
+- **French, Turkish and Czech.** Read the figure with `\input` there; do not paste its code into the argument of another command. In a Beamer frame that uses `\atfset` or `\atfrestyle` under Turkish, mark the frame `[fragile]`, as for any TikZ code with `=` there. Under pdfLaTeX, French and Turkish turn the `:` of a `\hyperlink` name into spacing, for the paper's own links too: write `\hyperlink{overview\string:causal_vae}{…}`.
+- **TeX Live 2020.** LaTeX before October 2020 finds the images of a figure in a subfolder only with `\graphicspath{{figures/}}`.
+- **TikZ's `external` library.** A change of the settings above needs `\tikzset{external/force remake}` once. An externalized figure has no link targets: `targets=` needs the figure typeset in the paper.
+- **What TikZ cannot draw.** A drawing feature the export does not know (a blur in the artwork of a `symbol`, for example) makes that block an image and prints a warning. `--strict`, and the MCP tool unless it is told `strict: false`, turn the warning into a failure.
+- **unicode-math without bold.** With a math font that has no bold version (TeX Gyre Termes Math, for example), formulas in bold labels are set in regular weight and the log reports a font substitution; `\setmathfont[version=bold,FakeBold=2]{TeX Gyre Termes Math}` gives them one.
+
+### Extending the TikZ export
+
+The export translates the compiler's own drawing, so a change of a layout, a size, a palette or a block built from known shapes needs no work here beyond new golden files. `tests/tikz-contract.test.ts` fails when a block draws something the export does not know, or when a node kind has no fixture. Then:
+
+1. Add the element or attribute to `src/export/tikz/grammar.ts` and raise `GRAMMAR_VERSION`.
+2. Draw it in `src/export/tikz/scene.ts`. If TikZ has no faithful equivalent, leave it out of the grammar: the block is exported as an image.
+3. Cover it with a fixture in `tests/fixtures/` and a unit test in `tests/tikz.test.ts`.
+4. Raise `STYLE_VERSION` in `src/export/tikz/preamble.ts` if the figure needs something new from `a2f-tikz.sty`.
+5. Run `UPDATE_GOLDEN=1 npx vitest run tests/golden-tikz.test.ts` and read the diff.
+6. With TeX installed, run `npx vitest run tests/tikz-compile.test.ts`, which compiles every example and fixture with each engine (it is skipped without TeX). Then `npm run build`, since the two scripts run the built CLI: `node scripts/tikz-evidence.mjs --out-dir out/tikz --case <name>` shows the figure beside the original, and `scripts/tikz-compat.mjs` tries the figures in the document classes of journals and conferences.
+
 ## MCP Server and Agent Skill
 
 Register `a2f-mcp` (installed with the package) in Claude Code, Cursor, Codex, or Antigravity:
@@ -275,7 +367,7 @@ Without a global install, use `"command": "npx", "args": ["-y", "-p", "@enderfga
 |---|---|
 | `figure_schema` | Language reference, one part per call: `guide` (default, about 3k tokens: authoring rules, venues, palettes, every kind's fields), `spec` (FigureSpec JSON Schema), `patch` (FigurePatch JSON Schema), `kind:<name>` (one node kind), `chart` (ChartSpec JSON Schema) |
 | `figure_validate` | Validates a spec file or an inline spec without writing anything |
-| `figure_compile` | Compiles to SVG/PNG (and PDF/PPTX), audits at the printed width; `includeImage` returns the preview |
+| `figure_compile` | Compiles to SVG/PNG (and PDF, PPTX, or LaTeX code with `exportTikz`), audits at the printed width; `includeImage` returns the preview |
 | `figure_audit` | Audits any SVG; width and minimum font default to what the SVG records |
 | `figure_patch` | Applies typed patch operations; writes to `outPath`, or over the spec only with `overwrite: true` |
 | `figure_index_evidence` | Ranks paper evidence for a caption |

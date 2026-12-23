@@ -1,0 +1,397 @@
+% Written by Agent2Figure (TikZ export 2). Prints 171.2 mm wide.
+% Needs \usepackage{a2f-tikz} in the preamble (a2f-tikz.sty, written beside this file).
+\atfrequire{4}%
+\begin{tikzpicture}[
+  a2f figure=0.133333,
+  a2f font=carlito,
+  a2f script min=5,
+  a2f min size=7,
+  a2f flow/.style={draw=a2fEdgeDefault, line width=0.76bp, line cap=round, line join=round},
+  a2f cond/.style={draw=a2fEdgeCond, line width=0.68bp, dash pattern=on 2.27bp off 1.51bp, line join=round},
+  a2f stopgrad/.style={draw=a2fEdgeControl, line width=0.68bp, dash pattern=on 1.32bp off 0.76bp on 1.32bp off 2.65bp, line join=round},
+  a2f loss/.style={draw=a2fEdgeLoss, line width=0.68bp, dash pattern=on 1.13bp off 1.13bp, line join=round},
+  a2f ema/.style={draw=a2fEdgeResidual, line width=0.76bp, dash pattern=on 0.6bp off 1.13bp, line join=round},
+]
+  \atfcolor{a2fInk}{000000}
+  \atfcolor{a2fPrimaryStroke}{37426E}
+  \atfcolor{a2f656E92}{656E92}
+  \atfcolor{a2fF1F5F9}{F1F5F9}
+  \atfcolor{a2fPrimaryFill}{D1D3E4}
+  \atfcolor{a2fPrimaryText}{2A2F48}
+  \atfcolor{a2fMutedFill}{F8F8FA}
+  \atfcolor{a2fMutedFillEnd}{F0F0F5}
+  \atfcolor{a2fMutedStroke}{A5A6BA}
+  \atfcolor{a2fSubInk}{4A4E69}
+  \atfcolor{a2fTrainableStroke}{AC5271}
+  \atfcolor{a2fTrainableFill}{DBC0C7}
+  \atfcolor{a2fTrainableFillEnd}{D8B4BE}
+  \atfcolor{a2fTrainableText}{4B1F2E}
+  \atfcolor{a2fTrainableSubtext}{74394C}
+  \atfcolor{a2fFrozenStroke}{588CAD}
+  \atfcolor{a2fFrozenBadgeFill}{376E8D}
+  \atfcolor{a2f38BDF8}{38BDF8}
+  \atfcolor{a2f0284C7}{0284C7}
+  \atfcolor{a2fNeutralFill}{F4F4F8}
+  \atfcolor{a2fNeutralFillEnd}{EAEAF2}
+  \atfcolor{a2fNeutralStroke}{7E7F9A}
+  \atfcolor{a2fNeutralText}{22223B}
+  \atfcolor{a2fAccentFill}{EADAE7}
+  \atfcolor{a2fAccentStroke}{694064}
+  \atfcolor{a2fAccentText}{40293D}
+  \atfcolor{a2fHighlightFill}{F6F0E9}
+  \atfcolor{a2fHighlightStroke}{B68C4D}
+  \atfcolor{a2fHighlightText}{402D0C}
+  \atfcolor{a2fDangerFill}{F4DFDA}
+  \atfcolor{a2fDangerStroke}{9D4B3A}
+  \atfcolor{a2fDangerText}{50231B}
+  \atfcolor{a2fF8FAFC}{F8FAFC}
+  \atfcolor{a2fFCFCFD}{FCFCFD}
+  \atfcolor{a2fNeutralBadgeFill}{5F607A}
+  \atfcolor{a2fEdgeLoss}{B84A5E}
+  \atfcolor{a2fEdgeDefault}{000000}
+  \atfcolor{a2fEdgeCond}{9A4D8E}
+  \atfcolor{a2fEdgeControl}{6D6D91}
+  \atfcolor{a2f64748B}{64748B}
+  \atfcolor{a2fEdgeResidual}{3D7A74}
+  \atfcolor{a2fPanelStroke}{C9CAD9}
+  \useasboundingbox (0,0) rectangle (1284,1357);
+  \node[a2f text=9, a2f label={figure/1}{485.29}, font=\bfseries, text=a2fInk] at (642,42) {Primitive variant coverage A};
+
+  % m_solid (module)
+  \fill[a2fPrimaryStroke, fill opacity=0.18, rounded corners=3.02bp] (23.5,100.5) rectangle (193.5,168.5);
+  \fill[a2f656E92, rounded corners=3.02bp, a2f frame={module}{m_solid}] (21,97.5) rectangle (191,165.5);
+  \draw[white, line width=0.49bp, line cap=round] (45.9,112.1) -- (45.9,114.8);
+  \filldraw[fill=white, draw=white, line width=0.49bp, line cap=round, fill opacity=0.16, rounded corners=0.83bp] (40.7,114.8) rectangle (51.1,123.4);
+  \filldraw[fill=white, draw=white, line width=0.49bp, line cap=round] (43.8,118.9) circle[radius=1.2];
+  \filldraw[fill=white, draw=white, line width=0.49bp, line cap=round] (48,118.9) circle[radius=1.2];
+  \node[a2f text=8, a2f label={m_solid/1}{48.3}, text=white] at (115,125.6) {Solid module};
+  \node[a2f text=7, a2f label={m_solid/2}{64.25}, text=a2fF1F5F9] at (106,149.2) {dark fill};
+  \fill[a2fPrimaryFill, rounded corners=4.72bp] (137,68.5) rectangle (183,93.5);
+  \node[a2f text=7, a2f label={m_solid/3}{17.39}, font=\bfseries, text=a2fPrimaryText] at (160,87.1) {new};
+  \node[a2f box={64.25}{25.7}{m_solid}] (m_solid) at (106,131.5) {};
+
+  % m_muted (module)
+  \shadedraw[top color=a2fMutedFill, bottom color=a2fMutedFillEnd, draw=a2fMutedStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{m_muted}] (358.5,109) rectangle (544.5,154);
+  \filldraw[fill=a2fMutedStroke, draw=a2fMutedStroke, line width=0.49bp, fill opacity=0.16, rounded corners=0.68bp] (377.6,126.9) rectangle (389.2,135.1);
+  \draw[a2fMutedStroke, line width=0.49bp] (383.4,131) circle[radius=2.4];
+  \node[a2f text=8, a2f label={m_muted/1}{53.9}, text=a2fSubInk] at (460.5,137.1) {Muted module};
+  \node[a2f box={70.3}{17.01}{m_muted}] (m_muted) at (451.5,131.5) {};
+
+  % m_hero (module)
+  \fill[a2fTrainableStroke, fill opacity=0.14, rounded corners=3.02bp] (729,61) rectangle (910,208);
+  \shadedraw[top color=a2fTrainableFill, bottom color=a2fTrainableFillEnd, draw=a2fTrainableStroke, line width=0.83bp, rounded corners=3.02bp, a2f frame={module}{m_hero}] (726.5,58) rectangle (907.5,205);
+  \fill[a2fTrainableStroke, rounded corners=0.94bp] (726.5,58) rectangle (731.5,205);
+  \filldraw[fill=a2fTrainableStroke, draw=a2fTrainableStroke, line width=0.49bp, fill opacity=0.18] (757,75.6) circle[x radius=5.2, y radius=2.1];
+  \draw[a2fTrainableStroke, line width=0.49bp] (751.8,75.6) -- (751.8,82.8) .. controls (751.8,83.97) and (754.15,84.92) .. (757.05,84.92) .. controls (759.95,84.92) and (762.3,83.97) .. (762.3,82.8) -- (762.3,75.6);
+  \draw[a2fTrainableStroke, line width=0.49bp] (751.8,79.2) .. controls (751.8,80.37) and (754.15,81.32) .. (757.05,81.32) .. controls (759.95,81.32) and (762.3,80.37) .. (762.3,79.2);
+  \node[a2f text=8, a2f label={m_hero/1}{48.15}, text=a2fTrainableText] at (826,86.2) {Hero module};
+  \atflines{
+    \node[a2f text=8, a2f label={m_hero/2.1}{64.63}, text=a2fTrainableText] at (817,112.4) {with a long};
+    \node[a2f text=8, a2f label={m_hero/2.2}{64.63}, text=a2fTrainableText] at (817,138.7) {wrapped label};
+  }
+  \atflines{
+    \node[a2f text=7, a2f label={m_hero/3.1}{64.63}, text=a2fTrainableSubtext] at (817,164.2) {line one x\atfsub{5}{t}};
+    \node[a2f text=7, a2f label={m_hero/3.2}{64.63}, text=a2fTrainableSubtext] at (817,188.6) {line two R\atfsup{5}{d}};
+  }
+  \node[a2f box={68.41}{55.56}{m_hero}] (m_hero) at (817,131.5) {};
+
+  % m_frozen (module)
+  \fill[a2fFrozenStroke, fill opacity=0.18, rounded corners=3.02bp] (1089.5,112) rectangle (1231.5,157);
+  \fill[a2fFrozenBadgeFill, rounded corners=3.02bp, a2f frame={module}{m_frozen}] (1087,109) rectangle (1229,154);
+  \node[a2f text=8, a2f label={m_frozen/1}{53.67}, text=white] at (1158,137.1) {Frozen solid};
+  \filldraw[fill=white, draw=a2f38BDF8, line width=0.53bp, rounded corners=3.59bp] (1207.5,99.5) rectangle (1226.5,118.5);
+  \draw[a2f0284C7, line width=0.43bp, line cap=round, line join=round] (1217,109) -- (1217,102.7) (1217,105.4) -- (1215.2,104.2) (1217,105.4) -- (1218.8,104.2) (1217,109) -- (1222.4,105.9) (1220.1,107.2) -- (1220.3,105.1) (1220.1,107.2) -- (1222.1,108.1) (1217,109) -- (1222.4,112.1) (1220.1,110.8) -- (1222.1,109.9) (1220.1,110.8) -- (1220.3,112.9) (1217,109) -- (1217,115.3) (1217,112.6) -- (1218.8,113.8) (1217,112.6) -- (1215.2,113.8) (1217,109) -- (1211.6,112.1) (1213.9,110.8) -- (1213.7,112.9) (1213.9,110.8) -- (1211.9,109.9) (1217,109) -- (1211.6,105.9) (1213.9,107.2) -- (1211.9,108.1) (1213.9,107.2) -- (1213.7,105.1);
+  \filldraw[fill=white, draw=a2f0284C7, line width=0.37bp, line cap=round, line join=round] (1217,109) circle[radius=1.1];
+  \node[a2f box={53.67}{17.01}{m_frozen}] (m_frozen) at (1158,131.5) {};
+
+  % io_chip (io)
+  \shadedraw[top color=a2fNeutralFill, bottom color=a2fNeutralFillEnd, draw=a2fNeutralStroke, line width=0.57bp, dash pattern=on 1.89bp off 1.32bp, rounded corners=3.02bp, a2f frame={io}{io_chip}] (45,229) rectangle (167,299);
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.47bp, fill opacity=0.18, rounded corners=0.6bp] (65.4,245.9) rectangle (73.8,254.3);
+  \draw[a2fNeutralStroke, line width=0.47bp] (63.2,248.3) -- (65.4,248.3);
+  \draw[a2fNeutralStroke, line width=0.47bp] (63.2,251.9) -- (65.4,251.9);
+  \draw[a2fNeutralStroke, line width=0.47bp] (73.8,248.3) -- (76,248.3);
+  \draw[a2fNeutralStroke, line width=0.47bp] (73.8,251.9) -- (76,251.9);
+  \node[a2f text=8, a2f label={io_chip/1}{29.48}, text=a2fNeutralText] at (115,257.1) {Input z\atfsub{5.6}{0}};
+  \node[a2f text=7, a2f label={io_chip/2}{46.11}, text=a2fSubInk] at (106,282.7) {noise};
+  \filldraw[fill=white, draw=a2f38BDF8, line width=0.53bp, rounded corners=3.59bp] (145.5,219.5) rectangle (164.5,238.5);
+  \draw[a2f0284C7, line width=0.43bp, line cap=round, line join=round] (155,229) -- (155,222.7) (155,225.4) -- (153.2,224.2) (155,225.4) -- (156.8,224.2) (155,229) -- (160.4,225.9) (158.1,227.2) -- (158.3,225.1) (158.1,227.2) -- (160.1,228.1) (155,229) -- (160.4,232.1) (158.1,230.8) -- (160.1,229.9) (158.1,230.8) -- (158.3,232.9) (155,229) -- (155,235.3) (155,232.6) -- (156.8,233.8) (155,232.6) -- (153.2,233.8) (155,229) -- (149.6,232.1) (151.9,230.8) -- (151.7,232.9) (151.9,230.8) -- (149.9,229.9) (155,229) -- (149.6,225.9) (151.9,227.2) -- (149.9,228.1) (151.9,227.2) -- (151.7,225.1);
+  \filldraw[fill=white, draw=a2f0284C7, line width=0.37bp, line cap=round, line join=round] (155,229) circle[radius=1.1];
+  \node[a2f box={46.11}{26.46}{io_chip}] (io_chip) at (106,264) {};
+
+  % op_pill (op)
+  \filldraw[fill=a2fAccentFill, draw=a2fAccentStroke, line width=0.57bp, rounded corners=6.43bp, a2f frame={op}{op_pill}] (427.5,247) rectangle (475.5,281);
+  \filldraw[fill=a2fInk, draw=a2fAccentText, line width=0.79bp, line cap=round] (443.3,264) -- (459.7,264) (451.5,255.8) -- (451.5,272.2);
+  \node[a2f box={18.14}{12.85}{op_pill}] (op_pill) at (451.5,264) {};
+
+  % op_otimes (op)
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp, a2f frame={op}{op_otimes}] (817,264) circle[radius=18];
+  \filldraw[fill=a2fInk, draw=a2fNeutralText, line width=0.79bp, line cap=round] (809.8,256.8) -- (824.2,271.2) (824.2,256.8) -- (809.8,271.2);
+  \node[a2f box={13.61}{13.61}{op_otimes}] (op_otimes) at (817,264) {};
+
+  % op_odot (op)
+  \filldraw[fill=a2fHighlightFill, draw=a2fHighlightStroke, line width=0.57bp, a2f frame={op}{op_odot}] (1158,264) circle[radius=18];
+  \fill[a2fHighlightText] (1158,264) circle[radius=3.2];
+  \node[a2f box={13.61}{13.61}{op_odot}] (op_odot) at (1158,264) {};
+
+  % op_dot (op)
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp, a2f frame={op}{op_dot}] (106,371) circle[radius=18];
+  \fill[a2fNeutralText] (106,371) circle[radius=3.2];
+  \node[a2f box={13.61}{13.61}{op_dot}] (op_dot) at (106,371) {};
+
+  % op_sigma (op)
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp, a2f frame={op}{op_sigma}] (451.5,371) circle[radius=18];
+  \node[a2f text=8, a2f label={op_sigma/1}{10.79}, font=\bfseries, text=a2fNeutralText] at (451.5,378) {$\boldsymbol{\sigma}$};
+  \node[a2f box={13.61}{13.61}{op_sigma}] (op_sigma) at (451.5,371) {};
+
+  % op_mlp (op)
+  \filldraw[fill=a2fDangerFill, draw=a2fDangerStroke, line width=0.57bp, rounded corners=6.43bp, a2f frame={op}{op_mlp}] (786.5,354) rectangle (847.5,388);
+  \node[a2f text=8, a2f label={op_mlp/1}{23.06}, font=\bfseries, text=a2fDangerText] at (817,378) {MLP};
+  \node[a2f box={23.06}{12.85}{op_mlp}] (op_mlp) at (817,371) {};
+
+  % mx_dense (matrix)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={matrix}{mx_dense}] (1053,323) rectangle (1263,419);
+  \fill[a2fNeutralStroke, fill opacity=0.22, rounded corners=0.76bp] (1116.5,360.5) rectangle (1131.5,375.5);
+  \fill[a2fNeutralStroke, fill opacity=0.38, rounded corners=0.76bp] (1133.5,360.5) rectangle (1148.5,375.5);
+  \fill[a2fNeutralStroke, fill opacity=0.55, rounded corners=0.76bp] (1150.5,360.5) rectangle (1165.5,375.5);
+  \fill[a2fNeutralStroke, fill opacity=0.71, rounded corners=0.76bp] (1167.5,360.5) rectangle (1182.5,375.5);
+  \fill[a2fNeutralStroke, fill opacity=0.87, rounded corners=0.76bp] (1184.5,360.5) rectangle (1199.5,375.5);
+  \fill[a2fNeutralStroke, fill opacity=0.79, rounded corners=0.76bp] (1116.5,377.5) rectangle (1131.5,392.5);
+  \fill[a2fNeutralStroke, fill opacity=0.22, rounded corners=0.76bp] (1133.5,377.5) rectangle (1148.5,392.5);
+  \fill[a2fNeutralStroke, fill opacity=0.38, rounded corners=0.76bp] (1150.5,377.5) rectangle (1165.5,392.5);
+  \fill[a2fNeutralStroke, fill opacity=0.55, rounded corners=0.76bp] (1167.5,377.5) rectangle (1182.5,392.5);
+  \fill[a2fNeutralStroke, fill opacity=0.71, rounded corners=0.76bp] (1184.5,377.5) rectangle (1199.5,392.5);
+  \fill[a2fNeutralStroke, fill opacity=0.63, rounded corners=0.76bp] (1116.5,394.5) rectangle (1131.5,409.5);
+  \fill[a2fNeutralStroke, fill opacity=0.79, rounded corners=0.76bp] (1133.5,394.5) rectangle (1148.5,409.5);
+  \fill[a2fNeutralStroke, fill opacity=0.22, rounded corners=0.76bp] (1150.5,394.5) rectangle (1165.5,409.5);
+  \fill[a2fNeutralStroke, fill opacity=0.38, rounded corners=0.76bp] (1167.5,394.5) rectangle (1182.5,409.5);
+  \fill[a2fNeutralStroke, fill opacity=0.55, rounded corners=0.76bp] (1184.5,394.5) rectangle (1199.5,409.5);
+  \node[a2f text=8, a2f label={mx_dense/1}{79.37}, text=a2fNeutralText] at (1158,347.9) {Dense attention};
+  \node[a2f box={79.37}{36.28}{mx_dense}] (mx_dense) at (1158,371) {};
+
+  % mx_diag (matrix)
+  \fill[a2fNeutralStroke, fill opacity=0.92, rounded corners=0.76bp] (73,473.5) rectangle (88,488.5);
+  \fill[a2fNeutralStroke, fill opacity=0.14, rounded corners=0.76bp] (90,473.5) rectangle (105,488.5);
+  \fill[a2fNeutralStroke, fill opacity=0.14, rounded corners=0.76bp] (107,473.5) rectangle (122,488.5);
+  \fill[a2fNeutralStroke, fill opacity=0.14, rounded corners=0.76bp] (124,473.5) rectangle (139,488.5);
+  \fill[a2fNeutralStroke, fill opacity=0.14, rounded corners=0.76bp] (73,490.5) rectangle (88,505.5);
+  \fill[a2fNeutralStroke, fill opacity=0.92, rounded corners=0.76bp] (90,490.5) rectangle (105,505.5);
+  \fill[a2fNeutralStroke, fill opacity=0.14, rounded corners=0.76bp] (107,490.5) rectangle (122,505.5);
+  \fill[a2fNeutralStroke, fill opacity=0.14, rounded corners=0.76bp] (124,490.5) rectangle (139,505.5);
+  \fill[a2fNeutralStroke, fill opacity=0.14, rounded corners=0.76bp] (73,507.5) rectangle (88,522.5);
+  \fill[a2fNeutralStroke, fill opacity=0.14, rounded corners=0.76bp] (90,507.5) rectangle (105,522.5);
+  \fill[a2fNeutralStroke, fill opacity=0.92, rounded corners=0.76bp] (107,507.5) rectangle (122,522.5);
+  \fill[a2fNeutralStroke, fill opacity=0.14, rounded corners=0.76bp] (124,507.5) rectangle (139,522.5);
+  \fill[a2fNeutralStroke, fill opacity=0.14, rounded corners=0.76bp] (73,524.5) rectangle (88,539.5);
+  \fill[a2fNeutralStroke, fill opacity=0.14, rounded corners=0.76bp] (90,524.5) rectangle (105,539.5);
+  \fill[a2fNeutralStroke, fill opacity=0.14, rounded corners=0.76bp] (107,524.5) rectangle (122,539.5);
+  \fill[a2fNeutralStroke, fill opacity=0.92, rounded corners=0.76bp] (124,524.5) rectangle (139,539.5);
+  \node[a2f text=8, a2f label={mx_diag/1}{80.13}, text=a2fNeutralText] at (106,460.9) {Diagonal};
+  \node[a2f text=7, a2f label={mx_diag/2}{80.13}, text=a2fSubInk] at (106,560.4) {identity};
+  \node[a2f box={24.94}{24.94}{mx_diag}] (mx_diag) at (106,506.5) {};
+
+  % code_hdr (code)
+  \filldraw[fill=a2fF8FAFC, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={code}{code_hdr}] (322,444.5) rectangle (581,568.5);
+  \fill[a2fNeutralFill] (330,444.5) -- (573,444.5) .. controls (578.33,444.5) and (581,447.17) .. (581,452.5) -- (581,477.5) -- (322,477.5) -- (322,452.5) .. controls (322,447.17) and (324.67,444.5) .. (330,444.5) -- cycle;
+  \draw[a2fNeutralStroke, line width=0.34bp] (322,477.5) -- (581,477.5);
+  \draw[a2fNeutralStroke, line width=0.51bp, line cap=round] (337.3,458.4) -- (337.3,455.9) .. controls (337.3,454.13) and (338.73,452.7) .. (340.5,452.7) .. controls (342.27,452.7) and (343.7,454.13) .. (343.7,455.9) -- (343.7,458.4);
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.51bp, line cap=round, fill opacity=0.2, rounded corners=0.6bp] (335.7,458.4) rectangle (345.3,465.2);
+  \node[a2f text=8, a2f label={code_hdr/1}{50.18}, anchor=base west, text=a2fNeutralText] at (352,466.4) {train.py};
+  \node[a2f text=7, a2f label={code_hdr/2}{31.84}, anchor=base east, text=a2fSubInk] at (569,465.5) {py};
+  \atflines{
+    \node[a2f mono=7, a2f label={code_hdr/3.1}{93.35}, text=a2fInk] at (334,501.2) {for x in data:};
+    \node[a2f mono=7, a2f label={code_hdr/3.2}{93.35}, text=a2fInk] at (334,526.8) {loss = f(x) <\&> \textquotesingle{}q\textquotesingle{}};
+    \node[a2f mono=7, a2f label={code_hdr/3.3}{93.35}, text=a2fInk] at (334,552.4) {loss.backward()};
+  }
+  \node[a2f box={97.89}{46.87}{code_hdr}] (code_hdr) at (451.5,506.5) {};
+
+  % code_plain (code)
+  \filldraw[fill=a2fF8FAFC, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={code}{code_plain}] (742,473.5) rectangle (892,539.5);
+  \atflines{
+    \node[a2f mono=7, a2f label={code_plain/1.1}{52.16}, text=a2fInk] at (754,497.2) {a = b \textasciicircum{} 2};
+    \node[a2f mono=7, a2f label={code_plain/1.2}{52.16}, text=a2fInk] at (754,522.8) {c = a\_\{1\}};
+  }
+  \node[a2f box={56.69}{24.94}{code_plain}] (code_plain) at (817,506.5) {};
+
+  % ch_flow (chart_mini)
+  \draw[a2fSubInk, line width=0.45bp] (1056,480.5) -- (1056,532.5);
+  \draw[a2fSubInk, line width=0.45bp] (1056,529.5) -- (1260,529.5);
+  \draw[a2fNeutralStroke, line width=0.76bp, line cap=round, line join=round] (1062,520.3) -- (1110,501.9) -- (1158,511.1) -- (1206,483.5) -- (1254,492.7);
+  \fill[a2fNeutralStroke] (1110,501.9) circle[radius=3];
+  \node[a2f text=8, a2f label={ch_flow/1}{39.46}, text=a2fNeutralText] at (1158,460.9) {Flow chart};
+  \node[a2f text=7, a2f label={ch_flow/2}{95.24}, text=a2fSubInk] at (1158,553.4) {frameless};
+  \node[a2f box={77.1}{19.65}{ch_flow}] (ch_flow) at (1158,506.5) {};
+
+  % ch_line (chart_mini)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={chart_mini}{ch_line}] (21,646.5) rectangle (191,745.5);
+  \draw[a2fSubInk, line width=0.45bp] (33,684) -- (33,736);
+  \draw[a2fSubInk, line width=0.45bp] (33,733) -- (179,733);
+  \draw[a2fNeutralStroke, line width=0.76bp, line cap=round, line join=round] (39,714.3) -- (83.7,703.6) -- (128.3,707.4) -- (173,687);
+  \fill[a2fNeutralStroke] (173,687) circle[radius=3];
+  \node[a2f text=8, a2f label={ch_line/1}{64.25}, text=a2fNeutralText] at (106,671.4) {Line chart};
+  \node[a2f box={64.25}{37.42}{ch_line}] (ch_line) at (106,696) {};
+
+  % ch_bar (chart_mini)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={chart_mini}{ch_bar}] (322,646.5) rectangle (581,745.5);
+  \draw[a2fSubInk, line width=0.45bp] (334,684) -- (334,736);
+  \draw[a2fSubInk, line width=0.45bp] (334,733) -- (569,733);
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.34bp, rounded corners=0.57bp] (340,722.8) rectangle (410.7,733);
+  \filldraw[fill=a2fNeutralFillEnd, draw=a2fNeutralStroke, line width=0.34bp, rounded corners=0.57bp] (415.7,712.6) rectangle (486.4,733);
+  \filldraw[fill=a2fNeutralFillEnd, draw=a2fNeutralStroke, line width=0.34bp, rounded corners=0.57bp] (491.3,687) rectangle (562,733);
+  \node[a2f text=8, a2f label={ch_bar/1}{97.89}, text=a2fNeutralText] at (451.5,671.4) {Bars};
+  \node[a2f box={97.89}{37.42}{ch_bar}] (ch_bar) at (451.5,696) {};
+
+  % as_lg (asset)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{as_lg}] (712,592.5) rectangle (922,799.5);
+  \filldraw[fill=a2fFCFCFD, draw=a2fNeutralStroke, line width=0.45bp, dash pattern=on 1.51bp off 1.13bp, rounded corners=2.27bp] (719,629.6) rectangle (915,739.9);
+  \node[a2f text=7, a2f label={as_lg/1}{74.08}, text=a2fSubInk] at (817,690.9) {[visual asset]};
+  \node[a2f text=8, a2f label={as_lg/2}{79.37}, text=a2fNeutralText] at (817,763.7) {Large wide asset};
+  \node[a2f text=7, a2f label={as_lg/3}{79.37}, text=a2fSubInk] at (817,786.3) {16:9};
+  \fill[a2fNeutralBadgeFill, rounded corners=4.72bp] (874,597.5) rectangle (915,622.5);
+  \node[a2f text=7, a2f label={as_lg/4}{15.5}, font=\bfseries, text=white] at (894.5,616.1) {gen};
+  \node[a2f box={79.37}{78.24}{as_lg}] (as_lg) at (817,696) {};
+
+  % as_tall (asset)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{as_tall}] (1097,601.5) rectangle (1219,790.5);
+  \filldraw[fill=a2fFCFCFD, draw=a2fNeutralStroke, line width=0.45bp, dash pattern=on 1.51bp off 1.13bp, rounded corners=2.27bp] (1104,608.7) rectangle (1212,752.7);
+  \node[a2f text=7, a2f label={as_tall/1}{40.82}, text=a2fSubInk] at (1158,686.8) {[visual asset]};
+  \node[a2f text=8, a2f label={as_tall/2}{46.11}, text=a2fNeutralText] at (1158,776.6) {Tall};
+  \node[a2f box={46.11}{71.43}{as_tall}] (as_tall) at (1158,696) {};
+
+  % as_sq (asset)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{as_sq}] (27,823.5) rectangle (185,1012.5);
+  \filldraw[fill=a2fFCFCFD, draw=a2fNeutralStroke, line width=0.45bp, dash pattern=on 1.51bp off 1.13bp, rounded corners=2.27bp] (34,830.7) rectangle (178,974.7);
+  \node[a2f text=7, a2f label={as_sq/1}{54.43}, text=a2fSubInk] at (106,908.8) {[visual asset]};
+  \node[a2f text=8, a2f label={as_sq/2}{59.72}, text=a2fNeutralText] at (106,998.6) {Square};
+  \node[a2f box={59.72}{71.43}{as_sq}] (as_sq) at (106,918) {};
+
+  % as_32 (asset)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{as_32}] (372.5,847.5) rectangle (530.5,988.5);
+  \filldraw[fill=a2fFCFCFD, draw=a2fNeutralStroke, line width=0.45bp, dash pattern=on 1.51bp off 1.13bp, rounded corners=2.27bp] (379.5,854.7) rectangle (523.5,950.7);
+  \node[a2f text=7, a2f label={as_32/1}{54.43}, text=a2fSubInk] at (451.5,908.8) {[visual asset]};
+  \node[a2f text=8, a2f label={as_32/2}{59.72}, text=a2fNeutralText] at (451.5,974.6) {Three by two};
+  \node[a2f box={59.72}{53.29}{as_32}] (as_32) at (451.5,918) {};
+
+  % note_tag (note)
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, rounded corners=3.02bp, a2f frame={note}{note_tag}] (759,849) rectangle (875,987);
+  \node[a2f text=8, a2f label={note_tag/1}{39.31}, anchor=base west, text=a2fNeutralText] at (771,874.9) {Tag note};
+  \draw[a2fEdgeLoss, line width=0.68bp, line cap=round] (772,889.9) -- (779,896.9) (779,889.9) -- (772,896.9);
+  \node[a2f text=7, a2f label={note_tag/2}{33.26}, anchor=base west, text=a2fSubInk] at (787,899.5) {fails};
+  \draw[a2fEdgeLoss, line width=0.68bp, line cap=round] (772,914.3) -- (779,921.3) (779,914.3) -- (772,921.3);
+  \atflines{
+    \node[a2f text=7, a2f label={note_tag/3.1}{33.26}, anchor=base west, text=a2fSubInk] at (787,923.9) {also fails};
+    \node[a2f text=7, a2f label={note_tag/3.2}{33.26}, anchor=base west, text=a2fSubInk] at (787,948.4) {plain item};
+  }
+  \draw[a2fNeutralStroke, line width=0.68bp, line cap=round, line join=round] (771,967.3) -- (774.2,970.6) -- (780.2,963.2);
+  \node[a2f text=7, a2f label={note_tag/4}{33.26}, anchor=base west, text=a2fSubInk] at (787,972.9) {passes};
+  \node[a2f box={43.84}{52.16}{note_tag}] (note_tag) at (817,918) {};
+
+  % note_check (note)
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, rounded corners=3.02bp, a2f frame={note}{note_check}] (1106.5,873.5) rectangle (1209.5,962.5);
+  \node[a2f text=8, a2f label={note_check/1}{34.39}, anchor=base west, text=a2fNeutralText] at (1118.5,899.4) {Checklist};
+  \draw[a2fNeutralStroke, line width=0.68bp, line cap=round, line join=round] (1118.5,918.3) -- (1121.7,921.6) -- (1127.7,914.2);
+  \node[a2f text=7, a2f label={note_check/2}{28.35}, anchor=base west, text=a2fSubInk] at (1134.5,923.9) {first};
+  \draw[a2fNeutralStroke, line width=0.68bp, line cap=round, line join=round] (1118.5,942.8) -- (1121.7,946.1) -- (1127.7,938.7);
+  \node[a2f text=7, a2f label={note_check/3}{28.35}, anchor=base west, text=a2fSubInk] at (1134.5,948.4) {second};
+  \node[a2f box={38.93}{33.64}{note_check}] (note_check) at (1158,918) {};
+
+  % note_plain (note)
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, dash pattern=on 1.51bp off 1.13bp, rounded corners=3.02bp, a2f frame={note}{note_plain}] (32,1058) rectangle (180,1125);
+  \atflines{
+    \node[a2f text=8, a2f label={note_plain/1.1}{51.4}, anchor=base west, text=a2fNeutralText] at (44,1084.2) {Callout};
+    \node[a2f text=8, a2f label={note_plain/1.2}{51.4}, anchor=base west, text=a2fNeutralText] at (44,1110) {without items};
+  }
+  \node[a2f box={55.94}{25.32}{note_plain}] (note_plain) at (106,1091.5) {};
+
+  % eq_frameless (equation)
+  \node[a2f text=8, a2f label={eq_frameless/1}{41.87}, anchor=base west, text=a2fNeutralText] at (363,1059.4) {Objective};
+  \node[a2f text=7, a2f label={eq_frameless/2}{25.03}, anchor=base east, text=a2fSubInk] at (540,1058.5) {Eq. 3};
+  \atflines{
+    \node[a2f text=8, a2f label={eq_frameless/3.1}{138.96}, text=a2fInk] at (451.5,1102.49) {$\displaystyle L = E[ ||v_{\theta} - u||^{2} ]$};
+    \node[a2f text=8, a2f label={eq_frameless/3.2}{138.34}, text=a2fInk] at (451.5,1130.71) {$\displaystyle u = x_{1} - x_{0}$};
+  }
+  \node[a2f box={69.92}{41.57}{eq_frameless}] (eq_frameless) at (451.5,1091.5) {};
+
+  % eq_badge (equation)
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.53bp, fill opacity=0.55, rounded corners=3.4bp, a2f frame={equation}{eq_badge}] (733,1052) rectangle (901,1131);
+  \fill[a2fNeutralFillEnd] (742,1052) -- (892,1052) .. controls (898,1052) and (901,1055) .. (901,1061) -- (901,1086) -- (733,1086) -- (733,1061) .. controls (733,1055) and (736,1052) .. (742,1052) -- cycle;
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.45] (733,1086) -- (901,1086);
+  \node[a2f text=7, a2f label={eq_badge/1}{58.96}, anchor=base east, text=a2fSubInk] at (889,1073.8) {Eq. 1};
+  \node[a2f text=8, a2f label={eq_badge/2}{63.5}, text=a2fInk] at (817,1114.18) {$\displaystyle y = W x + b$};
+  \node[a2f box={63.5}{29.86}{eq_badge}] (eq_badge) at (817,1091.5) {};
+
+  % eq_plain (equation)
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.53bp, fill opacity=0.55, rounded corners=3.4bp, a2f frame={equation}{eq_plain}] (1053,1068.5) rectangle (1263,1114.5);
+  \node[a2f text=8, a2f label={eq_plain/1}{79.37}, text=a2fInk] at (1158,1096.79) {$\displaystyle p(x) \propto \operatorname{exp}(-E(x))$};
+  \node[a2f box={79.37}{17.39}{eq_plain}] (eq_plain) at (1158,1091.5) {};
+
+  % tn_tokens (tensor)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={tensor}{tn_tokens}] (21,1170.5) rectangle (191,1288);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, rounded corners=1.51bp] (36.5,1219.8) rectangle (55.5,1241.8);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, rounded corners=1.51bp] (60.5,1219.8) rectangle (79.5,1241.8);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, rounded corners=1.51bp] (84.5,1219.8) rectangle (103.5,1241.8);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, rounded corners=1.51bp] (108.5,1219.8) rectangle (127.5,1241.8);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, rounded corners=1.51bp] (132.5,1219.8) rectangle (151.5,1241.8);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, rounded corners=1.51bp] (156.5,1219.8) rectangle (175.5,1241.8);
+  \node[a2f text=8, a2f label={tn_tokens/1}{64.25}, text=a2fNeutralText] at (106,1195.4) {Tokens};
+  \node[a2f text=7, a2f label={tn_tokens/2}{64.25}, text=a2fSubInk] at (106,1274.9) {N\,×\,d};
+  \node[a2f box={64.25}{44.41}{tn_tokens}] (tn_tokens) at (106,1229.25) {};
+
+  % tn_slices (tensor)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={tensor}{tn_slices}] (322,1170.5) rectangle (581,1288);
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.45bp, rounded corners=1.51bp] (432.5,1211.5) rectangle (476.5,1253.5);
+  \filldraw[fill=a2fNeutralFillEnd, draw=a2fNeutralStroke, line width=0.45bp, rounded corners=1.51bp] (426.5,1208) rectangle (470.5,1250);
+  \node[a2f text=8, a2f label={tn_slices/1}{97.89}, text=a2fNeutralText] at (451.5,1195.4) {Slices};
+  \node[a2f box={97.89}{44.41}{tn_slices}] (tn_slices) at (451.5,1229.25) {};
+
+  % tn_patch (tensor)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={tensor}{tn_patch}] (712,1170.5) rectangle (922,1288);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.45, rounded corners=0.94bp] (771,1213.3) rectangle (787,1229.3);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.55, rounded corners=0.94bp] (790,1213.3) rectangle (806,1229.3);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.65, rounded corners=0.94bp] (809,1213.3) rectangle (825,1229.3);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.75, rounded corners=0.94bp] (828,1213.3) rectangle (844,1229.3);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.85, rounded corners=0.94bp] (847,1213.3) rectangle (863,1229.3);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.55, rounded corners=0.94bp] (771,1232.3) rectangle (787,1248.3);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.65, rounded corners=0.94bp] (790,1232.3) rectangle (806,1248.3);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.75, rounded corners=0.94bp] (809,1232.3) rectangle (825,1248.3);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.85, rounded corners=0.94bp] (828,1232.3) rectangle (844,1248.3);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.95, rounded corners=0.94bp] (847,1232.3) rectangle (863,1248.3);
+  \node[a2f text=8, a2f label={tn_patch/1}{79.37}, text=a2fNeutralText] at (817,1195.4) {Patches};
+  \node[a2f box={79.37}{44.41}{tn_patch}] (tn_patch) at (817,1229.25) {};
+
+  % m_solid -> m_muted (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e1}] (191,131.5) -- (358.5,131.5);
+
+  % io_chip -> op_pill (cond)
+  \draw[a2f cond, -{a2f}, a2f edge={cond}{e2}] (167,264) -- (427.5,264);
+
+  % op_mlp -> mx_dense (stopgrad)
+  \draw[a2f stopgrad, -{a2f}, a2f edge={stopgrad}{e3}] (847.5,371) -- (1053,371);
+  \fill[a2f64748B, rounded corners=1.32bp] (937.8,360) rectangle (962.8,382);
+  \node[a2f text=7, a2f label={e3/1}{9.45}, font=\bfseries, text=white] at (950.3,377.3) {sg};
+
+  % code_hdr -> ch_flow (loss)
+  \draw[a2f loss, {a2f}-{a2f}, a2f edge={loss}{e4}] (451.5,444.5) -- (451.5,403) .. controls (451.5,399) and (453.5,397) .. (457.5,397) -- (1039,397) .. controls (1043,397) and (1045,399) .. (1045,403) -- (1045,421) .. controls (1045,425) and (1047,427) .. (1051,427) -- (1099.8,427) .. controls (1103.8,427) and (1105.8,429) .. (1105.8,433) -- (1105.8,480.5);
+
+  % as_lg -> note_tag (ema)
+  \draw[a2f ema, -{a2f}, a2f edge={ema}{e5}] (817,799.5) -- (817,849);
+
+  % label of e1
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (209.8,103.6) rectangle (324.2,127.5);
+  \node[a2f text=7, a2f label={e1/1}{43.24}, text=a2fEdgeDefault] at (267,121) {hidden in cold};
+
+  % label of e2
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (281.6,236.2) rectangle (297.5,260.1);
+  \node[a2f text=7, a2f label={e2/1}{5.97}, text=a2fEdgeCond] at (289.5,253.5) {c};
+
+  % label of e3
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (911.1,330.2) rectangle (973.9,354.1);
+  \node[a2f text=7, a2f label={e3/2}{23.74}, text=a2fEdgeControl] at (942.5,347.5) {sg path};
+
+  % legend
+  \draw[a2fPanelStroke, line width=0.34bp] (21,1299) -- (1263,1299);
+  \fill[a2f656E92, rounded corners=1.51bp, a2f legend={every block,every module}{m_solid}{legend/1}] (439.7,1308.5) rectangle (459.7,1321.5);
+  \node[a2f text=7, a2f label={legend/1}{30.58}, anchor=base west, text=a2fSubInk] at (469.7,1321.1) {Primary};
+  \draw[a2fEdgeControl, line width=0.68bp, dash pattern=on 1.32bp off 0.76bp on 1.32bp off 2.65bp, a2f legend={every edge,every stopgrad}{e3}{legend/2}] (550.6,1315) -- (574.6,1315);
+  \node[a2f text=7, a2f label={legend/2}{38.06}, anchor=base west, text=a2fSubInk] at (582.6,1321.1) {Stop-grad};
+  \node[a2f text=7, a2f label={legend/3}{216.83}, anchor=base west, text=a2fSubInk] at (710.3,1321.1) {Plain legend entry};
+\end{tikzpicture}%

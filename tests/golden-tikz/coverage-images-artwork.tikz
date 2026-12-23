@@ -1,0 +1,98 @@
+% Written by Agent2Figure (TikZ export 2). Prints 79.2 mm wide.
+% Needs \usepackage{a2f-tikz} in the preamble (a2f-tikz.sty, written beside this file).
+% Needs the folder figure-images/ beside this file. LaTeX before October 2020 looks only in \graphicspath.
+% Wrote the image figure-images/contain.png
+% Wrote the image figure-images/cover.png
+% Wrote the image figure-images/jpeg.jpg
+\atfrequire{4}%
+\begin{tikzpicture}[
+  a2f figure=0.133333,
+  a2f font=carlito,
+  a2f script min=5,
+  a2f min size=7,
+  a2f flow/.style={draw=a2fEdgeDefault, line width=0.76bp, line cap=round, line join=round},
+]
+  \atfcolor{a2fInk}{000000}
+  \atfcolor{a2fNeutralStroke}{7B8794}
+  \atfcolor{a2fNeutralText}{1F2933}
+  \atfcolor{a2f24415F}{24415F}
+  \atfcolor{a2fE9EEF6}{E9EEF6}
+  \atfcolor{a2fF28E2B}{F28E2B}
+  \atfcolor{a2f4C9BE8}{4C9BE8}
+  \atfcolor{a2f1B3A63}{1B3A63}
+  \atfcolor{a2f111111}{111111}
+  \atfcolor{a2fDD3333}{DD3333}
+  \atfcolor{a2f33AA33}{33AA33}
+  \atfcolor{a2fB8860B}{B8860B}
+  \atfcolor{a2f7A4FB5}{7A4FB5}
+  \atfcolor{a2fEdgeDefault}{000000}
+  \useasboundingbox (0,0) rectangle (594,461);
+  \node[a2f text=9, a2f label={figure/1}{224.5}, font=\bfseries, text=a2fInk] at (297,42) {Images and artwork};
+
+  % contain (asset)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{contain}] (26,58) rectangle (184,247);
+  \begin{scope}
+    \clip[rounded corners=2.27bp] (33,65.2) rectangle (177,209.2);
+    \node[a2f node] at (105,137.2) {\atfimage[width=54.43bp, height=36.28bp]{figure-images/contain.png}};
+  \end{scope}
+  \draw[a2fNeutralStroke, line width=0.34bp, draw opacity=0.5, rounded corners=2.27bp] (33,65.2) rectangle (177,209.2);
+  \node[a2f text=8, a2f label={contain/1}{59.72}, text=a2fNeutralText] at (105,233.1) {PNG, contained};
+  \node[a2f box={59.72}{71.43}{contain}] (contain) at (105,152.5) {};
+
+  % cover (asset)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{cover}] (218,58) rectangle (376,247);
+  \begin{scope}
+    \clip[rounded corners=2.27bp] (225,65) rectangle (369,209.5);
+    \node[a2f node] at (297,137.25) {\atfimage[width=79.44bp, height=54.61bp]{figure-images/cover.png}};
+  \end{scope}
+  \draw[a2fNeutralStroke, line width=0.34bp, draw opacity=0.5, rounded corners=2.27bp] (225,65) rectangle (369,209.5);
+  \node[a2f text=8, a2f label={cover/1}{59.72}, text=a2fNeutralText] at (297,233.3) {PNG, cropped};
+  \node[a2f box={59.72}{71.43}{cover}] (cover) at (297,152.5) {};
+
+  % jpeg (asset)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{jpeg}] (410,76) rectangle (568,229);
+  \begin{scope}
+    \clip[rounded corners=2.27bp] (417,83.2) rectangle (561,191.2);
+    \node[a2f node] at (489,137.2) {\atfimage[width=27.21bp, height=40.82bp]{figure-images/jpeg.jpg}};
+  \end{scope}
+  \draw[a2fNeutralStroke, line width=0.34bp, draw opacity=0.5, rounded corners=2.27bp] (417,83.2) rectangle (561,191.2);
+  \node[a2f text=8, a2f label={jpeg/1}{59.72}, text=a2fNeutralText] at (489,215.1) {JPEG of $x_t$};
+  \node[a2f box={59.72}{57.83}{jpeg}] (jpeg) at (489,152.5) {};
+
+  % arm (symbol)
+  \begin{scope}
+    \clip (119.5,285) rectangle (305.5,409);
+    \fill[a2f24415F, rounded corners=1.76bp] (128.8,387.3) rectangle (197,402.8);
+    \filldraw[fill=a2fE9EEF6, draw=a2f24415F, line width=1.76bp, rounded corners=2.93bp] (153.6,331.5) rectangle (172.2,390.4);
+    \filldraw[fill=a2fE9EEF6, draw=a2f24415F, line width=1.76bp] (167.4,317.16) -- (235.21,295.13) .. controls (239.28,293.8) and (243.65,296.03) .. (244.97,300.1) -- (245.93,303.05) .. controls (247.25,307.12) and (245.03,311.49) .. (240.95,312.82) -- (173.14,334.85) .. controls (169.07,336.17) and (164.7,333.94) .. (163.38,329.87) -- (162.42,326.93) .. controls (161.1,322.86) and (163.33,318.48) .. (167.4,317.16) -- cycle;
+    \filldraw[fill=a2fF28E2B, draw=a2f24415F, line width=1.46bp] (162.9,331.5) circle[radius=10.85];
+    \filldraw[fill=a2fF28E2B, draw=a2f24415F, line width=1.46bp] (246.6,303.6) circle[radius=9.3];
+    \draw[a2f24415F, line width=2.34bp, line cap=round] (252.8,300.5) -- (290,291.2) (252.8,306.7) -- (290,319.1);
+  \end{scope}
+  \node[a2f text=7, a2f label={arm/1}{160.63}, text=a2fNeutralText] at (212.5,428.9) {Robot arm};
+  \node[a2f box={62.1}{43.35}{arm}] (arm) at (210.95,345.45) {};
+
+  % shapes (symbol)
+  \begin{scope}
+    \clip (347.5,303.8) rectangle (474.5,388.8);
+    \shadedraw[top color=a2f4C9BE8, bottom color=a2f1B3A63, draw=a2f111111, line width=0.48bp, rounded corners=2.4bp] (351.73,308.2) rectangle (415.23,350.53);
+    \begin{scope}[transparency group, opacity=0.5]
+      \fill[a2fDD3333] (406.77,350.53) circle[radius=16.93];
+      \fill[a2f33AA33] (423.7,350.53) circle[radius=16.93];
+    \end{scope}
+    \begin{scope}
+      \clip (449.1,329.37) circle[radius=19.05];
+      \fill[a2fB8860B] (427.93,308.2) rectangle (470.27,333.6);
+    \end{scope}
+    \fill[a2f7A4FB5] (368.67,363.23) -- (379.25,380.17) -- (358.08,380.17) -- cycle;
+    \draw[a2f7A4FB5, line width=0.8bp] (398.3,371.7) -- (381.37,382.28) -- (381.37,361.12) -- cycle;
+  \end{scope}
+  \node[a2f text=7, a2f label={shapes/1}{138.33}, text=a2fNeutralText] at (411,408.7) {Shapes $\theta$};
+  \node[a2f box={45.04}{28.64}{shapes}] (shapes) at (410.68,345.45) {};
+
+  % contain -> arm (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e1}] (158,247) -- (158,288.1);
+
+  % arm -> shapes (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e2}] (293.1,345.5) -- (351.1,345.5);
+\end{tikzpicture}%

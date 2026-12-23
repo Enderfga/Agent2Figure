@@ -9,9 +9,10 @@ import { fileURLToPath } from 'node:url';
 import { type AssetProvider, type ResolvedAssetsSummary, findPlaceholderAssets, listAssetNodes, resolveSpecAssets } from './assets/provider.js';
 import { type SvgAuditReport, auditSvg } from './audit/svg-audit.js';
 import type { ResolvedPrintTarget } from './compiler/figure-theme.js';
-import { compileFigureSpec } from './compiler/index.js';
+import { type CompileResult, compileFigureSpec } from './compiler/index.js';
 import type { RoutingDiagnostic } from './compiler/router.js';
 import type { PaletteName, VenuePresetName } from './compiler/palettes.js';
+import { STYLE_FILE, WROTE_IMAGE, exportTikz, standaloneName, tikzPrefixProblem } from './export/tikz/index.js';
 import { exportSvgToVectorPdf, renderSvgToPng, toGrayscalePng } from './render/renderer.js';
 import { type Diagnostic, type LocationIndex, formatDiagnostic } from './spec/errors.js';
 import { loadSpecFile } from './spec/load.js';
@@ -226,6 +227,91 @@ export function auditFileName(prefix: string): string {
   return prefix === 'figure' ? 'audit.json' : `${prefix}.audit.json`;
 }
 
+/** A prefix names files in the output directory; it cannot lead out of it. */
+export function checkPrefix(prefix: string): void {
+  if (/[\\/]/.test(prefix) || prefix === '') throw new InputError(`the output prefix is a file name prefix, not a path: "${prefix}"`);
+}
+
+/** A prefix for the LaTeX export, which also names files that LaTeX reads. */
+export function checkTikzPrefix(prefix: string): void {
+  const problem = tikzPrefixProblem(prefix);
+  if (problem) throw new InputError(problem);
+}
+
+/**
+ * Writes the LaTeX export of a figure compiled with `interchange: true`. A file that already says the
+ * same is left alone: `a2f watch` often writes into a folder it watches, and latexmk looks at file
+ * times. The picture comes last, so the rest is in place when something waiting for it wakes up.
+ */
+export function writeTikz(compiled: CompileResult, outDir: string, prefix: string): { files: Record<string, string>; warnings: string[] } {
+  const folder = path.join(outDir, `${prefix}-images`);
+  const before = writtenImages(outDir, prefix);
+  // Files in the folder that no export wrote, such as the spec's own pictures: the images take other names
+  const found = fs.statSync(folder, { throwIfNoEntry: false })?.isDirectory() ? fs.readdirSync(folder).map((f) => `${prefix}-images/${f}`) : [];
+  const tikz = exportTikz(compiled, { prefix, avoid: found.filter((f) => !before.includes(f)) });
+  const write = (name: string, data: string | Uint8Array): string => {
+    const file = path.join(outDir, name);
+    const bytes = Buffer.from(data);
+    try {
+      if (fs.readFileSync(file).equals(bytes)) return file;
+    } catch {
+      // new or unreadable: written below, where an error names the file
+    }
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, bytes);
+    return file;
+  };
+  if (tikz.images.length > 0 && fs.existsSync(folder) && !fs.statSync(folder).isDirectory()) {
+    throw new Error(`cannot write the figure's images: ${folder} is a file, not a folder`);
+  }
+  for (const image of tikz.images) write(image.path, image.data);
+  // Pictures the earlier export wrote (its .tikz names them) that this one no longer uses. Nothing else
+  // in the folder is touched, and nothing behind a link to another folder.
+  // A disk that ignores case holds Photo.png and photo.png as one file: compared by the file itself
+  const fileId = (name: string) => {
+    const st = fs.statSync(path.join(outDir, name), { throwIfNoEntry: false });
+    return st ? `${st.dev}:${st.ino}` : null;
+  };
+  const used = new Set(tikz.images.map((i) => fileId(i.path)));
+  if (before.length > 0 && fs.lstatSync(folder, { throwIfNoEntry: false })?.isDirectory()) {
+    for (const name of before) {
+      const id = fileId(name);
+      if (id && !used.has(id)) fs.rmSync(path.join(outDir, name), { force: true });
+    }
+    if (fs.readdirSync(folder).length === 0) fs.rmdirSync(folder);
+  }
+  const tikzStyle = write(STYLE_FILE, tikz.style);
+  const tex = write(standaloneName(prefix), tikz.standalone);
+  return {
+    files: {
+      tikz: write(`${prefix}.tikz`, tikz.tikz),
+      tex,
+      tikzStyle,
+      ...(tikz.images.length > 0 ? { tikzImages: path.join(outDir, `${prefix}-images`) } : {}),
+    },
+    warnings: tikz.warnings.map((w) => `TikZ export: ${w}`),
+  };
+}
+
+/** The images the `<prefix>.tikz` already in `outDir` places from `<prefix>-images/`: ones an export wrote. */
+function writtenImages(outDir: string, prefix: string): string[] {
+  let old: string;
+  try {
+    old = fs.readFileSync(path.join(outDir, `${prefix}.tikz`), 'utf8');
+  } catch {
+    return [];
+  }
+  const folder = `${prefix}-images/`;
+  // Only the header the export writes, which no text of the spec reaches: it ends where the code begins
+  const lines = old.split(/\r?\n/);
+  const code = lines.findIndex((l) => !l.startsWith('%'));
+  const header = code < 0 ? lines : lines.slice(0, code);
+  return header
+    .filter((l) => l.startsWith(WROTE_IMAGE))
+    .map((l) => l.slice(WROTE_IMAGE.length))
+    .filter((f) => f.startsWith(folder) && /^[A-Za-z0-9_-]+\.[a-z]+$/.test(f.slice(folder.length)));
+}
+
 // ─── compile ─────────────────────────────────────────────────────────────────
 
 export interface CompileJobOptions {
@@ -236,6 +322,8 @@ export interface CompileJobOptions {
   trim?: boolean;
   pptx?: boolean;
   pptxGroups?: boolean;
+  /** Also write the figure as LaTeX: `<prefix>.tikz`, a document that holds it, `a2f-tikz.sty`, and its images. */
+  tikz?: boolean;
   /** Run the audit (always on with strict). */
   audit?: boolean;
   /** Fail on hard audit violations, edges the router could not draw, and asset placeholders. */
@@ -268,6 +356,7 @@ export interface CompileJobResult {
   pdfError?: string;
   trimError?: string;
   pptxError?: string;
+  tikzError?: string;
   assets?: Partial<ResolvedAssetsSummary> & { placeholders: Array<{ nodeId: string; reason: string }> };
   audit?: AuditReport;
   /** The color preview PNG, for callers that return it inline. */
@@ -277,7 +366,8 @@ export interface CompileJobResult {
 export async function runCompileJob(opts: CompileJobOptions): Promise<CompileJobResult> {
   if (opts.trim && !opts.pdf) throw new InputError('--trim crops the exported PDF: add --pdf, or drop --trim');
   const prefix = opts.prefix ?? 'figure';
-  if (/[\\/]/.test(prefix) || prefix === '') throw new InputError(`the output prefix is a file name prefix, not a path: "${prefix}"`);
+  if (opts.tikz) checkTikzPrefix(prefix);
+  else checkPrefix(prefix);
   const absSpec = path.resolve(opts.specPath);
   const specDir = path.dirname(absSpec);
   const { raw, source } = readSpecFile(absSpec);
@@ -304,7 +394,7 @@ export async function runCompileJob(opts: CompileJobOptions): Promise<CompileJob
   const emitOpts = { assetBaseDir: specDir, hrefBaseDir: outDir, embedAssets: opts.embedAssets ?? 'inline', source } as const;
   // The spec as written is compiled (and embedded in the SVG) unless resolved assets changed it.
   const input = assets.spec === pre.spec ? resolved.spec : assets.spec;
-  const compiled = compileFigureSpec(input, emitOpts);
+  const compiled = compileFigureSpec(input, { ...emitOpts, interchange: opts.tikz });
   if (!compiled.ok) {
     return {
       ok: false,
@@ -395,6 +485,19 @@ export async function runCompileJob(opts: CompileJobOptions): Promise<CompileJob
     }
   }
 
+  let tikzError: string | undefined;
+  if (opts.tikz) {
+    try {
+      const tikz = writeTikz(compiled, outDir, prefix);
+      Object.assign(files, tikz.files);
+      warnings.push(...tikz.warnings);
+      if (opts.strict) failures.push(...tikz.warnings.map((w) => `${w} (--strict)`));
+    } catch (e) {
+      tikzError = (e as Error).message;
+      failures.push(`TikZ export failed: ${tikzError}`);
+    }
+  }
+
   const { target: print, audit: auditPrint } = compiledPrint(compiled.svg, compiled.spec, resolved.target);
   let audit: AuditReport | undefined;
   if (opts.audit || opts.strict) {
@@ -416,6 +519,7 @@ export async function runCompileJob(opts: CompileJobOptions): Promise<CompileJob
     ...(pdfError ? { pdfError } : {}),
     ...(trimError ? { trimError } : {}),
     ...(pptxError ? { pptxError } : {}),
+    ...(tikzError ? { tikzError } : {}),
     ...(assets.summary || placeholders.length > 0 ? { assets: { ...(assets.summary ?? {}), placeholders: placeholders.map(({ nodeId, reason }) => ({ nodeId, reason })) } } : {}),
     ...(audit ? { audit } : {}),
     png,

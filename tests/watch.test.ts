@@ -7,6 +7,7 @@ import path from 'node:path';
 import { PNG } from 'pngjs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { serveWatch, type WatchServerHandle } from '../src/index.js';
+import { runCompileJob } from '../src/jobs.js';
 
 const handles: WatchServerHandle[] = [];
 const dirs: string[] = [];
@@ -205,6 +206,66 @@ describe('watch workbench', () => {
       server.closeAllConnections();
       await new Promise<void>((resolve) => server.close(() => resolve()));
     }
+  }, 60_000);
+
+  it('keeps the LaTeX export current in the folder it watches, without building twice', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'a2f-watch-'));
+    dirs.push(dir);
+    const photo = new PNG({ width: 4, height: 3 });
+    photo.data.fill(90);
+    fs.writeFileSync(path.join(dir, 'photo.png'), PNG.sync.write(photo));
+    const spec = path.join(dir, 'spec.json');
+    const write = (label: string) =>
+      fs.writeFileSync(
+        spec,
+        JSON.stringify({
+          meta: { claim: 'latex' },
+          root: { id: 'r', kind: 'row', children: [{ id: 'scene', kind: 'asset', src: 'photo.png', label: 'Scene' }, { id: 'm', kind: 'module', label }] },
+          edges: [{ from: 'scene', to: 'm' }],
+        }),
+      );
+    write('First');
+    const h = await serveWatch({ specPath: spec, port: 0, tikz: true, prefix: 'arch' });
+    handles.push(h);
+    const read = (name: string, from = dir) => fs.readFileSync(path.join(from, name), 'utf-8');
+    expect(read('arch.tikz')).toContain('First');
+    expect(JSON.stringify(await state(h))).not.toContain('data-a2f-rich');
+    const styleWritten = fs.statSync(path.join(dir, 'a2f-tikz.sty')).mtimeMs;
+
+    const before = (await state(h)).build;
+    write('Second');
+    await waitFor(async () => read('arch.tikz').includes('Second'));
+    // The files it wrote lie in the folder it watches; give the watch and the poll time to see them.
+    await new Promise((r) => setTimeout(r, 2600));
+    expect((await state(h)).build).toBe(before + 1);
+    expect(fs.statSync(path.join(dir, 'a2f-tikz.sty')).mtimeMs).toBe(styleWritten);
+
+    // The same files as compile writes
+    const compiled = path.join(dir, 'compiled');
+    await runCompileJob({ specPath: spec, outDir: compiled, prefix: 'arch', tikz: true });
+    for (const name of ['arch.tikz', 'arch-standalone.tex', 'a2f-tikz.sty', ...fs.readdirSync(path.join(compiled, 'arch-images')).map((f) => `arch-images/${f}`)]) {
+      expect(fs.readFileSync(path.join(dir, name)).equals(fs.readFileSync(path.join(compiled, name))), name).toBe(true);
+    }
+
+    // A spec with a mistake leaves the last good figure in place for the paper
+    fs.writeFileSync(spec, '{');
+    await waitFor(async () => !(await state(h)).ok);
+    expect(read('arch.tikz')).toContain('Second');
+  }, 60_000);
+
+  it('reports a LaTeX export it cannot write and still shows the figure', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'a2f-watch-'));
+    dirs.push(dir);
+    const spec = path.join(dir, 'spec.json');
+    writeSpec(spec, 'Shown', false);
+    fs.mkdirSync(path.join(dir, 'figure.tikz'));
+    const h = await serveWatch({ specPath: spec, port: 0, tikz: true });
+    handles.push(h);
+    const s = await state(h);
+    expect(s.ok).toBe(true);
+    expect(s.passed).toBe(false);
+    expect(s.svg).toContain('Shown');
+    expect(s.warnings?.join('\n')).toMatch(/TikZ export failed: .*figure\.tikz/);
   }, 60_000);
 
   it('audits at the width the figure prints at and reports it', async () => {

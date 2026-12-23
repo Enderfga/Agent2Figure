@@ -21,6 +21,7 @@ export * from './compiler/layout.js';
 export * from './compiler/router.js';
 export * from './compiler/svg-emit.js';
 export * from './compiler/index.js';
+export { type TikzExport, type TikzOptions, STYLE_FILE as TIKZ_STYLE_FILE, exportTikz } from './export/tikz/index.js';
 export * from './render/renderer.js';
 export * from './audit/svg-audit.js';
 export * from './evidence/indexer.js';
