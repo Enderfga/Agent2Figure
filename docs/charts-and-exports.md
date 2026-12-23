@@ -347,7 +347,7 @@ The export translates the compiler's own drawing, so a change of a layout, a siz
 3. Cover it with a fixture in `tests/fixtures/` and a unit test in `tests/tikz.test.ts`.
 4. Raise `STYLE_VERSION` in `src/export/tikz/preamble.ts` if the figure needs something new from `a2f-tikz.sty`.
 5. Run `UPDATE_GOLDEN=1 npx vitest run tests/golden-tikz.test.ts` and read the diff.
-6. With TeX installed, run `npx vitest run tests/tikz-compile.test.ts`, which compiles every example and fixture with each engine (it is skipped without TeX). Then `npm run build`, since the two scripts run the built CLI: `node scripts/tikz-evidence.mjs --out-dir out/tikz --case <name>` shows the figure beside the original, and `scripts/tikz-compat.mjs` tries the figures in the document classes of journals and conferences.
+6. With TeX installed, run `npx vitest run tests/tikz-compile.test.ts`, which compiles every example and fixture with each engine (it is skipped without TeX). Without TeX, run the `TeX` workflow on your branch instead (Actions > TeX > Run workflow). Then `npm run build`, since the two scripts run the built CLI: `node scripts/tikz-evidence.mjs --out-dir out/tikz --case <name>` shows the figure beside the original, and `scripts/tikz-compat.mjs` tries the figures in the document classes of journals and conferences.
 
 ## MCP Server and Agent Skill
 
