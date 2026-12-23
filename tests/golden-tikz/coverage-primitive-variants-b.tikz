@@ -1,0 +1,627 @@
+% Written by Agent2Figure (TikZ export 2). Prints 170.67 mm wide.
+% Needs \usepackage{a2f-tikz} in the preamble (a2f-tikz.sty, written beside this file).
+\atfrequire{4}%
+\begin{tikzpicture}[
+  a2f figure=0.133336,
+  a2f font=carlito,
+  a2f script min=5,
+  a2f min size=7,
+  a2f residual/.style={draw=a2fEdgeResidual, line width=0.68bp, dash pattern=on 4.16bp off 1.51bp, line join=round},
+  a2f control/.style={draw=a2fEdgeControl, line width=0.6bp, dash pattern=on 3.02bp off 1.13bp on 0.76bp off 1.13bp on 0.76bp off 1.13bp, line join=round},
+  a2f dashed/.style={draw=a2fEdgeDefault, line width=0.6bp, dash pattern=on 1.51bp off 2.27bp, line join=round},
+  a2f loop/.style={draw=a2fEdgeCond, line width=0.68bp, dash pattern=on 3.78bp off 1.13bp on 0.76bp off 1.13bp, line join=round},
+  a2f flow/.style={draw=a2fEdgeDefault, line width=0.76bp, line cap=round, line join=round},
+]
+  \atfcolor{a2fTrainableStroke}{499260}
+  \atfcolor{a2fTrainableFill}{DAE6DC}
+  \atfcolor{a2fTrainableFillEnd}{CCDDD0}
+  \atfcolor{a2fTrainableText}{10381E}
+  \atfcolor{a2fTrainableSubtext}{2C5F3C}
+  \atfcolor{a2fTrainableBadgeFill}{2C7645}
+  \atfcolor{a2fNeutralStroke}{718096}
+  \atfcolor{a2fSubInk}{4A5568}
+  \atfcolor{a2f38BDF8}{38BDF8}
+  \atfcolor{a2f0284C7}{0284C7}
+  \atfcolor{a2fAuxStroke}{006469}
+  \atfcolor{a2fAuxFill}{E4F4F6}
+  \atfcolor{a2fAuxText}{00373A}
+  \atfcolor{a2fNeutralFill}{F7FAFC}
+  \atfcolor{a2fPanelHeaderFill}{EDF2F7}
+  \atfcolor{a2fNeutralText}{1A202C}
+  \atfcolor{a2fPrimaryFill}{C8D6E6}
+  \atfcolor{a2fEdgeCond}{0F4D92}
+  \atfcolor{a2fPrimaryFillEnd}{BBCCE0}
+  \atfcolor{a2fPrimaryText}{0F2F58}
+  \atfcolor{a2fAccentStroke}{C2410C}
+  \atfcolor{a2fAccentFillEnd}{EFCEC1}
+  \atfcolor{a2fAccentText}{5E291D}
+  \atfcolor{a2fHighlightStroke}{C18C32}
+  \atfcolor{a2fHighlightFill}{F6F0E9}
+  \atfcolor{a2fHighlightText}{422C03}
+  \atfcolor{a2fInk}{111827}
+  \atfcolor{a2fCBD5E1}{CBD5E1}
+  \atfcolor{a2f3B2878}{3B2878}
+  \atfcolor{a2f9E2A5B}{9E2A5B}
+  \atfcolor{a2fE5863B}{E5863B}
+  \atfcolor{a2f475569}{475569}
+  \atfcolor{a2fAccentFill}{F3D9CF}
+  \atfcolor{a2fFrozenFill}{BAC8D4}
+  \atfcolor{a2fFrozenStroke}{407595}
+  \atfcolor{a2fDangerFill}{F5DEDD}
+  \atfcolor{a2fDangerStroke}{AD3C40}
+  \atfcolor{a2f94A3B8}{94A3B8}
+  \atfcolor{a2fEdgeResidual}{2F855A}
+  \atfcolor{a2fEdgeControl}{4A5568}
+  \atfcolor{a2fEdgeDefault}{000000}
+  \pgfdeclareverticalshading{a2f shade 1}{100bp}{color(0bp)=(a2f3B2878); color(25bp)=(a2f3B2878); color(37bp)=(a2f9E2A5B); color(49bp)=(a2fE5863B); color(61bp)=(a2f9E2A5B); color(75bp)=(a2f3B2878); color(100bp)=(a2f3B2878)}
+  \def\atframpA{0/a2f9E2A5B!7!a2f3B2878, 0.042/a2f9E2A5B!22!a2f3B2878, 0.083/a2f9E2A5B!37!a2f3B2878, 0.125/a2f9E2A5B!52!a2f3B2878, 0.167/a2f9E2A5B!67!a2f3B2878, 0.208/a2f9E2A5B!82!a2f3B2878, 0.25/a2f9E2A5B!97!a2f3B2878, 0.292/a2fE5863B!14!a2f9E2A5B, 0.333/a2fE5863B!31!a2f9E2A5B, 0.375/a2fE5863B!48!a2f9E2A5B, 0.417/a2fE5863B!66!a2f9E2A5B, 0.458/a2fE5863B!83!a2f9E2A5B, 0.5/a2f9E2A5B!0!a2fE5863B, 0.542/a2f9E2A5B!18!a2fE5863B, 0.583/a2f9E2A5B!35!a2fE5863B, 0.625/a2f9E2A5B!52!a2fE5863B, 0.667/a2f9E2A5B!70!a2fE5863B, 0.708/a2f9E2A5B!87!a2fE5863B, 0.75/a2f3B2878!5!a2f9E2A5B, 0.792/a2f3B2878!22!a2f9E2A5B, 0.833/a2f3B2878!39!a2f9E2A5B, 0.875/a2f3B2878!57!a2f9E2A5B, 0.917/a2f3B2878!74!a2f9E2A5B, 0.958/a2f3B2878!91!a2f9E2A5B}
+  \useasboundingbox (0,0) rectangle (1280,1174);
+
+  % tz_funnel_expand (trapezoid)
+  \fill[a2fTrainableStroke, fill opacity=0.11] (99.5,77) -- (219.5,57) -- (219.5,161) -- (99.5,141) -- cycle;
+  \shadedraw[left color=a2fTrainableFill, right color=a2fTrainableFillEnd, draw=a2fTrainableStroke, line width=0.57bp, line join=round, a2f frame={trapezoid}{tz_funnel_expand}] (97,74) -- (217,54) -- (217,158) -- (97,138) -- cycle;
+  \draw[a2fTrainableStroke, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp, draw opacity=0.28] (127,73) -- (127,139);
+  \draw[a2fTrainableStroke, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp, draw opacity=0.28] (157,68) -- (157,144);
+  \draw[a2fTrainableStroke, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp, draw opacity=0.28] (187,63) -- (187,149);
+  \draw[a2fTrainableStroke, line width=0.51bp] (111.1,93.6) .. controls (115.43,89.6) and (119.77,89.6) .. (124.1,93.6) .. controls (119.77,97.6) and (115.43,97.6) .. (111.1,93.6) -- cycle;
+  \filldraw[fill=a2fTrainableStroke, draw=a2fTrainableStroke, line width=0.51bp] (117.6,93.6) circle[radius=2.2];
+  \node[a2f text=8, a2f label={tz_funnel_expand/1}{31.67}, text=a2fTrainableText] at (166,100.6) {Decoder};
+  \node[a2f text=7, a2f label={tz_funnel_expand/2}{45.36}, text=a2fTrainableSubtext] at (157,123.2) {upsample};
+  \fill[a2fTrainableBadgeFill, rounded corners=4.72bp] (122.5,20) rectangle (191.5,45);
+  \node[a2f text=7, a2f label={tz_funnel_expand/3}{26.08}, font=\bfseries, text=white] at (157,38.6) {Stage 2};
+  \node[a2f box={45.36}{39.31}{tz_funnel_expand}] (tz_funnel_expand) at (157,106) {};
+
+  % tz_funnel_solid (trapezoid)
+  \fill[a2fNeutralStroke, fill opacity=0.18] (428.5,57) -- (546.5,77) -- (546.5,141) -- (428.5,161) -- cycle;
+  \filldraw[fill=a2fSubInk, draw=a2fSubInk, line width=0.57bp, line join=round, a2f frame={trapezoid}{tz_funnel_solid}] (426,54) -- (544,74) -- (544,138) -- (426,158) -- cycle;
+  \draw[white, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp, draw opacity=0.28] (465.3,64.7) -- (465.3,147.3);
+  \draw[white, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp, draw opacity=0.28] (504.7,71.3) -- (504.7,140.7);
+  \fill[white, fill opacity=0.88] (446.8,98.1) .. controls (451.3,102.6) and (452.3,109.1) .. (446.8,111.1) .. controls (441.3,109.1) and (442.3,103.6) .. (446.8,98.1) -- cycle;
+  \node[a2f text=8, a2f label={tz_funnel_solid/1}{32.84}, text=white] at (494,111.6) {Encoder};
+  \filldraw[fill=white, draw=a2f38BDF8, line width=0.57bp, rounded corners=3.97bp] (427.5,46.5) rectangle (448.5,67.5);
+  \draw[a2f0284C7, line width=0.45bp, line cap=round, line join=round] (438,57) -- (438,50.1) (438,53) -- (436,51.7) (438,53) -- (440,51.7) (438,57) -- (444,53.5) (441.5,55) -- (441.6,52.6) (441.5,55) -- (443.6,56) (438,57) -- (444,60.5) (441.5,59) -- (443.6,58) (441.5,59) -- (441.6,61.4) (438,57) -- (438,63.9) (438,61) -- (440,62.3) (438,61) -- (436,62.3) (438,57) -- (432,60.5) (434.5,59) -- (434.4,61.4) (434.5,59) -- (432.4,58) (438,57) -- (432,53.5) (434.5,55) -- (432.4,56) (434.5,55) -- (434.4,52.6);
+  \filldraw[fill=white, draw=a2f0284C7, line width=0.38bp, line cap=round, line join=round] (438,57) circle[radius=1.2];
+  \node[a2f box={44.6}{39.31}{tz_funnel_solid}] (tz_funnel_solid) at (485,106) {};
+
+  % tz_stacked_one (trapezoid)
+  \fill[a2fAuxStroke, fill opacity=0.18] (758.5,57) -- (872.5,77) -- (872.5,141) -- (758.5,161) -- cycle;
+  \filldraw[fill=a2fAuxStroke, draw=a2fAuxStroke, line width=0.57bp, line join=round, a2f frame={trapezoid}{tz_stacked_one}] (756,54) -- (870,74) -- (870,138) -- (756,158) -- cycle;
+  \filldraw[fill=white, draw=white, line width=0.3bp, fill opacity=0.14, draw opacity=0.28, rounded corners=1.32bp] (767,70) rectangle (859,142);
+  \node[a2f text=8, a2f label={tz_stacked_one/1}{43.09}, text=white] at (813,111.6) {Proj};
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.38bp, rounded corners=4.72bp] (791,20) rectangle (835,45);
+  \node[a2f text=7, a2f label={tz_stacked_one/2}{16.63}, font=\bfseries, text=a2fAuxText] at (813,38.6) {VAE};
+  \node[a2f box={43.09}{39.31}{tz_stacked_one}] (tz_stacked_one) at (813,106) {};
+
+  % tz_frozen_expand (trapezoid)
+  \fill[a2fNeutralStroke, fill opacity=0.11] (1077,77) -- (1192,57) -- (1192,161) -- (1077,141) -- cycle;
+  \shadedraw[left color=a2fNeutralFill, right color=a2fPanelHeaderFill, draw=a2fNeutralStroke, line width=0.57bp, line join=round, a2f frame={trapezoid}{tz_frozen_expand}] (1074.5,74) -- (1189.5,54) -- (1189.5,158) -- (1074.5,138) -- cycle;
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.3bp, fill opacity=0.22, draw opacity=0.25, rounded corners=1.32bp] (1085.5,75.8) rectangle (1111.8,136.2);
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.3bp, fill opacity=0.17, draw opacity=0.25, rounded corners=1.32bp] (1118.8,70) rectangle (1145.1,142);
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.3bp, fill opacity=0.12, draw opacity=0.25, rounded corners=1.32bp] (1152.2,64.2) rectangle (1178.5,147.8);
+  \node[a2f text=8, a2f label={tz_frozen_expand/1}{43.47}, text=a2fNeutralText] at (1132,111.6) {Frozen up};
+  \filldraw[fill=white, draw=a2f38BDF8, line width=0.57bp, rounded corners=3.97bp] (1167,46.5) rectangle (1188,67.5);
+  \draw[a2f0284C7, line width=0.45bp, line cap=round, line join=round] (1177.5,57) -- (1177.5,50.1) (1177.5,53) -- (1175.5,51.7) (1177.5,53) -- (1179.5,51.7) (1177.5,57) -- (1183.5,53.5) (1181,55) -- (1181.1,52.6) (1181,55) -- (1183.1,56) (1177.5,57) -- (1183.5,60.5) (1181,59) -- (1183.1,58) (1181,59) -- (1181.1,61.4) (1177.5,57) -- (1177.5,63.9) (1177.5,61) -- (1179.5,62.3) (1177.5,61) -- (1175.5,62.3) (1177.5,57) -- (1171.5,60.5) (1174,59) -- (1173.9,61.4) (1174,59) -- (1171.9,58) (1177.5,57) -- (1171.5,53.5) (1174,55) -- (1171.9,56) (1174,55) -- (1173.9,52.6);
+  \filldraw[fill=white, draw=a2f0284C7, line width=0.38bp, line cap=round, line join=round] (1177.5,57) circle[radius=1.2];
+  \node[a2f box={43.47}{39.31}{tz_frozen_expand}] (tz_frozen_expand) at (1132,106) {};
+
+  % v_pyramid (volume3d)
+  \begin{scope}[transparency group, opacity=0.85]
+    \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp] (98,255.5) -- (107,248.5) -- (123,248.5) -- (114,255.5) -- cycle;
+  \end{scope}
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.27] (114,255.5) -- (123,248.5) -- (123,300.5) -- (114,307.5) -- cycle;
+  \begin{scope}[transparency group, opacity=0.85]
+    \shadedraw[top color=a2fNeutralFill, bottom color=a2fPanelHeaderFill, draw=a2fNeutralStroke, line width=0.51bp] (98,255.5) rectangle (114,307.5);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.9]
+    \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp] (126,260.7) -- (135,253.7) -- (154,253.7) -- (145,260.7) -- cycle;
+  \end{scope}
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.29] (145,260.7) -- (154,253.7) -- (154,295.3) -- (145,302.3) -- cycle;
+  \begin{scope}[transparency group, opacity=0.9]
+    \shadedraw[top color=a2fNeutralFill, bottom color=a2fPanelHeaderFill, draw=a2fNeutralStroke, line width=0.51bp] (126,260.7) rectangle (145,302.3);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.95]
+    \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp] (154,265.9) -- (163,258.9) -- (185,258.9) -- (176,265.9) -- cycle;
+  \end{scope}
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.3] (176,265.9) -- (185,258.9) -- (185,290.1) -- (176,297.1) -- cycle;
+  \begin{scope}[transparency group, opacity=0.95]
+    \shadedraw[top color=a2fNeutralFill, bottom color=a2fPanelHeaderFill, draw=a2fNeutralStroke, line width=0.51bp] (154,265.9) rectangle (176,297.1);
+  \end{scope}
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.45bp] (182,271.1) -- (191,264.1) -- (216,264.1) -- (207,271.1) -- cycle;
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.45bp, fill opacity=0.32] (207,271.1) -- (216,264.1) -- (216,284.9) -- (207,291.9) -- cycle;
+  \shadedraw[top color=a2fNeutralFill, bottom color=a2fPanelHeaderFill, draw=a2fNeutralStroke, line width=0.51bp] (182,271.1) rectangle (207,291.9);
+  \node[a2f text=8, a2f label={v_pyramid/1}{118.68}, text=a2fNeutralText] at (157,232.9) {Feature pyramid};
+  \node[a2f text=7, a2f label={v_pyramid/2}{118.68}, text=a2fSubInk] at (157,329.4) {multi-scale};
+  \node[a2f box={45.36}{23.06}{v_pyramid}] (v_pyramid) at (157,278) {};
+
+  % v_cube (volume3d)
+  \filldraw[fill=a2fPrimaryFill, draw=a2fEdgeCond, line width=0.45bp] (449,260.5) -- (467,247.5) -- (521,247.5) -- (503,260.5) -- cycle;
+  \filldraw[fill=a2fEdgeCond, draw=a2fEdgeCond, line width=0.45bp, fill opacity=0.32] (503,260.5) -- (521,247.5) -- (521,295.5) -- (503,308.5) -- cycle;
+  \shadedraw[top color=a2fPrimaryFill, bottom color=a2fPrimaryFillEnd, draw=a2fEdgeCond, line width=0.51bp] (449,260.5) rectangle (503,308.5);
+  \draw[a2fEdgeCond, line width=0.28bp, draw opacity=0.32] (467,260.5) -- (467,308.5);
+  \draw[a2fEdgeCond, line width=0.28bp, draw opacity=0.32] (449,276.5) -- (503,276.5);
+  \draw[a2fEdgeCond, line width=0.28bp, draw opacity=0.32] (485,260.5) -- (485,308.5);
+  \draw[a2fEdgeCond, line width=0.28bp, draw opacity=0.32] (449,292.5) -- (503,292.5);
+  \node[a2f text=8, a2f label={v_cube/1}{116.22}, text=a2fPrimaryText] at (485,232.9) {Latent cube};
+  \node[a2f box={27.97}{23.81}{v_cube}] (v_cube) at (485,278) {};
+
+  % v_film (volume3d)
+  \filldraw[fill=white, draw=a2fAccentStroke, line width=0.49bp, rounded corners=1.51bp] (785,253.8) rectangle (821,285.8);
+  \fill[a2fAccentStroke, fill opacity=0.35] (797,265.9) circle[radius=3.5];
+  \draw[a2fAccentStroke, line width=0.45bp, draw opacity=0.55] (790,279.9) -- (801,271.9) -- (810,276.9) -- (816,268.9);
+  \filldraw[fill=a2fAccentFillEnd, draw=a2fAccentStroke, line width=0.49bp, rounded corners=1.51bp] (805,256.9) rectangle (841,288.9);
+  \fill[a2fAccentStroke, fill opacity=0.35] (817,268.9) circle[radius=3.5];
+  \draw[a2fAccentStroke, line width=0.45bp, draw opacity=0.55] (810,282.9) -- (821,274.9) -- (830,279.9) -- (836,271.9);
+  \begin{scope}[transparency group, opacity=0.7]
+    \draw[a2fAccentStroke, line width=0.45bp, -{a2f small}] (789,299.9) -- (837,299.9);
+  \end{scope}
+  \node[a2f text=8, a2f label={v_film/1}{109.61}, text=a2fAccentText] at (813,232.9) {Frames};
+  \node[a2f box={21.92}{18.9}{v_film}] (v_film) at (813,278) {};
+
+  % g_mlp (graph)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={graph}{g_mlp}] (1004,208) rectangle (1260,348);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1081,255.5) -- (1132,252.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1081,255.5) -- (1132,270.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1081,255.5) -- (1132,288.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1081,255.5) -- (1132,306.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1081,279.5) -- (1132,252.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1081,279.5) -- (1132,270.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1081,279.5) -- (1132,288.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1081,279.5) -- (1132,306.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1081,303.5) -- (1132,252.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1081,303.5) -- (1132,270.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1081,303.5) -- (1132,288.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1081,303.5) -- (1132,306.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1132,252.5) -- (1183,255.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1132,252.5) -- (1183,279.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1132,252.5) -- (1183,303.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1132,270.5) -- (1183,255.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1132,270.5) -- (1183,279.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1132,270.5) -- (1183,303.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1132,288.5) -- (1183,255.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1132,288.5) -- (1183,279.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1132,288.5) -- (1183,303.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1132,306.5) -- (1183,255.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1132,306.5) -- (1183,279.5);
+  \draw[a2fNeutralStroke, line width=0.38bp, draw opacity=0.32] (1132,306.5) -- (1183,303.5);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp] (1081,255.5) circle[radius=6];
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp] (1081,279.5) circle[radius=6];
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp] (1081,303.5) circle[radius=6];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.57bp] (1132,252.5) circle[radius=6];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.57bp] (1132,270.5) circle[radius=6];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.57bp] (1132,288.5) circle[radius=6];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.57bp] (1132,306.5) circle[radius=6];
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp] (1183,255.5) circle[radius=6];
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp] (1183,279.5) circle[radius=6];
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp] (1183,303.5) circle[radius=6];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.47bp, fill opacity=0.18, rounded corners=0.6bp] (1081.6,221.7) rectangle (1090,230.1);
+  \draw[a2fNeutralStroke, line width=0.47bp] (1079.4,224.1) -- (1081.6,224.1);
+  \draw[a2fNeutralStroke, line width=0.47bp] (1079.4,227.7) -- (1081.6,227.7);
+  \draw[a2fNeutralStroke, line width=0.47bp] (1090,224.1) -- (1092.2,224.1);
+  \draw[a2fNeutralStroke, line width=0.47bp] (1090,227.7) -- (1092.2,227.7);
+  \node[a2f text=8, a2f label={g_mlp/1}{36.89}, text=a2fNeutralText] at (1141,232.9) {MLP head};
+  \fill[a2fSubInk, rounded corners=4.35bp] (1225,213.4) rectangle (1248,238.4);
+  \node[a2f text=7, a2f label={g_mlp/2}{8.69}, font=\bfseries, text=white] at (1236.5,232) {$\boldsymbol{\theta}$};
+  \node[a2f text=7, a2f label={g_mlp/3}{96.76}, text=a2fSubInk] at (1132,334.9) {3 layers};
+  \node[a2f box={96.76}{52.91}{g_mlp}] (g_mlp) at (1132,278) {};
+
+  % g_mol (graph)
+  \draw[a2fHighlightStroke, line width=0.76bp] (174.1,494.8) -- (174.1,516.8);
+  \draw[a2fHighlightStroke, line width=0.76bp] (174.1,516.8) -- (155,527.8);
+  \draw[a2fHighlightStroke, line width=0.76bp] (155,527.8) -- (135.9,516.8);
+  \draw[a2fHighlightStroke, line width=0.76bp] (135.9,516.8) -- (135.9,494.8);
+  \draw[a2fHighlightStroke, line width=0.76bp] (135.9,494.8) -- (155,483.8);
+  \draw[a2fHighlightStroke, line width=0.76bp] (155,483.8) -- (174.1,494.8);
+  \draw[a2fHighlightStroke, line width=0.68bp] (174.1,494.8) -- (196.1,486.8);
+  \draw[a2fHighlightStroke, line width=0.68bp] (174.1,516.8) -- (198.1,522.8);
+  \draw[a2fHighlightStroke, line width=0.68bp] (135.9,516.8) -- (115.9,524.8);
+  \draw[a2fHighlightStroke, line width=0.42bp, dash pattern=on 1.13bp off 0.94bp, draw opacity=0.6] (155,505.8) circle[radius=12.1];
+  \filldraw[fill=a2fHighlightFill, draw=a2fHighlightStroke, line width=0.57bp] (174.1,494.8) circle[radius=5];
+  \filldraw[fill=a2fHighlightFill, draw=a2fHighlightStroke, line width=0.57bp] (174.1,516.8) circle[radius=5];
+  \filldraw[fill=a2fHighlightFill, draw=a2fHighlightStroke, line width=0.57bp] (155,527.8) circle[radius=5];
+  \filldraw[fill=a2fHighlightFill, draw=a2fHighlightStroke, line width=0.57bp] (135.9,516.8) circle[radius=5];
+  \filldraw[fill=a2fHighlightFill, draw=a2fHighlightStroke, line width=0.57bp] (135.9,494.8) circle[radius=5];
+  \filldraw[fill=a2fHighlightFill, draw=a2fHighlightStroke, line width=0.57bp] (155,483.8) circle[radius=5];
+  \filldraw[fill=a2fTrainableFill, draw=a2fTrainableStroke, line width=0.57bp] (196.1,486.8) circle[radius=6];
+  \filldraw[fill=a2fTrainableFill, draw=a2fTrainableStroke, line width=0.57bp] (198.1,522.8) circle[radius=6];
+  \filldraw[fill=a2fTrainableFill, draw=a2fTrainableStroke, line width=0.57bp] (115.9,524.8) circle[radius=6];
+  \node[a2f text=8, a2f label={g_mol/1}{118.68}, text=a2fHighlightText] at (157,451.9) {Molecule};
+  \node[a2f box={36.28}{21.17}{g_mol}] (g_mol) at (157,505.8) {};
+
+  % g_gnn (graph)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={graph}{g_gnn}] (348,396) rectangle (622,534);
+  \draw[a2fNeutralStroke, line width=0.51bp, draw opacity=0.48] (440.8,483.3) -- (477.2,476.1);
+  \draw[a2fNeutralStroke, line width=0.51bp, draw opacity=0.48] (477.2,476.1) -- (521.4,481.9);
+  \draw[a2fNeutralStroke, line width=0.51bp, draw opacity=0.48] (440.8,483.3) -- (451.2,517.9);
+  \draw[a2fNeutralStroke, line width=0.51bp, draw opacity=0.48] (440.8,483.3) -- (492.8,507.8);
+  \draw[a2fNeutralStroke, line width=0.51bp, draw opacity=0.48] (477.2,476.1) -- (492.8,507.8);
+  \draw[a2fNeutralStroke, line width=0.51bp, draw opacity=0.48] (521.4,481.9) -- (492.8,507.8);
+  \draw[a2fNeutralStroke, line width=0.51bp, draw opacity=0.48] (521.4,481.9) -- (529.2,517.9);
+  \draw[a2fNeutralStroke, line width=0.51bp, draw opacity=0.48] (451.2,517.9) -- (492.8,507.8);
+  \draw[a2fNeutralStroke, line width=0.51bp, draw opacity=0.48] (492.8,507.8) -- (529.2,517.9);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp] (440.8,483.3) circle[radius=6];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.57bp] (477.2,476.1) circle[radius=7.5];
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp] (521.4,481.9) circle[radius=6];
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp] (451.2,517.9) circle[radius=6];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.57bp] (492.8,507.8) circle[radius=7.5];
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.57bp] (529.2,517.9) circle[radius=6];
+  \draw[a2fEdgeCond, line width=0.6bp, -{a2f small}] (477.2,476.1) -- (490.2,465.1);
+  \draw[a2fEdgeCond, line width=0.6bp, -{a2f small}] (492.8,507.8) -- (505.8,496.8);
+  \draw[a2fNeutralStroke, line width=0.43bp, line cap=round, line join=round] (461.8,444.9) -- (461.8,438.4) (461.8,441.1) -- (460,439.9) (461.8,441.1) -- (463.6,439.9) (461.8,444.9) -- (467.4,441.6) (465.1,443) -- (465.2,440.8) (465.1,443) -- (467,444) (461.8,444.9) -- (467.4,448.1) (465.1,446.8) -- (467,445.8) (465.1,446.8) -- (465.2,449) (461.8,444.9) -- (461.8,451.4) (461.8,448.7) -- (463.6,449.9) (461.8,448.7) -- (460,449.9) (461.8,444.9) -- (456.2,448.1) (458.5,446.8) -- (458.4,449) (458.5,446.8) -- (456.6,445.8) (461.8,444.9) -- (456.2,441.6) (458.5,443) -- (456.6,444) (458.5,443) -- (458.4,440.8);
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.37bp, line cap=round, line join=round] (461.8,444.9) circle[radius=1.2];
+  \node[a2f text=8, a2f label={g_gnn/1}{20.11}, text=a2fNeutralText] at (494,451.9) {GNN};
+  \node[a2f box={103.56}{52.16}{g_gnn}] (g_gnn) at (485,465) {};
+
+  % ff_denoise (flow_field)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={flow_field}{ff_denoise}] (676,396) rectangle (950,615.1);
+  \draw[a2fInk, line width=0.45bp, draw opacity=0.85] (711,469.9) -- (915,469.9);
+  \draw[a2fInk, line width=0.45bp, draw opacity=0.85] (711,551.9) -- (915,551.9);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (711,469.9) -- (711,551.9);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (762,469.9) -- (762,551.9);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (813,469.9) -- (813,551.9);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (864,469.9) -- (864,551.9);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (915,469.9) -- (915,551.9);
+  \begin{scope}[transparency group, opacity=0.14]
+    \shade[shading=a2f shade 1] (707.9,469.9) -- (707.8,472.9) -- (707.6,475.8) -- (707.2,478.7) -- (706.6,481.7) -- (705.6,484.6) -- (704.3,487.5) -- (702.5,490.4) -- (700.3,493.4) -- (697.7,496.3) -- (694.9,499.2) -- (692.2,502.2) -- (690,505.1) -- (688.5,508) -- (688,510.9) -- (688.5,513.9) -- (690,516.8) -- (692.2,519.7) -- (694.9,522.7) -- (697.7,525.6) -- (700.3,528.5) -- (702.5,531.4) -- (704.3,534.4) -- (705.6,537.3) -- (706.6,540.2) -- (707.2,543.2) -- (707.6,546.1) -- (707.8,549) -- (707.9,551.9) -- (708,551.9) -- (708,469.9) -- cycle;
+  \end{scope}
+  \atfgradeddown{\atframpA}{685.7,467.6}{710.2,554.2}{line width=0.87bp, line cap=round}{(707.9,469.9) -- (707.8,472.9) -- (707.6,475.8) -- (707.2,478.7) -- (706.6,481.7) -- (705.6,484.6) -- (704.3,487.5) -- (702.5,490.4) -- (700.3,493.4) -- (697.7,496.3) -- (694.9,499.2) -- (692.2,502.2) -- (690,505.1) -- (688.5,508) -- (688,510.9) -- (688.5,513.9) -- (690,516.8) -- (692.2,519.7) -- (694.9,522.7) -- (697.7,525.6) -- (700.3,528.5) -- (702.5,531.4) -- (704.3,534.4) -- (705.6,537.3) -- (706.6,540.2) -- (707.2,543.2) -- (707.6,546.1) -- (707.8,549) -- (707.9,551.9)}
+  \begin{scope}[transparency group, opacity=0.14]
+    \shade[shading=a2f shade 1] (918.2,469.9) -- (918.6,472.9) -- (919.6,475.8) -- (921.6,478.7) -- (925.1,481.7) -- (929.6,484.6) -- (933.9,487.5) -- (936.3,490.4) -- (935.6,493.4) -- (932.2,496.3) -- (927.6,499.2) -- (923.4,502.2) -- (920.7,505.1) -- (919.3,508) -- (919.2,510.9) -- (920.2,513.9) -- (922.2,516.8) -- (925.3,519.7) -- (929,522.7) -- (932.1,525.6) -- (933.6,528.5) -- (932.8,531.4) -- (930.1,534.4) -- (926.5,537.3) -- (923.1,540.2) -- (920.7,543.2) -- (919.2,546.1) -- (918.5,549) -- (918.2,551.9) -- (918,551.9) -- (918,469.9) -- cycle;
+  \end{scope}
+  \atfgradeddown{\atframpA}{915.9,467.6}{938.6,554.2}{line width=0.87bp, line cap=round}{(918.2,469.9) -- (918.6,472.9) -- (919.6,475.8) -- (921.6,478.7) -- (925.1,481.7) -- (929.6,484.6) -- (933.9,487.5) -- (936.3,490.4) -- (935.6,493.4) -- (932.2,496.3) -- (927.6,499.2) -- (923.4,502.2) -- (920.7,505.1) -- (919.3,508) -- (919.2,510.9) -- (920.2,513.9) -- (922.2,516.8) -- (925.3,519.7) -- (929,522.7) -- (932.1,525.6) -- (933.6,528.5) -- (932.8,531.4) -- (930.1,534.4) -- (926.5,537.3) -- (923.1,540.2) -- (920.7,543.2) -- (919.2,546.1) -- (918.5,549) -- (918.2,551.9)}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (713,484.7) .. controls (784.4,481.4) and (849.7,479.8) .. (913,482.2);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (713,493.7) .. controls (784.4,487.2) and (849.7,485.5) .. (913,488);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (713,501.9) .. controls (784.4,494.5) and (849.7,490.4) .. (913,492.9);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (713,508.5) .. controls (784.4,504.4) and (849.7,497) .. (913,497.8);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (713,514.2) .. controls (784.4,516.7) and (849.7,521.6) .. (913,523.2);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (713,520.8) .. controls (784.4,524.1) and (849.7,528.2) .. (913,529);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (713,529) .. controls (784.4,532.3) and (849.7,533.9) .. (913,534.7);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (713,538) .. controls (784.4,539.6) and (849.7,541.3) .. (913,540.5);
+  \end{scope}
+  \draw[a2fNeutralStroke, line width=0.72bp, dash pattern=on 1.51bp off 1.13bp, -{a2f small}] (721.5,506.7) .. controls (743.63,494.77) and (764.8,492.13) .. (785,498.8);
+  \draw[a2fNeutralStroke, line width=0.83bp, -{a2f small}] (788,498.8) .. controls (809.13,506.8) and (829.3,504.87) .. (848.5,493);
+  \draw[a2fNeutralStroke, line width=0.83bp, -{a2f small}] (851.5,493) .. controls (869.43,499.67) and (886.4,499.27) .. (902.4,491.8);
+  \fill[a2fNeutralStroke] (721.5,506.7) circle[radius=3.6];
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.68bp] (788,498.8) circle[radius=3.8];
+  \fill[a2fNeutralStroke] (851.5,493) circle[radius=3.8];
+  \fill[a2fNeutralStroke] (905.4,491.8) circle[radius=3.8];
+  \node[a2f text=7, a2f label={ff_denoise/1}{20.33}, text=a2fSubInk] at (711,571.6) {x\atfsub{5}{T}};
+  \node[a2f text=7, a2f label={ff_denoise/2}{18.22}, text=a2fSubInk] at (762,571.6) {a};
+  \node[a2f text=7, a2f label={ff_denoise/3}{19.44}, text=a2fSubInk] at (813,571.6) {b};
+  \node[a2f text=7, a2f label={ff_denoise/4}{17.97}, text=a2fSubInk] at (864,571.6) {c};
+  \node[a2f text=7, a2f label={ff_denoise/5}{20.58}, text=a2fSubInk] at (915,571.6) {x\atfsub{5}{0}};
+  \node[a2f text=8, a2f label={ff_denoise/6}{103.56}, text=a2fNeutralText] at (813,451.9) {Denoising field};
+  \fill[a2fSubInk, rounded corners=4.72bp] (876,405) rectangle (938,430);
+  \node[a2f text=7, a2f label={ff_denoise/7}{23.43}, font=\bfseries, text=white] at (907,423.6) {DDPM};
+  \node[a2f text=7, a2f label={ff_denoise/8}{103.56}, text=a2fSubInk] at (813,602) {score matching};
+  \node[a2f box={103.56}{82.81}{ff_denoise}] (ff_denoise) at (813,505.55) {};
+
+  % ff_meanflow (flow_field)
+  \draw[a2fInk, line width=0.45bp, draw opacity=0.85] (1030,465) -- (1234,465);
+  \draw[a2fInk, line width=0.45bp, draw opacity=0.85] (1030,547) -- (1234,547);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (1030,465) -- (1030,547);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (1103.4,465) -- (1103.4,547);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (1168.7,465) -- (1168.7,547);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (1234,465) -- (1234,547);
+  \begin{scope}[transparency group, opacity=0.14]
+    \shade[shading=a2f shade 1] (1026.9,465) -- (1026.8,467.9) -- (1026.6,470.8) -- (1026.2,473.8) -- (1025.6,476.7) -- (1024.6,479.6) -- (1023.3,482.5) -- (1021.5,485.5) -- (1019.3,488.4) -- (1016.7,491.3) -- (1013.9,494.3) -- (1011.2,497.2) -- (1009,500.1) -- (1007.5,503) -- (1007,506) -- (1007.5,508.9) -- (1009,511.8) -- (1011.2,514.8) -- (1013.9,517.7) -- (1016.7,520.6) -- (1019.3,523.5) -- (1021.5,526.5) -- (1023.3,529.4) -- (1024.6,532.3) -- (1025.6,535.3) -- (1026.2,538.2) -- (1026.6,541.1) -- (1026.8,544) -- (1026.9,547) -- (1027,547) -- (1027,465) -- cycle;
+  \end{scope}
+  \atfgradeddown{\atframpA}{1004.7,462.7}{1029.2,549.3}{line width=0.87bp, line cap=round}{(1026.9,465) -- (1026.8,467.9) -- (1026.6,470.8) -- (1026.2,473.8) -- (1025.6,476.7) -- (1024.6,479.6) -- (1023.3,482.5) -- (1021.5,485.5) -- (1019.3,488.4) -- (1016.7,491.3) -- (1013.9,494.3) -- (1011.2,497.2) -- (1009,500.1) -- (1007.5,503) -- (1007,506) -- (1007.5,508.9) -- (1009,511.8) -- (1011.2,514.8) -- (1013.9,517.7) -- (1016.7,520.6) -- (1019.3,523.5) -- (1021.5,526.5) -- (1023.3,529.4) -- (1024.6,532.3) -- (1025.6,535.3) -- (1026.2,538.2) -- (1026.6,541.1) -- (1026.8,544) -- (1026.9,547)}
+  \begin{scope}[transparency group, opacity=0.14]
+    \shade[shading=a2f shade 1] (1237.2,465) -- (1237.6,467.9) -- (1238.6,470.8) -- (1240.6,473.8) -- (1244.1,476.7) -- (1248.6,479.6) -- (1252.9,482.5) -- (1255.3,485.5) -- (1254.6,488.4) -- (1251.2,491.3) -- (1246.6,494.3) -- (1242.4,497.2) -- (1239.7,500.1) -- (1238.3,503) -- (1238.2,506) -- (1239.2,508.9) -- (1241.2,511.8) -- (1244.3,514.8) -- (1248,517.7) -- (1251.1,520.6) -- (1252.6,523.5) -- (1251.8,526.5) -- (1249.1,529.4) -- (1245.5,532.3) -- (1242.1,535.3) -- (1239.7,538.2) -- (1238.2,541.1) -- (1237.5,544) -- (1237.2,547) -- (1237,547) -- (1237,465) -- cycle;
+  \end{scope}
+  \atfgradeddown{\atframpA}{1234.9,462.7}{1257.6,549.3}{line width=0.87bp, line cap=round}{(1237.2,465) -- (1237.6,467.9) -- (1238.6,470.8) -- (1240.6,473.8) -- (1244.1,476.7) -- (1248.6,479.6) -- (1252.9,482.5) -- (1255.3,485.5) -- (1254.6,488.4) -- (1251.2,491.3) -- (1246.6,494.3) -- (1242.4,497.2) -- (1239.7,500.1) -- (1238.3,503) -- (1238.2,506) -- (1239.2,508.9) -- (1241.2,511.8) -- (1244.3,514.8) -- (1248,517.7) -- (1251.1,520.6) -- (1252.6,523.5) -- (1251.8,526.5) -- (1249.1,529.4) -- (1245.5,532.3) -- (1242.1,535.3) -- (1239.7,538.2) -- (1238.2,541.1) -- (1237.5,544) -- (1237.2,547)}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (1032,479.7) .. controls (1103.4,476.5) and (1168.7,474.8) .. (1232,477.3);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (1032,488.8) .. controls (1103.4,482.2) and (1168.7,480.6) .. (1232,483);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (1032,497) .. controls (1103.4,489.6) and (1168.7,485.5) .. (1232,487.9);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (1032,503.5) .. controls (1103.4,499.4) and (1168.7,492) .. (1232,492.9);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (1032,509.3) .. controls (1103.4,511.7) and (1168.7,516.6) .. (1232,518.3);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (1032,515.8) .. controls (1103.4,519.1) and (1168.7,523.2) .. (1232,524);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (1032,524) .. controls (1103.4,527.3) and (1168.7,528.9) .. (1232,529.8);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (1032,533) .. controls (1103.4,534.7) and (1168.7,536.3) .. (1232,535.5);
+  \end{scope}
+  \draw[a2fEdgeCond, line width=0.76bp, draw opacity=0.88] (1032,502.7) .. controls (1103.4,494.5) and (1168.7,484.7) .. (1232,487.1);
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.26bp, fill opacity=0.55, draw opacity=0.45] (1107,493.8) circle[x radius=15, y radius=11];
+  \draw[a2fNeutralStroke, line width=0.83bp, -{a2f small}] (1107,493.8) .. controls (1128.13,503.13) and (1148.3,501.9) .. (1167.5,490.1);
+  \draw[a2fEdgeCond, line width=0.76bp, -{a2f small}] (1107,493.8) -- (1133,481.8);
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.68bp] (1107,493.8) circle[radius=4];
+  \filldraw[fill=a2fNeutralStroke, draw=white, line width=0.45bp] (1170.5,488.1) circle[radius=4];
+  \fill[white, fill opacity=0.88, rounded corners=1.13bp] (1075,467) rectangle (1090,489);
+  \node[a2f text=7, a2f label={ff_meanflow/1}{4.54}, anchor=base west, text=a2fPrimaryText] at (1078,482.9) {$v$};
+  \fill[white, fill opacity=0.88, rounded corners=1.13bp] (1130.4,505.8) rectangle (1147,527.8);
+  \node[a2f text=7, a2f label={ff_meanflow/2}{5.14}, anchor=base west, text=a2fNeutralText] at (1133.4,521.7) {$u$};
+  \node[a2f text=7, a2f label={ff_meanflow/3}{27.91}, text=a2fSubInk] at (1030,566.7) {$0$};
+  \node[a2f text=7, a2f label={ff_meanflow/4}{7.71}, text=a2fSubInk] at (1103.4,566.7) {$r$};
+  \node[a2f text=7, a2f label={ff_meanflow/5}{24.19}, text=a2fSubInk] at (1168.7,566.7) {$t$};
+  \node[a2f text=7, a2f label={ff_meanflow/6}{25.17}, text=a2fSubInk] at (1234,566.7) {$1$};
+  \fill[a2fNeutralStroke, fill opacity=0.88] (1083,438.4) .. controls (1087.5,442.9) and (1088.5,449.4) .. (1083,451.4) .. controls (1077.5,449.4) and (1078.5,443.9) .. (1083,438.4) -- cycle;
+  \node[a2f text=8, a2f label={ff_meanflow/7}{41}, text=a2fNeutralText] at (1141,451.9) {MeanFlow};
+  \fill[a2fSubInk, rounded corners=4.72bp] (1200,432.4) rectangle (1257,457.4);
+  \node[a2f text=7, a2f label={ff_meanflow/8}{21.54}, font=\bfseries, text=white] at (1228.5,451) {1-NFE};
+  \node[a2f box={94.49}{30.99}{ff_meanflow}] (ff_meanflow) at (1132,506) {};
+
+  % ff_consistency (flow_field)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={flow_field}{ff_consistency}] (20,663.1) rectangle (294,816.1);
+  \draw[a2fInk, line width=0.45bp, draw opacity=0.85] (55,701) -- (259,701);
+  \draw[a2fInk, line width=0.45bp, draw opacity=0.85] (55,783) -- (259,783);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (55,701) -- (55,783);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (157,701) -- (157,783);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (259,701) -- (259,783);
+  \begin{scope}[transparency group, opacity=0.14]
+    \shade[shading=a2f shade 1] (51.9,701) -- (51.8,703.9) -- (51.6,706.8) -- (51.2,709.8) -- (50.6,712.7) -- (49.6,715.6) -- (48.3,718.5) -- (46.5,721.5) -- (44.3,724.4) -- (41.7,727.3) -- (38.9,730.3) -- (36.2,733.2) -- (34,736.1) -- (32.5,739) -- (32,742) -- (32.5,744.9) -- (34,747.8) -- (36.2,750.8) -- (38.9,753.7) -- (41.7,756.6) -- (44.3,759.5) -- (46.5,762.5) -- (48.3,765.4) -- (49.6,768.3) -- (50.6,771.3) -- (51.2,774.2) -- (51.6,777.1) -- (51.8,780) -- (51.9,783) -- (52,783) -- (52,701) -- cycle;
+  \end{scope}
+  \atfgradeddown{\atframpA}{29.7,698.7}{54.2,785.3}{line width=0.87bp, line cap=round}{(51.9,701) -- (51.8,703.9) -- (51.6,706.8) -- (51.2,709.8) -- (50.6,712.7) -- (49.6,715.6) -- (48.3,718.5) -- (46.5,721.5) -- (44.3,724.4) -- (41.7,727.3) -- (38.9,730.3) -- (36.2,733.2) -- (34,736.1) -- (32.5,739) -- (32,742) -- (32.5,744.9) -- (34,747.8) -- (36.2,750.8) -- (38.9,753.7) -- (41.7,756.6) -- (44.3,759.5) -- (46.5,762.5) -- (48.3,765.4) -- (49.6,768.3) -- (50.6,771.3) -- (51.2,774.2) -- (51.6,777.1) -- (51.8,780) -- (51.9,783)}
+  \begin{scope}[transparency group, opacity=0.14]
+    \shade[shading=a2f shade 1] (262.2,701) -- (262.6,703.9) -- (263.6,706.8) -- (265.6,709.8) -- (269.1,712.7) -- (273.6,715.6) -- (277.9,718.5) -- (280.3,721.5) -- (279.6,724.4) -- (276.2,727.3) -- (271.6,730.3) -- (267.4,733.2) -- (264.7,736.1) -- (263.3,739) -- (263.2,742) -- (264.2,744.9) -- (266.2,747.8) -- (269.3,750.8) -- (273,753.7) -- (276.1,756.6) -- (277.6,759.5) -- (276.8,762.5) -- (274.1,765.4) -- (270.5,768.3) -- (267.1,771.3) -- (264.7,774.2) -- (263.2,777.1) -- (262.5,780) -- (262.2,783) -- (262,783) -- (262,701) -- cycle;
+  \end{scope}
+  \atfgradeddown{\atframpA}{259.9,698.7}{282.6,785.3}{line width=0.87bp, line cap=round}{(262.2,701) -- (262.6,703.9) -- (263.6,706.8) -- (265.6,709.8) -- (269.1,712.7) -- (273.6,715.6) -- (277.9,718.5) -- (280.3,721.5) -- (279.6,724.4) -- (276.2,727.3) -- (271.6,730.3) -- (267.4,733.2) -- (264.7,736.1) -- (263.3,739) -- (263.2,742) -- (264.2,744.9) -- (266.2,747.8) -- (269.3,750.8) -- (273,753.7) -- (276.1,756.6) -- (277.6,759.5) -- (276.8,762.5) -- (274.1,765.4) -- (270.5,768.3) -- (267.1,771.3) -- (264.7,774.2) -- (263.2,777.1) -- (262.5,780) -- (262.2,783)}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (57,715.7) .. controls (128.4,712.5) and (193.7,710.8) .. (257,713.3);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (57,724.8) .. controls (128.4,718.2) and (193.7,716.6) .. (257,719);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (57,733) .. controls (128.4,725.6) and (193.7,721.5) .. (257,723.9);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (57,739.5) .. controls (128.4,735.4) and (193.7,728) .. (257,728.9);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (57,745.3) .. controls (128.4,747.7) and (193.7,752.6) .. (257,754.3);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (57,751.8) .. controls (128.4,755.1) and (193.7,759.2) .. (257,760);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (57,760) .. controls (128.4,763.3) and (193.7,764.9) .. (257,765.8);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (57,769) .. controls (128.4,770.7) and (193.7,772.3) .. (257,771.5);
+  \end{scope}
+  \draw[a2fNeutralStroke, line width=0.72bp, dash pattern=on 1.51bp off 1.13bp, -{a2f small}] (65.5,737.7) .. controls (87.63,725.77) and (108.8,723.13) .. (129,729.8);
+  \draw[a2fNeutralStroke, line width=0.83bp, -{a2f small}] (132,729.8) .. controls (153.13,737.8) and (173.3,735.9) .. (192.5,724.1);
+  \draw[a2fNeutralStroke, line width=0.83bp, -{a2f small}] (195.5,724.1) .. controls (213.43,730.77) and (230.4,730.37) .. (246.4,722.9);
+  \fill[a2fNeutralStroke] (65.5,737.7) circle[radius=3.6];
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.68bp] (132,729.8) circle[radius=3.8];
+  \fill[a2fNeutralStroke] (195.5,724.1) circle[radius=3.8];
+  \fill[a2fNeutralStroke] (249.4,722.9) circle[radius=3.8];
+  \node[a2f text=7, a2f label={ff_consistency/1}{26.46}, text=a2fSubInk] at (55,802.7) {$0$};
+  \node[a2f text=7, a2f label={ff_consistency/2}{42.24}, text=a2fSubInk] at (157,802.7) {mid};
+  \node[a2f text=7, a2f label={ff_consistency/3}{26.46}, text=a2fSubInk] at (259,802.7) {$1$};
+  \node[a2f text=8, a2f label={ff_consistency/4}{103.56}, text=a2fNeutralText] at (157,688) {Consistency};
+  \node[a2f box={103.56}{57.83}{ff_consistency}] (ff_consistency) at (157,739.6) {};
+
+  % ff_ode (flow_field)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={flow_field}{ff_ode}] (348,663.1) rectangle (622,816.1);
+  \draw[a2fInk, line width=0.45bp, draw opacity=0.85] (383,701) -- (587,701);
+  \draw[a2fInk, line width=0.45bp, draw opacity=0.85] (383,783) -- (587,783);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (383,701) -- (383,783);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (456.4,701) -- (456.4,783);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (521.7,701) -- (521.7,783);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (587,701) -- (587,783);
+  \begin{scope}[transparency group, opacity=0.14]
+    \shade[shading=a2f shade 1] (379.9,701) -- (379.8,703.9) -- (379.6,706.8) -- (379.2,709.8) -- (378.6,712.7) -- (377.6,715.6) -- (376.3,718.5) -- (374.5,721.5) -- (372.3,724.4) -- (369.7,727.3) -- (366.9,730.3) -- (364.2,733.2) -- (362,736.1) -- (360.5,739) -- (360,742) -- (360.5,744.9) -- (362,747.8) -- (364.2,750.8) -- (366.9,753.7) -- (369.7,756.6) -- (372.3,759.5) -- (374.5,762.5) -- (376.3,765.4) -- (377.6,768.3) -- (378.6,771.3) -- (379.2,774.2) -- (379.6,777.1) -- (379.8,780) -- (379.9,783) -- (380,783) -- (380,701) -- cycle;
+  \end{scope}
+  \atfgradeddown{\atframpA}{357.7,698.7}{382.2,785.3}{line width=0.87bp, line cap=round}{(379.9,701) -- (379.8,703.9) -- (379.6,706.8) -- (379.2,709.8) -- (378.6,712.7) -- (377.6,715.6) -- (376.3,718.5) -- (374.5,721.5) -- (372.3,724.4) -- (369.7,727.3) -- (366.9,730.3) -- (364.2,733.2) -- (362,736.1) -- (360.5,739) -- (360,742) -- (360.5,744.9) -- (362,747.8) -- (364.2,750.8) -- (366.9,753.7) -- (369.7,756.6) -- (372.3,759.5) -- (374.5,762.5) -- (376.3,765.4) -- (377.6,768.3) -- (378.6,771.3) -- (379.2,774.2) -- (379.6,777.1) -- (379.8,780) -- (379.9,783)}
+  \begin{scope}[transparency group, opacity=0.14]
+    \shade[shading=a2f shade 1] (590.2,701) -- (590.6,703.9) -- (591.6,706.8) -- (593.6,709.8) -- (597.1,712.7) -- (601.6,715.6) -- (605.9,718.5) -- (608.3,721.5) -- (607.6,724.4) -- (604.2,727.3) -- (599.6,730.3) -- (595.4,733.2) -- (592.7,736.1) -- (591.3,739) -- (591.2,742) -- (592.2,744.9) -- (594.2,747.8) -- (597.3,750.8) -- (601,753.7) -- (604.1,756.6) -- (605.6,759.5) -- (604.8,762.5) -- (602.1,765.4) -- (598.5,768.3) -- (595.1,771.3) -- (592.7,774.2) -- (591.2,777.1) -- (590.5,780) -- (590.2,783) -- (590,783) -- (590,701) -- cycle;
+  \end{scope}
+  \atfgradeddown{\atframpA}{587.9,698.7}{610.6,785.3}{line width=0.87bp, line cap=round}{(590.2,701) -- (590.6,703.9) -- (591.6,706.8) -- (593.6,709.8) -- (597.1,712.7) -- (601.6,715.6) -- (605.9,718.5) -- (608.3,721.5) -- (607.6,724.4) -- (604.2,727.3) -- (599.6,730.3) -- (595.4,733.2) -- (592.7,736.1) -- (591.3,739) -- (591.2,742) -- (592.2,744.9) -- (594.2,747.8) -- (597.3,750.8) -- (601,753.7) -- (604.1,756.6) -- (605.6,759.5) -- (604.8,762.5) -- (602.1,765.4) -- (598.5,768.3) -- (595.1,771.3) -- (592.7,774.2) -- (591.2,777.1) -- (590.5,780) -- (590.2,783)}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (385,715.7) .. controls (456.4,712.5) and (521.7,710.8) .. (585,713.3);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (385,724.8) .. controls (456.4,718.2) and (521.7,716.6) .. (585,719);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (385,733) .. controls (456.4,725.6) and (521.7,721.5) .. (585,723.9);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (385,739.5) .. controls (456.4,735.4) and (521.7,728) .. (585,728.9);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (385,745.3) .. controls (456.4,747.7) and (521.7,752.6) .. (585,754.3);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (385,751.8) .. controls (456.4,755.1) and (521.7,759.2) .. (585,760);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (385,760) .. controls (456.4,763.3) and (521.7,764.9) .. (585,765.8);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (385,769) .. controls (456.4,770.7) and (521.7,772.3) .. (585,771.5);
+  \end{scope}
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.26bp, fill opacity=0.45, draw opacity=0.35] (492,726.5) circle[x radius=22, y radius=14];
+  \filldraw[fill=a2fPanelHeaderFill, draw=a2fNeutralStroke, line width=0.3bp, fill opacity=0.55, draw opacity=0.5] (492,726.5) circle[x radius=13, y radius=8.5];
+  \draw[a2fNeutralStroke, line width=0.87bp, -{a2f small}] (385,738.7) .. controls (456.4,730.5) and (521.7,720.7) .. (585,723.1);
+  \draw[a2fInk, line width=0.76bp, -{a2f small}] (492,726.5) -- (520,715.5);
+  \fill[a2fEdgeCond] (393.5,737.7) circle[radius=3.4];
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.76bp] (492,726.5) circle[radius=4.2];
+  \fill[white, fill opacity=0.88, rounded corners=1.13bp] (538,725) rectangle (553,747);
+  \node[a2f text=7, a2f label={ff_ode/1}{4.54}, anchor=base west, text=a2fInk] at (541,740.9) {$v$};
+  \node[a2f text=7, a2f label={ff_ode/2}{26.46}, text=a2fSubInk] at (383,802.7) {$0$};
+  \node[a2f text=7, a2f label={ff_ode/3}{26.46}, text=a2fSubInk] at (587,802.7) {$1$};
+  \node[a2f text=8, a2f label={ff_ode/4}{103.56}, text=a2fNeutralText] at (485,688) {ODE flow};
+  \node[a2f box={103.56}{57.83}{ff_ode}] (ff_ode) at (485,739.6) {};
+
+  % ts_noarcs (token_seq)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={token_seq}{ts_noarcs}] (676,663.1) rectangle (950,757.1);
+  \filldraw[fill=a2fPrimaryFill, draw=a2fEdgeCond, line width=0.45bp, rounded corners=1.51bp] (731.5,700.9) rectangle (780.5,722.9);
+  \node[a2f text=7, a2f label={ts_noarcs/1}{18.52}, font=\bfseries, text=a2fPrimaryText] at (756,718) {[CLS]};
+  \filldraw[fill=a2fPrimaryFill, draw=a2fEdgeCond, line width=0.45bp, rounded corners=1.51bp] (784.5,700.9) rectangle (802.5,722.9);
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, rounded corners=1.51bp] (811.5,700.9) rectangle (850.5,722.9);
+  \node[a2f text=7, a2f label={ts_noarcs/2}{14.74}, font=\bfseries, text=a2fAuxText] at (831,718) {img};
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, rounded corners=1.51bp] (854.5,700.9) rectangle (872.5,722.9);
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, rounded corners=1.51bp] (876.5,700.9) rectangle (894.5,722.9);
+  \node[a2f text=8, a2f label={ts_noarcs/3}{103.56}, text=a2fNeutralText] at (813,688) {No arcs};
+  \node[a2f text=7, a2f label={ts_noarcs/4}{103.56}, text=a2fSubInk] at (813,744) {text + image};
+  \node[a2f box={103.56}{35.53}{ts_noarcs}] (ts_noarcs) at (813,710.1) {};
+
+  % ts_short (token_seq)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={token_seq}{ts_short}] (1004,663.1) rectangle (1260,757.1);
+  \filldraw[fill=a2fAccentFill, draw=a2fAccentStroke, line width=0.45bp, rounded corners=1.51bp] (1112,720.4) rectangle (1130,742.4);
+  \filldraw[fill=a2fAccentFill, draw=a2fAccentStroke, line width=0.45bp, rounded corners=1.51bp] (1134,720.4) rectangle (1152,742.4);
+  \node[a2f text=8, a2f label={ts_short/1}{96.76}, text=a2fNeutralText] at (1132,688) {Two tokens};
+  \node[a2f box={96.76}{35.53}{ts_short}] (ts_short) at (1132,710.1) {};
+
+  % ts_four (token_seq)
+  \filldraw[fill=a2fPrimaryFill, draw=a2fEdgeCond, line width=0.45bp, rounded corners=1.51bp] (74.5,916.6) rectangle (92.5,938.6);
+  \filldraw[fill=a2fTrainableFill, draw=a2fTrainableStroke, line width=0.45bp, rounded corners=1.51bp] (101.5,916.6) rectangle (119.5,938.6);
+  \node[a2f text=7, a2f label={ts_four/1}{6.8}, font=\bfseries, text=a2fTrainableText] at (110.5,933.7) {t};
+  \filldraw[fill=a2fTrainableFill, draw=a2fTrainableStroke, line width=0.45bp, rounded corners=1.51bp] (123.5,916.6) rectangle (141.5,938.6);
+  \filldraw[fill=a2fFrozenFill, draw=a2fFrozenStroke, line width=0.45bp, rounded corners=1.51bp] (150.5,916.6) rectangle (168.5,938.6);
+  \filldraw[fill=a2fDangerFill, draw=a2fDangerStroke, line width=0.45bp, rounded corners=1.51bp] (177.5,916.6) rectangle (195.5,938.6);
+  \filldraw[fill=a2fDangerFill, draw=a2fDangerStroke, line width=0.45bp, rounded corners=1.51bp] (199.5,916.6) rectangle (217.5,938.6);
+  \filldraw[fill=a2fDangerFill, draw=a2fDangerStroke, line width=0.45bp, rounded corners=1.51bp] (221.5,916.6) rectangle (239.5,938.6);
+  \draw[a2fNeutralStroke, line width=0.45bp, draw opacity=0.62] (83.5,915.6) .. controls (132.5,902.93) and (181.5,902.93) .. (230.5,915.6);
+  \draw[a2fNeutralStroke, line width=0.45bp, draw opacity=0.62] (110.5,915.6) .. controls (143.17,906.93) and (175.83,906.93) .. (208.5,915.6);
+  \draw[a2fNeutralStroke, line width=0.45bp, draw opacity=0.62] (83.5,915.6) .. controls (108.83,908.27) and (134.17,908.27) .. (159.5,915.6);
+  \draw[a2fNeutralStroke, line width=0.45bp, draw opacity=0.62] (159.5,915.6) .. controls (183.17,907.6) and (206.83,907.6) .. (230.5,915.6);
+  \node[a2f text=8, a2f label={ts_four/2}{118.68}, text=a2fNeutralText] at (157,889) {Four groups};
+  \node[a2f box={62.36}{8.32}{ts_four}] (ts_four) at (157,927.6) {};
+
+  % tr_single (trajectory)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={trajectory}{tr_single}] (348,864.1) rectangle (622,991.2);
+  \draw[a2fNeutralStroke, line width=0.83bp, line cap=round, -{a2f}] (365.3,933.4) .. controls (447,908.1) and (523.8,944.9) .. (605.5,924.4);
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.6bp] (365.3,933.4) circle[radius=4.5];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.6bp] (400,926) circle[radius=3.6];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.6bp] (434.3,924.1) circle[radius=3.6];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.6bp] (468.4,925.7) circle[radius=3.6];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.6bp] (502.4,928.6) circle[radius=3.6];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.6bp] (536.5,930.7) circle[radius=3.6];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.6bp] (570.8,930) circle[radius=3.6];
+  \draw[a2fNeutralStroke, line width=0.49bp, line cap=round] (450.6,875.5) -- (450.6,878.2);
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.49bp, line cap=round, fill opacity=0.16, rounded corners=0.83bp] (445.4,878.2) rectangle (455.8,886.8);
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.49bp, line cap=round] (448.5,882.3) circle[radius=1.2];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.49bp, line cap=round] (452.7,882.3) circle[radius=1.2];
+  \node[a2f text=8, a2f label={tr_single/1}{28.88}, text=a2fNeutralText] at (494,889) {Rollout};
+  \fill[a2fSubInk, rounded corners=4.35bp] (587,869.5) rectangle (610,894.5);
+  \node[a2f text=7, a2f label={tr_single/2}{8.69}, font=\bfseries, text=white] at (598.5,888.1) {$\boldsymbol{\pi}$};
+  \node[a2f text=7, a2f label={tr_single/3}{103.56}, text=a2fSubInk] at (485,978.1) {8 waypoints};
+  \node[a2f box={103.56}{48.04}{tr_single}] (tr_single) at (485,927.65) {};
+
+  % tr_ts (trajectory)
+  \filldraw[fill=a2f94A3B8, draw=a2f94A3B8, line width=0.26bp, fill opacity=0.12, draw opacity=0.4] (766.5,914.8) circle[x radius=20, y radius=13];
+  \filldraw[fill=a2f94A3B8, draw=a2f94A3B8, line width=0.26bp, fill opacity=0.18, draw opacity=0.5] (766.5,914.8) circle[x radius=11, y radius=7.5];
+  \filldraw[fill=a2fNeutralFill, draw=a2fNeutralStroke, line width=0.26bp, fill opacity=0.55, draw opacity=0.4] (768,936.6) circle[x radius=20, y radius=13];
+  \filldraw[fill=a2fPanelHeaderFill, draw=a2fNeutralStroke, line width=0.3bp, fill opacity=0.6, draw opacity=0.55] (768,936.6) circle[x radius=11, y radius=7.5];
+  \draw[a2f94A3B8, line width=0.68bp, line cap=round] (684,948.4) .. controls (748.6,900.4) and (852,902.4) .. (942.4,928.4);
+  \draw[a2fNeutralStroke, line width=0.83bp, line cap=round] (684,948.4) .. controls (756.4,926.4) and (844.3,942.4) .. (942.4,936.4);
+  \draw[a2f475569, line width=0.68bp, -{a2f small}] (766.5,914.8) -- (790.5,908.8);
+  \draw[a2f475569, line width=0.68bp, -{a2f small}] (768,936.6) -- (792,933.6);
+  \draw[a2fNeutralStroke, line width=0.72bp, -{a2f small}] (768,932.6) -- (766.5,919.8);
+  \fill[a2f94A3B8] (722.4,927.2) circle[radius=3.1];
+  \fill[a2f94A3B8] (766.5,914.8) circle[radius=3.1];
+  \fill[a2f94A3B8] (820,910.3) circle[radius=3.1];
+  \fill[a2f94A3B8] (881.4,915) circle[radius=3.1];
+  \fill[a2f94A3B8] (942.4,928.4) circle[radius=3.1];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.64bp] (684,948.4) circle[radius=4.2];
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.64bp] (724.6,939.9) circle[radius=3.7];
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.64bp] (768,936.6) circle[radius=3.7];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.64bp] (819.3,936.7) circle[radius=4.2];
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.64bp] (879.2,937.8) circle[radius=3.7];
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.64bp] (942.4,936.4) circle[radius=3.7];
+  \node[a2f text=8, a2f label={tr_ts/1}{70.86}, text=a2fNeutralText] at (813,889) {Teacher vs student};
+  \fill[a2fSubInk, rounded corners=4.72bp] (913,869.5) rectangle (947,894.5);
+  \node[a2f text=7, a2f label={tr_ts/2}{12.85}, font=\bfseries, text=white] at (930,888.1) {KD};
+  \node[a2f box={101.29}{19.65}{tr_ts}] (tr_ts) at (813,927.6) {};
+
+  % tr_chord (trajectory)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={trajectory}{tr_chord}] (1004,864.1) rectangle (1260,991.2);
+  \draw[a2fEdgeCond, line width=0.72bp, draw opacity=0.8] (1017,953.3) .. controls (1081.4,897.3) and (1173.4,897.3) .. (1247,953.3);
+  \draw[a2fEdgeCond, line width=0.72bp, -{a2f small}] (1196.2,924.5) -- (1172.2,906.5);
+  \begin{scope}[transparency group, opacity=0.92]
+    \draw[a2fNeutralStroke, line width=0.68bp, -{a2f small}] (1196.2,924.5) -- (1053.8,931.8);
+  \end{scope}
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.6bp] (1049.8,930.8) circle[radius=3.5];
+  \begin{scope}[transparency group, opacity=0.92]
+    \draw[a2fNeutralStroke, line width=0.68bp, -{a2f small}] (1196.2,924.5) -- (1099.1,915.6);
+  \end{scope}
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.6bp] (1095.1,914.6) circle[radius=3.5];
+  \begin{scope}[transparency group, opacity=0.92]
+    \draw[a2fNeutralStroke, line width=0.68bp, -{a2f small}] (1196.2,924.5) -- (1142.2,912.6);
+  \end{scope}
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.6bp] (1138.2,911.6) circle[radius=3.5];
+  \fill[a2fNeutralStroke] (1196.2,924.5) circle[radius=4.3];
+  \node[a2f text=8, a2f label={tr_chord/1}{88.21}, text=a2fNeutralText] at (1132,889) {Chord fan};
+  \node[a2f text=7, a2f label={tr_chord/2}{96.76}, text=a2fSubInk] at (1132,978.1) {u(z, r, t)};
+  \node[a2f box={96.76}{48.04}{tr_chord}] (tr_chord) at (1132,927.65) {};
+
+  % tr_ribbon (trajectory)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={trajectory}{tr_ribbon}] (20,1039.1) rectangle (294,1125.1);
+  \draw[a2fPanelHeaderFill, line width=5.29bp, line cap=round, draw opacity=0.85] (39,1101) .. controls (119.2,1075.7) and (194.8,1112.5) .. (275,1092);
+  \draw[a2fNeutralStroke, line width=0.83bp, line cap=round, -{a2f}] (39,1101) .. controls (119.2,1075.7) and (194.8,1112.5) .. (275,1092);
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.6bp] (39,1101) circle[radius=4.5];
+  \filldraw[fill=a2fNeutralStroke, draw=a2fNeutralStroke, line width=0.6bp] (157,1094.7) circle[radius=3.6];
+  \node[a2f text=8, a2f label={tr_ribbon/1}{103.56}, text=a2fNeutralText] at (157,1064) {Ribbon};
+  \node[a2f box={103.56}{32.5}{tr_ribbon}] (tr_ribbon) at (157,1082.1) {};
+
+  % d_uni (density)
+  \fill[a2fPanelHeaderFill, fill opacity=0.82] (351,1114.9) -- (360.6,1114.8) -- (370.1,1114.8) -- (379.7,1114.6) -- (389.3,1114.2) -- (398.9,1113.4) -- (408.4,1112) -- (418,1109.6) -- (427.6,1106.2) -- (437.1,1101.4) -- (446.7,1095.7) -- (456.3,1089.6) -- (465.9,1084.1) -- (475.4,1080.3) -- (485,1078.9) -- (494.6,1080.3) -- (504.1,1084.1) -- (513.7,1089.6) -- (523.3,1095.7) -- (532.9,1101.4) -- (542.4,1106.2) -- (552,1109.6) -- (561.6,1112) -- (571.1,1113.4) -- (580.7,1114.2) -- (590.3,1114.6) -- (599.9,1114.8) -- (609.4,1114.8) -- (619,1114.9) -- (619,1114.9) -- (351,1114.9) -- cycle;
+  \draw[a2fNeutralStroke, line width=0.76bp, line cap=round] (351,1114.9) -- (360.6,1114.8) -- (370.1,1114.8) -- (379.7,1114.6) -- (389.3,1114.2) -- (398.9,1113.4) -- (408.4,1112) -- (418,1109.6) -- (427.6,1106.2) -- (437.1,1101.4) -- (446.7,1095.7) -- (456.3,1089.6) -- (465.9,1084.1) -- (475.4,1080.3) -- (485,1078.9) -- (494.6,1080.3) -- (504.1,1084.1) -- (513.7,1089.6) -- (523.3,1095.7) -- (532.9,1101.4) -- (542.4,1106.2) -- (552,1109.6) -- (561.6,1112) -- (571.1,1113.4) -- (580.7,1114.2) -- (590.3,1114.6) -- (599.9,1114.8) -- (609.4,1114.8) -- (619,1114.9);
+  \draw[a2fSubInk, line width=0.38bp] (351,1114.9) -- (619,1114.9);
+  \node[a2f text=8, a2f label={d_uni/1}{120.35}, text=a2fNeutralText] at (485,1064) {Prior};
+  \node[a2f text=7, a2f label={d_uni/2}{144.38}, text=a2fSubInk] at (485,1137) {N(0, I)};
+  \node[a2f box={101.29}{14.74}{d_uni}] (d_uni) at (485,1096.4) {};
+
+  % d_bi (density)
+  \filldraw[fill=white, draw=a2fTrainableStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={density}{d_bi}] (676,1039.1) rectangle (950,1153.2);
+  \fill[a2fTrainableFillEnd, fill opacity=0.82] (688,1128.8) -- (696.9,1128.5) -- (705.9,1127.9) -- (714.8,1126.3) -- (723.7,1123.5) -- (732.6,1119.1) -- (741.6,1113.8) -- (750.5,1108.7) -- (759.4,1105.8) -- (768.4,1106.1) -- (777.3,1109.5) -- (786.2,1114.6) -- (795.1,1119.3) -- (804.1,1122.1) -- (813,1122) -- (821.9,1119) -- (830.9,1113.1) -- (839.8,1105.6) -- (848.7,1098.4) -- (857.6,1093.7) -- (866.6,1093.3) -- (875.5,1097.2) -- (884.4,1104.2) -- (893.4,1112) -- (902.3,1118.7) -- (911.2,1123.5) -- (920.1,1126.4) -- (929.1,1127.9) -- (938,1128.6) -- (938,1128.9) -- (688,1128.9) -- cycle;
+  \draw[a2fTrainableStroke, line width=0.76bp, line cap=round] (688,1128.8) -- (696.9,1128.5) -- (705.9,1127.9) -- (714.8,1126.3) -- (723.7,1123.5) -- (732.6,1119.1) -- (741.6,1113.8) -- (750.5,1108.7) -- (759.4,1105.8) -- (768.4,1106.1) -- (777.3,1109.5) -- (786.2,1114.6) -- (795.1,1119.3) -- (804.1,1122.1) -- (813,1122) -- (821.9,1119) -- (830.9,1113.1) -- (839.8,1105.6) -- (848.7,1098.4) -- (857.6,1093.7) -- (866.6,1093.3) -- (875.5,1097.2) -- (884.4,1104.2) -- (893.4,1112) -- (902.3,1118.7) -- (911.2,1123.5) -- (920.1,1126.4) -- (929.1,1127.9) -- (938,1128.6);
+  \draw[a2fSubInk, line width=0.38bp] (688,1128.9) -- (938,1128.9);
+  \node[a2f text=8, a2f label={d_bi/1}{103.56}, text=a2fTrainableText] at (813,1064) {Data};
+  \node[a2f box={103.56}{43.13}{d_bi}] (d_bi) at (813,1096.15) {};
+
+  % tz_funnel_solid -> tz_funnel_expand (residual)
+  \draw[a2f residual, -{a2f}, a2f edge={residual}{e1}] (426,106) -- (217,106);
+
+  % v_cube -> g_mlp (control)
+  \draw[a2f control, -{a2f}, a2f edge={control}{e2}] (522,278) -- (654,278) .. controls (658,278) and (660,276) .. (660,272) -- (660,192.5) .. controls (660,188.5) and (662,186.5) .. (666,186.5) -- (1126,186.5) .. controls (1130,186.5) and (1132,188.5) .. (1132,192.5) -- (1132,208);
+
+  % ff_meanflow -> ts_short (dashed)
+  \draw[a2f dashed, -{a2f}, a2f edge={dashed}{e3}] (1093.2,547) -- (1093.2,663.1);
+
+  % tr_ts -> d_bi (loop)
+  \draw[a2f loop, -{a2f}, a2f edge={loop}{e4}] (813,937.7) -- (813,1039.1);
+
+  % d_uni -> tz_stacked_one (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e5}] (526.4,1096.4) -- (662,1096.4) .. controls (666,1096.4) and (668,1094.4) .. (668,1090.4) -- (668,112) .. controls (668,108) and (670,106) .. (674,106) -- (756,106);
+
+  % label of e1
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (310.4,78.1) rectangle (348.1,102);
+  \node[a2f text=7, a2f label={e1/1}{14.21}, text=a2fEdgeResidual] at (329.3,95.5) {skip};
+
+  % label of e4
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (819,998.8) rectangle (871.5,1022.7);
+  \node[a2f text=7, a2f label={e4/1}{19.81}, text=a2fEdgeCond] at (845.3,1016.1) {refine};
+\end{tikzpicture}%

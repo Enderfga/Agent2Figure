@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LaTeX export evidence</title>
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaf0);--soft:light-dark(#5a6170,#a3abba);--line:light-dark(#d5d9e0,#2c3340);--blue:light-dark(#0b4f8a,#7db8ec);--red:light-dark(#c1121f,#ff8086);--band:light-dark(#0b4f8a,#0a2e4d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip}
+section,header{padding:clamp(28px,4vw,56px) max(16px,calc(50vw - 620px))}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:600;margin:0 0 14px;max-width:21ch}
+h2{font-size:27px;line-height:1.15;font-weight:600;margin:0 0 8px}
+p{max-width:68ch;margin:0 0 14px}small,figcaption,.soft{color:var(--soft);font-size:14px}
+.plate{background:#fff;border:1px solid var(--line);position:relative;margin:22px 0 8px;overflow:hidden}
+.plate img{display:block;width:100%;height:auto}.plate img+img{position:absolute;top:0;left:0;clip-path:inset(0 0 0 var(--at,50%))}
+.plate i{position:absolute;top:0;bottom:0;left:var(--at,50%);width:2px;background:#c1121f}
+.sides{display:flex;justify-content:space-between;font-weight:600}.sides b:first-child{color:var(--blue)}.sides b:last-child{color:var(--red)}
+input[type=range]{width:100%;height:44px;accent-color:#c1121f;margin:0}
+.facts{background:var(--band);color:#fff}.facts div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:26px}
+.facts strong{display:block;font-size:42px;line-height:1.1;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:16px 0}th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}th{font-weight:600}
+.scroll{overflow-x:auto}.no{color:var(--red);font-weight:600}.na{color:var(--soft)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px 40px}dt{font-weight:600}dd{margin:4px 0 0}
+#gallery{display:grid;gap:34px;margin-top:22px}#gallery figure{margin:0;border-top:1px solid var(--line);padding-top:12px}
+#gallery figure>div{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}#gallery .tall{max-width:760px}
+#gallery img{width:100%;height:auto;max-height:900px;object-fit:contain;object-position:top;background:#fff;border:1px solid var(--line)}
+#gallery h3{font-size:17px;margin:0 0 2px}figcaption{margin-bottom:10px}
+select{font:16px Literata,Georgia,serif;min-height:44px;padding:0 10px;background:var(--bg);color:var(--ink);border:1px solid var(--soft)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(max-width:600px){#gallery figure>div{grid-template-columns:1fr}}
+</style></head><body>
+<header><h1>The same figure, now as LaTeX code</h1>
+<p>Agent2Figure can write a figure as TikZ code, so a paper typesets it with its own fonts, references and colors. Left of the line is the original drawing; right of it, LaTeX.</p>
+<div class="plate" id="plate"></div>
+<label class="sides" for="at"><b>Original</b><b>LaTeX</b></label><input type="range" id="at" min="0" max="100" value="50" aria-label="Where the original ends and LaTeX begins"></header>
+<section class="facts"><div id="facts"></div></section>
+<section id="classes"><h2>It works in the classes papers are written in</h2>
+<p>Each paper is typeset with and without the figures. It passes if the figures add no message to the log, look as they do alone, and leave the text around them unchanged.</p>
+<div class="scroll"><table id="matrix"></table></div><p class="soft" id="mathnote"></p></section>
+<section id="fonts"><h2>In another font, labels still fit</h2>
+<p>A paper can set the figures in its own font. A label that becomes too wide for its place is made smaller, here down to 6 pt; one that still does not fit is named in the log.</p>
+<div class="scroll"><table id="fits"></table></div></section>
+<section id="hand"><h2>Also checked</h2><dl id="notes"></dl></section>
+<section><h2>Every test figure</h2>
+<p>The score is the share of the picture whose color changes by more than a tenth, in blocks of 8 by 8 pixels. What remains is the shape of letters: LaTeX sets formulas, and symbols such as Δ, in Computer Modern, and a label moves a little when one of them is wider.</p>
+<label for="order">Order </label><select id="order"><option value="changed">Largest difference first</option><option value="name">By name</option></select>
+<div id="gallery"></div></section>
+<footer><section class="soft" id="foot"></section></footer>
+<script>{
+const D="DATA",$=(id)=>document.getElementById(id),esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>`&#${c.charCodeAt(0)};`),pct=(x)=>(x<0.005?'0':x.toFixed(2))+'%';
+const hero=D.cases.find((c)=>c.name==='video-world-model')||D.cases[0],img=(c,k,lazy)=>`<img ${lazy?'loading="lazy" ':''}src="img/${esc(c.name)}-${k}.png" width="${c.width}" height="${c.height}" alt="${esc(c.name)}, ${k==='latex'?'typeset by LaTeX':'as Agent2Figure draws it'}">`;
+$('plate').innerHTML=img(hero,'original')+img(hero,'latex')+'<i></i>';
+$('at').addEventListener('input',(e)=>$('plate').style.setProperty('--at',e.target.value+'%'));
+const s=D.cases.map((c)=>c.changed).sort((a,b)=>a-b),ok=D.compat.filter((c)=>c.status==='passed').length,ran=D.compat.filter((c)=>c.status!=='not applicable').length;
+const facts=[[D.cases.length,'figures exported, '+(D.cases.some((c)=>c.problems)?D.cases.filter((c)=>c.problems).length+' with messages in the log':'none with a message in the log')],[D.cases.reduce((n,c)=>n+c.labels,0),'labels, all typeset by LaTeX as text'],[pct(s[s.length>>1]),'of the picture changes in the median figure, '+pct(s[s.length-1])+' at most']];
+if(ran)facts.push([`${ok} of ${ran}`,'papers pass, in '+new Set(D.compat.map((c)=>c.className)).size+' document classes and 3 engines; '+(D.compat.length-ran)+' more fail without any figure']);
+$('facts').innerHTML=facts.map(([n,t])=>`<p><strong>${esc(n)}</strong>${esc(t)}</p>`).join('');
+if(D.compat.length){const cls=[...new Set(D.compat.map((c)=>c.className))],sit=[...new Set(D.compat.map((c)=>c.situation))],short={pdflatex:'pdf',lualatex:'Lua',xelatex:'Xe'};
+$('matrix').innerHTML=`<tr><th>Class</th>${sit.map((x)=>`<th>${esc(x)}</th>`).join('')}</tr>`+cls.map((k)=>`<tr><th>${esc(k)}</th>${sit.map((x)=>{const r=D.compat.filter((c)=>c.className===k&&c.situation===x),bad=r.filter((c)=>c.status==='failed'),na=r.filter((c)=>c.status==='not applicable'),good=r.length-bad.length-na.length,list=(l)=>l.map((c)=>short[c.engine]).join(', ');
+return `<td>${!r.length?'<span class="na">not run</span>':[good?`${good} of ${r.length-na.length||1} pass`:'',bad.length?`<span class="no">fails: ${list(bad)}</span>`:'',na.length?`<span class="na">${na.length===3?'class fails alone':'fails alone: '+list(na)}</span>`:''].filter(Boolean).join('<br>')}</td>`}).join('')}</tr>`).join('');
+const own=[...new Set(D.compat.filter((c)=>c.followsPaper).map((c)=>c.className))],sum=(k)=>D.compat.reduce((n,c)=>n+c[k],0);
+$('mathnote').textContent='"Fails alone" means that the class has an error in that setting without any figure.'+(own.length?` ${own.join(', ')} change the look of math itself, such as italic capital Greek, and formulas in the figures follow the paper there: ${sum('followsPaper')} of the ${sum('compared')} figures compared differ for that reason. They keep their size, and figures without formulas are identical.`:'');}else $('classes').hidden=true;
+if(D.fits.length)$('fits').innerHTML='<tr><th>Figure made for</th><th>Paper in</th><th>Made smaller</th><th>Too wide</th></tr>'+D.fits.map((f)=>`<tr><td>${esc(f.made)}</td><td>${esc(f.paper)}</td><td>${f.shrunk}${f.shrunk?`, to ${f.smallest}% at least`:''}</td><td>${f.tooWide}</td></tr>`).join('');else $('fonts').hidden=true;
+if(D.facts.length)$('notes').innerHTML=D.facts.map((f)=>`<div><dt>${esc(f.title)}</dt><dd>${esc(f.text)}</dd></div>`).join('');else $('hand').hidden=true;
+const draw=()=>{$('gallery').innerHTML=[...D.cases].sort((a,b)=>$('order').value==='name'?a.name.localeCompare(b.name):b.changed-a.changed).map((c)=>`<figure${c.height>2*c.width?' class="tall"':''}><h3>${esc(c.name)}</h3><figcaption>${pct(c.changed)} differs; ${c.labels} labels, ${c.lines} lines of code. Original first, then LaTeX.</figcaption><div>${img(c,'original',1)}${img(c,'latex',1)}</div></figure>`).join('')};
+$('order').addEventListener('change',draw);draw();
+$('foot').textContent=`Agent2Figure ${D.version}, pdfLaTeX from ${D.tex}. Made by scripts/tikz-evidence.mjs.`;
+}</script></body></html>

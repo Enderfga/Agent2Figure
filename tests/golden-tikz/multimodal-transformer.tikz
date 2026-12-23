@@ -1,0 +1,224 @@
+% Written by Agent2Figure (TikZ export 2). Prints 169.73 mm wide.
+% Needs \usepackage{a2f-tikz} in the preamble (a2f-tikz.sty, written beside this file).
+\atfrequire{4}%
+\begin{tikzpicture}[
+  a2f figure=0.133331,
+  a2f font=carlito,
+  a2f script min=5,
+  a2f min size=7,
+  a2f flow/.style={draw=a2fEdgeDefault, line width=0.76bp, line cap=round, line join=round},
+  a2f cond/.style={draw=a2fEdgeCond, line width=0.68bp, dash pattern=on 2.27bp off 1.51bp, line join=round},
+]
+  \atfcolor{a2fInk}{000000}
+  \atfcolor{a2fPanelFill}{FAFBFC}
+  \atfcolor{a2fAuxStroke}{4A7B3B}
+  \atfcolor{a2fAuxText}{1D3615}
+  \atfcolor{a2fAuxFillEnd}{E3E8E0}
+  \atfcolor{a2fPrimaryStroke}{00618E}
+  \atfcolor{a2fPrimaryText}{00314B}
+  \atfcolor{a2fPrimaryFillEnd}{A5C0DB}
+  \atfcolor{a2fEdgeCond}{D95B5B}
+  \atfcolor{a2fTrainableText}{551F1F}
+  \atfcolor{a2fTrainableFill}{EBCECC}
+  \atfcolor{a2fAuxFill}{EEF2EC}
+  \atfcolor{a2fAuxSubtext}{3B5D30}
+  \atfcolor{a2fFrozenFill}{DCE4E5}
+  \atfcolor{a2fFrozenFillEnd}{D0DADC}
+  \atfcolor{a2fFrozenStroke}{35494C}
+  \atfcolor{a2fFrozenText}{283234}
+  \atfcolor{a2fFrozenSubtext}{49575A}
+  \atfcolor{a2f38BDF8}{38BDF8}
+  \atfcolor{a2f0284C7}{0284C7}
+  \atfcolor{a2fPrimaryFill}{B5C9DD}
+  \atfcolor{a2fPrimarySubtext}{005077}
+  \atfcolor{a2fTrainableFillEnd}{E8C2BF}
+  \atfcolor{a2fTrainableSubtext}{8A3B3A}
+  \atfcolor{a2fTrainableBadgeFill}{B73D41}
+  \atfcolor{a2fAccentFill}{E2DEEF}
+  \atfcolor{a2fAccentFillEnd}{D8D3EA}
+  \atfcolor{a2fAccentStroke}{695FA2}
+  \atfcolor{a2fAccentText}{312C4F}
+  \atfcolor{a2fAccentSubtext}{564E7E}
+  \atfcolor{a2fNeutralFill}{F4F6F8}
+  \atfcolor{a2fNeutralFillEnd}{ECEFF3}
+  \atfcolor{a2fNeutralStroke}{7B8794}
+  \atfcolor{a2fNeutralText}{1F2933}
+  \atfcolor{a2fSubInk}{52606D}
+  \atfcolor{a2fEdgeDefault}{000000}
+  \atfcolor{a2fPanelStroke}{CBD2D9}
+  \useasboundingbox (0,0) rectangle (1273,520);
+  \node[a2f text=9, a2f label={figure/1}{481.12}, font=\bfseries, text=a2fInk] at (636.5,42) {Two-Stream Multimodal Transformer Architecture};
+
+  % vision_panel (panel)
+  \filldraw[fill=a2fPanelFill, draw=a2fAuxStroke, line width=0.49bp, rounded corners=4.16bp, a2f frame={panel}{vision_panel}] (26,58) rectangle (581,254);
+  \fill[a2fAuxStroke, rounded corners=1.51bp] (40,66) rectangle (62,90);
+  \node[a2f text=7, a2f label={vision_panel/1}{8.31}, font=\bfseries, text=white] at (51,83.3) {a};
+  \node[a2f text=9, a2f label={vision_panel/2}{116.07}, anchor=base west, font=\bfseries, text=a2fAuxText] at (70,83.3) {Vision Stream};
+  \filldraw[fill=a2fAuxFillEnd, draw=a2fAuxStroke, line width=0.34bp, rounded corners=1.51bp] (539.9,66) rectangle (571,90);
+  \node[a2f text=7, a2f label={vision_panel/3}{11.72}, font=\bfseries, text=a2fAuxText] at (555.4,83.3) {×L};
+  \node[a2f box={209.76}{74.08}{vision_panel}] (vision_panel) at (303.5,156) {};
+
+  % text_panel (panel)
+  \filldraw[fill=a2fPanelFill, draw=a2fPrimaryStroke, line width=0.49bp, rounded corners=4.16bp, a2f frame={panel}{text_panel}] (26,288) rectangle (581,452);
+  \fill[a2fPrimaryStroke, rounded corners=1.51bp] (40,296) rectangle (62,320);
+  \node[a2f text=7, a2f label={text_panel/1}{8.31}, font=\bfseries, text=white] at (51,313.3) {b};
+  \node[a2f text=9, a2f label={text_panel/2}{112.69}, anchor=base west, font=\bfseries, text=a2fPrimaryText] at (70,313.3) {Text Stream};
+  \filldraw[fill=a2fPrimaryFillEnd, draw=a2fPrimaryStroke, line width=0.34bp, rounded corners=1.51bp] (539.9,296) rectangle (571,320);
+  \node[a2f text=7, a2f label={text_panel/3}{11.72}, font=\bfseries, text=a2fPrimaryText] at (555.4,313.3) {×L};
+  \node[a2f box={209.76}{61.98}{text_panel}] (text_panel) at (303.5,370) {};
+
+  % decoder_stack (stack)
+  \begin{scope}[transparency group, opacity=0.55]
+    \filldraw[fill=white, draw=a2fEdgeCond, line width=0.45bp, rounded corners=3.02bp] (836,137.5) rectangle (1051,382.5);
+  \end{scope}
+  \filldraw[fill=white, draw=a2fEdgeCond, line width=0.57bp, rounded corners=3.02bp, a2f frame={stack}{decoder_stack}] (831,132.5) rectangle (1046,377.5);
+  \node[a2f text=9, a2f label={decoder_stack/1}{75.97}, anchor=base west, font=\bfseries, text=a2fTrainableText] at (845,157.8) {Decoder};
+  \filldraw[fill=a2fTrainableFill, draw=a2fEdgeCond, line width=0.45bp, rounded corners=1.51bp] (1008.5,242.5) rectangle (1040,267.5);
+  \node[a2f text=7, a2f label={decoder_stack/2}{11.87}, font=\bfseries, text=a2fTrainableText] at (1024.3,261.3) {×N};
+  \node[a2f box={81.26}{92.6}{decoder_stack}] (decoder_stack) at (938.5,255) {};
+
+  % img_patches (tensor)
+  \filldraw[fill=white, draw=a2fAuxStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={tensor}{img_patches}] (42,112) rectangle (194,238);
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, fill opacity=0.45, rounded corners=0.94bp] (91,149.5) rectangle (107,165.5);
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, fill opacity=0.57, rounded corners=0.94bp] (110,149.5) rectangle (126,165.5);
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, fill opacity=0.7, rounded corners=0.94bp] (129,149.5) rectangle (145,165.5);
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, fill opacity=0.57, rounded corners=0.94bp] (91,168.5) rectangle (107,184.5);
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, fill opacity=0.7, rounded corners=0.94bp] (110,168.5) rectangle (126,184.5);
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, fill opacity=0.82, rounded corners=0.94bp] (129,168.5) rectangle (145,184.5);
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, fill opacity=0.7, rounded corners=0.94bp] (91,187.5) rectangle (107,203.5);
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, fill opacity=0.82, rounded corners=0.94bp] (110,187.5) rectangle (126,203.5);
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, fill opacity=0.95, rounded corners=0.94bp] (129,187.5) rectangle (145,203.5);
+  \node[a2f text=8, a2f label={img_patches/1}{57.45}, text=a2fAuxText] at (118,136.9) {Image Patches};
+  \node[a2f text=7, a2f label={img_patches/2}{57.45}, text=a2fAuxSubtext] at (118,224.9) {$H \times W \times 3$};
+  \node[a2f box={57.45}{47.62}{img_patches}] (img_patches) at (118,175) {};
+
+  % patch_embed (module)
+  \shadedraw[top color=a2fAuxFill, bottom color=a2fAuxFillEnd, draw=a2fAuxStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{patch_embed}] (218,152.5) rectangle (374,197.5);
+  \node[a2f text=8, a2f label={patch_embed/1}{58.96}, text=a2fAuxText] at (296,180.6) {Patch Embed};
+  \node[a2f box={58.96}{17.01}{patch_embed}] (patch_embed) at (296,175) {};
+
+  % vis_enc (module)
+  \shadedraw[top color=a2fFrozenFill, bottom color=a2fFrozenFillEnd, draw=a2fFrozenStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{vis_enc}] (398,141) rectangle (565,209);
+  \node[a2f text=8, a2f label={vis_enc/1}{63.12}, text=a2fFrozenText] at (481.5,169.1) {Vision Encoder};
+  \node[a2f text=7, a2f label={vis_enc/2}{63.12}, text=a2fFrozenSubtext] at (481.5,192.7) {Attn $\rightarrow$ FFN};
+  \filldraw[fill=white, draw=a2f38BDF8, line width=0.53bp, rounded corners=3.59bp] (543.5,131.5) rectangle (562.5,150.5);
+  \draw[a2f0284C7, line width=0.43bp, line cap=round, line join=round] (553,141) -- (553,134.7) (553,137.4) -- (551.2,136.2) (553,137.4) -- (554.8,136.2) (553,141) -- (558.4,137.9) (556.1,139.2) -- (556.3,137.1) (556.1,139.2) -- (558.1,140.1) (553,141) -- (558.4,144.1) (556.1,142.8) -- (558.1,141.9) (556.1,142.8) -- (556.3,144.9) (553,141) -- (553,147.3) (553,144.6) -- (554.8,145.8) (553,144.6) -- (551.2,145.8) (553,141) -- (547.6,144.1) (549.9,142.8) -- (549.7,144.9) (549.9,142.8) -- (547.9,141.9) (553,141) -- (547.6,137.9) (549.9,139.2) -- (547.9,140.1) (549.9,139.2) -- (549.7,137.1);
+  \filldraw[fill=white, draw=a2f0284C7, line width=0.37bp, line cap=round, line join=round] (553,141) circle[radius=1.1];
+  \node[a2f box={63.12}{25.7}{vis_enc}] (vis_enc) at (481.5,175) {};
+
+  % text_tokens (tensor)
+  \filldraw[fill=white, draw=a2fPrimaryStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={tensor}{text_tokens}] (42,342) rectangle (194,436);
+  \filldraw[fill=a2fPrimaryFill, draw=a2fPrimaryStroke, line width=0.45bp, rounded corners=1.51bp] (72.5,379.5) rectangle (91.5,401.5);
+  \filldraw[fill=a2fPrimaryFill, draw=a2fPrimaryStroke, line width=0.45bp, rounded corners=1.51bp] (96.5,379.5) rectangle (115.5,401.5);
+  \filldraw[fill=a2fPrimaryFill, draw=a2fPrimaryStroke, line width=0.45bp, rounded corners=1.51bp] (120.5,379.5) rectangle (139.5,401.5);
+  \filldraw[fill=a2fPrimaryFill, draw=a2fPrimaryStroke, line width=0.45bp, rounded corners=1.51bp] (144.5,379.5) rectangle (163.5,401.5);
+  \node[a2f text=8, a2f label={text_tokens/1}{57.45}, text=a2fPrimaryText] at (118,366.9) {Text Tokens};
+  \node[a2f text=7, a2f label={text_tokens/2}{57.45}, text=a2fPrimarySubtext] at (118,422.9) {$t_1 \ldots t_m$};
+  \node[a2f box={57.45}{35.53}{text_tokens}] (text_tokens) at (118,389) {};
+
+  % tok_embed (module)
+  \shadedraw[top color=a2fPrimaryFill, bottom color=a2fPrimaryFillEnd, draw=a2fPrimaryStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{tok_embed}] (218,366.5) rectangle (374,411.5);
+  \node[a2f text=8, a2f label={tok_embed/1}{58.96}, text=a2fPrimaryText] at (296,394.6) {Token Embed};
+  \node[a2f box={58.96}{17.01}{tok_embed}] (tok_embed) at (296,389) {};
+
+  % txt_enc (module)
+  \shadedraw[top color=a2fFrozenFill, bottom color=a2fFrozenFillEnd, draw=a2fFrozenStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{txt_enc}] (398,355) rectangle (565,423);
+  \node[a2f text=8, a2f label={txt_enc/1}{63.12}, text=a2fFrozenText] at (481.5,383.1) {Text Encoder};
+  \node[a2f text=7, a2f label={txt_enc/2}{63.12}, text=a2fFrozenSubtext] at (481.5,406.7) {Attn $\rightarrow$ FFN};
+  \filldraw[fill=white, draw=a2f38BDF8, line width=0.53bp, rounded corners=3.59bp] (543.5,345.5) rectangle (562.5,364.5);
+  \draw[a2f0284C7, line width=0.43bp, line cap=round, line join=round] (553,355) -- (553,348.7) (553,351.4) -- (551.2,350.2) (553,351.4) -- (554.8,350.2) (553,355) -- (558.4,351.9) (556.1,353.2) -- (556.3,351.1) (556.1,353.2) -- (558.1,354.1) (553,355) -- (558.4,358.1) (556.1,356.8) -- (558.1,355.9) (556.1,356.8) -- (556.3,358.9) (553,355) -- (553,361.3) (553,358.6) -- (554.8,359.8) (553,358.6) -- (551.2,359.8) (553,355) -- (547.6,358.1) (549.9,356.8) -- (549.7,358.9) (549.9,356.8) -- (547.9,355.9) (553,355) -- (547.6,351.9) (549.9,353.2) -- (547.9,354.1) (549.9,353.2) -- (549.7,351.1);
+  \filldraw[fill=white, draw=a2f0284C7, line width=0.37bp, line cap=round, line join=round] (553,355) circle[radius=1.1];
+  \node[a2f box={63.12}{25.7}{txt_enc}] (txt_enc) at (481.5,389) {};
+
+  % fusion (module)
+  \fill[a2fEdgeCond, fill opacity=0.14, rounded corners=3.02bp] (617.5,211) rectangle (770.5,305);
+  \shadedraw[top color=a2fTrainableFill, bottom color=a2fTrainableFillEnd, draw=a2fEdgeCond, line width=0.83bp, rounded corners=3.02bp, a2f frame={module}{fusion}] (615,208) rectangle (768,302);
+  \fill[a2fEdgeCond, rounded corners=0.94bp] (615,208) rectangle (620,302);
+  \atflines{
+    \node[a2f text=8, a2f label={fusion/1.1}{54.05}, text=a2fTrainableText] at (691.5,236) {Cross-Modal};
+    \node[a2f text=8, a2f label={fusion/1.2}{43.52}, text=a2fTrainableText] at (691.5,262.2) {Fusion};
+  }
+  \node[a2f text=7, a2f label={fusion/2}{54.05}, text=a2fTrainableSubtext] at (691.5,285.8) {Aligned Latents};
+  \fill[a2fTrainableBadgeFill, rounded corners=4.72bp] (715,179) rectangle (760,204);
+  \node[a2f text=7, a2f label={fusion/3}{17.01}, font=\bfseries, text=white] at (737.5,197.6) {§3.2};
+  \node[a2f box={57.83}{35.53}{fusion}] (fusion) at (691.5,255) {};
+
+  % dec_masked (module)
+  \shadedraw[top color=a2fTrainableFill, bottom color=a2fTrainableFillEnd, draw=a2fEdgeCond, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{dec_masked}] (843.5,182.5) rectangle (992.5,227.5);
+  \node[a2f text=8, a2f label={dec_masked/1}{56.31}, text=a2fTrainableText] at (918,210.6) {Masked Attn};
+  \node[a2f box={56.31}{17.01}{dec_masked}] (dec_masked) at (918,205) {};
+
+  % dec_cross (module)
+  \shadedraw[top color=a2fTrainableFill, bottom color=a2fTrainableFillEnd, draw=a2fEdgeCond, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{dec_cross}] (843.5,251.5) rectangle (992.5,296.5);
+  \node[a2f text=8, a2f label={dec_cross/1}{52.75}, text=a2fTrainableText] at (918,279.6) {Cross Attn};
+  \node[a2f box={56.31}{17.01}{dec_cross}] (dec_cross) at (918,274) {};
+
+  % dec_ffn (module)
+  \shadedraw[top color=a2fTrainableFill, bottom color=a2fTrainableFillEnd, draw=a2fEdgeCond, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{dec_ffn}] (843.5,320.5) rectangle (992.5,365.5);
+  \node[a2f text=8, a2f label={dec_ffn/1}{56.31}, text=a2fTrainableText] at (918,348.6) {FFN + Norm};
+  \node[a2f box={56.31}{17.01}{dec_ffn}] (dec_ffn) at (918,343) {};
+
+  % softmax (module)
+  \shadedraw[top color=a2fAccentFill, bottom color=a2fAccentFillEnd, draw=a2fAccentStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{softmax}] (1100,171) rectangle (1227,239);
+  \node[a2f text=8, a2f label={softmax/1}{48}, text=a2fAccentText] at (1163.5,199.1) {Softmax};
+  \node[a2f text=7, a2f label={softmax/2}{48}, text=a2fAccentSubtext] at (1163.5,222.7) {Vocab Head};
+  \node[a2f box={48}{25.7}{softmax}] (softmax) at (1163.5,205) {};
+
+  % output_io (io)
+  \shadedraw[top color=a2fNeutralFill, bottom color=a2fNeutralFillEnd, draw=a2fNeutralStroke, line width=0.57bp, dash pattern=on 1.89bp off 1.32bp, rounded corners=3.02bp, a2f frame={io}{output_io}] (1080,263) rectangle (1247,331);
+  \node[a2f text=8, a2f label={output_io/1}{63.12}, text=a2fNeutralText] at (1163.5,291.1) {Output Tokens};
+  \node[a2f text=7, a2f label={output_io/2}{63.12}, text=a2fSubInk] at (1163.5,314.7) {\textquotedbl{}a cat ...\textquotedbl{}};
+  \node[a2f box={63.12}{25.7}{output_io}] (output_io) at (1163.5,297) {};
+
+  % img_patches -> patch_embed (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e1}] (194,175) -- (218,175);
+
+  % patch_embed -> vis_enc (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e2}] (374,175) -- (398,175);
+
+  % text_tokens -> tok_embed (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e3}] (194,389) -- (218,389);
+
+  % tok_embed -> txt_enc (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e4}] (374,389) -- (398,389);
+
+  % vis_enc -> fusion (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e5}] (565,175) -- (587.5,175) .. controls (591.5,175) and (593.5,177) .. (593.5,181) -- (593.5,241) .. controls (593.5,245) and (595.5,247) .. (599.5,247) -- (615,247);
+
+  % txt_enc -> fusion (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e6}] (565,389) -- (587.5,389) .. controls (591.5,389) and (593.5,387) .. (593.5,383) -- (593.5,269) .. controls (593.5,265) and (595.5,263) .. (599.5,263) -- (615,263);
+
+  % fusion -> dec_cross (cond)
+  \draw[a2f cond, -{a2f}, a2f edge={cond}{e7}] (768,274) -- (843.5,274);
+
+  % dec_masked -> dec_cross (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e8}] (918,227.5) -- (918,251.5);
+
+  % dec_cross -> dec_ffn (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e9}] (918,296.5) -- (918,320.5);
+
+  % dec_ffn -> softmax (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e10}] (992.5,343) -- (1066,343) .. controls (1070,343) and (1072,341) .. (1072,337) -- (1072,211) .. controls (1072,207) and (1074,205) .. (1078,205) -- (1100,205);
+
+  % softmax -> output_io (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e11}] (1163.5,239) -- (1163.5,263);
+
+  % label of e7
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (774.5,246.2) rectangle (821.5,270.1);
+  \node[a2f text=7, a2f label={e7/1}{17.76}, text=a2fEdgeCond] at (798,263.5) {$K, V$};
+
+  % legend
+  \draw[a2fPanelStroke, line width=0.34bp] (26,462) -- (1247,462);
+  \shadedraw[top color=a2fAuxFill, bottom color=a2fAuxFillEnd, draw=a2fAuxStroke, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block}{img_patches,patch_embed}{legend/1}] (100,471.5) rectangle (120,484.5);
+  \node[a2f text=7, a2f label={legend/1}{47.92}, anchor=base west, text=a2fSubInk] at (130,484.1) {Vision stream};
+  \shadedraw[top color=a2fPrimaryFill, bottom color=a2fPrimaryFillEnd, draw=a2fPrimaryStroke, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block}{text_tokens,tok_embed}{legend/2}] (256.8,471.5) rectangle (276.8,484.5);
+  \node[a2f text=7, a2f label={legend/2}{42.9}, anchor=base west, text=a2fSubInk] at (286.8,484.1) {Text stream};
+  \shadedraw[top color=a2fFrozenFill, bottom color=a2fFrozenFillEnd, draw=a2fFrozenStroke, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block,every module}{vis_enc,txt_enc}{legend/3}] (400.3,471.5) rectangle (420.3,484.5);
+  \node[a2f text=7, a2f label={legend/3}{53.37}, anchor=base west, text=a2fSubInk] at (430.3,484.1) {Frozen encoder};
+  \shadedraw[top color=a2fTrainableFill, bottom color=a2fTrainableFillEnd, draw=a2fEdgeCond, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block,every module}{fusion,dec_masked,dec_cross,dec_ffn}{legend/4}] (571.5,471.5) rectangle (591.5,484.5);
+  \node[a2f text=7, a2f label={legend/4}{59.04}, anchor=base west, text=a2fSubInk] at (601.5,484.1) {Trainable module};
+  \shadedraw[top color=a2fAccentFill, bottom color=a2fAccentFillEnd, draw=a2fAccentStroke, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block,every module}{softmax}{legend/5}] (757.7,471.5) rectangle (777.7,484.5);
+  \node[a2f text=7, a2f label={legend/5}{44.48}, anchor=base west, text=a2fSubInk] at (787.7,484.1) {Output head};
+  \draw[a2fEdgeCond, line width=0.68bp, dash pattern=on 2.27bp off 1.51bp, a2f legend={every edge,every cond}{e7}{legend/6}] (905.4,478) -- (929.4,478);
+  \node[a2f text=7, a2f label={legend/6}{126.84}, anchor=base west, text=a2fSubInk] at (937.4,484.1) {Cross-attention keys and values};
+\end{tikzpicture}%

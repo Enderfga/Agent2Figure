@@ -35,6 +35,8 @@ interface ToolBody {
   rules?: string[];
   venues?: Array<{ name: string }>;
   kinds?: string[];
+  files?: Record<string, string>;
+  tikzError?: string;
   language?: string;
   fields?: Array<{ name: string }>;
   $defs?: Record<string, { description?: string }>;
@@ -132,6 +134,23 @@ describe('MCP server', () => {
     expect(r.body.audit?.print).toEqual({ widthMm: 89, source: '--venue nature_1col', minFontPt: 6, targetWidthMm: 89 });
     const audited = await call('figure_audit', { svgPath: path.join(out, 'figure.svg') });
     expect(audited.body.print).toEqual({ widthMm: 89, source: 'SVG root width', minFontPt: 6, targetWidthMm: 89 });
+  });
+
+  it('writes LaTeX code when asked, and calls a failed export an error', async () => {
+    const out = tmpDir('mcp-tikz');
+    const specPath = path.join(ROOT, 'examples/video-world-model.spec.json');
+    const without = await call('figure_compile', { specPath, outDir: out });
+    expect(without.body.files).not.toHaveProperty('tikz');
+    const r = await call('figure_compile', { specPath, outDir: out, exportTikz: true });
+    expect(r.isError, r.text).toBe(false);
+    expect(r.body.files).toMatchObject({ tikz: path.join(out, 'figure.tikz'), tex: path.join(out, 'figure-standalone.tex'), tikzStyle: path.join(out, 'a2f-tikz.sty') });
+    expect(fs.readFileSync(r.body.files!.tikz, 'utf-8')).toContain('\\begin{tikzpicture}');
+
+    fs.rmSync(path.join(out, 'figure.tikz'));
+    fs.mkdirSync(path.join(out, 'figure.tikz'));
+    const failed = await call('figure_compile', { specPath, outDir: out, exportTikz: true });
+    expect(failed.isError).toBe(true);
+    expect(failed.body.tikzError).toMatch(/figure\.tikz/);
   });
 
   it('does not overwrite a spec unless asked to', async () => {

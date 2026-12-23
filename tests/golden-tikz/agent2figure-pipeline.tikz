@@ -1,0 +1,261 @@
+% Written by Agent2Figure (TikZ export 2). Prints 158.53 mm wide.
+% Needs \usepackage{a2f-tikz} in the preamble (a2f-tikz.sty, written beside this file).
+\atfrequire{4}%
+\begin{tikzpicture}[
+  a2f figure=0.133331,
+  a2f font=carlito,
+  a2f script min=5,
+  a2f min size=7,
+  a2f flow/.style={draw=a2fEdgeDefault, line width=0.76bp, line cap=round, line join=round},
+  a2f cond/.style={draw=a2fEdgeCond, line width=0.68bp, dash pattern=on 2.27bp off 1.51bp, line join=round},
+  a2f residual/.style={draw=a2fEdgeResidual, line width=0.68bp, dash pattern=on 4.16bp off 1.51bp, line join=round},
+]
+  \atfcolor{a2fPanelFill}{FAFBFC}
+  \atfcolor{a2fPrimaryStroke}{00618E}
+  \atfcolor{a2fPrimaryText}{00314B}
+  \atfcolor{a2fSubInk}{52606D}
+  \atfcolor{a2fAuxStroke}{4A7B3B}
+  \atfcolor{a2fAuxText}{1D3615}
+  \atfcolor{a2fEdgeCond}{D95B5B}
+  \atfcolor{a2fTrainableBadgeFill}{B73D41}
+  \atfcolor{a2fTrainableText}{551F1F}
+  \atfcolor{a2fNeutralStroke}{7B8794}
+  \atfcolor{a2fNeutralText}{1F2933}
+  \atfcolor{a2fHighlightStroke}{D28830}
+  \atfcolor{a2fHighlightFill}{F3E8DF}
+  \atfcolor{a2fHighlightText}{462A06}
+  \atfcolor{a2fNeutralFill}{F4F6F8}
+  \atfcolor{a2fNeutralFillEnd}{ECEFF3}
+  \atfcolor{a2fPrimaryFill}{B5C9DD}
+  \atfcolor{a2fPrimaryFillEnd}{A5C0DB}
+  \atfcolor{a2fPrimarySubtext}{005077}
+  \atfcolor{a2fMutedFill}{F8FAFC}
+  \atfcolor{a2fInk}{000000}
+  \atfcolor{a2fAuxFill}{EEF2EC}
+  \atfcolor{a2fAuxFillEnd}{E3E8E0}
+  \atfcolor{a2fAuxSubtext}{3B5D30}
+  \atfcolor{a2fTrainableFill}{EBCECC}
+  \atfcolor{a2fTrainableFillEnd}{E8C2BF}
+  \atfcolor{a2fTrainableSubtext}{8A3B3A}
+  \atfcolor{a2fAccentFill}{E2DEEF}
+  \atfcolor{a2fAccentFillEnd}{D8D3EA}
+  \atfcolor{a2fAccentStroke}{695FA2}
+  \atfcolor{a2fAccentText}{312C4F}
+  \atfcolor{a2fAccentSubtext}{564E7E}
+  \atfcolor{a2fHighlightFillEnd}{ECDED1}
+  \atfcolor{a2fEdgeDefault}{000000}
+  \atfcolor{a2fEdgeResidual}{549642}
+  \atfcolor{a2fPanelStroke}{CBD2D9}
+  \useasboundingbox (0,0) rectangle (1189,726);
+
+  % panel_plan (panel)
+  \filldraw[fill=a2fPanelFill, draw=a2fPrimaryStroke, line width=0.49bp, rounded corners=4.16bp, a2f frame={panel}{panel_plan}] (26,24) rectangle (515,359);
+  \fill[a2fPrimaryStroke, rounded corners=1.51bp] (40,32) rectangle (62,56);
+  \node[a2f text=7, a2f label={panel_plan/1}{8.31}, font=\bfseries, text=white] at (51,49.3) {a};
+  \node[a2f text=9, a2f label={panel_plan/2}{122.81}, anchor=base west, font=\bfseries, text=a2fPrimaryText] at (70,49.3) {PLAN};
+  \node[a2f text=7, a2f label={panel_plan/3}{150.02}, anchor=base west, text=a2fSubInk] at (40,77.5) {what goes in the figure};
+  \node[a2f box={184.82}{126.61}{panel_plan}] (panel_plan) at (270.5,191.5) {};
+
+  % panel_compile (panel)
+  \filldraw[fill=a2fPanelFill, draw=a2fAuxStroke, line width=0.49bp, rounded corners=4.16bp, a2f frame={panel}{panel_compile}] (647,24) rectangle (1163,359);
+  \fill[a2fAuxStroke, rounded corners=1.51bp] (661,32) rectangle (683,56);
+  \node[a2f text=7, a2f label={panel_compile/1}{8.31}, font=\bfseries, text=white] at (672,49.3) {b};
+  \node[a2f text=9, a2f label={panel_compile/2}{178.39}, anchor=base west, font=\bfseries, text=a2fAuxText] at (691,49.3) {COMPILE};
+  \node[a2f text=7, a2f label={panel_compile/3}{189.73}, anchor=base west, text=a2fSubInk] at (661,77.5) {coordinates are solved, not predicted};
+  \node[a2f box={195.02}{126.61}{panel_compile}] (panel_compile) at (905,191.5) {};
+
+  % panel_repair (panel)
+  \filldraw[fill=a2fPanelFill, draw=a2fEdgeCond, line width=0.49bp, rounded corners=4.16bp, a2f frame={panel}{panel_repair}] (26,413) rectangle (515,634);
+  \fill[a2fTrainableBadgeFill, rounded corners=1.51bp] (40,421) rectangle (62,445);
+  \node[a2f text=7, a2f label={panel_repair/1}{8.31}, font=\bfseries, text=white] at (51,438.3) {d};
+  \node[a2f text=9, a2f label={panel_repair/2}{143.81}, anchor=base west, font=\bfseries, text=a2fTrainableText] at (70,438.3) {VERIFY \& PATCH};
+  \node[a2f text=7, a2f label={panel_repair/3}{164.89}, anchor=base west, text=a2fSubInk] at (40,466.5) {patch the program, not the pixels};
+  \node[a2f box={184.82}{83.53}{panel_repair}] (panel_repair) at (270.5,523.5) {};
+
+  % panel_outputs (panel)
+  \filldraw[fill=a2fPanelFill, draw=a2fNeutralStroke, line width=0.49bp, rounded corners=4.16bp, a2f frame={panel}{panel_outputs}] (647,413) rectangle (1163,634);
+  \fill[a2fSubInk, rounded corners=1.51bp] (661,421) rectangle (683,445);
+  \node[a2f text=7, a2f label={panel_outputs/1}{8.31}, font=\bfseries, text=white] at (672,438.3) {c};
+  \node[a2f text=9, a2f label={panel_outputs/2}{178.39}, anchor=base west, font=\bfseries, text=a2fNeutralText] at (691,438.3) {EMITTED PRIMITIVES};
+  \node[a2f text=7, a2f label={panel_outputs/3}{189.73}, anchor=base west, text=a2fSubInk] at (661,466.5) {rich scientific blocks from one compiler};
+  \node[a2f box={195.02}{83.53}{panel_outputs}] (panel_outputs) at (905,523.5) {};
+
+  % ex_stack (stack)
+  \begin{scope}[transparency group, opacity=0.55]
+    \filldraw[fill=white, draw=a2fHighlightStroke, line width=0.45bp, rounded corners=3.02bp] (681,495) rectangle (839,623);
+  \end{scope}
+  \filldraw[fill=white, draw=a2fHighlightStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={stack}{ex_stack}] (676,490) rectangle (834,618);
+  \filldraw[fill=a2fHighlightFill, draw=a2fHighlightStroke, line width=0.45bp, rounded corners=1.51bp] (796.5,541.5) rectangle (828,566.5);
+  \node[a2f text=7, a2f label={ex_stack/1}{11.87}, font=\bfseries, text=a2fHighlightText] at (812.3,560.3) {×N};
+  \node[a2f box={59.72}{48.38}{ex_stack}] (ex_stack) at (755,554) {};
+
+  % paper_io (io)
+  \shadedraw[top color=a2fNeutralFill, bottom color=a2fNeutralFillEnd, draw=a2fNeutralStroke, line width=0.57bp, dash pattern=on 1.89bp off 1.32bp, rounded corners=3.02bp, a2f frame={io}{paper_io}] (73.5,101) rectangle (244.5,169);
+  \node[a2f text=8, a2f label={paper_io/1}{64.63}, text=a2fNeutralText] at (159,129.1) {Paper Evidence};
+  \node[a2f text=7, a2f label={paper_io/2}{62.38}, text=a2fSubInk] at (159,152.7) {§3.1–§3.3};
+  \node[a2f box={64.63}{25.7}{paper_io}] (paper_io) at (159,135) {};
+
+  % planner_agent (module)
+  \fill[a2fPrimaryStroke, fill opacity=0.14, rounded corners=3.02bp] (271,104) rectangle (470,172);
+  \shadedraw[top color=a2fPrimaryFill, bottom color=a2fPrimaryFillEnd, draw=a2fPrimaryStroke, line width=0.83bp, rounded corners=3.02bp, a2f frame={module}{planner_agent}] (268.5,101) rectangle (467.5,169);
+  \node[a2f text=8, a2f label={planner_agent/1}{75.21}, text=a2fPrimaryText] at (368,129.1) {Semantic Planner};
+  \node[a2f text=7, a2f label={planner_agent/2}{75.21}, text=a2fPrimarySubtext] at (368,152.7) {clawo · Claude/Codex};
+  \node[a2f box={75.21}{25.7}{planner_agent}] (planner_agent) at (368,135) {};
+
+  % figurespec_code (code)
+  \filldraw[fill=a2fMutedFill, draw=a2fPrimaryStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={code}{figurespec_code}] (91,193) rectangle (450,343);
+  \fill[a2fPrimaryFill] (99,193) -- (442,193) .. controls (447.33,193) and (450,195.67) .. (450,201) -- (450,226) -- (91,226) -- (91,201) .. controls (91,195.67) and (93.67,193) .. (99,193) -- cycle;
+  \draw[a2fPrimaryStroke, line width=0.34bp] (91,226) -- (450,226);
+  \node[a2f text=8, a2f label={figurespec_code/1}{64.78}, anchor=base west, text=a2fPrimaryText] at (103,214.9) {FigureSpec};
+  \node[a2f text=7, a2f label={figurespec_code/2}{61.83}, anchor=base east, text=a2fPrimarySubtext] at (438,214) {typed JSON};
+  \atflines{
+    \node[a2f mono=7, a2f label={figurespec_code/3.1}{131.15}, text=a2fInk] at (103,249.7) {element mha:module · §3.1};
+    \node[a2f mono=7, a2f label={figurespec_code/3.2}{131.15}, text=a2fInk] at (103,275.3) {group stack(mha, norm, ffn)};
+    \node[a2f mono=7, a2f label={figurespec_code/3.3}{131.15}, text=a2fInk] at (103,300.9) {connect mha -> ffn [flow]};
+    \node[a2f mono=7, a2f label={figurespec_code/3.4}{131.15}, text=a2fInk] at (103,326.4) {verify overlap=0, font>=7pt};
+  }
+  \node[a2f box={135.68}{56.69}{figurespec_code}] (figurespec_code) at (270.5,268) {};
+
+  % geom_compiler (module)
+  \fill[a2fAuxStroke, fill opacity=0.14, rounded corners=3.02bp] (665.5,144) rectangle (897.5,306);
+  \shadedraw[top color=a2fAuxFill, bottom color=a2fAuxFillEnd, draw=a2fAuxStroke, line width=0.83bp, rounded corners=3.02bp, a2f frame={module}{geom_compiler}] (663,141) rectangle (895,303);
+  \fill[a2fAuxStroke, rounded corners=0.94bp] (663,141) rectangle (668,303);
+  \node[a2f text=8, a2f label={geom_compiler/1}{83.9}, text=a2fAuxText] at (779,168.9) {Geometry Compiler};
+  \atflines{
+    \node[a2f text=7, a2f label={geom_compiler/2.1}{76.21}, text=a2fAuxSubtext] at (779,192.4) {deterministic};
+    \node[a2f text=7, a2f label={geom_compiler/2.2}{83.9}, text=a2fAuxSubtext] at (779,217.4) {1. Carlito glyph metrics};
+    \node[a2f text=7, a2f label={geom_compiler/2.3}{83.9}, text=a2fAuxSubtext] at (779,240.6) {2. Hierarchical constraints};
+    \node[a2f text=7, a2f label={geom_compiler/2.4}{83.9}, text=a2fAuxSubtext] at (779,263.7) {3. Spread boundary ports};
+    \node[a2f text=7, a2f label={geom_compiler/2.5}{83.9}, text=a2fAuxSubtext] at (779,286.9) {4. Orthogonal A* routing};
+  }
+  \node[a2f box={87.68}{61.23}{geom_compiler}] (geom_compiler) at (779,222) {};
+
+  % compiled_check (note)
+  \filldraw[fill=a2fAuxFill, draw=a2fAuxStroke, line width=0.45bp, rounded corners=3.02bp, a2f frame={note}{compiled_check}] (919,140) rectangle (1147,304);
+  \atflines{
+    \node[a2f text=8, a2f label={compiled_check/1.1}{81.64}, anchor=base west, text=a2fAuxText] at (931,166) {Guaranteed by};
+    \node[a2f text=8, a2f label={compiled_check/1.2}{81.64}, anchor=base west, text=a2fAuxText] at (931,191.8) {Construction};
+  }
+  \draw[a2fAuxStroke, line width=0.68bp, line cap=round, line join=round] (931,210.8) -- (934.2,214.1) -- (940.2,206.7);
+  \node[a2f text=7, a2f label={compiled_check/2}{75.59}, anchor=base west, text=a2fAuxSubtext] at (947,216.4) {Zero box overlap};
+  \draw[a2fAuxStroke, line width=0.68bp, line cap=round, line join=round] (931,235.2) -- (934.2,238.5) -- (940.2,231.1);
+  \node[a2f text=7, a2f label={compiled_check/3}{75.59}, anchor=base west, text=a2fAuxSubtext] at (947,240.9) {Exact row/col alignment};
+  \draw[a2fAuxStroke, line width=0.68bp, line cap=round, line join=round] (931,259.7) -- (934.2,263) -- (940.2,255.6);
+  \node[a2f text=7, a2f label={compiled_check/4}{75.59}, anchor=base west, text=a2fAuxSubtext] at (947,265.3) {Anchors on boundaries};
+  \draw[a2fAuxStroke, line width=0.68bp, line cap=round, line join=round] (931,284.2) -- (934.2,287.5) -- (940.2,280.1);
+  \node[a2f text=7, a2f label={compiled_check/5}{75.59}, anchor=base west, text=a2fAuxSubtext] at (947,289.8) {Vector SVG + PDF + PPTX};
+  \node[a2f box={86.17}{61.98}{compiled_check}] (compiled_check) at (1033,222) {};
+
+  % contract_audit (module)
+  \shadedraw[top color=a2fTrainableFill, bottom color=a2fTrainableFillEnd, draw=a2fEdgeCond, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{contract_audit}] (42,534.5) rectangle (260,602.5);
+  \node[a2f text=8, a2f label={contract_audit/1}{82.39}, text=a2fTrainableText] at (151,562.6) {Acceptance Contract};
+  \node[a2f text=7, a2f label={contract_audit/2}{82.39}, text=a2fTrainableSubtext] at (151,586.2) {SVG Audit + Print Check};
+  \node[a2f box={82.39}{25.7}{contract_audit}] (contract_audit) at (151,568.5) {};
+
+  % cross_critic (module)
+  \shadedraw[top color=a2fAccentFill, bottom color=a2fAccentFillEnd, draw=a2fAccentStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{cross_critic}] (284,534.5) rectangle (499,602.5);
+  \node[a2f text=8, a2f label={cross_critic/1}{81.26}, text=a2fAccentText] at (391.5,562.6) {Cross-Family Critic};
+  \node[a2f text=7, a2f label={cross_critic/2}{81.26}, text=a2fAccentSubtext] at (391.5,586.2) {Cold Read + Visual Gate};
+  \fill[a2fAccentStroke, rounded corners=4.72bp] (439,505.5) rectangle (491,530.5);
+  \node[a2f text=7, a2f label={cross_critic/3}{19.65}, font=\bfseries, text=white] at (465,524.1) {fresh};
+  \node[a2f box={81.26}{25.7}{cross_critic}] (cross_critic) at (391.5,568.5) {};
+
+  % ex_attn (module)
+  \shadedraw[top color=a2fHighlightFill, bottom color=a2fHighlightFillEnd, draw=a2fHighlightStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{ex_attn}] (688.5,502) rectangle (780.5,547);
+  \node[a2f text=8, a2f label={ex_attn/1}{34.77}, text=a2fHighlightText] at (734.5,530.1) {Attn};
+  \node[a2f box={34.77}{17.01}{ex_attn}] (ex_attn) at (734.5,524.5) {};
+
+  % ex_ffn (module)
+  \shadedraw[top color=a2fHighlightFill, bottom color=a2fHighlightFillEnd, draw=a2fHighlightStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{ex_ffn}] (688.5,561) rectangle (780.5,606);
+  \node[a2f text=8, a2f label={ex_ffn/1}{34.77}, text=a2fHighlightText] at (734.5,589.1) {FFN};
+  \node[a2f box={34.77}{17.01}{ex_ffn}] (ex_ffn) at (734.5,583.5) {};
+
+  % ex_mat (matrix)
+  \filldraw[fill=white, draw=a2fHighlightStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={matrix}{ex_mat}] (856,497.5) rectangle (964,610.5);
+  \fill[a2fHighlightStroke, fill opacity=0.4, rounded corners=0.76bp] (877,535) rectangle (892,550);
+  \fill[a2fHighlightStroke, fill opacity=0.08, rounded corners=0.76bp] (894,535) rectangle (909,550);
+  \fill[a2fHighlightStroke, fill opacity=0.08, rounded corners=0.76bp] (911,535) rectangle (926,550);
+  \fill[a2fHighlightStroke, fill opacity=0.08, rounded corners=0.76bp] (928,535) rectangle (943,550);
+  \fill[a2fHighlightStroke, fill opacity=0.4, rounded corners=0.76bp] (877,552) rectangle (892,567);
+  \fill[a2fHighlightStroke, fill opacity=0.9, rounded corners=0.76bp] (894,552) rectangle (909,567);
+  \fill[a2fHighlightStroke, fill opacity=0.08, rounded corners=0.76bp] (911,552) rectangle (926,567);
+  \fill[a2fHighlightStroke, fill opacity=0.08, rounded corners=0.76bp] (928,552) rectangle (943,567);
+  \fill[a2fHighlightStroke, fill opacity=0.4, rounded corners=0.76bp] (877,569) rectangle (892,584);
+  \fill[a2fHighlightStroke, fill opacity=0.65, rounded corners=0.76bp] (894,569) rectangle (909,584);
+  \fill[a2fHighlightStroke, fill opacity=0.9, rounded corners=0.76bp] (911,569) rectangle (926,584);
+  \fill[a2fHighlightStroke, fill opacity=0.08, rounded corners=0.76bp] (928,569) rectangle (943,584);
+  \fill[a2fHighlightStroke, fill opacity=0.4, rounded corners=0.76bp] (877,586) rectangle (892,601);
+  \fill[a2fHighlightStroke, fill opacity=0.57, rounded corners=0.76bp] (894,586) rectangle (909,601);
+  \fill[a2fHighlightStroke, fill opacity=0.73, rounded corners=0.76bp] (911,586) rectangle (926,601);
+  \fill[a2fHighlightStroke, fill opacity=0.9, rounded corners=0.76bp] (928,586) rectangle (943,601);
+  \node[a2f text=8, a2f label={ex_mat/1}{40.82}, text=a2fHighlightText] at (910,522.4) {Attention};
+  \node[a2f box={40.82}{42.71}{ex_mat}] (ex_mat) at (910,554) {};
+
+  % ex_chart (chart_mini)
+  \filldraw[fill=white, draw=a2fHighlightStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={chart_mini}{ex_chart}] (986,497.5) rectangle (1134,610.5);
+  \draw[a2fSubInk, line width=0.45bp] (998,542) -- (998,594);
+  \draw[a2fSubInk, line width=0.45bp] (998,591) -- (1122,591);
+  \filldraw[fill=a2fHighlightFillEnd, draw=a2fHighlightStroke, line width=0.34bp, rounded corners=0.57bp] (1004,569.8) rectangle (1028,591);
+  \filldraw[fill=a2fHighlightFillEnd, draw=a2fHighlightStroke, line width=0.34bp, rounded corners=0.57bp] (1033,561.7) rectangle (1057,591);
+  \filldraw[fill=a2fHighlightFillEnd, draw=a2fHighlightStroke, line width=0.34bp, rounded corners=0.57bp] (1062,555.1) rectangle (1086,591);
+  \filldraw[fill=a2fHighlightStroke, draw=a2fHighlightStroke, line width=0.34bp, rounded corners=0.57bp] (1091,545) rectangle (1115,591);
+  \node[a2f text=8, a2f label={ex_chart/1}{55}, text=a2fHighlightText] at (1060,522.4) {Ablation};
+  \node[a2f box={55.94}{42.71}{ex_chart}] (ex_chart) at (1060,554) {};
+
+  % paper_io -> planner_agent (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e_paper}] (244.5,135) -- (268.5,135);
+
+  % planner_agent -> figurespec_code (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e_spec}] (368,169) -- (368,193);
+
+  % panel_plan -> panel_compile (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e_compile}] (515,191.5) -- (647,191.5);
+
+  % geom_compiler -> compiled_check (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e_geom}] (895,222) -- (919,222);
+
+  % panel_compile -> panel_outputs (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e_emit}] (905,359) -- (905,413);
+
+  % panel_outputs -> panel_repair (cond)
+  \draw[a2f cond, -{a2f}, a2f edge={cond}{e_review}] (647,523.5) -- (515,523.5);
+
+  % contract_audit -> cross_critic (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e_critic}] (260,568.5) -- (284,568.5);
+
+  % panel_repair -> panel_plan (residual)
+  \draw[a2f residual, -{a2f}, a2f edge={residual}{e_patch}] (270.5,413) -- (270.5,359);
+
+  % label of e_compile
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (539.3,163.7) rectangle (607.2,187.6);
+  \node[a2f text=7, a2f label={e_compile/1}{25.62}, text=a2fEdgeDefault] at (573.3,181) {compile};
+
+  % label of e_emit
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (911,366.4) rectangle (953.5,390.3);
+  \node[a2f text=7, a2f label={e_emit/1}{16.02}, text=a2fEdgeDefault] at (932.3,383.7) {emit};
+
+  % label of e_review
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (525.2,495.7) rectangle (640.4,519.6);
+  \node[a2f text=7, a2f label={e_review/1}{43.54}, text=a2fEdgeCond] at (582.8,513) {audit + review};
+
+  % label of e_patch
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (276.6,381.9) rectangle (369.9,405.8);
+  \node[a2f text=7, a2f label={e_patch/1}{35.22}, text=a2fEdgeResidual] at (323.2,399.2) {JSON patch};
+
+  % legend
+  \draw[a2fPanelStroke, line width=0.34bp] (26,644) -- (1163,644);
+  \shadedraw[top color=a2fPrimaryFill, bottom color=a2fPrimaryFillEnd, draw=a2fPrimaryStroke, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block}{planner_agent,figurespec_code}{legend/1}] (309,653.5) rectangle (329,666.5);
+  \node[a2f text=7, a2f label={legend/1}{61.45}, anchor=base west, text=a2fSubInk] at (339,666.1) {Semantic planning};
+  \shadedraw[top color=a2fAuxFill, bottom color=a2fAuxFillEnd, draw=a2fAuxStroke, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block}{geom_compiler,compiled_check}{legend/2}] (501.6,653.5) rectangle (521.6,666.5);
+  \node[a2f text=7, a2f label={legend/2}{76.34}, anchor=base west, text=a2fSubInk] at (531.6,666.1) {Deterministic geometry};
+  \shadedraw[top color=a2fTrainableFill, bottom color=a2fTrainableFillEnd, draw=a2fEdgeCond, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block,every module}{contract_audit}{legend/3}] (733.6,653.5) rectangle (753.6,666.5);
+  \node[a2f text=7, a2f label={legend/3}{160.78}, anchor=base west, text=a2fSubInk] at (763.6,666.1) {Runtime checks};
+  \shadedraw[top color=a2fAccentFill, bottom color=a2fAccentFillEnd, draw=a2fAccentStroke, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block,every module}{cross_critic}{legend/4}] (264.4,677.5) rectangle (284.4,690.5);
+  \node[a2f text=7, a2f label={legend/4}{64.82}, anchor=base west, text=a2fSubInk] at (294.4,690.1) {Cross-family review};
+  \shadedraw[top color=a2fHighlightFill, bottom color=a2fHighlightFillEnd, draw=a2fHighlightStroke, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block}{ex_attn,ex_ffn,ex_mat,ex_chart}{legend/5}] (465.9,677.5) rectangle (485.9,690.5);
+  \node[a2f text=7, a2f label={legend/5}{56.43}, anchor=base west, text=a2fSubInk] at (495.9,690.1) {Compiled output};
+  \draw[a2fEdgeCond, line width=0.68bp, dash pattern=on 2.27bp off 1.51bp, a2f legend={every edge,every cond}{e_review}{legend/6}] (645.2,684) -- (669.2,684);
+  \node[a2f text=7, a2f label={legend/6}{51.25}, anchor=base west, text=a2fSubInk] at (677.2,690.1) {Audit feedback};
+  \draw[a2fEdgeResidual, line width=0.68bp, dash pattern=on 4.16bp off 1.51bp, a2f legend={every edge,every residual}{e_patch}{legend/7}] (812.8,684) -- (836.8,684);
+  \node[a2f text=7, a2f label={legend/7}{130.09}, anchor=base west, text=a2fSubInk] at (844.8,690.1) {Spec patch};
+\end{tikzpicture}%

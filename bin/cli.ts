@@ -33,6 +33,8 @@ import {
   type CompiledPrintTarget,
   IMAGE_KEY_HINT,
   InputError,
+  checkPrefix,
+  checkTikzPrefix,
   packageFile,
   prepareAssets,
   readJsonObject,
@@ -186,9 +188,10 @@ program
   .option('--pdf', 'Export vector PDF via headless Chromium/Chrome')
   .option('--trim', 'Trim dead margins off the exported PDF (needs --pdf, Ghostscript and pikepdf)')
   .option('--pptx', 'Also export native editable PowerPoint (.pptx) via extras/export_pptx.py')
+  .option('--tikz', 'Also export LaTeX code: a TikZ picture to \\input in a paper, whose text and math TeX typesets')
   .option('--pptx-groups', 'Enable PowerPoint group nesting (opt-in; macOS QuickLook may clip grouped freeforms)')
   .option('--audit', 'Run external SVG structural + print-scale + density audit')
-  .option('--strict', 'Exit 1 on a hard audit violation, an edge the router could not draw, or an unresolved asset placeholder (implies --audit)')
+  .option('--strict', 'Exit 1 on a hard audit violation, an edge the router could not draw, an unresolved asset placeholder, or (with --tikz) a part of the figure exported as an image (implies --audit)')
   .addOption(new Option('--venue <preset>', 'Venue preset: sets the printed width and minimum font, overriding the spec').choices(VENUE_NAMES))
   .addOption(new Option('--palette <name>', 'Override palette').choices(PALETTE_NAMES))
   .option('--width-mm <mm>', 'Printed width in mm (50-260); overrides --venue and the spec', widthMmArg)
@@ -210,6 +213,7 @@ program
         trim: opts.trim,
         pptx: opts.pptx,
         pptxGroups: opts.pptxGroups,
+        tikz: opts.tikz,
         audit: opts.audit,
         strict: opts.strict,
         venue: opts.venue,
@@ -233,7 +237,7 @@ program
         console.log(
           `Compiled ${result.stats?.leafNodes} leaves, ${result.stats?.edges} edges -> ${result.canvas?.width}x${result.canvas?.height}px (${result.print ? describeTarget(result.print) : ''})`,
         );
-        const labels: Record<string, string> = { svg: 'SVG', png: 'PNG', pdf: 'PDF', pptx: 'PPTX', xraySvg: 'XRay', altText: 'Alt' };
+        const labels: Record<string, string> = { svg: 'SVG', png: 'PNG', pdf: 'PDF', pptx: 'PPTX', tikz: 'TikZ', tex: 'TeX', tikzStyle: 'Sty', tikzImages: 'Imgs', xraySvg: 'XRay', altText: 'Alt' };
         for (const [key, label] of Object.entries(labels)) {
           if (result.files[key]) console.log(`  ${(label + ':').padEnd(5)} ${result.files[key]}`);
         }
@@ -665,11 +669,15 @@ program
   .addOption(new Option('--venue <preset>', 'Venue preset, overriding the spec').choices(VENUE_NAMES))
   .addOption(new Option('--palette <name>', 'Palette override').choices(PALETTE_NAMES))
   .option('--evidence <file>', 'Optional evidence.json path for provenance hover')
-  .option('-o, --out-dir <dir>', 'Where a2f compile wrote the figure: its .assets image cache is reused (default: next to the spec)')
+  .option('-o, --out-dir <dir>', 'Where a2f compile wrote the figure: its .assets image cache is reused, and --tikz writes there (default: next to the spec)')
+  .option('--tikz', 'Also write the LaTeX code of compile --tikz again after every change')
+  .option('--prefix <name>', 'Output file prefix for --tikz', 'figure')
   .action(
     run(async (specFile: string, opts) => {
       const absSpec = path.resolve(specFile);
       if (!fs.existsSync(absSpec)) throw new CliError(`spec file not found: ${absSpec}`);
+      if (opts.tikz) checkTikzPrefix(opts.prefix);
+      else checkPrefix(opts.prefix);
       let handle: Awaited<ReturnType<typeof serveWatch>>;
       try {
         handle = await serveWatch({
@@ -680,12 +688,15 @@ program
           palette: opts.palette,
           evidencePath: opts.evidence,
           outDir: opts.outDir,
+          tikz: opts.tikz,
+          prefix: opts.prefix,
         });
       } catch (err) {
         throw new CliError((err as Error).message, 1);
       }
       console.log(`Agent2Figure Watch running at ${handle.url}`);
       console.log(`  Watching: ${absSpec}, its a2f.config.json, evidence.json, component libraries and symbol/asset files`);
+      if (opts.tikz) console.log(`  Writing:  ${path.join(path.resolve(opts.outDir ?? path.dirname(absSpec)), `${opts.prefix}.tikz`)}`);
     }),
   );
 

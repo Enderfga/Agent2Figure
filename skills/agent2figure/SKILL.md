@@ -1,6 +1,6 @@
 ---
 name: agent2figure
-description: Evidence-grounded scientific figure generation via deterministic geometry compilation to editable vectors (SVG/PDF/PPTX) and publication data charts, orchestrated by Claw Orchestrator (clawo). Use when creating, refining, or auditing paper method/architecture/teaser figures or quantitative charts.
+description: Evidence-grounded scientific figure generation via deterministic geometry compilation to editable vectors (SVG/PDF/PPTX/TikZ) and publication data charts, orchestrated by Claw Orchestrator (clawo). Use when creating, refining, or auditing paper method/architecture/teaser figures or quantitative charts.
 ---
 
 # Agent2Figure — Compile Scientific Figures, Don't Predict Coordinates
@@ -42,7 +42,8 @@ a2f generate \
 4. Live-preview & inspect with colorblind/grayscale/cold-read/X-Ray toggles and 1:1 print ruler: `a2f watch spec.json`
 5. Compile, audit, and export SVG + PNG + selectable-text PDF + editable PPTX:
    - `a2f compile spec.json --out-dir ./out --pdf --trim --pptx --audit --strict --venue neurips [--resolve-assets]`
-   - Exit 0 means every requested file was written and, with `--strict`, the audit has no hard violation, every edge was drawn and no image asset is a placeholder; exit 1 lists what failed; exit 2 is a usage or input error.
+   - For a LaTeX paper add `--tikz`: it writes `figure.tikz` to `\input`, `a2f-tikz.sty` to copy beside the paper and load with `\usepackage{a2f-tikz}`, and `figure-standalone.tex` to compile the figure alone. TeX typesets its text and math. Never edit `figure.tikz`, which the next compile overwrites: change wording in the spec, and the font, colours, line styles or references from the paper with `\atfset{font=document}`, `\atfrecolor`, `\atfrestyle` and `\atfrelabel` (`docs/charts-and-exports.md`). `a2f watch spec.json --tikz --out-dir ./out` keeps it current.
+   - Exit 0 means every requested file was written and, with `--strict`, the audit has no hard violation, every edge was drawn, no image asset is a placeholder and, with `--tikz`, no part of the figure was exported as an image; exit 1 lists what failed; exit 2 is a usage or input error.
    - Repair via typed `patch.json` (`a2f patch spec.json patch.json --compile-dir ./out --audit`; `a2f schema --patch` shows the operations) or natural-language steering through clawo (`a2f steer spec.json "..." --out-dir ./out`, or `a2f steer <generate-run-dir> "..."`).
 6. Mark detail with `detailLevel`: `figure.cold.png` (what the cold reader sees) drops `L3` nodes with their edges (keeping the flow through them as a plain arrow), and drops sublabels, module lines, subtitles, edge labels and note items unless the node or edge is `L1`.
 7. The SVG carries a generated description of the figure (`<desc>`); `a2f compile ... --alt` also writes it to `figure.alt.txt` for `\Description{...}`. It also embeds its spec: `a2f extract figure.svg -o spec.json` recovers it and `a2f verify figure.svg` recompiles it and checks the bytes match.

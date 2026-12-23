@@ -1,0 +1,145 @@
+% Written by Agent2Figure (TikZ export 2). Prints 114.8 mm wide.
+% Needs \usepackage{a2f-tikz} in the preamble (a2f-tikz.sty, written beside this file).
+\atfrequire{4}%
+\begin{tikzpicture}[
+  a2f figure=0.133333,
+  a2f font=carlito,
+  a2f script min=5,
+  a2f min size=7,
+  a2f flow/.style={draw=a2fEdgeDefault, line width=0.76bp, line cap=round, line join=round},
+  a2f cond/.style={draw=a2fEdgeCond, line width=0.68bp, dash pattern=on 2.27bp off 1.51bp, line join=round},
+]
+  \atfcolor{a2fInk}{000000}
+  \atfcolor{a2fPanelFill}{FAFBFC}
+  \atfcolor{a2fEdgeCond}{D95B5B}
+  \atfcolor{a2fTrainableBadgeFill}{B73D41}
+  \atfcolor{a2fTrainableText}{551F1F}
+  \atfcolor{a2fAuxStroke}{4A7B3B}
+  \atfcolor{a2fFAFBF9}{FAFBF9}
+  \atfcolor{a2fAuxSubtext}{3B5D30}
+  \atfcolor{a2fAuxText}{1D3615}
+  \atfcolor{a2fPrimaryFill}{B5C9DD}
+  \atfcolor{a2fPrimaryFillEnd}{A5C0DB}
+  \atfcolor{a2fPrimaryStroke}{00618E}
+  \atfcolor{a2fPrimaryText}{00314B}
+  \atfcolor{a2fPrimarySubtext}{005077}
+  \atfcolor{a2fFrozenFill}{DCE4E5}
+  \atfcolor{a2fFrozenFillEnd}{D0DADC}
+  \atfcolor{a2fFrozenStroke}{35494C}
+  \atfcolor{a2fFrozenText}{283234}
+  \atfcolor{a2fFrozenSubtext}{49575A}
+  \atfcolor{a2f38BDF8}{38BDF8}
+  \atfcolor{a2f0284C7}{0284C7}
+  \atfcolor{a2fTrainableFill}{EBCECC}
+  \atfcolor{a2fTrainableFillEnd}{E8C2BF}
+  \atfcolor{a2fTrainableSubtext}{8A3B3A}
+  \atfcolor{a2fAccentFill}{E2DEEF}
+  \atfcolor{a2fAccentFillEnd}{D8D3EA}
+  \atfcolor{a2fAccentStroke}{695FA2}
+  \atfcolor{a2fAccentText}{312C4F}
+  \atfcolor{a2fAccentSubtext}{564E7E}
+  \atfcolor{a2fF9F0F0}{F9F0F0}
+  \atfcolor{a2fEdgeDefault}{000000}
+  \atfcolor{a2fPanelStroke}{CBD2D9}
+  \atfcolor{a2fSubInk}{52606D}
+  \useasboundingbox (0,0) rectangle (861,502);
+  \node[a2f text=9, a2f label={figure/1}{325.42}, font=\bfseries, text=a2fInk] at (430.5,42) {Hybrid Visual-Vector Figure: Embodied World Model \& Policy Rollout};
+
+  % core_panel (panel)
+  \filldraw[fill=a2fPanelFill, draw=a2fEdgeCond, line width=0.49bp, rounded corners=4.16bp, a2f frame={panel}{core_panel}] (276,58) rectangle (571,410);
+  \fill[a2fTrainableBadgeFill, rounded corners=1.51bp] (290,66) rectangle (312,90);
+  \node[a2f text=7, a2f label={core_panel/1}{8.31}, font=\bfseries, text=white] at (301,83.3) {a};
+  \node[a2f text=9, a2f label={core_panel/2}{94.87}, anchor=base west, font=\bfseries, text=a2fTrainableText] at (320,83.3) {Latent World Dynamics};
+  \node[a2f box={111.5}{133.04}{core_panel}] (core_panel) at (423.5,234) {};
+
+  % obs_scene (asset)
+  \filldraw[fill=white, draw=a2fAuxStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{obs_scene}] (26,90) rectangle (202,304);
+  \filldraw[fill=a2fFAFBF9, draw=a2fAuxStroke, line width=0.45bp, dash pattern=on 1.51bp off 1.13bp, rounded corners=2.27bp] (33,97.3) rectangle (195,218.8);
+  \node[a2f text=7, a2f label={obs_scene/1}{61.23}, text=a2fAuxSubtext] at (114,164.2) {[visual asset]};
+  \atflines{
+    \node[a2f text=8, a2f label={obs_scene/2.1}{50.88}, text=a2fAuxText] at (114,242.7) {Current};
+    \node[a2f text=8, a2f label={obs_scene/2.2}{62.48}, text=a2fAuxText] at (114,268.1) {Observation $o_t$};
+  }
+  \node[a2f text=7, a2f label={obs_scene/3}{66.52}, text=a2fAuxSubtext] at (114,290.6) {Tabletop RGB Frame};
+  \node[a2f box={66.52}{80.88}{obs_scene}] (obs_scene) at (114,197) {};
+
+  % lang_goal (io)
+  \shadedraw[top color=a2fPrimaryFill, bottom color=a2fPrimaryFillEnd, draw=a2fPrimaryStroke, line width=0.57bp, dash pattern=on 1.89bp off 1.32bp, rounded corners=3.02bp, a2f frame={io}{lang_goal}] (26,326) rectangle (202,394);
+  \node[a2f text=8, a2f label={lang_goal/1}{66.52}, text=a2fPrimaryText] at (114,354.1) {Task Instruction};
+  \node[a2f text=7, a2f label={lang_goal/2}{66.52}, text=a2fPrimarySubtext] at (114,377.7) {\textquotedbl{}pick up the mug\textquotedbl{}};
+  \node[a2f box={66.52}{25.7}{lang_goal}] (lang_goal) at (114,360) {};
+
+  % vis_tok (module)
+  \shadedraw[top color=a2fFrozenFill, bottom color=a2fFrozenFillEnd, draw=a2fFrozenStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{vis_tok}] (292,112) rectangle (555,180);
+  \node[a2f text=8, a2f label={vis_tok/1}{99.4}, text=a2fFrozenText] at (423.5,140.1) {Visual Tokenizer};
+  \node[a2f text=7, a2f label={vis_tok/2}{99.4}, text=a2fFrozenSubtext] at (423.5,163.7) {Frozen ViT · $z_t$};
+  \filldraw[fill=white, draw=a2f38BDF8, line width=0.53bp, rounded corners=3.59bp] (533.5,102.5) rectangle (552.5,121.5);
+  \draw[a2f0284C7, line width=0.43bp, line cap=round, line join=round] (543,112) -- (543,105.7) (543,108.4) -- (541.2,107.2) (543,108.4) -- (544.8,107.2) (543,112) -- (548.4,108.9) (546.1,110.2) -- (546.3,108.1) (546.1,110.2) -- (548.1,111.1) (543,112) -- (548.4,115.1) (546.1,113.8) -- (548.1,112.9) (546.1,113.8) -- (546.3,115.9) (543,112) -- (543,118.3) (543,115.6) -- (544.8,116.8) (543,115.6) -- (541.2,116.8) (543,112) -- (537.6,115.1) (539.9,113.8) -- (539.7,115.9) (539.9,113.8) -- (537.9,112.9) (543,112) -- (537.6,108.9) (539.9,110.2) -- (537.9,111.1) (539.9,110.2) -- (539.7,108.1);
+  \filldraw[fill=white, draw=a2f0284C7, line width=0.37bp, line cap=round, line join=round] (543,112) circle[radius=1.1];
+  \node[a2f box={99.4}{25.7}{vis_tok}] (vis_tok) at (423.5,146) {};
+
+  % flow_dit (module)
+  \fill[a2fEdgeCond, fill opacity=0.14, rounded corners=3.02bp] (294.5,236) rectangle (557.5,305);
+  \shadedraw[top color=a2fTrainableFill, bottom color=a2fTrainableFillEnd, draw=a2fEdgeCond, line width=0.83bp, rounded corners=3.02bp, a2f frame={module}{flow_dit}] (292,233) rectangle (555,302);
+  \fill[a2fEdgeCond, rounded corners=0.94bp] (292,233) rectangle (297,302);
+  \node[a2f text=8, a2f label={flow_dit/1}{89.53}, text=a2fTrainableText] at (423.5,261.3) {Flow-Matching DiT};
+  \node[a2f text=7, a2f label={flow_dit/2}{95.62}, text=a2fTrainableSubtext] at (423.5,284.9) {$v_{\theta}(z_{\tau}, a_t, c)$};
+  \fill[a2fTrainableBadgeFill, rounded corners=4.72bp] (465,204) rectangle (547,229);
+  \node[a2f text=7, a2f label={flow_dit/3}{30.99}, font=\bfseries, text=white] at (506,222.6) {trainable};
+  \node[a2f box={99.4}{26.08}{flow_dit}] (flow_dit) at (423.5,267.5) {};
+
+  % action_head (module)
+  \shadedraw[top color=a2fAccentFill, bottom color=a2fAccentFillEnd, draw=a2fAccentStroke, line width=0.57bp, rounded corners=3.02bp, a2f frame={module}{action_head}] (292,326) rectangle (555,394);
+  \node[a2f text=8, a2f label={action_head/1}{99.4}, text=a2fAccentText] at (423.5,354.1) {Action Decoder};
+  \node[a2f text=7, a2f label={action_head/2}{99.4}, text=a2fAccentSubtext] at (423.5,377.7) {7-DoF $\Delta$pose};
+  \node[a2f box={99.4}{25.7}{action_head}] (action_head) at (423.5,360) {};
+
+  % pred_rollout (asset)
+  \filldraw[fill=white, draw=a2fEdgeCond, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{pred_rollout}] (651,123.5) rectangle (835,344.5);
+  \filldraw[fill=a2fF9F0F0, draw=a2fEdgeCond, line width=0.45bp, dash pattern=on 1.51bp off 1.13bp, rounded corners=2.27bp] (658.3,130.5) rectangle (827.7,257.6);
+  \node[a2f text=7, a2f label={pred_rollout/1}{64.03}, text=a2fTrainableSubtext] at (743,200.1) {[visual asset]};
+  \atflines{
+    \node[a2f text=8, a2f label={pred_rollout/2.1}{69.54}, text=a2fTrainableText] at (743,281.4) {Predicted};
+    \node[a2f text=8, a2f label={pred_rollout/2.2}{69.54}, text=a2fTrainableText] at (743,308.4) {Rollout $\hat{o}_{t+H}$};
+  }
+  \node[a2f text=7, a2f label={pred_rollout/3}{69.54}, text=a2fTrainableSubtext] at (743,331.4) {Imagined Future State};
+  \node[a2f box={69.54}{83.53}{pred_rollout}] (pred_rollout) at (743,234) {};
+
+  % obs_scene -> vis_tok (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e1}] (202,146) -- (292,146);
+
+  % lang_goal -> flow_dit (cond)
+  \draw[a2f cond, -{a2f}, a2f edge={cond}{e2}] (202,360) -- (234,360) .. controls (238,360) and (240,358) .. (240,354) -- (240,273.5) .. controls (240,269.5) and (242,267.5) .. (246,267.5) -- (292,267.5);
+
+  % vis_tok -> flow_dit (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e3}] (423.5,180) -- (423.5,233);
+
+  % flow_dit -> action_head (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e4}] (423.5,302) -- (423.5,326);
+
+  % flow_dit -> pred_rollout (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{e5}] (555,267.5) -- (651,267.5);
+
+  % label of e2
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (211.7,239.7) rectangle (269,263.6);
+  \node[a2f text=7, a2f label={e2/1}{21.62}, text=a2fEdgeCond] at (240.3,257) {cond $c$};
+
+  % label of e5
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (575.5,239.7) rectangle (639.1,263.6);
+  \node[a2f text=7, a2f label={e5/1}{24.04}, text=a2fEdgeDefault] at (607.3,257) {decode};
+
+  % legend
+  \draw[a2fPanelStroke, line width=0.34bp] (26,420) -- (835,420);
+  \filldraw[fill=white, draw=a2fAuxStroke, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block,every asset}{obs_scene}{legend/1}] (180.1,429.5) rectangle (200.1,442.5);
+  \node[a2f text=7, a2f label={legend/1}{54.35}, anchor=base west, text=a2fSubInk] at (210.1,442.1) {Observed scene};
+  \shadedraw[top color=a2fPrimaryFill, bottom color=a2fPrimaryFillEnd, draw=a2fPrimaryStroke, line width=0.57bp, dash pattern=on 1.51bp off 0.94bp, rounded corners=1.51bp, a2f legend={every block,every io}{lang_goal}{legend/2}] (353.9,429.5) rectangle (373.9,442.5);
+  \node[a2f text=7, a2f label={legend/2}{54.09}, anchor=base west, text=a2fSubInk] at (383.9,442.1) {Task instruction};
+  \shadedraw[top color=a2fFrozenFill, bottom color=a2fFrozenFillEnd, draw=a2fFrozenStroke, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block,every module}{vis_tok}{legend/3}] (527,429.5) rectangle (547,442.5);
+  \node[a2f text=7, a2f label={legend/3}{114.9}, anchor=base west, text=a2fSubInk] at (557,442.1) {Frozen tokenizer};
+  \shadedraw[top color=a2fTrainableFill, bottom color=a2fTrainableFillEnd, draw=a2fEdgeCond, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block}{flow_dit,pred_rollout}{legend/4}] (103.2,453.5) rectangle (123.2,466.5);
+  \node[a2f text=7, a2f label={legend/4}{97.59}, anchor=base west, text=a2fSubInk] at (133.2,466.1) {Learned dynamics \& prediction};
+  \shadedraw[top color=a2fAccentFill, bottom color=a2fAccentFillEnd, draw=a2fAccentStroke, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block,every module}{action_head}{legend/5}] (391.4,453.5) rectangle (411.4,466.5);
+  \node[a2f text=7, a2f label={legend/5}{51.63}, anchor=base west, text=a2fSubInk] at (421.4,466.1) {Action decoder};
+  \draw[a2fEdgeCond, line width=0.68bp, dash pattern=on 2.27bp off 1.51bp, a2f legend={every edge,every cond}{e2}{legend/6}] (558,460) -- (582,460);
+  \node[a2f text=7, a2f label={legend/6}{102.43}, anchor=base west, text=a2fSubInk] at (590,466.1) {Language conditioning};
+\end{tikzpicture}%

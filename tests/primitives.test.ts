@@ -24,8 +24,8 @@ import {
 /** A 4×3 gray PNG as a data URI: an asset image that needs no file. */
 const PNG_4X3 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAYAAAC09K7GAAAAFUlEQVR4AWM8AQQMSICJAQ0wMaABAJhcAyb4ooqvAAAAAElFTkSuQmCC';
 
-/** Leaf kinds whose geometry this suite owns (equation is typeset elsewhere). */
-const OWNED = (g: LeafGroup) => g.kind !== 'equation';
+/** Leaf kinds whose geometry this suite owns (equation is typeset elsewhere, and symbol artwork has coordinates of its own). */
+const OWNED = (g: LeafGroup) => g.kind !== 'equation' && g.kind !== 'symbol';
 
 function leaf(svg: string, id: string): LeafGroup {
   const g = leafGroups(svg).find((l) => l.id === id);

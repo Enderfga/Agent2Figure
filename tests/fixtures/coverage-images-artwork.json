@@ -1,0 +1,71 @@
+{
+  "version": "1.0",
+  "meta": {
+    "title": "Images and artwork",
+    "claim": "Photos and foreign artwork keep their place in every export."
+  },
+  "root": {
+    "id": "r",
+    "kind": "col",
+    "children": [
+      {
+        "id": "photos",
+        "kind": "row",
+        "children": [
+          {
+            "id": "contain",
+            "kind": "asset",
+            "label": "PNG, contained",
+            "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAgCAIAAADbtmxLAAAAc0lEQVR42mO88+wrw2ACTAyDDIw6iBBgwSMnttcVmfvKefdAhhCaa7CK0M9BuOymg5uYSLWV1m4azWWjDqKBg/CXN7QujZhIspUOZSMT8SFBn5KacbT5MeqgUQfROpfZ1/qNhtCog0YdNOqgUQeNOogEAACkzBu4amUGcQAAAABJRU5ErkJggg==",
+            "aspect": "1:1"
+          },
+          {
+            "id": "cover",
+            "kind": "asset",
+            "label": "PNG, cropped",
+            "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAhCAIAAAAQ6r/uAAAAeElEQVR42mO88+wrw2ACTAyDDIw6iBBgwS8tttcVzn7lvJsODmLElaiRnYIMaO0sJpJcg19qxCRqgmFA00AazfbDwUEEMzZNc/4QiTI8YUDrgpERf/NjEFUdo7ls1EGjDqJWLrOv9RsNoVEHjTpo1EGjDhp1EAkAAKsiISa1badwAAAAAElFTkSuQmCC",
+            "aspect": "1:1",
+            "fit": "cover"
+          },
+          {
+            "id": "jpeg",
+            "kind": "asset",
+            "label": "JPEG of $x_t$",
+            "src": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAwACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1Gqx1C0Emwzrn2yR+fSq+sTvHCkSEjzM5IPYdv1rFrzsZmMqNT2cFtvc7MNg1VhzyZ1QIYBlIIPII70tZOizuWeAklQNy89Oef51rV6GGrqvSU0clak6U3Fla+tBeQ7chXXlT/SsQ2N0JNhgfPsMj8+ldJRWGJwFPES5m7M1oYudGPKtUUtOsfssZd8GR+v8Asj0q7RRXXSpRpQUIbI56lSVSTlLc8YoooriPLCiiigD/2Q=="
+          }
+        ]
+      },
+      {
+        "id": "art",
+        "kind": "row",
+        "children": [
+          {
+            "id": "arm",
+            "kind": "symbol",
+            "label": "Robot arm",
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgODAiPgogIDxzdHlsZT4ubGlua3tmaWxsOiNFOUVFRjY7c3Ryb2tlOiMyNDQxNUY7c3Ryb2tlLXdpZHRoOjN9LmpvaW50e2ZpbGw6I0YyOEUyQjtzdHJva2U6IzI0NDE1RjtzdHJva2Utd2lkdGg6Mi41fTwvc3R5bGU+CiAgPHJlY3QgeD0iNiIgeT0iNjYiIHdpZHRoPSI0NCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiMyNDQxNUYiLz4KICA8cmVjdCBjbGFzcz0ibGluayIgeD0iMjIiIHk9IjMwIiB3aWR0aD0iMTIiIGhlaWdodD0iMzgiIHJ4PSI1Ii8+CiAgPHJlY3QgY2xhc3M9ImxpbmsiIHg9IjI4IiB5PSIyMiIgd2lkdGg9IjU2IiBoZWlnaHQ9IjEyIiByeD0iNSIgdHJhbnNmb3JtPSJyb3RhdGUoLTE4IDI4IDI4KSIvPgogIDxjaXJjbGUgY2xhc3M9ImpvaW50IiBjeD0iMjgiIGN5PSIzMCIgcj0iNyIvPgogIDxjaXJjbGUgY2xhc3M9ImpvaW50IiBjeD0iODIiIGN5PSIxMiIgcj0iNiIvPgogIDxwYXRoIGQ9Ik04NiAxMCBMMTEwIDQgTTg2IDE0IEwxMTAgMjIiIHN0cm9rZT0iIzI0NDE1RiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KPC9zdmc+Cg==",
+            "size": "lg"
+          },
+          {
+            "id": "shapes",
+            "kind": "symbol",
+            "label": "Shapes $\\theta$",
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojNEM5QkU4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojMUIzQTYzIi8+PC9saW5lYXJHcmFkaWVudD48Y2xpcFBhdGggaWQ9ImMiPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMTIiIHI9IjkiLz48L2NsaXBQYXRoPjxwYXRoIGlkPSJwIiBkPSJNMCAwIEw1IDggTC01IDggWiIvPjwvZGVmcz48cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iMzAiIGhlaWdodD0iMjAiIHJ4PSIzIiBzdHlsZT0iZmlsbDp1cmwoI2cpO3N0cm9rZTojMTExO3N0cm9rZS13aWR0aDouNiIvPjxnIG9wYWNpdHk9Ii41Ij48Y2lyY2xlIGN4PSIyOCIgY3k9IjIyIiByPSI4IiBmaWxsPSIjRDMzIi8+PGNpcmNsZSBjeD0iMzYiIGN5PSIyMiIgcj0iOCIgZmlsbD0iIzNBMyIvPjwvZz48cmVjdCB4PSIzOCIgeT0iMiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjEyIiBmaWxsPSIjQjg4NjBCIiBjbGlwLXBhdGg9InVybCgjYykiLz48dXNlIGhyZWY9IiNwIiB4PSIxMCIgeT0iMjgiIGZpbGw9IiM3QTRGQjUiLz48dXNlIGhyZWY9IiNwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNCAzMikgcm90YXRlKDkwKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN0E0RkI1Ii8+PC9zdmc+"
+          }
+        ]
+      }
+    ]
+  },
+  "edges": [
+    {
+      "id": "e1",
+      "from": "contain",
+      "to": "arm"
+    },
+    {
+      "id": "e2",
+      "from": "arm",
+      "to": "shapes"
+    }
+  ]
+}

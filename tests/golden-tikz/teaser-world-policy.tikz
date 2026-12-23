@@ -1,0 +1,300 @@
+% Written by Agent2Figure (TikZ export 2). Prints 164.4 mm wide.
+% Needs \usepackage{a2f-tikz} in the preamble (a2f-tikz.sty, written beside this file).
+\atfrequire{4}%
+\begin{tikzpicture}[
+  a2f figure=0.133333,
+  a2f font=carlito,
+  a2f script min=5,
+  a2f min size=7,
+  a2f flow/.style={draw=a2fEdgeDefault, line width=0.76bp, line cap=round, line join=round},
+  a2f cond/.style={draw=a2fEdgeCond, line width=0.68bp, dash pattern=on 2.27bp off 1.51bp, line join=round},
+]
+  \atfcolor{a2fInk}{000000}
+  \atfcolor{a2fEdgeResidual}{3D6A30}
+  \atfcolor{a2fAuxText}{233C2D}
+  \atfcolor{a2fEdgeCond}{D95B5B}
+  \atfcolor{a2fTrainableBadgeFill}{B73D41}
+  \atfcolor{a2fTrainableText}{551F1F}
+  \atfcolor{a2fSubInk}{52606D}
+  \atfcolor{a2fCBD5E1}{CBD5E1}
+  \atfcolor{a2fFAFBF9}{FAFBF9}
+  \atfcolor{a2fAuxSubtext}{3A5C3D}
+  \atfcolor{a2fFrozenStroke}{1A2629}
+  \atfcolor{a2fFrozenFill}{E1E2E3}
+  \atfcolor{a2fFrozenFillEnd}{D6D8D9}
+  \atfcolor{a2fFrozenText}{141E2A}
+  \atfcolor{a2fFrozenSubtext}{232F38}
+  \atfcolor{a2f38BDF8}{38BDF8}
+  \atfcolor{a2f0284C7}{0284C7}
+  \atfcolor{a2fAuxFill}{EEF2EC}
+  \atfcolor{a2fPrimaryFill}{B4CAD5}
+  \atfcolor{a2fPrimaryStroke}{004C70}
+  \atfcolor{a2fPrimaryText}{082E49}
+  \atfcolor{a2fTrainableFill}{EBCECC}
+  \atfcolor{a2fAccentStroke}{695FA2}
+  \atfcolor{a2fAccentText}{312C4F}
+  \atfcolor{a2fPrimaryFillEnd}{A7C1CE}
+  \atfcolor{a2fPrimarySubtext}{114867}
+  \atfcolor{a2f3B2878}{3B2878}
+  \atfcolor{a2f9E2A5B}{9E2A5B}
+  \atfcolor{a2fE5863B}{E5863B}
+  \atfcolor{a2f475569}{475569}
+  \atfcolor{a2fTrainableFillEnd}{E8C2BF}
+  \atfcolor{a2fTrainableSubtext}{8A3B3A}
+  \atfcolor{a2f94A3B8}{94A3B8}
+  \atfcolor{a2fF9F0F0}{F9F0F0}
+  \atfcolor{a2fEdgeDefault}{000000}
+  \atfcolor{a2fPanelStroke}{CBD2D9}
+  \pgfdeclareverticalshading{a2f shade 1}{100bp}{color(0bp)=(a2f3B2878); color(25bp)=(a2f3B2878); color(37bp)=(a2f9E2A5B); color(49bp)=(a2fE5863B); color(61bp)=(a2f9E2A5B); color(75bp)=(a2f3B2878); color(100bp)=(a2f3B2878)}
+  \def\atframpA{0/a2f9E2A5B!7!a2f3B2878, 0.042/a2f9E2A5B!22!a2f3B2878, 0.083/a2f9E2A5B!37!a2f3B2878, 0.125/a2f9E2A5B!52!a2f3B2878, 0.167/a2f9E2A5B!67!a2f3B2878, 0.208/a2f9E2A5B!82!a2f3B2878, 0.25/a2f9E2A5B!97!a2f3B2878, 0.292/a2fE5863B!14!a2f9E2A5B, 0.333/a2fE5863B!31!a2f9E2A5B, 0.375/a2fE5863B!48!a2f9E2A5B, 0.417/a2fE5863B!66!a2f9E2A5B, 0.458/a2fE5863B!83!a2f9E2A5B, 0.5/a2f9E2A5B!0!a2fE5863B, 0.542/a2f9E2A5B!18!a2fE5863B, 0.583/a2f9E2A5B!35!a2fE5863B, 0.625/a2f9E2A5B!52!a2fE5863B, 0.667/a2f9E2A5B!70!a2fE5863B, 0.708/a2f9E2A5B!87!a2fE5863B, 0.75/a2f3B2878!5!a2f9E2A5B, 0.792/a2f3B2878!22!a2f9E2A5B, 0.833/a2f3B2878!39!a2f9E2A5B, 0.875/a2f3B2878!57!a2f9E2A5B, 0.917/a2f3B2878!74!a2f9E2A5B, 0.958/a2f3B2878!91!a2f9E2A5B}
+  \useasboundingbox (0,0) rectangle (1233,677);
+  \node[a2f text=9, a2f label={figure/1}{466.02}, font=\bfseries, text=a2fInk] at (616.5,38) {Embodied World-Model Policy: Hybrid Visual Assets \& Flow-Matching Vector Compilation};
+
+  % panel_inputs (panel)
+  \filldraw[fill=white, draw=a2fEdgeResidual, line width=0.49bp, dash pattern=on 2.27bp off 1.51bp, draw opacity=0.58, rounded corners=4.16bp, a2f frame={panel}{panel_inputs}] (20,54) rectangle (236,613);
+  \fill[a2fEdgeResidual, rounded corners=1.51bp] (34,62) rectangle (56,86);
+  \node[a2f text=7, a2f label={panel_inputs/1}{8.31}, font=\bfseries, text=white] at (45,79.3) {a};
+  \node[a2f text=9, a2f label={panel_inputs/2}{65.01}, anchor=base west, font=\bfseries, text=a2fAuxText] at (64,79.3) {Scene Inputs};
+  \node[a2f box={81.64}{211.28}{panel_inputs}] (panel_inputs) at (128,333.5) {};
+
+  % panel_dynamics (panel)
+  \filldraw[fill=white, draw=a2fEdgeCond, line width=0.49bp, dash pattern=on 2.27bp off 1.51bp, draw opacity=0.58, rounded corners=4.16bp, a2f frame={panel}{panel_dynamics}] (264,54) rectangle (872,613);
+  \fill[a2fTrainableBadgeFill, rounded corners=1.51bp] (278,62) rectangle (300,86);
+  \node[a2f text=7, a2f label={panel_dynamics/1}{8.31}, font=\bfseries, text=white] at (289,79.3) {b};
+  \node[a2f text=9, a2f label={panel_dynamics/2}{180.49}, anchor=base west, font=\bfseries, text=a2fTrainableText] at (308,79.3) {Latent World-Policy Core};
+  \node[a2f text=7, a2f label={panel_dynamics/3}{224.5}, anchor=base west, text=a2fSubInk] at (278,107.5) {encoder funnel · attention tokens · probability-flow ODE · trajectory matching};
+  \node[a2f box={229.8}{211.28}{panel_dynamics}] (panel_dynamics) at (568,333.5) {};
+
+  % core_bottom (row)
+  \draw[a2fCBD5E1, line width=0.45bp, dash pattern=on 1.89bp off 1.51bp] (567.5,347.5) -- (567.5,551.5);
+  \node[a2f box={220.72}{80.13}{core_bottom}] (core_bottom) at (568,449.5) {};
+
+  % panel_outputs (panel)
+  \filldraw[fill=white, draw=a2fEdgeCond, line width=0.49bp, dash pattern=on 2.27bp off 1.51bp, draw opacity=0.58, rounded corners=4.16bp, a2f frame={panel}{panel_outputs}] (995,54) rectangle (1213,613);
+  \fill[a2fTrainableBadgeFill, rounded corners=1.51bp] (1009,62) rectangle (1031,86);
+  \node[a2f text=7, a2f label={panel_outputs/1}{8.31}, font=\bfseries, text=white] at (1020,79.3) {c};
+  \node[a2f text=9, a2f label={panel_outputs/2}{65.76}, anchor=base west, font=\bfseries, text=a2fTrainableText] at (1039,79.3) {Rollout \& Action};
+  \node[a2f box={82.39}{211.28}{panel_outputs}] (panel_outputs) at (1104,333.5) {};
+
+  % obs_rgb (asset)
+  \filldraw[fill=white, draw=a2fEdgeResidual, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{obs_rgb}] (32,142) rectangle (224,342);
+  \filldraw[fill=a2fFAFBF9, draw=a2fEdgeResidual, line width=0.45bp, dash pattern=on 1.51bp off 1.13bp, rounded corners=2.27bp] (39,149) rectangle (217,282.5);
+  \node[a2f text=7, a2f label={obs_rgb/1}{67.28}, text=a2fAuxSubtext] at (128,221.9) {[visual asset]};
+  \node[a2f text=8, a2f label={obs_rgb/2}{72.57}, text=a2fAuxText] at (128,306.4) {RGB Observation $o_t$};
+  \node[a2f text=7, a2f label={obs_rgb/3}{72.57}, text=a2fAuxSubtext] at (128,328.9) {Third-Person View};
+  \node[a2f box={72.57}{75.59}{obs_rgb}] (obs_rgb) at (128,242) {};
+
+  % obs_depth (asset)
+  \filldraw[fill=white, draw=a2fEdgeResidual, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{obs_depth}] (32,360) rectangle (224,586);
+  \filldraw[fill=a2fFAFBF9, draw=a2fEdgeResidual, line width=0.45bp, dash pattern=on 1.51bp off 1.13bp, rounded corners=2.27bp] (39,367.3) rectangle (217,500.8);
+  \node[a2f text=7, a2f label={obs_depth/1}{67.28}, text=a2fAuxSubtext] at (128,440.2) {[visual asset]};
+  \atflines{
+    \node[a2f text=8, a2f label={obs_depth/2.1}{72.57}, text=a2fAuxText] at (128,524.7) {3D Geometry \&};
+    \node[a2f text=8, a2f label={obs_depth/2.2}{72.57}, text=a2fAuxText] at (128,550.1) {Depth};
+  }
+  \node[a2f text=7, a2f label={obs_depth/3}{72.57}, text=a2fAuxSubtext] at (128,572.6) {Metric Point Field};
+  \node[a2f box={72.57}{85.42}{obs_depth}] (obs_depth) at (128,473) {};
+
+  % vis_tok (trapezoid)
+  \fill[a2fFrozenStroke, fill opacity=0.11] (310,181) -- (424,201) -- (424,289) -- (310,309) -- cycle;
+  \shadedraw[left color=a2fFrozenFill, right color=a2fFrozenFillEnd, draw=a2fFrozenStroke, line width=0.57bp, line join=round, a2f frame={trapezoid}{vis_tok}] (307.5,178) -- (421.5,198) -- (421.5,286) -- (307.5,306) -- cycle;
+  \draw[a2fFrozenStroke, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp, draw opacity=0.28] (345.5,188.7) -- (345.5,295.3);
+  \draw[a2fFrozenStroke, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp, draw opacity=0.28] (383.5,195.3) -- (383.5,288.7);
+  \atflines{
+    \node[a2f text=8, a2f label={vis_tok/1.1}{43.09}, text=a2fFrozenText] at (364.5,224.1) {Visual};
+    \node[a2f text=8, a2f label={vis_tok/1.2}{43.09}, text=a2fFrozenText] at (364.5,249.1) {Encoder};
+  }
+  \node[a2f text=7, a2f label={vis_tok/2}{43.09}, text=a2fFrozenSubtext] at (364.5,271.7) {ViT · $z_t$};
+  \filldraw[fill=white, draw=a2f38BDF8, line width=0.57bp, rounded corners=3.97bp] (309,170.5) rectangle (330,191.5);
+  \draw[a2f0284C7, line width=0.45bp, line cap=round, line join=round] (319.5,181) -- (319.5,174.1) (319.5,177) -- (317.5,175.7) (319.5,177) -- (321.5,175.7) (319.5,181) -- (325.5,177.5) (323,179) -- (323.1,176.6) (323,179) -- (325.1,180) (319.5,181) -- (325.5,184.5) (323,183) -- (325.1,182) (323,183) -- (323.1,185.4) (319.5,181) -- (319.5,187.9) (319.5,185) -- (321.5,186.3) (319.5,185) -- (317.5,186.3) (319.5,181) -- (313.5,184.5) (316,183) -- (315.9,185.4) (316,183) -- (313.9,182) (319.5,181) -- (313.5,177.5) (316,179) -- (313.9,180) (316,179) -- (315.9,176.6);
+  \filldraw[fill=white, draw=a2f0284C7, line width=0.38bp, line cap=round, line join=round] (319.5,181) circle[radius=1.2];
+  \node[a2f box={43.09}{48.38}{vis_tok}] (vis_tok) at (364.5,242) {};
+
+  % tok_seq (token_seq)
+  \filldraw[fill=a2fAuxFill, draw=a2fEdgeResidual, line width=0.45bp, rounded corners=1.51bp] (452.5,230.9) rectangle (471.5,252.9);
+  \node[a2f text=7, a2f label={tok_seq/1}{7.18}, font=\bfseries, text=a2fAuxText] at (462,248.1) {v};
+  \filldraw[fill=a2fAuxFill, draw=a2fEdgeResidual, line width=0.45bp, rounded corners=1.51bp] (475.5,230.9) rectangle (493.5,252.9);
+  \filldraw[fill=a2fAuxFill, draw=a2fEdgeResidual, line width=0.45bp, rounded corners=1.51bp] (497.5,230.9) rectangle (515.5,252.9);
+  \filldraw[fill=a2fPrimaryFill, draw=a2fPrimaryStroke, line width=0.45bp, rounded corners=1.51bp] (524.5,230.9) rectangle (542.5,252.9);
+  \node[a2f text=7, a2f label={tok_seq/2}{6.8}, font=\bfseries, text=a2fPrimaryText] at (533.5,248.1) {c};
+  \filldraw[fill=a2fPrimaryFill, draw=a2fPrimaryStroke, line width=0.45bp, rounded corners=1.51bp] (546.5,230.9) rectangle (564.5,252.9);
+  \filldraw[fill=a2fTrainableFill, draw=a2fEdgeCond, line width=0.45bp, rounded corners=1.51bp] (573.5,230.9) rectangle (593.5,252.9);
+  \node[a2f text=7, a2f label={tok_seq/3}{7.56}, font=\bfseries, text=a2fTrainableText] at (583.5,248.1) {a};
+  \filldraw[fill=a2fTrainableFill, draw=a2fEdgeCond, line width=0.45bp, rounded corners=1.51bp] (597.5,230.9) rectangle (615.5,252.9);
+  \filldraw[fill=a2fTrainableFill, draw=a2fEdgeCond, line width=0.45bp, rounded corners=1.51bp] (619.5,230.9) rectangle (637.5,252.9);
+  \draw[a2fAccentStroke, line width=0.45bp, draw opacity=0.62] (462,229.9) .. controls (517.53,217.23) and (573.03,217.23) .. (628.5,229.9);
+  \draw[a2fAccentStroke, line width=0.45bp, draw opacity=0.62] (484.5,229.9) .. controls (525.17,221.23) and (565.83,221.23) .. (606.5,229.9);
+  \draw[a2fAccentStroke, line width=0.45bp, draw opacity=0.62] (462,229.9) .. controls (485.87,222.57) and (509.7,222.57) .. (533.5,229.9);
+  \draw[a2fAccentStroke, line width=0.45bp, draw opacity=0.62] (533.5,229.9) .. controls (565.17,221.9) and (596.83,221.9) .. (628.5,229.9);
+  \atflines{
+    \node[a2f text=8, a2f label={tok_seq/4.1}{159.09}, text=a2fAccentText] at (545,178.9) {Joint Spatiotemporal};
+    \node[a2f text=8, a2f label={tok_seq/4.2}{93.35}, text=a2fAccentText] at (545,204.3) {Tokens};
+  }
+  \node[a2f box={69.92}{8.31}{tok_seq}] (tok_seq) at (545,241.9) {};
+
+  % lang_prompt (io)
+  \shadedraw[top color=a2fPrimaryFill, bottom color=a2fPrimaryFillEnd, draw=a2fPrimaryStroke, line width=0.57bp, dash pattern=on 1.89bp off 1.32bp, rounded corners=3.02bp, a2f frame={io}{lang_prompt}] (668.5,210) rectangle (828.5,274);
+  \node[a2f text=8, a2f label={lang_prompt/1}{60.47}, text=a2fPrimaryText] at (748.5,236.1) {Goal $c$};
+  \node[a2f text=7, a2f label={lang_prompt/2}{60.47}, text=a2fPrimarySubtext] at (748.5,259.7) {\textquotedbl{}mug on coaster\textquotedbl{}};
+  \node[a2f box={60.47}{24.19}{lang_prompt}] (lang_prompt) at (748.5,242) {};
+
+  % vel_field (flow_field)
+  \draw[a2fInk, line width=0.45bp, draw opacity=0.85] (323.5,400.1) -- (527.5,400.1);
+  \draw[a2fInk, line width=0.45bp, draw opacity=0.85] (323.5,482.1) -- (527.5,482.1);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (323.5,400.1) -- (323.5,482.1);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (396.9,400.1) -- (396.9,482.1);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (462.2,400.1) -- (462.2,482.1);
+  \draw[a2fCBD5E1, line width=0.34bp, dash pattern=on 1.13bp off 1.13bp] (527.5,400.1) -- (527.5,482.1);
+  \begin{scope}[transparency group, opacity=0.14]
+    \shade[shading=a2f shade 1] (320.4,400.1) -- (320.3,403) -- (320.1,405.9) -- (319.7,408.8) -- (319.1,411.8) -- (318.1,414.7) -- (316.8,417.6) -- (315,420.6) -- (312.8,423.5) -- (310.2,426.4) -- (307.4,429.3) -- (304.7,432.3) -- (302.5,435.2) -- (301,438.1) -- (300.5,441.1) -- (301,444) -- (302.5,446.9) -- (304.7,449.8) -- (307.4,452.8) -- (310.2,455.7) -- (312.8,458.6) -- (315,461.6) -- (316.8,464.5) -- (318.1,467.4) -- (319.1,470.3) -- (319.7,473.3) -- (320.1,476.2) -- (320.3,479.1) -- (320.4,482.1) -- (320.5,482.1) -- (320.5,400.1) -- cycle;
+  \end{scope}
+  \atfgradeddown{\atframpA}{298.2,397.8}{322.7,484.4}{line width=0.87bp, line cap=round}{(320.4,400.1) -- (320.3,403) -- (320.1,405.9) -- (319.7,408.8) -- (319.1,411.8) -- (318.1,414.7) -- (316.8,417.6) -- (315,420.6) -- (312.8,423.5) -- (310.2,426.4) -- (307.4,429.3) -- (304.7,432.3) -- (302.5,435.2) -- (301,438.1) -- (300.5,441.1) -- (301,444) -- (302.5,446.9) -- (304.7,449.8) -- (307.4,452.8) -- (310.2,455.7) -- (312.8,458.6) -- (315,461.6) -- (316.8,464.5) -- (318.1,467.4) -- (319.1,470.3) -- (319.7,473.3) -- (320.1,476.2) -- (320.3,479.1) -- (320.4,482.1)}
+  \begin{scope}[transparency group, opacity=0.14]
+    \shade[shading=a2f shade 1] (530.7,400.1) -- (531.1,403) -- (532.1,405.9) -- (534.1,408.8) -- (537.6,411.8) -- (542.1,414.7) -- (546.4,417.6) -- (548.8,420.6) -- (548.1,423.5) -- (544.7,426.4) -- (540.1,429.3) -- (535.9,432.3) -- (533.2,435.2) -- (531.8,438.1) -- (531.7,441.1) -- (532.7,444) -- (534.7,446.9) -- (537.8,449.8) -- (541.5,452.8) -- (544.6,455.7) -- (546.1,458.6) -- (545.3,461.6) -- (542.6,464.5) -- (539,467.4) -- (535.6,470.3) -- (533.2,473.3) -- (531.7,476.2) -- (531,479.1) -- (530.7,482.1) -- (530.5,482.1) -- (530.5,400.1) -- cycle;
+  \end{scope}
+  \atfgradeddown{\atframpA}{528.4,397.8}{551.1,484.4}{line width=0.87bp, line cap=round}{(530.7,400.1) -- (531.1,403) -- (532.1,405.9) -- (534.1,408.8) -- (537.6,411.8) -- (542.1,414.7) -- (546.4,417.6) -- (548.8,420.6) -- (548.1,423.5) -- (544.7,426.4) -- (540.1,429.3) -- (535.9,432.3) -- (533.2,435.2) -- (531.8,438.1) -- (531.7,441.1) -- (532.7,444) -- (534.7,446.9) -- (537.8,449.8) -- (541.5,452.8) -- (544.6,455.7) -- (546.1,458.6) -- (545.3,461.6) -- (542.6,464.5) -- (539,467.4) -- (535.6,470.3) -- (533.2,473.3) -- (531.7,476.2) -- (531,479.1) -- (530.7,482.1)}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (325.5,414.8) .. controls (396.9,411.5) and (462.2,409.9) .. (525.5,412.4);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (325.5,423.8) .. controls (396.9,417.3) and (462.2,415.6) .. (525.5,418.1);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (325.5,432) .. controls (396.9,424.7) and (462.2,420.6) .. (525.5,423);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (325.5,438.6) .. controls (396.9,434.5) and (462.2,427.1) .. (525.5,427.9);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (325.5,444.3) .. controls (396.9,446.8) and (462.2,451.7) .. (525.5,453.4);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (325.5,450.9) .. controls (396.9,454.2) and (462.2,458.3) .. (525.5,459.1);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (325.5,459.1) .. controls (396.9,462.4) and (462.2,464) .. (525.5,464.8);
+  \end{scope}
+  \begin{scope}[transparency group, opacity=0.46]
+    \draw[a2f475569, line width=0.4bp, dash pattern=on 0.91bp off 0.91bp, -{a2f small}] (325.5,468.1) .. controls (396.9,469.8) and (462.2,471.4) .. (525.5,470.6);
+  \end{scope}
+  \filldraw[fill=a2fTrainableFill, draw=a2fEdgeCond, line width=0.26bp, fill opacity=0.45, draw opacity=0.35] (432.5,425.6) circle[x radius=22, y radius=14];
+  \filldraw[fill=a2fTrainableFillEnd, draw=a2fEdgeCond, line width=0.3bp, fill opacity=0.55, draw opacity=0.5] (432.5,425.6) circle[x radius=13, y radius=8.5];
+  \draw[a2fEdgeCond, line width=0.87bp, -{a2f small}] (325.5,437.8) .. controls (396.9,429.6) and (462.2,419.7) .. (525.5,422.2);
+  \draw[a2fInk, line width=0.76bp, -{a2f small}] (432.5,425.6) -- (460.5,414.6);
+  \fill[a2fPrimaryStroke] (334,436.8) circle[radius=3.4];
+  \filldraw[fill=white, draw=a2fEdgeCond, line width=0.76bp] (432.5,425.6) circle[radius=4.2];
+  \fill[white, fill opacity=0.88, rounded corners=1.13bp] (478.5,424.1) rectangle (501.3,446.1);
+  \node[a2f text=7, a2f label={vel_field/1}{7.48}, anchor=base west, text=a2fInk] at (481.5,440) {$v_{\theta}$};
+  \node[a2f text=7, a2f label={vel_field/2}{44.98}, text=a2fSubInk] at (323.5,501.8) {$\tau{=}0$};
+  \node[a2f text=7, a2f label={vel_field/3}{27.97}, text=a2fSubInk] at (527.5,501.8) {$\tau{=}1$};
+  \atflines{
+    \node[a2f text=8, a2f label={vel_field/4.1}{85.8}, text=a2fTrainableText] at (425.5,361.4) {Flow-Matching World};
+    \node[a2f text=8, a2f label={vel_field/4.2}{85.8}, text=a2fTrainableText] at (425.5,386.8) {Dynamics $v_{\theta}(z_{\tau}, a_t, c)$};
+  }
+  \atflines{
+    \node[a2f text=7, a2f label={vel_field/5.1}{107.34}, text=a2fTrainableSubtext] at (425.5,526.7) {4-Step ODE Transport};
+    \node[a2f text=7, a2f label={vel_field/5.2}{107.34}, text=a2fTrainableSubtext] at (425.5,549.4) {AdaLN Conditioning};
+  }
+  \node[a2f box={94.49}{30.99}{vel_field}] (vel_field) at (425.5,441.1) {};
+
+  % action_traj (trajectory)
+  \filldraw[fill=a2f94A3B8, draw=a2f94A3B8, line width=0.26bp, fill opacity=0.12, draw opacity=0.4] (666.6,428.2) circle[x radius=20, y radius=13];
+  \filldraw[fill=a2f94A3B8, draw=a2f94A3B8, line width=0.26bp, fill opacity=0.18, draw opacity=0.5] (666.6,428.2) circle[x radius=11, y radius=7.5];
+  \filldraw[fill=a2fTrainableFill, draw=a2fEdgeCond, line width=0.26bp, fill opacity=0.55, draw opacity=0.4] (668,450.1) circle[x radius=20, y radius=13];
+  \filldraw[fill=a2fTrainableFillEnd, draw=a2fEdgeCond, line width=0.3bp, fill opacity=0.6, draw opacity=0.55] (668,450.1) circle[x radius=11, y radius=7.5];
+  \draw[a2f94A3B8, line width=0.68bp, line cap=round] (589.5,461.8) .. controls (649.9,413.8) and (746.5,415.8) .. (830.9,441.8);
+  \draw[a2fEdgeCond, line width=0.83bp, line cap=round] (589.5,461.8) .. controls (657.1,439.8) and (739.2,455.8) .. (830.9,449.8);
+  \draw[a2f475569, line width=0.68bp, -{a2f small}] (666.6,428.2) -- (690.6,422.2);
+  \draw[a2f475569, line width=0.68bp, -{a2f small}] (668,450.1) -- (692,447.1);
+  \draw[a2fEdgeCond, line width=0.72bp, -{a2f small}] (668,446.1) -- (666.6,433.2);
+  \fill[a2f94A3B8] (625.4,440.6) circle[radius=3.1];
+  \fill[a2f94A3B8] (666.6,428.2) circle[radius=3.1];
+  \fill[a2f94A3B8] (716.5,423.7) circle[radius=3.1];
+  \fill[a2f94A3B8] (773.9,428.4) circle[radius=3.1];
+  \fill[a2f94A3B8] (830.9,441.8) circle[radius=3.1];
+  \filldraw[fill=a2fEdgeCond, draw=a2fEdgeCond, line width=0.64bp] (589.5,461.8) circle[radius=4.2];
+  \filldraw[fill=white, draw=a2fEdgeCond, line width=0.64bp] (627.4,453.3) circle[radius=3.7];
+  \filldraw[fill=white, draw=a2fEdgeCond, line width=0.64bp] (668,450.1) circle[radius=3.7];
+  \filldraw[fill=a2fEdgeCond, draw=a2fEdgeCond, line width=0.64bp] (715.9,450.1) circle[radius=4.2];
+  \filldraw[fill=white, draw=a2fEdgeCond, line width=0.64bp] (771.9,451.2) circle[radius=3.7];
+  \filldraw[fill=white, draw=a2fEdgeCond, line width=0.64bp] (830.9,449.8) circle[radius=3.7];
+  \atflines{
+    \node[a2f text=8, a2f label={action_traj/1.1}{104.56}, text=a2fTrainableText] at (710,361.4) {Trajectory-Matched};
+    \node[a2f text=8, a2f label={action_traj/1.2}{104.34}, text=a2fTrainableText] at (710,386.8) {Action Chunk $a_{t:t+H}$};
+  }
+  \atflines{
+    \node[a2f text=7, a2f label={action_traj/2.1}{107.72}, text=a2fTrainableSubtext] at (710,488) {Teacher Rollout vs Student Policy};
+    \node[a2f text=7, a2f label={action_traj/2.2}{81.65}, text=a2fTrainableSubtext] at (710,510.6) {7-DoF $\Delta$pose};
+  }
+  \node[a2f box={94.87}{19.65}{action_traj}] (action_traj) at (710,441.1) {};
+
+  % pred_rollout (asset)
+  \filldraw[fill=white, draw=a2fEdgeCond, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{pred_rollout}] (1007,127) rectangle (1201,356);
+  \filldraw[fill=a2fF9F0F0, draw=a2fEdgeCond, line width=0.45bp, dash pattern=on 1.51bp off 1.13bp, rounded corners=2.27bp] (1014,134) rectangle (1194,269);
+  \node[a2f text=7, a2f label={pred_rollout/1}{68.03}, text=a2fTrainableSubtext] at (1104,207.6) {[visual asset]};
+  \atflines{
+    \node[a2f text=8, a2f label={pred_rollout/2.1}{73.32}, text=a2fTrainableText] at (1104,292.9) {Imagined Rollout};
+    \node[a2f text=8, a2f label={pred_rollout/2.2}{73.32}, text=a2fTrainableText] at (1104,319.9) {$\hat{o}_{t+H}$};
+  }
+  \node[a2f text=7, a2f label={pred_rollout/3}{73.32}, text=a2fTrainableSubtext] at (1104,342.9) {Predicted Trajectory};
+  \node[a2f box={73.32}{86.55}{pred_rollout}] (pred_rollout) at (1104,241.5) {};
+
+  % exec_result (asset)
+  \filldraw[fill=white, draw=a2fEdgeResidual, line width=0.57bp, rounded corners=3.02bp, a2f frame={asset}{exec_result}] (1007,374) rectangle (1201,601);
+  \filldraw[fill=a2fFAFBF9, draw=a2fEdgeResidual, line width=0.45bp, dash pattern=on 1.51bp off 1.13bp, rounded corners=2.27bp] (1014,381) rectangle (1194,516);
+  \node[a2f text=7, a2f label={exec_result/1}{68.03}, text=a2fAuxSubtext] at (1104,454.7) {[visual asset]};
+  \atflines{
+    \node[a2f text=8, a2f label={exec_result/2.1}{73.32}, text=a2fAuxText] at (1104,539.9) {Closed-Loop};
+    \node[a2f text=8, a2f label={exec_result/2.2}{73.32}, text=a2fAuxText] at (1104,565.3) {Execution};
+  }
+  \node[a2f text=7, a2f label={exec_result/3}{73.32}, text=a2fAuxSubtext] at (1104,587.9) {Verified Completion};
+  \node[a2f box={73.32}{85.8}{exec_result}] (exec_result) at (1104,487.5) {};
+
+  % obs_rgb -> vis_tok (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{t1}] (224,236) -- (307.5,236);
+
+  % obs_depth -> vis_tok (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{t2}] (224,473) -- (280,473) .. controls (284,473) and (286,471) .. (286,467) -- (286,258) .. controls (286,254) and (288,252) .. (292,252) -- (307.5,252);
+
+  % vis_tok -> tok_seq (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{t3}] (421.5,241.9) -- (452.5,241.9);
+
+  % lang_prompt -> tok_seq (cond)
+  \draw[a2f cond, -{a2f}, a2f edge={cond}{t4}] (668.5,241.9) -- (637.5,241.9);
+
+  % tok_seq -> vel_field (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{t5}] (545,252.9) -- (545,316) .. controls (545,320) and (543,322) .. (539,322) -- (318,322) .. controls (314,322) and (312,324) .. (312,328) -- (312,422.6);
+
+  % vel_field -> action_traj (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{t6}] (546.9,460) -- (584.8,460);
+
+  % action_traj -> pred_rollout (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{t7}] (833.8,440.6) -- (850.3,440.6) .. controls (854.3,440.6) and (856.3,438.6) .. (856.3,434.6) -- (856.3,247.5) .. controls (856.3,243.5) and (858.3,241.5) .. (862.3,241.5) -- (1007,241.5);
+
+  % action_traj -> exec_result (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{t8}] (834.6,452.6) -- (1007,452.6);
+
+  % label of t7
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (892.1,213.7) rectangle (955.7,237.6);
+  \node[a2f text=7, a2f label={t7/1}{24.04}, text=a2fEdgeDefault] at (923.9,231) {decode};
+
+  % label of t8
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (897.6,424.8) rectangle (928.6,448.7);
+  \node[a2f text=7, a2f label={t8/1}{11.72}, text=a2fEdgeDefault] at (913.1,442.1) {act};
+
+  % legend
+  \draw[a2fPanelStroke, line width=0.34bp] (20,623) -- (1213,623);
+  \filldraw[fill=white, draw=a2fEdgeResidual, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block,every asset}{obs_rgb,obs_depth,exec_result}{legend/1}] (56.7,632.5) rectangle (76.7,645.5);
+  \node[a2f text=7, a2f label={legend/1}{74.95}, anchor=base west, text=a2fSubInk] at (86.7,645.1) {Generated Visual Asset};
+  \shadedraw[top color=a2fPrimaryFill, bottom color=a2fPrimaryFillEnd, draw=a2fPrimaryStroke, line width=0.57bp, dash pattern=on 1.51bp off 0.94bp, rounded corners=1.51bp, a2f legend={every block,every io}{lang_prompt}{legend/2}] (285,632.5) rectangle (305,645.5);
+  \node[a2f text=7, a2f label={legend/2}{36.43}, anchor=base west, text=a2fSubInk] at (315,645.1) {Task Goal};
+  \shadedraw[top color=a2fFrozenFill, bottom color=a2fFrozenFillEnd, draw=a2fFrozenStroke, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block,every trapezoid}{vis_tok}{legend/3}] (411.4,632.5) rectangle (431.4,645.5);
+  \node[a2f text=7, a2f label={legend/3}{53.33}, anchor=base west, text=a2fSubInk] at (441.4,645.1) {Frozen Encoder};
+  \draw[a2fAccentStroke, line width=0.45bp, draw opacity=0.62, a2f legend={}{}{legend/4}] (582.5,645.5) .. controls (589.17,634.17) and (595.83,634.17) .. (602.5,645.5);
+  \draw[a2fAccentStroke, line width=0.45bp, draw opacity=0.62, a2f legend={}{}{legend/4}] (588.5,645.5) .. controls (591.17,641.17) and (593.83,641.17) .. (596.5,645.5);
+  \node[a2f text=7, a2f label={legend/4}{63.99}, anchor=base west, text=a2fSubInk] at (612.5,645.1) {Multimodal Tokens};
+  \filldraw[fill=white, draw=a2fEdgeCond, line width=0.57bp, rounded corners=1.51bp, a2f legend={every block,every asset}{pred_rollout}{legend/5}] (781.8,632.5) rectangle (801.8,645.5);
+  \node[a2f text=7, a2f label={legend/5}{75.51}, anchor=base west, text=a2fSubInk] at (811.8,645.1) {Flow-Matching \& Policy};
+  \draw[a2fEdgeCond, line width=0.68bp, dash pattern=on 2.27bp off 1.51bp, a2f legend={every edge,every cond}{t4}{legend/6}] (1011.6,639) -- (1035.6,639);
+  \node[a2f text=7, a2f label={legend/6}{71.58}, anchor=base west, text=a2fSubInk] at (1043.6,645.1) {Goal Conditioning};
+\end{tikzpicture}%
