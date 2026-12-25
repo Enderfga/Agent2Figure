@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { readAssetDataUri } from './assets/image-file.js';
+import { svgShape } from './compiler/primitives/asset.js';
 import { type AssetProvider, type ResolvedAssetsSummary, findPlaceholderAssets, listAssetNodes, resolveSpecAssets } from './assets/provider.js';
 import { type SvgAuditReport, auditSvg } from './audit/svg-audit.js';
 import type { ResolvedPrintTarget } from './compiler/figure-theme.js';
@@ -122,7 +124,7 @@ export function summarizePythonFailure(output: string): string {
   return lines[lines.length - 1] ?? 'no error output';
 }
 
-export function runPython(python: string, args: string[]): { ok: true; stdout: string } | { ok: false; error: string } {
+export function runPython(python: string, args: string[]): { ok: true; stdout: string; stderr: string } | { ok: false; error: string } {
   const res = spawnSync(python, args, { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 });
   if (res.error) {
     const code = (res.error as NodeJS.ErrnoException).code;
@@ -132,7 +134,40 @@ export function runPython(python: string, args: string[]): { ok: true; stdout: s
     };
   }
   if (res.status !== 0) return { ok: false, error: summarizePythonFailure(`${res.stderr ?? ''}\n${res.stdout ?? ''}`) };
-  return { ok: true, stdout: res.stdout ?? '' };
+  return { ok: true, stdout: res.stdout ?? '', stderr: res.stderr ?? '' };
+}
+
+/** An SVG's pictures that are drawings themselves, as pixels: PowerPoint shapes cannot hold them. */
+function withDrawingsAsPixels(svg: string): string {
+  return svg.replace(/<image\b[^>]*?\shref="(data:image\/svg\+xml[^"]*)"[^>]*>/g, (tag, uri: string) => {
+    const read = readAssetDataUri(uri.replace(/&amp;/g, '&'));
+    if ('error' in read) return tag;
+    const text = new TextDecoder().decode(read.data);
+    const box = /\swidth="([\d.]+)"/.exec(tag);
+    const shape = svgShape(text);
+    if (!shape || !box) return tag;
+    const w = Math.min(3000, Math.ceil(Number(box[1]) * 3));
+    const h = Math.max(1, Math.round(w / shape));
+    const page = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><image href="${uri}" width="${w}" height="${h}"/></svg>`;
+    return tag.replace(uri, `data:image/png;base64,${renderSvgToPng(page, { scale: 1 }).toString('base64')}`);
+  });
+}
+
+/** Runs the PowerPoint exporter on an SVG file; `warnings` says what of it PowerPoint could not take. */
+export function exportPptx(python: string, svgPath: string, out: string, groups = false): { ok: true; log: string; warnings: string[] } | { ok: false; error: string } {
+  const svg = fs.readFileSync(svgPath, 'utf-8');
+  const ready = svg.includes('data:image/svg+xml') ? withDrawingsAsPixels(svg) : svg;
+  // Beside the original, so that linked pictures are still found
+  const input = ready === svg ? svgPath : path.join(path.dirname(svgPath), `.${path.basename(svgPath, '.svg')}-${process.pid}-pptx.svg`);
+  try {
+    if (input !== svgPath) fs.writeFileSync(input, ready);
+    const res = runPython(python, [packageFile('extras/export_pptx.py'), input, '-o', out, ...(groups ? ['--groups'] : [])]);
+    if (!res.ok) return res;
+    const warnings = [...res.stderr.matchAll(/not exported faithfully: (.+)/g)].map((m) => `PPTX: ${m[1].replace(/\s+/g, ' ')}`);
+    return { ok: true, log: res.stdout.trim(), warnings };
+  } finally {
+    if (input !== svgPath) fs.rmSync(input, { force: true });
+  }
 }
 
 export function defaultPython(): string {
@@ -477,7 +512,8 @@ export async function runCompileJob(opts: CompileJobOptions): Promise<CompileJob
   if (opts.pptx) {
     const pptxPath = path.join(outDir, `${prefix}.pptx`);
     if (fs.existsSync(pptxPath)) fs.unlinkSync(pptxPath);
-    const exported = runPython(python, [packageFile('extras/export_pptx.py'), files.svg, '-o', pptxPath, ...(opts.pptxGroups ? ['--groups'] : [])]);
+    const exported = exportPptx(python, files.svg, pptxPath, opts.pptxGroups);
+    if (exported.ok) warnings.push(...exported.warnings);
     if (exported.ok && fs.existsSync(pptxPath)) files.pptx = pptxPath;
     else {
       pptxError = exported.ok ? `${pptxPath} was not written` : exported.error;

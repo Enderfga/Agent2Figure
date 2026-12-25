@@ -98,6 +98,15 @@ export function containerHeaderLayout(
       const fontPx = scale.subFontPx;
       out.subtitle = headerText(node.subtitle, x + 14, pillY + pillH + fontPx + 3, fontPx, false);
     }
+    if (node.titleAlign === 'end') {
+      // The whole title group moves; a badge keeps the corner
+      const room = node.badge ? measureTextWidth(node.badge, scale.badgeFontPx, { bold: true }) + 14 + 18 : 14;
+      const line = (out.title ? out.title.x + out.title.w : tx - 8) - (x + 14);
+      const shift = Math.max(0, x + w - room - line - (x + 14));
+      if (out.stepTag) out.stepTag.x += shift;
+      if (out.title) out.title.x += shift;
+      if (out.subtitle) out.subtitle.x = Math.max(x + 14, x + w - 14 - out.subtitle.w);
+    }
     if (node.badge) {
       const bw = measureTextWidth(node.badge, scale.badgeFontPx, { bold: true }) + 14;
       out.badge = { x: x + w - bw - 10, y: pillY, w: bw, h: pillH };

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { VariantsNodeSchema } from './authoring.js';
 import { EdgeSpecSchema, EvidenceUnitSchema, FigureSpecSchema, LegendItemSchema, layoutNodeOptions } from './schema.js';
 
 /**
@@ -23,6 +24,8 @@ export const KIND_DOCS: Record<string, string> = {
   code: 'A monospace code or pseudo-code card',
   chart_mini: 'A tiny decorative bar or line chart',
   asset: 'An image (local file or URL) or a placeholder until `prompt` is generated',
+  text: 'Words on the page with no box around them: a step, a remark beside a drawing, a value',
+  cells: 'Real contents in cells: a sentence as tokens, a small table or matrix with its actual values; each cell can be marked',
   note: 'A callout, checklist or tag',
   trapezoid: 'An encoder/decoder funnel that compresses or expands, drawn left to right',
   volume3d: 'A 3D volume: cube, feature pyramid or film strip',
@@ -44,6 +47,11 @@ export const FIELD_DOCS: Record<string, string> = {
   '*.icon': 'Pure-vector micro-icon before the first title line',
   '*.detailLevel': 'L1 essential, L2 normal, L3 detail (hidden in the cold-read render)',
   '*.provenance': 'Link to paper evidence: { status, evidenceIds?, section?, quote? }',
+  '*.hidden': 'Keep its place, draw nothing (a flow through it is joined up)',
+  '*.peer': 'Leaves of one peer name share one size; containers of one peer name share the gaps between their parts',
+  '*.onAxis': 'In an unframed col inside a row: the member the row lines up on',
+  'text.strong': 'Bold, for the name of a side or stage',
+  'text.align': 'center (default) or start: flush left',
   '*.label': 'Main text',
   '*.sublabel': 'Smaller second line',
   '*.badge': 'Short tag: a chip inside a card or a tab above a box; "frozen" pins a snowflake on the corner',
@@ -90,11 +98,27 @@ export const FIELD_DOCS: Record<string, string> = {
   'chart_mini.highlightIndex': 'Value marked in the role color: a solid bar, or a dot on a line chart (default the last value)',
   'asset.src': 'Image file (relative to the spec), http(s) URL or data URI',
   'asset.prompt': 'Image-generation prompt used by --resolve-assets',
-  'asset.aspect': 'Aspect ratio of the image box',
+  'asset.aspect': 'Shape of the image box; natural keeps the shape of the file, as a photo needs',
+  'asset.crop': 'Part of the image to show, as fractions: [left, top, right, bottom]',
+  'asset.widthMm': 'Printed width of the image, instead of size',
   'asset.transparent': 'Ask the image generator for an isolated subject on a plain background',
   'asset.size': 'Image box size; fit grows the image toward about 60% of its row\'s height',
   'asset.fit': 'contain (default) shows the whole image at its aspect; cover fills the box and crops',
+  'asset.labelSide': 'top leaves the lower side free for arrows',
+  'asset.marks': 'Marks on the image: [{ at: [x, y], shape?: dot | ring | box, size?: [w, h], label?, labelSide?, role?, id? }], in fractions of what is shown',
+  'asset.tag': 'Small tag in the upper left corner of the image',
   'asset.badge': 'Short tag: a chip in the card; "frozen" pins a snowflake on the corner',
+  'asset.frameless': 'Draw the image with no card around it',
+  'asset.patches': 'Cut the image into rows × cols patches',
+  'asset.maskedPatches': 'Patches covered in gray, numbered from 0 in reading order',
+  'asset.focusPatches': 'Patches outlined in the accent color, numbered likewise',
+  'cells.label': 'Name of the data, above the cells',
+  'cells.rows': 'Rows of cells: a string, a number, or { text?, role?, mark? }; mark: focus (accent), mute, masked (covered), empty (dashed) or strike',
+  'cells.rowLabels': 'One label per row, left of the cells',
+  'cells.colLabels': 'One label per column, above the cells',
+  'cells.style': 'grid (shared borders) or tokens (separate cells)',
+  'cells.spans': 'Brackets under the cells naming a run of columns: [{ from, to, label, mark? }], columns numbered from 0',
+  'cells.shade': 'Shade cells by their numbers, light to dark',
   'note.items': 'Bullet or checklist items',
   'note.style': 'callout box, checklist or tag pill',
   'trapezoid.dir': 'compress (wide → narrow) or expand (narrow → wide)',
@@ -107,7 +131,7 @@ export const FIELD_DOCS: Record<string, string> = {
   'flow_field.style': 'ode, meanflow, consistency or denoise',
   'flow_field.leftTag': 'Tick at the left end of the time axis (default 0)',
   'flow_field.rightTag': 'Tick at the right end of the time axis (default 1)',
-  'flow_field.midTags': 'Up to 3 tags along the axis (default: r, t for meanflow; t_1, t_2 for consistency; none when leftTag or rightTag is set)',
+  'flow_field.midTags': 'Up to 3 tags along the axis (default: r, t for meanflow; t_1, t_2 for consistency)',
   'flow_field.vectorLabel': 'Label of the velocity arrow (default v; "" hides it)',
   'flow_field.chordLabel': 'Label of the average-velocity chord of the meanflow style (default u; "" hides it)',
   'token_seq.groups': 'Token groups: [{ count 1–6, role, tag? }] (1–4 groups)',
@@ -121,6 +145,12 @@ export const FIELD_DOCS: Record<string, string> = {
   'symbol.src': 'SVG file (relative to the spec) or data:image/svg+xml URI; scripts and external references are removed',
   'symbol.label': 'Caption under the drawing',
   'symbol.sublabel': 'Second caption line',
+  'symbol.labelSide': 'top leaves the lower side free for arrows',
+  'module.widthMm': 'Printed width; the words wrap inside it',
+  '*.titleAlign': 'end: title at the right, clear of an arrow from above',
+  'symbol.widthMm': 'Printed width of the drawing, instead of size',
+  'text.widthMm': 'Printed width at which the words wrap',
+  'cells.align': 'Text of the cells: center, or start for sentences',
   'symbol.size': 'Drawing size (equal area for any aspect ratio)',
   // edges
   'edge.id': 'Edge id (default edge_<index>); patches address edges by id',
@@ -128,8 +158,10 @@ export const FIELD_DOCS: Record<string, string> = {
   'edge.to': 'Target node id',
   'edge.label': 'Text placed along the edge',
   'edge.kind': 'Line style and meaning: flow, residual, cond, loss, control, dashed, stopgrad (sg badge), ema, loop',
+  'edge.role': 'Color of the line: accent for the connection the figure is about',
   'edge.fromSide': 'Port side on the source (auto picks by geometry)',
   'edge.toSide': 'Port side on the target',
+  'edge.fromMark': 'With kind zoom: id of the mark on the picture `from` that the lines open from',
   'edge.bidirectional': 'Arrowheads at both ends',
   'edge.detailLevel': 'L3 edges are hidden in the cold-read render',
   'edge.provenance': 'Link to paper evidence (recorded in the embedded source, not drawn)',
@@ -138,13 +170,13 @@ export const FIELD_DOCS: Record<string, string> = {
   'meta.title': 'Figure title drawn above the content',
   'meta.claim': 'One sentence the figure argues (required; first line of the alt text)',
   'meta.caption': 'Target paper caption (alt text and reviewers)',
-  'meta.targetWidthMm': 'Printed width in mm (174 two-column, 84 single-column): the SVG, PDF and PPTX are this wide, and text prints at the type scale in pt',
+  'meta.targetWidthMm': 'Printed width in mm (174 two-column, 84 single-column) of the SVG, PDF and PPTX',
   'meta.venue': 'Venue preset (type scale, minimum font size, and width when targetWidthMm is not set)',
   'meta.density': 'Spacing: gaps, padding and margins',
   'meta.font': 'Typeface of every label: carlito (Calibri metrics), times (Times New Roman metrics) or helvetica (Arial metrics)',
   'meta.palette': 'Color palette',
   'meta.customPalette': 'Hex overrides per role: primary, trainable, frozen, aux, accent, highlight, danger, ink, background',
-  'meta.direction': 'LR (as written), or TB for a vertical main axis: a root running left to right (row, row layout, grid) is transposed, a root running top to bottom is kept',
+  'meta.direction': 'LR (as written), or TB for a vertical main axis: a root running left to right is transposed',
   'meta.negativePaths': 'Misreadings the figure must not allow (for reviewers; not drawn)',
   // top level
   'top.version': 'Always "1.0" (default)',
@@ -152,7 +184,7 @@ export const FIELD_DOCS: Record<string, string> = {
   'top.evidence': 'Paper evidence units nodes link to through provenance',
   'top.root': 'The root node of the layout tree',
   'top.edges': 'Connections between nodes',
-  'top.legend': 'Legend entries { label, role? or edgeKind? }, or "auto" for one entry per role and edge kind the figure uses',
+  'top.legend': 'Legend entries { label, role? or edgeKind? }, or "auto": one per role and edge kind used',
   'top.constraints': 'Compile-time checks',
   'top.$schema': 'JSON Schema for editors (the file `a2f schema` writes)',
   'top.styles': 'Named field bundles applied with `class` (like \\tikzset)',
@@ -167,7 +199,7 @@ export const FIELD_DOCS: Record<string, string> = {
   'constraints.minFontPt': 'Smallest printed font size in pt the layout and audit enforce (default 7)',
   'constraints.forbidOverlap': 'Always true: the compiler never overlaps nodes (false has no effect)',
   'constraints.orthogonalOnly': 'Always true: edges are always orthogonal (false has no effect)',
-  'constraints.maxLeafNodes': 'Leaf budget before a conciseness warning (default by density: 14, 22, 36)',
+  'constraints.maxLeafNodes': 'Leaf budget before a conciseness warning (default by density: 20, 24, 36)',
 };
 
 export interface FieldInfo {
@@ -368,7 +400,17 @@ export function kindSignature(kind: string): string {
 }
 
 /** `a2f explain <kind>` text. */
+/** The fields of `variants`, which is written in a spec but expanded before anything is drawn. */
+function explainVariants(): string {
+  const rows = (shape: Record<string, z.ZodType>) =>
+    Object.entries(shape).map(([k, v]) => `  ${k.padEnd(13)}${v.description ?? ''}${v.safeParse(undefined).success ? '' : '  (required)'}`);
+  const shape = VariantsNodeSchema.shape as unknown as Record<string, z.ZodType>;
+  const one = (shape.cases as unknown as { element: { shape: Record<string, z.ZodType> } }).element.shape;
+  return ['variants: One drawing repeated, only its differences written down', '', ...rows(shape), '', 'Each case:', ...rows(one), '', 'Example:', '  { "id": "v", "kind": "variants",', '    "base": { "id": "net", "kind": "col", "children": [ … ] }, "edges": [ … ],', '    "cases": [ { "id": "before", "title": "Before", "hide": ["gate"] }, { "id": "ours", "title": "Ours" } ] }'].join('\n');
+}
+
 export function explainKind(kind: string): string | undefined {
+  if (kind === 'variants') return explainVariants();
   const fields = kindFields(kind);
   if (!fields) return undefined;
   const width = Math.max(...fields.map((f) => f.name.length)) + 2;

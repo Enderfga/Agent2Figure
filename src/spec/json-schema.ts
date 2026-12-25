@@ -4,6 +4,7 @@ import { FigurePatchSchema } from './patch.js';
 import { FIELD_DOCS, KIND_DOCS } from './reference.js';
 import { COMPILER_VERSION } from './embed.js';
 import { EDGE_STYLE_FORBIDDEN, NODE_STYLE_FORBIDDEN } from './expand.js';
+import { ProvenanceSchema } from './schema.js';
 
 /**
  * JSON Schema (draft 2020-12) for FigureSpec and FigurePatch, generated from the zod schemas (the
@@ -56,12 +57,17 @@ function addDescriptions(node: unknown, parentKey?: string): void {
 
 /**
  * The metadata zod reads while generating: the global registry (where `.describe()` texts live),
- * with the recursive node schema named so it lands in `$defs` as `LayoutNode`.
+ * with the recursive node schema and the shared provenance named so they land in `$defs`.
  */
 const naming = Object.create(z.globalRegistry, {
   get: {
     value: (schema: z.core.$ZodType) =>
-      schema === AuthoringNodeSchema ? { ...z.globalRegistry.get(schema), id: 'LayoutNode' } : z.globalRegistry.get(schema),
+      schema === AuthoringNodeSchema
+        ? { ...z.globalRegistry.get(schema), id: 'LayoutNode' }
+        : // Written once: every node and edge takes it
+          schema === ProvenanceSchema
+          ? { ...z.globalRegistry.get(schema), id: 'Provenance' }
+          : z.globalRegistry.get(schema),
   },
 }) as typeof z.globalRegistry;
 

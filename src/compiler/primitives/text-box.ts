@@ -1,7 +1,7 @@
 import { roleStyle } from '../emit/common.js';
 import type { Rect, SolvedNode } from '../layout.js';
 import { roleSolidFill } from '../palettes.js';
-import { round1 } from '../layout/geometry.js';
+import { PX_PER_MM, round1 } from '../layout/geometry.js';
 import type { EmitContext, IntrinsicSize, LayoutScale, LeafOf, MeasureContext } from './index.js';
 import {
   CAPTION_LINE_HEIGHT,
@@ -36,12 +36,17 @@ function boxMetrics(density: MeasureContext['density']): BoxMetrics {
   return density === 'compact' ? { padX: 14, padY: 10, maxTextW: 165 } : { padX: 18, padY: 12, maxTextW: 195 };
 }
 
+/** The width a spec asks for, in pixels. */
+const fixedWidth = (leaf: TextBoxLeaf) => (leaf.kind === 'module' && leaf.widthMm !== undefined ? Math.round(leaf.widthMm * PX_PER_MM) : undefined);
+
 /** The text stack of a box wrapped for an inner width, and the band its chip reserves on top. */
-function boxContent(leaf: TextBoxLeaf, scale: LayoutScale, m: BoxMetrics, innerW: number) {
+function boxContent(leaf: TextBoxLeaf, scale: LayoutScale, m: BoxMetrics, placedW: number) {
   const ts = typeScale(scale);
+  const fixed = fixedWidth(leaf);
+  const innerW = fixed !== undefined ? Math.max(placedW, fixed - 2 * m.padX) : placedW;
   const iconW = leaf.icon ? INLINE_ICON_W : 0;
-  const maxTextW = reflowWidth(m.maxTextW);
-  const sub = wrapBlock(leaf.sublabel, Math.max(maxTextW + 16, innerW), ts.caption, CAPTION_LINE_HEIGHT);
+  const maxTextW = fixed !== undefined ? 0 : reflowWidth(m.maxTextW);
+  const sub = wrapBlock(leaf.sublabel, fixed !== undefined ? innerW : Math.max(maxTextW + 16, innerW), ts.caption, CAPTION_LINE_HEIGHT);
   const extra = leaf.kind === 'module' ? linesBlock(leaf.lines, ts.caption, 1.25) : undefined;
   // The label may run as wide as the box its sublabel and lines already make (and 3% wider, which
   // widens the box only that much), so a label a hair wider than its sublabel never wraps
@@ -68,7 +73,7 @@ export function measureTextBox(leaf: TextBoxLeaf, ctx: MeasureContext): Intrinsi
   const m = boxMetrics(ctx.density);
   const c = boxContent(leaf, ctx.scale, m, 0);
   const contentW = Math.max(blockWidth(c.label) + c.iconW, blockWidth(c.sub), blockWidth(c.extra));
-  const w = Math.max(92, Math.ceil(contentW + m.padX * 2), c.chip ? Math.ceil(c.chip.w + 2 * CHIP_INSET) : 0);
+  const w = Math.max(fixedWidth(leaf) ?? 92, Math.ceil(contentW + m.padX * 2), c.chip ? Math.ceil(c.chip.w + 2 * CHIP_INSET) : 0);
   const frameH = Math.max(44, Math.ceil(c.stack.height + 2 * m.padY));
   return { w, h: c.tab + frameH, headerH: c.tab, bands: { top: c.tab, mid: frameH, bottom: 0 } };
 }
@@ -101,7 +106,7 @@ export function emitTextBox(node: TextBoxLeaf, sn: SolvedNode, ctx: EmitContext)
   const dash = node.kind === 'io' && node.dashed ? 'stroke-dasharray="5 3.5"' : '';
   const rx = palette.radius.md;
 
-  if (isHero) {
+  if (isHero && !palette.flat) {
     parts.push(
       `<rect x="${(x + 2.5).toFixed(1)}" y="${(y + 3).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rx}" fill="${rs.stroke}" opacity="${isSolid ? 0.18 : 0.14}"/>`,
     );

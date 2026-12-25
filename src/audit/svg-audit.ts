@@ -15,6 +15,7 @@ import {
   checkConnectorsThroughShapes,
   checkConnectorsThroughText,
   checkCrossingsAndOrthogonality,
+  checkDetours,
   checkEndpoints,
   checkShapeOverlap,
   checkUndrawnEdges,
@@ -231,6 +232,8 @@ export function auditSvg(svg: string, opts?: AuditOptions): SvgAuditReport {
       patchHint: 'Pass an SVG file (the compiled figure.svg), not a PNG/PDF or a truncated file.',
     });
   }
+  // A plain drawing (the focus palette) is meant to be mostly paper: fill and proportions are not graded
+  const plainLook = parsed.root.attrs['data-a2f-look'] === 'plain';
   const scene = buildScene(parsed.root, parsed.byId);
   if (scene.tooComplex) return emptyReport(tooComplexIssue(scene.error ?? 'The SVG expands to too many elements'));
   if (!scene.ok) {
@@ -316,6 +319,7 @@ export function auditSvg(svg: string, opts?: AuditOptions): SvgAuditReport {
   checkConnectorsThroughText(ctx, through);
   const overlapPairs = checkConnectorOverlap(ctx, ends);
   const { crossing, nonOrtho } = checkCrossingsAndOrthogonality(ctx);
+  checkDetours(ctx);
   const canvasOverflows = checkCanvasOverflow(ctx);
   // labels, badges, text
   const labelCollisions = checkLabels(ctx);
@@ -347,7 +351,7 @@ export function auditSvg(svg: string, opts?: AuditOptions): SvgAuditReport {
         message: 'Background appears tinted rather than flat white.',
         patchHint: 'Use a white page background; tint panels instead of the canvas.',
       });
-    } else {
+    } else if (!plainLook) {
       if (density.occupancy < 0.45) {
         issues.push({
           code: 'low_occupancy',
@@ -379,7 +383,7 @@ export function auditSvg(svg: string, opts?: AuditOptions): SvgAuditReport {
   }
 
   const aspectRatio = canvasH > 0 ? canvasW / canvasH : 1;
-  if (widthMm >= 140 && aspectRatio < 1.65) {
+  if (!plainLook && widthMm >= 140 && aspectRatio < 1.65) {
     issues.push({
       code: 'awkward_aspect_ratio',
       severity: 'soft',

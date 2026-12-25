@@ -5,9 +5,10 @@ import {
   LeafNode,
   isContainerNode,
 } from '../spec/schema.js';
+import { shareCellColumns } from './primitives/cells.js';
 import { LEGEND_ROW_H, legendRowWidths, resolveLegend } from './emit/legend.js';
 import { containerHasFrame, containerPadding, effectiveContainerLayout, resolveGap } from './layout/containers.js';
-import { ALIGNMENT_BAND_PX, ALIGNMENT_TOLERANCE_PX, round1 } from './layout/geometry.js';
+import { PX_PER_MM, ALIGNMENT_BAND_PX, ALIGNMENT_TOLERANCE_PX, round1 } from './layout/geometry.js';
 import { alignsOnMidline, bandsOfChildren, containerAlign, placeTree } from './layout/place.js';
 import { DEFAULT_TYPE_SCALE, type TypeScaleTokens, VENUE_PRESETS } from './palettes.js';
 import { measureAssetForHeight } from './primitives/asset.js';
@@ -119,8 +120,7 @@ export interface PrintScale {
   effectiveScriptPt: number;
 }
 
-/** Layout px per printed mm: a 174 mm figure is 1305 px wide, and 8 pt is 21.2 px. */
-export const PX_PER_MM = 7.5;
+export { PX_PER_MM };
 const PT_PER_MM = 72 / 25.4;
 /** Sub/superscripts never print smaller than this (TeX's scriptscript size at a 7 pt base). */
 export const SCRIPT_FLOOR_PT = 5;
@@ -206,6 +206,11 @@ export function solveLayout(spec: FigureSpec, hints?: LayoutHints): SolvedLayout
   return withTypesetting({ profile: spec.meta.font }, () => solveAtPrintScale(spec, hints));
 }
 
+function cellsLeaves(n: LayoutNode): Array<Extract<LeafNode, { kind: 'cells' }>> {
+  if (isContainerNode(n)) return n.children.flatMap(cellsLeaves);
+  return n.kind === 'cells' ? [n] : [];
+}
+
 /**
  * Lays the figure out at a fixed type scale. Fonts never grow or shrink with the content: when the
  * content is wider than the target width allows, the layout is reflowed (narrower text wrapping,
@@ -213,6 +218,7 @@ export function solveLayout(spec: FigureSpec, hints?: LayoutHints): SolvedLayout
  * smaller; the resulting sizes are reported in `print` and `warnings`.
  */
 function solveAtPrintScale(spec: FigureSpec, hints?: LayoutHints): SolvedLayout {
+  shareCellColumns(cellsLeaves(spec.root));
   const { targetWidthMm, minFontPt, tokensPt: baseTokens } = resolvePrintTarget(spec);
   const pxPerPt = PX_PER_MM / PT_PER_MM;
   const budgetPx = Math.round(targetWidthMm * PX_PER_MM);
@@ -408,6 +414,17 @@ function solveLayoutPass(
       contentH = gridRowHeights.reduce((a, b) => a + b, 0) + gap.row * Math.max(0, rows - 1);
     }
 
+    // A column lined up on one of its members: what stands above and below it is not its ink
+    let axis: IntrinsicSize['bands'];
+    const on = mode === 'col' && !containerHasFrame(node) ? node.children.findIndex((c) => c.onAxis) : -1;
+    if (on >= 0) {
+      const gaps = gapsOf(node);
+      const above = childSizes.slice(0, on).reduce((acc, c, i) => acc + c.h + gaps[i], 0);
+      const own = childSizes[on].bands ?? { top: 0, mid: childSizes[on].h, bottom: 0 };
+      const top = headerH + (lanesOf?.(node).top ?? 0) + above + own.top;
+      axis = { top, mid: own.mid, bottom: Math.max(0, headerH + contentH - top - own.mid) };
+    }
+
     const lanes = lanesOf?.(node);
     const laneW = lanes ? lanes.left + lanes.right : 0;
     const laneH = lanes ? lanes.top + lanes.bottom : 0;
@@ -419,15 +436,16 @@ function solveLayoutPass(
       gridRowHeights,
       // Bypass lanes carry drawn connectors, so they count as filled body
       bodyH: contentH + laneH,
+      ...(axis ? { bands: axis } : {}),
     };
   }
 
   /** Grows `size: "fit"` assets of a row to about 60% of the height of their siblings. */
   function fitAssetsToRow(node: ContainerNode): void {
     if (effectiveContainerLayout(node) !== 'row') return;
-    const fits = node.children.filter((c): c is LeafOf<'asset'> => c.kind === 'asset' && c.size === 'fit');
+    const fits = node.children.filter((c): c is LeafOf<'asset'> => c.kind === 'asset' && c.size === 'fit' && c.widthMm === undefined);
     if (fits.length === 0) return;
-    const others = node.children.filter((c) => !(c.kind === 'asset' && c.size === 'fit'));
+    const others = node.children.filter((c) => !fits.includes(c as LeafOf<'asset'>));
     if (others.length === 0) return;
     const rowH = bandsOfChildren(sizes, others, containerAlign(node)).height;
     for (const a of fits) sizes.set(a.id, measureAssetForHeight(a, scale, rowH * 0.6));
@@ -480,9 +498,11 @@ function solveLayoutPass(
     return { row: g, col: g };
   };
 
+  const peerSizes = peerLeafSizes(spec.root, (leaf, width) => measureLeaf(leaf, { ...measureCtx, width }));
+
   function measureNode(node: LayoutNode): IntrinsicSize {
     if (!isContainerNode(node)) {
-      const m = measureLeaf(node, measureCtx);
+      const m = peerSizes.get(node.id) ?? measureLeaf(node, measureCtx);
       sizes.set(node.id, m);
       return m;
     }
@@ -763,6 +783,22 @@ function solveLayoutPass(
     for (const side of ['top', 'right', 'bottom', 'left'] as const) res[side] += Math.ceil(extra[side]);
     laneReserve.set(cid, res);
   }
+  // Repeated drawings reserve the same room, whichever of them needs it, so they stay in register
+  for (const group of peerContainers(spec.root)) {
+    const gaps = new Map<number, number>();
+    const lanes: Record<Side, number> = { top: 0, right: 0, bottom: 0, left: 0 };
+    for (const c of group) {
+      for (const [k, v] of gapNeed.get(c.id) ?? []) gaps.set(k, Math.max(gaps.get(k) ?? 0, v));
+      const own = laneReserve.get(c.id);
+      if (own) for (const side of ['top', 'right', 'bottom', 'left'] as const) lanes[side] = Math.max(lanes[side], own[side]);
+    }
+    // Room on both sides, so the drawing stays centered under its heading
+    lanes.left = lanes.right = Math.max(lanes.left, lanes.right);
+    for (const c of group) {
+      if (gaps.size > 0) gapNeed.set(c.id, new Map(gaps));
+      if (Object.values(lanes).some((v) => v > 0)) laneReserve.set(c.id, { ...lanes });
+    }
+  }
   const NO_LANES: Record<Side, number> = { top: 0, right: 0, bottom: 0, left: 0 };
   function lanesFor(c: ContainerNode): Record<Side, number> {
     return laneReserve.get(c.id) ?? NO_LANES;
@@ -867,7 +903,8 @@ function solveLayoutPass(
   }
   snapNearAlignments(
     nodes,
-    leafIds,
+    // Nodes held in register with their peers are not nudged one by one
+    leafIds.filter((id) => !nodes.get(id)!.node.peer),
     (sn) => leafAnchorRect(sn.node as LeafNode, sn.rect, { ...measureCtx, intrinsic: sizes.get(sn.id)!, bands: sn.bands }),
     links,
   );
@@ -900,6 +937,53 @@ function solveLayoutPass(
     warnings: [],
   };
   return { layout, needW };
+}
+
+/**
+ * One size for every group of leaves that name the same `peer`: the widest member's width, and the
+ * largest of each vertical band at that width, so titles, graphics and captions sit at the same
+ * place in every repetition.
+ */
+function peerLeafSizes(root: LayoutNode, measure: (leaf: LeafNode, width?: number) => IntrinsicSize): Map<string, IntrinsicSize> {
+  const groups = new Map<string, LeafNode[]>();
+  const walk = (n: LayoutNode): void => {
+    if (isContainerNode(n)) n.children.forEach(walk);
+    else if (n.peer) groups.set(n.peer, [...(groups.get(n.peer) ?? []), n]);
+  };
+  walk(root);
+  const out = new Map<string, IntrinsicSize>();
+  for (const leaves of groups.values()) {
+    const w = Math.max(...leaves.map((l) => measure(l).w));
+    const sized = leaves.map((l) => {
+      const m = measure(l, w);
+      return { ...m, w: Math.max(w, m.w) };
+    });
+    const h = Math.max(...sized.map((s) => s.h));
+    const sameKind = leaves.every((l) => l.kind === leaves[0].kind) && sized.every((s) => s.bands);
+    const band = (k: 'top' | 'mid' | 'bottom' | 'head') => Math.max(...sized.map((s) => s.bands![k] ?? 0));
+    leaves.forEach((l, i) => {
+      const s = sized[i];
+      if (sameKind) {
+        const bands = { top: band('top'), mid: band('mid'), bottom: band('bottom'), ...(s.bands!.head !== undefined ? { head: band('head') } : {}) };
+        out.set(l.id, { ...s, bands, h: Math.max(h, bands.top + bands.mid + bands.bottom) });
+      } else {
+        out.set(l.id, { ...s, bands: undefined, titled: false, h });
+      }
+    });
+  }
+  return out;
+}
+
+/** The containers that repeat one another (same `peer`), group by group. */
+function peerContainers(root: LayoutNode): ContainerNode[][] {
+  const groups = new Map<string, ContainerNode[]>();
+  const walk = (n: LayoutNode): void => {
+    if (!isContainerNode(n)) return;
+    if (n.peer) groups.set(n.peer, [...(groups.get(n.peer) ?? []), n]);
+    n.children.forEach(walk);
+  };
+  walk(root);
+  return [...groups.values()].filter((g) => g.length > 1);
 }
 
 /**

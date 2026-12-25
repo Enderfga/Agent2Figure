@@ -3,6 +3,7 @@ import {
   DetailLevelSchema,
   EdgeSpecSchema,
   FigureSpecSchema,
+  GapTokenSchema,
   LeafNodeSchema,
   ProvenanceSchema,
   SemanticRoleSchema,
@@ -41,6 +42,34 @@ export const UseNodeSchema = z
   .strict()
   .describe('A component instance');
 
+const VariantCaseSchema = z
+  .object({
+    id: z.string().regex(/^[A-Za-z][A-Za-z0-9_-]*$/).describe('Its nodes become "<variants id>.<case id>.<node id>"'),
+    title: z.string().min(1).optional().describe('Heading above the case'),
+    note: z.string().min(1).optional().describe('Second line'),
+    hide: z.array(z.string()).optional().describe('Base nodes this case does not have'),
+    changes: z.record(z.string(), z.record(z.string(), z.unknown())).optional().describe('{ "<base node id>": { <fields this case changes> } }'),
+    edges: z.array(z.lazy(() => AuthoringEdgeSchema)).optional().describe('Edges only this case has'),
+    dropEdges: z.array(z.string()).optional().describe('Base edges this case does not have'),
+  })
+  .strict();
+
+export const VariantsNodeSchema = z
+  .object({
+    id: z.string().regex(NAME_RE, 'Node id must start with a letter and use [A-Za-z0-9_.-]'),
+    kind: z.literal('variants'),
+    layout: z.enum(['row', 'col']).optional().describe('Side by side (default) or stacked'),
+    gap: GapTokenSchema.optional(),
+    base: z.lazy((): z.ZodType => AuthoringNodeSchema).describe('The drawing every case repeats, with every node any case needs'),
+    edges: z.array(z.lazy(() => AuthoringEdgeSchema)).optional().describe('Edges between base nodes'),
+    cases: z.array(VariantCaseSchema).min(2).max(5),
+    focus: z.string().optional().describe('Case whose differences take the accent color (default the last)'),
+    detailLevel: DetailLevelSchema.optional(),
+    provenance: ProvenanceSchema.optional(),
+  })
+  .strict()
+  .describe('One drawing repeated, only its differences written down');
+
 type KindOptions = [z.ZodObject, ...z.ZodObject[]];
 
 export const AuthoringNodeSchema: z.ZodType = z.lazy(() =>
@@ -48,6 +77,7 @@ export const AuthoringNodeSchema: z.ZodType = z.lazy(() =>
     z.discriminatedUnion('kind', [
       ...LeafNodeSchema.options.map((o) => o.extend(classField)),
       ...containerSchemas(AuthoringNodeSchema, classField),
+      VariantsNodeSchema,
     ] as unknown as KindOptions),
     UseNodeSchema,
   ]),

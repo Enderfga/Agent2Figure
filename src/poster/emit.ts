@@ -194,6 +194,44 @@ export function emitPoster(spec: PosterSpec, layout: PosterLayout, colors: Recor
           out.push(textLine(label, by + b.barH * 0.46 + capMid, v.toFixed(n.decimals), { fontSize: st.pt, fill, bold: strong }));
         });
       });
+    } else if (n.kind === 'lines') {
+      const st = p.style!;
+      const g = p.plot!;
+      const fill = col(n.color, p.ink);
+      const grid = (x1: number, y1: number, x2: number, y2: number, o: number) =>
+        out.push(`<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${fill}" stroke-opacity="${o}" stroke-width="${n1(st.pt * 0.04)}"/>`);
+      const floor = g.y + g.h;
+      for (const t of g.yTicks) {
+        grid(g.x, g.py(t.at), g.x + g.w, g.py(t.at), 0.16);
+        out.push(textLine(g.x - st.pt * 0.35, g.py(t.at) + st.pt * 0.3, t.label, { fontSize: st.pt, fill, anchor: 'end' }));
+      }
+      grid(g.x, floor, g.x + g.w, floor, 0.8);
+      for (const t of g.xTicks) {
+        grid(g.px(t.at), floor, g.px(t.at), floor + st.pt * 0.18, 0.8);
+        out.push(textLine(g.px(t.at), floor + st.pt * 1.08, t.label, { fontSize: st.pt, fill, anchor: 'middle' }));
+      }
+      if (n.yLabel) out.push(textLine(r.x, r.y + st.pt * 0.76, plainPoster(n.yLabel), { fontSize: st.pt, fill }));
+      if (n.xLabel) out.push(textLine(g.xLabelAt, floor + st.pt * 2.25, plainPoster(n.xLabel), { fontSize: st.pt, fill, anchor: 'middle' }));
+      n.series.forEach((s, i) => {
+        const c = col(s.color, fill);
+        const pts = s.points.map((q, k) => ({ x: g.px(q[0]), y: g.py(q[1]), e: s.error?.[k] ?? 0, v: q[1] })).sort((a, b) => a.x - b.x);
+        const path = (qs: Array<{ x: number; y: number }>) => qs.map((q, k) => `${k ? 'L' : 'M'}${n1(q.x)} ${n1(q.y)}`).join('');
+        if (s.error && !s.scatter) {
+          const up = pts.map((q) => ({ x: q.x, y: g.py(q.v + q.e) }));
+          const down = pts.map((q) => ({ x: q.x, y: g.py(q.v - q.e) })).reverse();
+          out.push(`<path d="${path([...up, ...down])}Z" fill="${c}" fill-opacity="0.16"/>`);
+        }
+        if (s.error && s.scatter) for (const q of pts) if (q.e > 0) out.push(`<line x1="${n1(q.x)}" y1="${n1(g.py(q.v + q.e))}" x2="${n1(q.x)}" y2="${n1(g.py(q.v - q.e))}" stroke="${c}" stroke-width="${n1(st.pt * 0.07)}"/>`);
+        if (!s.scatter && pts.length > 1) {
+          out.push(`<path d="${path(pts)}" fill="none" stroke="${c}" stroke-width="${n1(st.pt * 0.13)}" stroke-linejoin="round" stroke-linecap="round"${s.dashed ? ` stroke-dasharray="${n1(st.pt * 0.4)} ${n1(st.pt * 0.32)}"` : ''}/>`);
+        }
+        if (s.scatter || pts.length <= 14) for (const q of pts) out.push(`<circle cx="${n1(q.x)}" cy="${n1(q.y)}" r="${n1(st.pt * 0.17)}" fill="${c}"/>`);
+        const name = g.names[i];
+        const nx = name.x;
+        // A name moved away from its line is tied to it by a thin line
+        if (name.from !== undefined && Math.abs(name.y - name.from) > st.pt * 0.5) out.push(`<path d="M${n1(g.x + g.w + st.pt * 0.08)} ${n1(name.from)}L${n1(nx - st.pt * 0.06)} ${n1(name.y)}" stroke="${c}" stroke-width="${n1(st.pt * 0.04)}" fill="none"/>`);
+        out.push(textLine(nx, name.y + st.pt * 0.3, name.label, { fontSize: st.pt, fill: c, bold: hasStrong(s.name) }));
+      });
     } else {
       const m = qrMatrix(n.data);
       const s = mm(n.sizeMm);

@@ -281,3 +281,33 @@ export function readAssetDataUri(src: string): { data: Uint8Array; type: AssetIm
   if ('error' in checked) return checked;
   return { data, type: checked.type, href: `data:${ASSET_IMAGE_MIME[checked.type]};base64,${bytesBase64(data)}` };
 }
+
+/** What a JPEG says about itself that would print it wrong: its EXIF orientation and color channels. */
+export function jpegTraits(d: Uint8Array): { orientation: number; channels: number } {
+  const out = { orientation: 1, channels: 3 };
+  const u16 = (i: number, le = false) => (le ? d[i] | (d[i + 1] << 8) : (d[i] << 8) | d[i + 1]);
+  const u32 = (i: number, le: boolean) => (le ? u16(i, true) + u16(i + 2, true) * 65536 : u16(i) * 65536 + u16(i + 2));
+  for (let i = 2; i + 9 < d.length && d[i] === 0xff; ) {
+    const m = d[i + 1];
+    if (m === 0xff) {
+      i++;
+      continue;
+    }
+    if (m === 0xda || m === 0xd9) break;
+    if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) {
+      out.channels = d[i + 9];
+      break;
+    }
+    if (m === 0xe1 && String.fromCharCode(...d.slice(i + 4, i + 8)) === 'Exif') {
+      const t = i + 10;
+      const le = d[t] === 0x49;
+      const ifd = t + u32(t + 4, le);
+      for (let k = 0; k < u16(ifd, le) && ifd + 2 + k * 12 + 12 < d.length; k++) {
+        const e = ifd + 2 + k * 12;
+        if (u16(e, le) === 0x0112) out.orientation = u16(e + 8, le);
+      }
+    }
+    i += 2 + u16(i + 2);
+  }
+  return out;
+}

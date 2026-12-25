@@ -316,6 +316,9 @@ export function checkEndpoints(
           continue;
         }
       }
+      // Words with no box around them: the connector ends at the edge of their place on the page
+      const words = info.node?.kind === 'text' ? info.node.declaredInk : null;
+      if (words && pointInBox(p, words, 1.5) && !pointInBox(p, words, -1.5)) continue;
       dangling++;
       if (info.node) {
         const n = info.node;
@@ -658,6 +661,40 @@ export function checkConnectorOverlap(
     }
   }
   return pairs;
+}
+
+/**
+ * Connectors that go a long way round between two things that are close: usually a title, a label
+ * under a picture or a badge is in the way of the direct path.
+ */
+export function checkDetours(ctx: CheckContext): void {
+  if (!ctx.scene.isA2f) return;
+  for (const c of ctx.scene.connectors) {
+    const segs = segments(c.points);
+    if (!c.curved && segs.some(([a, b], i) => segs.slice(i + 2).some(([p, q]) => segmentsProperlyCross(a, b, p, q)))) {
+      ctx.push({
+        code: 'connector_loop',
+        severity: 'hard',
+        elementId: c.id,
+        message: `Connector "${c.id}" crosses itself on its way from "${c.from}" to "${c.to}"`,
+        patchHint: 'Set fromSide and toSide of the edge, or give its two nodes more room.',
+      });
+      continue;
+    }
+    const kind = c.item.ctx.edge?.attrs['data-a2f-edge-kind'];
+    if (c.curved || c.points.length < 5 || kind === 'loop' || kind === 'residual' || kind === 'ema') continue;
+    const [a, b] = [c.points[0], c.points[c.points.length - 1]];
+    const direct = Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
+    const length = segments(c.points).reduce((sum, [p, q]) => sum + Math.abs(p.x - q.x) + Math.abs(p.y - q.y), 0);
+    if (length < 2 * direct + 90) continue;
+    ctx.push({
+      code: 'connector_detour',
+      severity: 'soft',
+      elementId: c.id,
+      message: `Connector "${c.id}" goes a long way round from "${c.from}" to "${c.to}" (${Math.round(length)}px for ${Math.round(direct)}px)`,
+      patchHint: 'Something stands in its direct path, often a panel title or the label under a picture: set fromSide/toSide, put the label on top (labelSide), shorten the title, or move one of the two nodes.',
+    });
+  }
 }
 
 export function checkCrossingsAndOrthogonality(ctx: CheckContext): { crossing: number; nonOrtho: number } {

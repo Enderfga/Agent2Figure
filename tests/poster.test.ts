@@ -211,6 +211,37 @@ describe('symbols beside ligatures', () => {
   });
 });
 
+describe('line charts', () => {
+  const chart = (extra: object, series: unknown[]) => ({ kind: 'lines', series, ...extra });
+  const plotOf = (node: unknown) => ok(poster([node])).layout.placed.find((p) => p.plot)!.plot!;
+
+  it('puts points where their values are, on round ticks', () => {
+    const g = plotOf(chart({}, [{ name: 'a', color: 'accent', points: [[0, 12], [10, 97]] }]));
+    expect(g.yTicks.map((t) => t.label)).toEqual(['0', '20', '40', '60', '80', '100']);
+    expect((g.py(12) - g.py(97)) / (g.py(0) - g.py(100))).toBeCloseTo(0.85);
+    expect(g.px(10)).toBeCloseTo(g.x + g.w);
+  });
+
+  it('starts a narrow range near its data, with one number of decimals', () => {
+    const g = plotOf(chart({}, [{ name: 'a', color: 'accent', points: [[0, 0.841], [1, 0.925]] }]));
+    expect(g.yTicks[0].at).toBeGreaterThan(0.8);
+    expect(new Set(g.yTicks.map((t) => t.label.split('.')[1].length)).size).toBe(1);
+  });
+
+  it('keeps names apart, and beside a line that ends early', () => {
+    const g = plotOf(chart({}, [{ name: 'a', color: 'accent', points: [[0, 1], [10, 50]] }, { name: 'b', color: 'ink', points: [[0, 1], [10, 50.5]] }, { name: 'c', color: 'muted', points: [[3, 20]], scatter: true }]));
+    expect(Math.abs(g.names[0].y - g.names[1].y)).toBeGreaterThan(32);
+    expect(g.names[2].x).toBeLessThan(g.x + g.w * 0.5);
+  });
+
+  it('refuses what it could only draw wrong', () => {
+    const e = (extra: object, points: unknown = [[0, 1], [5, 2]]) => errorsOf(poster([chart(extra, [{ name: 'a', color: 'accent', points, error: [1] }])])).join();
+    expect(e({ logX: true })).toMatch(/above zero.*|1 values for 2 points/);
+    expect(e({ yRange: [0, 1.5] })).toContain('outside the given ranges');
+    expect(ok(poster([chart({}, [{ name: 'flat', color: 'accent', points: [[1, 0]] }])])).svg).not.toMatch(/NaN|Infinity/);
+  });
+});
+
 describe('poster inline markup', () => {
   it('leaves prose with markers in it as written, and takes escapes', () => {
     const st = { pt: 32, lineHeight: 1.25 };
@@ -281,5 +312,31 @@ describe('qr', () => {
     expect(qrMatrix('A2F')).toHaveLength(21);
     expect(qrMatrix('w'.repeat(210))).toHaveLength(57);
     expect(() => qrMatrix('w'.repeat(214))).toThrow(/too long/);
+  });
+});
+
+describe('line charts, edge cases', () => {
+  const plot = (more: object, series: object[] = [{ name: 'Ours', color: '#17756B', points: [[0, 1], [5, 3]] }]) =>
+    compilePoster({ kind: 'poster', meta: { title: 't', claim: 'c' }, page: { widthMm: 400, heightMm: 300 }, root: { kind: 'col', children: [{ kind: 'lines', series, ...more }] } });
+  const errors = (r: ReturnType<typeof plot>) => (r.ok ? '' : r.errors.join());
+  const s = (name: string, points: number[][], more = {}) => ({ name, color: '#17756B', points, ...more });
+
+  it('labels a narrow range of large values with different numbers', () => {
+    const r = plot({}, [s('Big', [[0, 1000000], [5, 1000100]])]);
+    expect(r.ok && r.svg).toContain('1,000,020');
+    expect(r.ok && r.svg).not.toContain('>1M<');
+  });
+
+  it('refuses a band, a tick or a log axis that does not fit', () => {
+    expect(errors(plot({ yRange: [45, 62] }, [s('a', [[0, 50], [1, 60]], { error: [15, 15] })]))).toContain('leaves yRange');
+    expect(errors(plot({ xTicks: [{ at: 9, label: 'out' }] }))).toContain('outside the axis');
+    expect(errors(plot({ logX: true, xRange: [0, 100] }, [s('a', [[1, 3], [100, 5]])]))).toContain('above zero');
+  });
+
+  it('keeps apart the names of lines that end inside the plot', () => {
+    const r = plot({ xRange: [0, 10] }, [s('Aa', [[0, 1], [5, 3]]), s('Bb', [[0, 1], [5, 2.98]]), s('Cc', [[0, 1], [5, 2.96]])]);
+    const ys = ['Aa', 'Bb', 'Cc'].map((n) => Number(new RegExp(`<text[^>]* y="([\\d.]+)"[^>]*>${n}<`).exec(r.ok ? r.svg : '')![1]));
+    expect(ys[1] - ys[0]).toBeGreaterThan(15);
+    expect(ys[2] - ys[1]).toBeGreaterThan(15);
   });
 });

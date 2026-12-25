@@ -75,7 +75,7 @@ export function bandsOfChildren(
   return rowBands(
     children.map((c) => {
       const s = sizes.get(c.id)!;
-      if (isContainerNode(c)) return containerHasFrame(c) ? { h: s.h, panelBody: s.bodyH ?? s.h } : { h: s.h };
+      if (isContainerNode(c)) return containerHasFrame(c) ? { h: s.h, panelBody: s.bodyH ?? s.h } : { h: s.h, bands: s.bands };
       return { h: s.h, bands: s.bands, titled: s.titled, framed: s.framed };
     }),
     align === 'stretch',

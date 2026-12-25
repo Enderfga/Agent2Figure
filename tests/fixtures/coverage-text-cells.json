@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "claim": "Text and cells in every form.",
+    "palette": "vivid",
+    "targetWidthMm": 174
+  },
+  "root": {
+    "id": "all",
+    "kind": "col",
+    "children": [
+      {
+        "id": "top",
+        "kind": "row",
+        "children": [
+          {
+            "id": "plain",
+            "kind": "text",
+            "label": "input $x_t$",
+            "sublabel": "a plain label"
+          },
+          {
+            "id": "tok",
+            "kind": "cells",
+            "style": "tokens",
+            "label": "A sentence as tokens",
+            "rows": [
+              [
+                "The",
+                {
+                  "text": "cat",
+                  "mark": "focus"
+                },
+                "sat",
+                {
+                  "text": "[M]",
+                  "mark": "masked"
+                },
+                {
+                  "text": "",
+                  "mark": "empty"
+                },
+                {
+                  "text": "mat",
+                  "mark": "strike"
+                },
+                {
+                  "text": "now",
+                  "mark": "mute"
+                }
+              ]
+            ],
+            "spans": [
+              {
+                "from": 0,
+                "to": 1,
+                "label": "seen"
+              },
+              {
+                "from": 3,
+                "to": 4,
+                "label": "to predict",
+                "mark": "focus"
+              }
+            ]
+          },
+          {
+            "id": "out",
+            "kind": "text",
+            "label": "loss $\\mathcal{L}$",
+            "role": "accent"
+          }
+        ]
+      },
+      {
+        "id": "low",
+        "kind": "row",
+        "children": [
+          {
+            "id": "grid",
+            "kind": "cells",
+            "label": "Attention",
+            "sublabel": "shaded by value",
+            "rows": [
+              [
+                0.7,
+                0.2,
+                0.1
+              ],
+              [
+                0.1,
+                0.8,
+                0.1
+              ],
+              [
+                0.2,
+                0.2,
+                0.6
+              ]
+            ],
+            "rowLabels": [
+              "a",
+              "b",
+              "c"
+            ],
+            "colLabels": [
+              "x",
+              "y",
+              "z"
+            ],
+            "shade": true
+          },
+          {
+            "id": "roles",
+            "kind": "cells",
+            "label": "Cells by role",
+            "rows": [
+              [
+                {
+                  "text": "q",
+                  "role": "primary"
+                },
+                {
+                  "text": "k",
+                  "role": "trainable"
+                }
+              ],
+              [
+                {
+                  "text": "v",
+                  "role": "accent"
+                },
+                {
+                  "text": "$z^{2}$",
+                  "role": "frozen"
+                }
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "edges": [
+    {
+      "from": "plain",
+      "to": "tok"
+    },
+    {
+      "from": "tok",
+      "to": "out"
+    },
+    {
+      "from": "grid",
+      "to": "roles",
+      "label": "attention fi ✓"
+    }
+  ]
+}

@@ -195,8 +195,8 @@ Operations: `update_meta` (`patch`: meta fields), `update_node` (`id`, `patch`; 
 | `meta` | { title?, claim, caption?, targetWidthMm?, venue?, density?, palette?, customPalette?, font?, direction?, negativePaths? } | required | Figure-level settings |
 | `evidence` | { id, kind?, section?, text }[] | optional | Paper evidence units nodes link to through provenance |
 | `root` | node | required | The root node of the layout tree |
-| `edges` | { id?, from, to, label?, kind?, fromSide?, toSide?, bidirectional?, detailLevel?, provenance? }[] | default [] | Connections between nodes |
-| `legend` | "auto" \| { label, role?, edgeKind? }[] | optional | Legend entries { label, role? or edgeKind? }, or "auto" for one entry per role and edge kind the figure uses |
+| `edges` | { id?, from, to, label?, kind?, role?, fromSide?, toSide?, bidirectional?, fromMark?, detailLevel?, provenance? }[] | default [] | Connections between nodes |
+| `legend` | "auto" \| { label, role?, edgeKind? }[] | optional | Legend entries { label, role? or edgeKind? }, or "auto": one per role and edge kind used |
 | `constraints` | { minFontPt?, forbidOverlap?, orthogonalOnly?, maxLeafNodes? } | optional | Compile-time checks |
 | `$schema` | string | optional | JSON Schema for editors (the file `a2f schema` writes) |
 | `styles` | object | optional | Named field bundles applied with `class` (like \tikzset) |
@@ -209,13 +209,13 @@ Operations: `update_meta` (`patch`: meta fields), `update_node` (`id`, `patch`; 
 | `title` | string | optional | Figure title drawn above the content |
 | `claim` | string | required | One sentence the figure argues (required; first line of the alt text) |
 | `caption` | string | optional | Target paper caption (alt text and reviewers) |
-| `targetWidthMm` | number 50–260 | default 174 | Printed width in mm (174 two-column, 84 single-column): the SVG, PDF and PPTX are this wide, and text prints at the type scale in pt |
-| `venue` | "neurips" \| "icml" \| "cvpr" \| "aaai" \| "nature_1col" \| "nature_2col" \| "slides_16_9" | optional | Venue preset (type scale, minimum font size, and width when targetWidthMm is not set) |
+| `targetWidthMm` | number 50–260 | default 174 | Printed width in mm (174 two-column, 84 single-column) of the SVG, PDF and PPTX |
+| `venue` | "neurips" \| "icml" \| "cvpr" \| "eccv" \| "aaai" \| "nature_1col" \| "nature_2col" \| "slides_16_9" | optional | Venue preset (type scale, minimum font size, and width when targetWidthMm is not set) |
 | `density` | "compact" \| "balanced" \| "detailed" | default "balanced" | Spacing: gaps, padding and margins |
-| `palette` | "warm_diagram" \| "semantic" \| "nmi_pastel" \| "austere" \| "showlab" | default "showlab" | Color palette |
+| `palette` | "warm_diagram" \| "semantic" \| "nmi_pastel" \| "austere" \| "showlab" \| "focus" \| "vivid" | default "showlab" | Color palette |
 | `customPalette` | { primary?, trainable?, frozen?, aux?, accent?, highlight?, danger?, ink?, background? } | optional | Hex overrides per role: primary, trainable, frozen, aux, accent, highlight, danger, ink, background |
 | `font` | "carlito" \| "times" \| "helvetica" | default "carlito" | Typeface of every label: carlito (Calibri metrics), times (Times New Roman metrics) or helvetica (Arial metrics) |
-| `direction` | "LR" \| "TB" | default "LR" | LR (as written), or TB for a vertical main axis: a root running left to right (row, row layout, grid) is transposed, a root running top to bottom is kept |
+| `direction` | "LR" \| "TB" | default "LR" | LR (as written), or TB for a vertical main axis: a root running left to right is transposed |
 | `negativePaths` | string[] | optional | Misreadings the figure must not allow (for reviewers; not drawn) |
 
 ### Edges
@@ -226,10 +226,12 @@ Operations: `update_meta` (`patch`: meta fields), `update_node` (`id`, `patch`; 
 | `from` | string | required | Source node id (instance children are "&lt;instance&gt;.&lt;child&gt;") |
 | `to` | string | required | Target node id |
 | `label` | string | optional | Text placed along the edge |
-| `kind` | "flow" \| "residual" \| "cond" \| "loss" \| "control" \| "dashed" \| "stopgrad" \| "ema" \| "loop" | default "flow" | Line style and meaning: flow, residual, cond, loss, control, dashed, stopgrad (sg badge), ema, loop |
+| `kind` | "flow" \| "residual" \| "cond" \| "loss" \| "control" \| "dashed" \| "stopgrad" \| "ema" \| "loop" \| "zoom" | default "flow" | Line style and meaning: flow, residual, cond, loss, control, dashed, stopgrad (sg badge), ema, loop |
+| `role` | "primary" \| "trainable" \| "frozen" \| "aux" \| "accent" \| "neutral" \| "muted" \| "highlight" \| "danger" | optional | Color of the line: accent for the connection the figure is about |
 | `fromSide` | "auto" \| "left" \| "right" \| "top" \| "bottom" | default "auto" | Port side on the source (auto picks by geometry) |
 | `toSide` | "auto" \| "left" \| "right" \| "top" \| "bottom" | default "auto" | Port side on the target |
 | `bidirectional` | boolean | optional | Arrowheads at both ends |
+| `fromMark` | string | optional | With kind zoom: id of the mark on the picture `from` that the lines open from |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L3 edges are hidden in the cold-read render |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence (recorded in the embedded source, not drawn) |
 
@@ -239,7 +241,7 @@ Operations: `update_meta` (`patch`: meta fields), `update_node` (`id`, `patch`; 
 |---|---|---|---|
 | `label` | string | required | Legend text |
 | `role` | "primary" \| "trainable" \| "frozen" \| "aux" \| "accent" \| "neutral" \| "muted" \| "highlight" \| "danger" | optional | Swatch of a node role |
-| `edgeKind` | "flow" \| "residual" \| "cond" \| "loss" \| "control" \| "dashed" \| "stopgrad" \| "ema" \| "loop" | optional | Swatch of an edge kind |
+| `edgeKind` | "flow" \| "residual" \| "cond" \| "loss" \| "control" \| "dashed" \| "stopgrad" \| "ema" \| "loop" \| "zoom" | optional | Swatch of an edge kind |
 
 ### `evidence` units
 
@@ -257,7 +259,7 @@ Operations: `update_meta` (`patch`: meta fields), `update_node` (`id`, `patch`; 
 | `minFontPt` | number 5–14 | default 7 | Smallest printed font size in pt the layout and audit enforce (default 7) |
 | `forbidOverlap` | boolean | default true | Always true: the compiler never overlaps nodes (false has no effect) |
 | `orthogonalOnly` | boolean | default true | Always true: edges are always orthogonal (false has no effect) |
-| `maxLeafNodes` | integer 2–60 | optional | Leaf budget before a conciseness warning (default by density: 14, 22, 36) |
+| `maxLeafNodes` | integer 2–60 | optional | Leaf budget before a conciseness warning (default by density: 20, 24, 36) |
 
 ### `panel` (container)
 
@@ -270,8 +272,12 @@ A titled stage or group; lays out its children as a row, column or grid.
 | `role` | "primary" \| "trainable" \| "frozen" \| "aux" \| "accent" \| "neutral" \| "muted" \| "highlight" \| "danger" | optional | Semantic color role from the palette |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `title` | string | optional | Header text |
 | `subtitle` | string | optional | Second header line (needs a title, stepTag or badge) |
+| `titleAlign` | "start" \| "end" | optional | end: title at the right, clear of an arrow from above |
 | `badge` | string | optional | Pill at the right end of the header |
 | `stepTag` | string | optional | Step marker pill before the title, e.g. "a" |
 | `gap` | "xs" \| "sm" \| "md" \| "lg" | optional | Spacing between children |
@@ -294,8 +300,12 @@ Children side by side, left to right.
 | `role` | "primary" \| "trainable" \| "frozen" \| "aux" \| "accent" \| "neutral" \| "muted" \| "highlight" \| "danger" | optional | Semantic color role from the palette |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `title` | string | optional | Header text |
 | `subtitle` | string | optional | Second header line (needs a title, stepTag or badge) |
+| `titleAlign` | "start" \| "end" | optional | end: title at the right, clear of an arrow from above |
 | `badge` | string | optional | Pill at the right end of the header |
 | `stepTag` | string | optional | Step marker pill before the title, e.g. "a" |
 | `gap` | "xs" \| "sm" \| "md" \| "lg" | optional | Spacing between children |
@@ -316,8 +326,12 @@ Children stacked top to bottom.
 | `role` | "primary" \| "trainable" \| "frozen" \| "aux" \| "accent" \| "neutral" \| "muted" \| "highlight" \| "danger" | optional | Semantic color role from the palette |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `title` | string | optional | Header text |
 | `subtitle` | string | optional | Second header line (needs a title, stepTag or badge) |
+| `titleAlign` | "start" \| "end" | optional | end: title at the right, clear of an arrow from above |
 | `badge` | string | optional | Pill at the right end of the header |
 | `stepTag` | string | optional | Step marker pill before the title, e.g. "a" |
 | `gap` | "xs" \| "sm" \| "md" \| "lg" | optional | Spacing between children |
@@ -338,8 +352,12 @@ Children in a grid, filled row by row.
 | `role` | "primary" \| "trainable" \| "frozen" \| "aux" \| "accent" \| "neutral" \| "muted" \| "highlight" \| "danger" | optional | Semantic color role from the palette |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `title` | string | optional | Header text |
 | `subtitle` | string | optional | Second header line (needs a title, stepTag or badge) |
+| `titleAlign` | "start" \| "end" | optional | end: title at the right, clear of an arrow from above |
 | `badge` | string | optional | Pill at the right end of the header |
 | `stepTag` | string | optional | Step marker pill before the title, e.g. "a" |
 | `gap` | "xs" \| "sm" \| "md" \| "lg" | optional | Spacing between children |
@@ -360,8 +378,12 @@ A repeated block (e.g. N× encoder layers): a card with offset shadow cards and 
 | `role` | "primary" \| "trainable" \| "frozen" \| "aux" \| "accent" \| "neutral" \| "muted" \| "highlight" \| "danger" | optional | Semantic color role from the palette |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `title` | string | optional | Header text |
 | `subtitle` | string | optional | Second header line (needs a title, stepTag or badge) |
+| `titleAlign` | "start" \| "end" | optional | end: title at the right, clear of an arrow from above |
 | `badge` | string | optional | Pill at the right end of the header |
 | `stepTag` | string | optional | Step marker pill before the title, e.g. "a" |
 | `gap` | "xs" \| "sm" \| "md" \| "lg" | optional | Spacing between children |
@@ -384,12 +406,16 @@ A rounded box for a model component.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `badge` | string | optional | Short tag: a chip inside a card or a tab above a box; "frozen" pins a snowflake on the corner |
 | `emphasis` | "normal" \| "hero" \| "solid" \| "muted" | optional | hero: stronger box; solid: filled high-contrast box (use on 1–2 key blocks) |
 | `accentBar` | boolean | optional | Colored bar along the left edge |
 | `lines` | string[] | optional | Extra text lines under the label |
+| `widthMm` | number 8–180 | optional | Printed width; the words wrap inside it |
 
 ### `io`
 
@@ -403,6 +429,9 @@ An input or output (data, prompt, result); optionally dashed.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `badge` | string | optional | Short tag: a chip inside a card or a tab above a box; "frozen" pins a snowflake on the corner |
@@ -420,6 +449,9 @@ An operator glyph: a circle for ⊕ ⊗ ⊙ + ×, a pill for longer symbols (Con
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `symbol` | string | required | Glyph or short text: + × ⊕ ⊗ ⊙ · draw as vector glyphs; longer text draws a pill |
 | `label` | string | optional | Name of the operation (not drawn; used in alt text) |
 | `shape` | "circle" \| "pill" | optional | circle (default for 1–2 characters) or pill |
@@ -436,6 +468,9 @@ A tensor drawn as patches, a token strip or stacked slices.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `shape` | "patches" \| "tokens" \| "slices" | default "patches" | patches (grid of cells), tokens (strip) or slices (stack) |
@@ -455,6 +490,9 @@ A matrix with a fill pattern (dense, causal mask, diagonal, sparse).
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `rows` | integer 2–8 | default 4 | Rows drawn |
@@ -474,6 +512,9 @@ A monospace code or pseudo-code card.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `title` | string | optional | Title bar text (also where the icon goes) |
 | `badge` | string | optional | Short tag: a chip inside a card or a tab above a box; "frozen" pins a snowflake on the corner |
 | `lines` | string[] | required | Code lines (monospace) |
@@ -490,6 +531,9 @@ A tiny decorative bar or line chart.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `chartType` | "bar" \| "line" \| "flow" | default "bar" | bar or line ("flow" draws as line) |
@@ -509,15 +553,73 @@ An image (local file or URL) or a placeholder until `prompt` is generated.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
-| `label` | string | required | Main text |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
+| `label` | string | optional | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `src` | string | optional | Image file (relative to the spec), http(s) URL or data URI |
 | `prompt` | string | optional | Image-generation prompt used by --resolve-assets |
-| `aspect` | "1:1" \| "4:3" \| "3:2" \| "16:9" \| "3:4" | default "4:3" | Aspect ratio of the image box |
+| `aspect` | "1:1" \| "4:3" \| "3:2" \| "16:9" \| "3:4" \| "natural" | default "4:3" | Shape of the image box; natural keeps the shape of the file, as a photo needs |
+| `crop` | value | optional | Part of the image to show, as fractions: [left, top, right, bottom] |
+| `widthMm` | number 4–180 | optional | Printed width of the image, instead of size |
 | `transparent` | boolean | optional | Ask the image generator for an isolated subject on a plain background |
 | `size` | "sm" \| "md" \| "lg" \| "fit" | default "md" | Image box size; fit grows the image toward about 60% of its row's height |
 | `fit` | "contain" \| "cover" | optional | contain (default) shows the whole image at its aspect; cover fills the box and crops |
+| `labelSide` | "top" \| "bottom" | default "bottom" | top leaves the lower side free for arrows |
+| `marks` | { at, shape?, size?, label?, labelSide?, role?, id? }[] | optional | Marks on the image: [{ at: [x, y], shape?: dot \| ring \| box, size?: [w, h], label?, labelSide?, role?, id? }], in fractions of what is shown |
+| `tag` | string | optional | Small tag in the upper left corner of the image |
 | `badge` | string | optional | Short tag: a chip in the card; "frozen" pins a snowflake on the corner |
+| `frameless` | boolean | optional | Draw the image with no card around it |
+| `patches` | { rows, cols } | optional | Cut the image into rows × cols patches |
+| `maskedPatches` | integer ≥ 0[] | optional | Patches covered in gray, numbered from 0 in reading order |
+| `focusPatches` | integer ≥ 0[] | optional | Patches outlined in the accent color, numbered likewise |
+
+### `text`
+
+Words on the page with no box around them: a step, a remark beside a drawing, a value.
+
+| Field | Type | | Description |
+|---|---|---|---|
+| `id` | string | required | Unique id (letter first; letters, digits, _ . -). Edges name nodes by id |
+| `kind` | "text" | required | Node kind |
+| `role` | "primary" \| "trainable" \| "frozen" \| "aux" \| "accent" \| "neutral" \| "muted" \| "highlight" \| "danger" | optional | Semantic color role from the palette |
+| `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
+| `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
+| `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
+| `label` | string | required | Main text |
+| `sublabel` | string | optional | Smaller second line |
+| `align` | "start" \| "center" | optional | center (default) or start: flush left |
+| `widthMm` | number 5–180 | optional | Printed width at which the words wrap |
+| `strong` | boolean | optional | Bold, for the name of a side or stage |
+
+### `cells`
+
+Real contents in cells: a sentence as tokens, a small table or matrix with its actual values; each cell can be marked.
+
+| Field | Type | | Description |
+|---|---|---|---|
+| `id` | string | required | Unique id (letter first; letters, digits, _ . -). Edges name nodes by id |
+| `kind` | "cells" | required | Node kind |
+| `role` | "primary" \| "trainable" \| "frozen" \| "aux" \| "accent" \| "neutral" \| "muted" \| "highlight" \| "danger" | optional | Semantic color role from the palette |
+| `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
+| `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
+| `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
+| `label` | string | optional | Name of the data, above the cells |
+| `sublabel` | string | optional | Smaller second line |
+| `rows` | ((string \| number \| { text?, mark?, role? })[])[] | required | Rows of cells: a string, a number, or { text?, role?, mark? }; mark: focus (accent), mute, masked (covered), empty (dashed) or strike |
+| `rowLabels` | string[] | optional | One label per row, left of the cells |
+| `colLabels` | string[] | optional | One label per column, above the cells |
+| `style` | "grid" \| "tokens" | default "grid" | grid (shared borders) or tokens (separate cells) |
+| `shade` | boolean | optional | Shade cells by their numbers, light to dark |
+| `align` | "start" \| "center" | default "center" | Text of the cells: center, or start for sentences |
+| `spans` | { from, to, label, mark? }[] | optional | Brackets under the cells naming a run of columns: [{ from, to, label, mark? }], columns numbered from 0 |
 
 ### `note`
 
@@ -531,6 +633,9 @@ A callout, checklist or tag.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `items` | string[] | optional | Bullet or checklist items |
 | `style` | "callout" \| "checklist" \| "tag" | default "callout" | callout box, checklist or tag pill |
@@ -547,6 +652,9 @@ An encoder/decoder funnel that compresses or expands, drawn left to right.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `badge` | string | optional | Short tag: a chip inside a card or a tab above a box; "frozen" pins a snowflake on the corner |
@@ -567,6 +675,9 @@ A 3D volume: cube, feature pyramid or film strip.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `style` | "cube" \| "pyramid" \| "filmstrip" | default "cube" | cube, pyramid (feature pyramid) or filmstrip (video frames) |
@@ -584,6 +695,9 @@ A small graph: GNN, MLP lattice or molecule.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `badge` | string | optional | Short tag: a chip inside a card or a tab above a box; "frozen" pins a snowflake on the corner |
@@ -602,13 +716,16 @@ Probability-flow streamlines between p_0 and p_1 densities.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `badge` | string | optional | Short tag: a chip inside a card or a tab above a box; "frozen" pins a snowflake on the corner |
 | `style` | "ode" \| "meanflow" \| "consistency" \| "denoise" | default "ode" | ode, meanflow, consistency or denoise |
 | `leftTag` | string | optional | Tick at the left end of the time axis (default 0) |
 | `rightTag` | string | optional | Tick at the right end of the time axis (default 1) |
-| `midTags` | string[] | optional | Up to 3 tags along the axis (default: r, t for meanflow; t_1, t_2 for consistency; none when leftTag or rightTag is set) |
+| `midTags` | string[] | optional | Up to 3 tags along the axis (default: r, t for meanflow; t_1, t_2 for consistency) |
 | `vectorLabel` | string | optional | Label of the velocity arrow (default v; "" hides it) |
 | `chordLabel` | string | optional | Label of the average-velocity chord of the meanflow style (default u; "" hides it) |
 | `frameless` | boolean | optional | Draw the graphic without its card (for dashed or open panels) |
@@ -625,6 +742,9 @@ A multimodal token sequence with attention arcs.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `groups` | { count, role, tag? }[] | required | Token groups: [{ count 1–6, role, tag? }] (1–4 groups) |
@@ -643,6 +763,9 @@ An action trajectory, teacher–student trajectories or a MeanFlow chord.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `badge` | string | optional | Short tag: a chip inside a card or a tab above a box; "frozen" pins a snowflake on the corner |
@@ -663,6 +786,9 @@ A shaded one- or two-mode probability density.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `label` | string | required | Main text |
 | `sublabel` | string | optional | Smaller second line |
 | `modes` | 1 \| 2 | default 2 | One or two modes |
@@ -680,6 +806,9 @@ An equation card: each line is display TeX (a line with $...$ is text with inlin
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `title` | string | optional | Header text |
 | `badge` | string | optional | Short tag: a chip inside a card or a tab above a box; "frozen" pins a snowflake on the corner |
 | `lines` | string[] | required | Equation lines (1–6) |
@@ -697,10 +826,15 @@ Escape hatch: an SVG file inlined as sanitized vector art, aspect ratio kept.
 | `icon` | "frozen" \| "flame" \| "lock" \| "eye" \| "robot" \| "camera" \| "db" \| "chip" | optional | Pure-vector micro-icon before the first title line |
 | `detailLevel` | "L1" \| "L2" \| "L3" | optional | L1 essential, L2 normal, L3 detail (hidden in the cold-read render) |
 | `provenance` | { status?, evidenceIds?, section?, quote? } | optional | Link to paper evidence: { status, evidenceIds?, section?, quote? } |
+| `hidden` | boolean | optional | Keep its place, draw nothing (a flow through it is joined up) |
+| `peer` | string | optional | Leaves of one peer name share one size; containers of one peer name share the gaps between their parts |
+| `onAxis` | boolean | optional | In an unframed col inside a row: the member the row lines up on |
 | `src` | string | required | SVG file (relative to the spec) or data:image/svg+xml URI; scripts and external references are removed |
 | `label` | string | optional | Caption under the drawing |
 | `sublabel` | string | optional | Second caption line |
 | `size` | "sm" \| "md" \| "lg" | default "md" | Drawing size (equal area for any aspect ratio) |
+| `widthMm` | number 3–180 | optional | Printed width of the drawing, instead of size |
+| `labelSide` | "top" \| "bottom" | default "bottom" | top leaves the lower side free for arrows |
 <!-- END GENERATED: field reference -->
 
 ## Implementation Notes

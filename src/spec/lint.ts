@@ -1,7 +1,7 @@
 import { containerHasFrame } from '../compiler/layout/containers.js';
 import type { Diagnostic, JsonPath } from './errors.js';
 import { objectKeys } from './errors.js';
-import { EdgeSpecSchema, type FigureSpec, type LayoutNode, isContainerNode, layoutNodeOptions } from './schema.js';
+import { EdgeSpecSchema, type FigureSpec, type LayoutNode, cellText, isContainerNode, layoutNodeOptions } from './schema.js';
 import { texOutsideMathDiagnostics } from './tex-lint.js';
 
 type At = (path: JsonPath, d: Omit<Diagnostic, 'path' | 'context'>, ctxPath?: JsonPath) => Diagnostic;
@@ -35,6 +35,7 @@ export const ICON_KINDS = [
   'chart_mini',
   'volume3d',
   'asset',
+  'cells',
 ] as const;
 
 /**
@@ -94,7 +95,39 @@ export function lintFigureSpec(spec: FigureSpec, at: At): Diagnostic[] {
           }
         }
         break;
+      case 'asset':
+        if (n.size === 'fit' && n.widthMm !== undefined) ignored([...p, 'size'], 'has no effect beside widthMm');
+        for (const f of ['maskedPatches', 'focusPatches'] as const) {
+          if (!n[f]?.length) continue;
+          if (!n.patches) ignored([...p, f], `${f} is drawn only when the image is cut into patches`, 'set patches: { rows, cols }');
+          else if (n[f].some((i) => i >= n.patches!.rows * n.patches!.cols)) {
+            out.push(at([...p, f], { severity: 'warning', code: 'out_of_range', message: `${f} names a patch past the last of ${n.patches.rows * n.patches.cols}`, hint: 'patches are numbered from 0 in reading order' }, p));
+          }
+        }
+        break;
+      case 'cells': {
+        if (n.icon && !n.label) ignored([...p, 'icon'], 'an icon stands beside the label, and there is none', 'add a label');
+        const width = Math.max(...n.rows.map((r) => r.length));
+        if (n.rowLabels && n.rowLabels.length !== n.rows.length) {
+          out.push(at([...p, 'rowLabels'], { severity: 'warning', code: 'label_count', message: `${n.rowLabels.length} row labels for ${n.rows.length} rows` }, p));
+        }
+        if (n.colLabels && n.colLabels.length !== width) {
+          out.push(at([...p, 'colLabels'], { severity: 'warning', code: 'label_count', message: `${n.colLabels.length} column labels for ${width} columns` }, p));
+        }
+        n.spans?.forEach((s, i) => {
+          if (s.to < s.from || s.to >= width) {
+            out.push(at([...p, 'spans', i], { severity: 'warning', code: 'out_of_range', message: `span ${s.from}–${s.to} does not lie on the ${width} columns`, hint: 'columns are numbered from 0, both ends included' }, p));
+          } else if (n.spans!.slice(0, i).some((o) => o.from <= s.to && s.from <= o.to)) {
+            out.push(at([...p, 'spans', i], { severity: 'warning', code: 'span_overlap', message: 'spans overlap, and they share one line under the cells' }, p));
+          }
+        });
+        if (n.shade && !n.rows.some((r) => r.some((c) => cellText(c) !== '' && Number.isFinite(Number(cellText(c)))))) {
+          ignored([...p, 'shade'], 'shade colors cells by their number, and no cell holds one', 'write numbers in the cells, or mark cells instead');
+        }
+        break;
+      }
       case 'symbol':
+        if (n.labelSide === 'top' && !n.label && !n.sublabel) ignored([...p, 'labelSide'], 'there is no label to place');
         if (n.role && !n.label && !n.sublabel) {
           ignored([...p, 'role'], "role colors a symbol's caption, and this symbol has none", 'the drawing keeps its own colors');
         }
@@ -136,11 +169,27 @@ export function lintFigureSpec(spec: FigureSpec, at: At): Diagnostic[] {
       ignored([...p, 'columns'], 'columns applies only to layout "grid"', 'set layout "grid" or remove columns');
     }
     if (n.divider === 'dashed' && layout === 'grid') ignored([...p, 'divider'], 'dividers are drawn between the children of a row or a column, not a grid');
+    n.children.forEach((c, i) => {
+      if (c.onAxis && (layout !== 'col' || framed)) ignored([...p, 'children', i, 'onAxis'], 'onAxis is read only in a column without a frame', 'wrap the node and what stands above or below it in a col');
+    });
     n.children.forEach((c, i) => walk(c, [...p, 'children', i]));
   };
   walk(spec.root, ['root']);
 
   out.push(...legendCoverage(spec, at));
+  out.push(...unconnected(spec, at));
+  const marks = new Map<string, Set<string>>();
+  const collect = (n: LayoutNode): void => {
+    if (isContainerNode(n)) n.children.forEach(collect);
+    else if (n.kind === 'asset') marks.set(n.id, new Set((n.marks ?? []).flatMap((m) => (m.id ? [m.id] : []))));
+  };
+  collect(spec.root);
+  spec.edges.forEach((e, i) => {
+    if (e.kind === 'zoom') for (const f of ['label', 'role'] as const) if (e[f] !== undefined) ignored(['edges', i, f], 'is not drawn on a zoom, which is two thin lines');
+    if (e.fromMark === undefined) return;
+    if (e.kind !== 'zoom') ignored(['edges', i, 'fromMark'], 'is read only by an edge of kind "zoom"');
+    else if (!marks.get(e.from)?.has(e.fromMark)) ignored(['edges', i, 'fromMark'], `"${e.from}" has no mark with id "${e.fromMark}"`, 'give a mark of that picture this id');
+  });
   out.push(...texOutsideMathDiagnostics(spec, at));
   if (spec.constraints?.forbidOverlap === false) {
     ignored(['constraints', 'forbidOverlap'], 'has no effect: the compiler never lets nodes overlap');
@@ -149,6 +198,44 @@ export function lintFigureSpec(spec: FigureSpec, at: At): Diagnostic[] {
     ignored(['constraints', 'orthogonalOnly'], 'has no effect: the compiler routes every edge orthogonally');
   }
   return out;
+}
+
+/** Kinds that stand for something the method takes in, works on or gives out. */
+const CARRIES = new Set(['asset', 'symbol', 'tensor', 'volume3d', 'cells', 'token_seq', 'module', 'trapezoid', 'io', 'graph']);
+
+/**
+ * Parts no arrow touches, in a figure whose other parts are connected. An input drawn without its
+ * arrow is the error readers of generated method figures report most, and the easiest to overlook.
+ */
+function unconnected(spec: FigureSpec, at: At): Diagnostic[] {
+  const ends = new Set(spec.edges.flatMap((e) => [e.from, e.to]));
+  const loose: Array<{ id: string; path: JsonPath }> = [];
+  let joined = 0;
+  /** `held`: an arrow reaches a container around the node, or a node drawn as one group with it. */
+  const walk = (n: LayoutNode, path: JsonPath, held: boolean): void => {
+    if (n.hidden) return;
+    const here = held || ends.has(n.id);
+    if (isContainerNode(n)) {
+      // An unframed column of a picture and its words is one thing: an arrow to either reaches it
+      const group = !here && n.kind === 'col' && !n.frame && n.children.length <= 3 && n.children.some((c) => ends.has(c.id));
+      n.children.forEach((c, i) => walk(c, [...path, 'children', i], here || group));
+      return;
+    }
+    if (!CARRIES.has(n.kind)) return;
+    if (here) joined++;
+    else loose.push({ id: n.id, path });
+  };
+  walk(spec.root, ['root'], false);
+  // Where most parts stand free, the figure is a comparison or a gallery, not a flow
+  if (joined < 3 || loose.length === 0 || loose.length > joined) return [];
+  return [
+    at(loose[0].path, {
+      severity: 'warning',
+      code: 'unconnected',
+      message: `no arrow reaches or leaves ${loose.map((l) => `"${l.id}"`).join(', ')}`,
+      hint: 'if the method uses or produces it, draw where it goes; if it is only an illustration, leave it as it is',
+    }),
+  ];
 }
 
 /**
@@ -171,6 +258,7 @@ function legendCoverage(spec: FigureSpec, at: At): Diagnostic[] {
     else {
       if (n.role) leafRoles.add(n.role);
       if (n.kind === 'token_seq') for (const g of n.groups) anyRoles.add(g.role);
+      if (n.kind === 'cells') for (const c of n.rows.flat()) if (typeof c === 'object' && c.role) anyRoles.add(c.role);
     }
   };
   walk(spec.root);
@@ -190,7 +278,7 @@ function legendCoverage(spec: FigureSpec, at: At): Diagnostic[] {
     if (it.role && !anyRoles.has(it.role)) warn(['legend', i, 'role'], `the legend entry for role "${it.role}" matches no node`);
   });
   for (const k of new Set(spec.edges.map((e) => e.kind))) {
-    if (k !== 'flow' && !legendEdges.has(k)) warn(['legend'], `the legend has no entry for edge kind "${k}", which edges use`);
+    if (k !== 'flow' && k !== 'zoom' && !legendEdges.has(k)) warn(['legend'], `the legend has no entry for edge kind "${k}", which edges use`);
   }
   return out;
 }

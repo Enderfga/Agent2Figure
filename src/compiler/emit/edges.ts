@@ -3,7 +3,7 @@ import type { Palette } from '../palettes.js';
 import type { Point, RoutedEdge } from '../router.js';
 import { ARROW_LENGTH, edgeLabelBaselines, edgeLabelBox, stopgradPill, stopgradPillCenter } from '../edge-geometry.js';
 import { FONT_FAMILY } from '../text-measure.js';
-import { detailClass } from './common.js';
+import { detailClass, roleStyle } from './common.js';
 import { esc, formatRichText } from './text.js';
 
 export type ArrowMarkerVariant = 'end' | 'start' | 'mini';
@@ -39,6 +39,7 @@ export function edgeStroke(palette: Palette, kind: RoutedEdge['spec']['kind']): 
     case 'loop':
       return dashed(palette.edgeCond, '10 3 2 3', 1.8);
     case 'residual':
+      if (palette.flat) return { color: palette.edgeResidual, dash: '', width: 1.8, linecap: 'round' };
       return dashed(palette.edgeResidual, '11 4', 1.8);
     case 'ema':
       return dashed(palette.edgeResidual, '1.6 3', 2.0);
@@ -158,6 +159,8 @@ export function emitEdges(
   scale: SolvedLayout['scale'],
   ensureArrowMarker: ArrowMarkerFactory,
   hideL3: boolean | undefined,
+  /** Color of the ground under a point: what a label's backing is filled with. White when unset. */
+  groundAt?: (p: Point) => string,
 ): { edgeParts: string[]; edgeLabelParts: string[] } {
   const edgeParts: string[] = [];
   const edgeLabelParts: string[] = [];
@@ -174,7 +177,8 @@ export function emitEdges(
       continue;
     }
 
-    const st = edgeStroke(palette, re.spec.kind);
+    const kindStroke = edgeStroke(palette, re.spec.kind);
+    const st = re.spec.role ? { ...kindStroke, color: roleStyle(palette, re.spec.role).stroke } : kindStroke;
     const d = roundedOrthogonalD(pts, 6, HEAD_RUN, re.spec.bidirectional ? HEAD_RUN : 0, re.sharpCorners);
     const endMarker = ensureArrowMarker(st.color, 'end');
     const markerStart = re.spec.bidirectional ? ` marker-start="url(#${ensureArrowMarker(st.color, 'start')})"` : '';
@@ -209,12 +213,12 @@ export function emitEdges(
         .map(
           (line, i) =>
             `<text x="${lx.toFixed(1)}" y="${baselines[i].toFixed(1)}" font-family="${FONT_FAMILY}" ` +
-            `font-size="${box.fontPx}" font-weight="400" fill="${st.color}" text-anchor="middle">${formatRichText(line)}</text>`,
+            `font-size="${box.fontPx}" font-weight="400" fill="${palette.flat && re.spec.role ? roleStyle(palette, re.spec.role).subtext : st.color}" text-anchor="middle">${formatRichText(line)}</text>`,
         )
         .join('');
       edgeLabelParts.push(
         `<g class="a2f-edge-label ${dCls}" data-for-edge="${esc(re.id)}">` +
-          `<rect x="${(lx - box.w / 2).toFixed(1)}" y="${(ly - box.h / 2).toFixed(1)}" width="${box.w.toFixed(1)}" height="${box.h.toFixed(1)}" rx="3.5" fill="#FFFFFF" fill-opacity="0.95"/>` +
+          `<rect x="${(lx - box.w / 2).toFixed(1)}" y="${(ly - box.h / 2).toFixed(1)}" width="${box.w.toFixed(1)}" height="${box.h.toFixed(1)}" rx="3.5" fill="${groundAt?.(re.labelPos) ?? '#FFFFFF'}" fill-opacity="0.95"/>` +
           lines +
           `</g>`,
       );

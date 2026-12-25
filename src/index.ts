@@ -25,6 +25,7 @@ export { type TikzExport, type TikzOptions, STYLE_FILE as TIKZ_STYLE_FILE, expor
 export * from './render/renderer.js';
 export * from './audit/svg-audit.js';
 export * from './evidence/indexer.js';
+export * from './evidence/facts.js';
 export * from './assets/provider.js';
 export * from './workflow/clawo-client.js';
 export * from './workflow/figure-workflow.js';

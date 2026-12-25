@@ -76,7 +76,7 @@ describe('FigureSpec diagnostics', () => {
       JSON.stringify({ meta: { claim: 'c' }, root: { id: 'r', kind: 'row', children: [{ id: 'a', kind: 'op', symbol: '+', zzzzzz: 1 }, { id: 'b', label: 'x' }] } }),
     );
     const unknown = byCode(v.diagnostics, 'unknown_field')[0];
-    expect(unknown.hint).toBe('allowed fields: id, role, icon, detailLevel, provenance, kind, symbol, label, shape, class');
+    expect(unknown.hint).toBe('allowed fields: id, role, icon, detailLevel, provenance, hidden, peer, onAxis, kind, symbol, label, shape, class');
     const missingKind = byCode(v.diagnostics, 'missing_kind')[0];
     expect(missingKind.message).toBe('missing "kind"');
     expect(missingKind.hint).toContain('expected one of: module, io, op');
@@ -98,7 +98,7 @@ describe('FigureSpec diagnostics', () => {
       meta: { claim: 'c' },
       root: { id: 'r', kind: 'row', layout: 'grid', icon: 'eye', children: [{ id: 'a', kind: 'module', label: 'A' }] },
     }).validation;
-    expect(v.errors).toContain('root.layout [row "r"]: unknown field "layout" on row; allowed fields: id, role, detailLevel, provenance, title, subtitle, badge, stepTag, gap, align, frame, repeat, kind, divider, children, class');
+    expect(v.errors).toContain('root.layout [row "r"]: unknown field "layout" on row; allowed fields: id, role, detailLevel, provenance, hidden, peer, onAxis, title, subtitle, titleAlign, badge, stepTag, gap, align, frame, repeat, kind, divider, children, class');
     expect(v.errors.some((e) => e.startsWith('root.icon [row "r"]: unknown field "icon" on row'))).toBe(true);
   });
 

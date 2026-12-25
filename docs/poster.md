@@ -6,7 +6,9 @@ charts grow or shrink until the page is full, and whatever does not fit is repor
 
 ```bash
 a2f poster poster.json -o out --pdf          # poster.svg, poster.png (preview), poster.pdf (print)
+a2f poster poster.json --paper main.tex      # also looks up every number in the paper
 a2f poster poster.json --strict --json       # exit 1 when a print check fails
+a2f poster poster.json --pptx                # an editable PowerPoint page
 ```
 
 A complete example is [`examples/poster`](../examples/poster/agent2figure.poster.json). PDF figures need poppler (`pdftocairo`).
@@ -33,7 +35,7 @@ problem, the idea, how it works, how well it works against what, and what it loo
 3. Write `poster.json`. Give related material to the same column, and put figures in the wide column.
 4. Compile and **look at the PNG and at the PDF**, whole and in crops; the PDF is what prints. Fix every `FAIL`. On `overflow` cut words or a block; on `underfill` try `"widths": "balance"`, move a block, or shorten the neighbouring column, which sets the height. Do not shrink text below the sizes given here to make room.
 5. Look at it small, as from across a hall (`--preview-px 400`): the title and the one big thing should still be clear. If everything is equally gray, enlarge one and cut others.
-6. Check each number against the paper once more, and that the order of reading is clear.
+6. Run it with `--paper main.tex`: a number marked `MISSING` is not in the paper. Then check that each number stands beside the right thing, and that the order of reading is clear.
 
 ## The spec
 
@@ -68,6 +70,7 @@ Text takes `$math$`, `**bold**`, `==highlight==`, `{color|colored text}`, `x^{1}
 | `figure` | `src` (SVG, PDF, PNG, JPEG, WebP, or a FigureSpec `.json`), `crop: [left, top, right, bottom]` as fractions, `caption`, `captionAlign`, `captionStyle`, `captionColor`, `minScale` (0.2 to 1, default 0.75: how far the page may shrink it), `maxHeightMm`, `align`, `mat` and `matPadMm` (ground behind it), `thumbnail: true` when it is shown for its look and its labels need not read |
 | `table` | `columns`, `rows` (strings), `highlight` (row numbers from 0), `highlightFill`, `highlightColor`, `shade: [{column, fill}]`, `groups: [{label, from, to}]` (labels over spans of columns), `rowLines`, `ruleColor`, `align`, `style` |
 | `bars` | `series: [{name, color}]`, `rows: [{label, values, color}]` (`color` picks out one row), `emphasis` (the series with bold values, default the last), `legend`, `decimals`, `max`, `reference: {value, label}` |
+| `lines` | `series: [{name, color, points: [[x, y], …], error, dashed, scatter}]`, `xLabel`, `yLabel`, `xRange`, `yRange`, `logX`, `xTicks: [{at, label}]`, `shape` (least and most height over width). Each line is named at its end, so there is no legend. Take the points from the paper's tables or data files; never read them off a plot by eye |
 | `qr` | `data` (up to about 200 bytes), `sizeMm` (20 or more), `color`, `align` |
 | `rule` | `color`, `thicknessMm`, `widthMm` |
 

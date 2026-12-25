@@ -69,6 +69,8 @@ export function renderAssetHref(
     embedAssets?: 'inline' | 'link';
     assetUriCache?: Map<string, string>;
     confineTo?: string;
+    /** Pixels its longer side needs at the printed size; a large PNG is brought down to no less than this. */
+    minPx?: number;
   },
 ): string | null {
   if (src.startsWith('data:')) {
@@ -84,7 +86,9 @@ export function renderAssetHref(
   if (src.startsWith('/') && inBrowser()) return src;
   const link = opts?.embedAssets === 'link';
   // One compile emits the figure, its cold and gray views: the file is read and checked once.
-  const cached = link ? undefined : opts?.assetUriCache?.get(assetFilePath(src, opts?.assetBaseDir));
+  const maxDim = Math.max(560, Math.min(4000, opts?.minPx ?? 0));
+  const keyOf = (abs: string) => (maxDim > 560 ? `${abs}#${maxDim}` : abs);
+  const cached = link ? undefined : opts?.assetUriCache?.get(keyOf(assetFilePath(src, opts?.assetBaseDir)));
   if (cached) return cached;
   const read = readAssetFile(src, { baseDir: opts?.assetBaseDir, confineTo: opts?.confineTo });
   if (!('file' in read)) return null;
@@ -93,8 +97,8 @@ export function renderAssetHref(
     const hrefBase = opts?.hrefBaseDir ?? opts?.assetBaseDir;
     return hrefBase ? path.relative(hrefBase, abs).replace(/\\/g, '/') : abs;
   }
-  const buf = type === 'png' && data.length > 220_000 ? downsamplePngBuffer(data, 560) : data;
+  const buf = type === 'png' && data.length > 220_000 ? downsamplePngBuffer(data, maxDim) : data;
   const uri = `data:${ASSET_IMAGE_MIME[type]};base64,${buf.toString('base64')}`;
-  opts?.assetUriCache?.set(abs, uri);
+  opts?.assetUriCache?.set(keyOf(abs), uri);
   return uri;
 }

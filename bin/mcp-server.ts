@@ -19,7 +19,7 @@ import {
   type ValidateOptions,
   validateFigureSpec,
 } from '../src/index.js';
-import { IMAGE_KEY_HINT, InputError, defaultPython, packageFile, runAuditJob, runChartJob, runCompileJob, runPatchJob, runPython } from '../src/jobs.js';
+import { IMAGE_KEY_HINT, InputError, defaultPython, exportPptx, runAuditJob, runChartJob, runCompileJob, runPatchJob } from '../src/jobs.js';
 import { LANGUAGE_PARTS, UnknownPartError, languageReferencePart } from '../src/language-reference.js';
 import { packageVersion } from '../src/version.js';
 
@@ -440,9 +440,9 @@ server.registerTool(
       const svg = requireAbsolute('svgPath', svgPath)!;
       const out = requireAbsolute('outPptxPath', outPptxPath)!;
       if (!fs.existsSync(svg)) throw new InputError(`SVG file not found: ${svg}`);
-      const res = runPython(defaultPython(), [packageFile('extras/export_pptx.py'), svg, '-o', out, ...(groups ? ['--groups'] : [])]);
+      const res = exportPptx(defaultPython(), svg, out, groups);
       if (!res.ok) return json({ ok: false, error: `PPTX export failed: ${res.error}` }, true);
-      return json({ ok: true, pptx: out, log: res.stdout.trim() });
+      return json({ ok: true, pptx: out, log: res.log, ...(res.warnings.length ? { warnings: res.warnings } : {}) });
     }),
 );
 

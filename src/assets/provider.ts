@@ -270,9 +270,9 @@ export async function resolveSpecAssets(spec: FigureSpec, opts: ResolveAssetsOpt
     try {
       const buf =
         provider === 'openai'
-          ? await generateOpenAiImage(cleanPrompt, node.aspect, node.transparent)
-          : await generateGeminiImage(cleanPrompt, node.aspect, node.transparent);
-      fs.writeFileSync(outPath, cropPngToAspect(buf, node.aspect));
+          ? await generateOpenAiImage(cleanPrompt, (node.aspect === 'natural' ? '4:3' : node.aspect), node.transparent)
+          : await generateGeminiImage(cleanPrompt, (node.aspect === 'natural' ? '4:3' : node.aspect), node.transparent);
+      fs.writeFileSync(outPath, cropPngToAspect(buf, (node.aspect === 'natural' ? '4:3' : node.aspect)));
       node.src = outPath;
       changed = true;
       summary.generated.push({ nodeId: node.id, path: outPath, provider });

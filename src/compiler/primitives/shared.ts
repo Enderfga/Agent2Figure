@@ -348,6 +348,7 @@ export function emitCenteredBlock(
   baseline: number,
   fill: string,
   icon?: { icon: MicroIcon; color: string },
+  strong = false,
 ): number {
   let ty = baseline;
   block.lines.forEach((line, i) => {
@@ -357,7 +358,7 @@ export function emitCenteredBlock(
       out.push(emitMicroIcon(icon.icon, left + ICON_RADIUS, ty - CAP_MIDDLE * block.fontSize, icon.color, ICON_RADIUS));
       out.push(textLine(left + INLINE_ICON_W + lineW / 2, ty, line, { fontSize: block.fontSize, fill, bold: block.bold && LABEL_BOLD, anchor: 'middle' }));
     } else {
-      out.push(textLine(cx, ty, line, { fontSize: block.fontSize, fill, bold: block.bold && LABEL_BOLD, anchor: 'middle' }));
+      out.push(textLine(cx, ty, line, { fontSize: block.fontSize, fill, bold: block.bold && (strong || LABEL_BOLD), anchor: 'middle' }));
     }
     ty += block.lineHeight;
   });
@@ -365,10 +366,10 @@ export function emitCenteredBlock(
 }
 
 /** Pushes a left-aligned text block; returns the baseline after the last line. */
-export function emitLeftBlock(out: string[], block: ComputedTextBlock, x: number, baseline: number, fill: string): number {
+export function emitLeftBlock(out: string[], block: ComputedTextBlock, x: number, baseline: number, fill: string, strong = false): number {
   let ty = baseline;
   for (const line of block.lines) {
-    out.push(textLine(x, ty, line, { fontSize: block.fontSize, fill, bold: block.bold && LABEL_BOLD, mono: block.mono }));
+    out.push(textLine(x, ty, line, { fontSize: block.fontSize, fill, bold: block.bold && (strong || LABEL_BOLD), mono: block.mono }));
     ty += block.lineHeight;
   }
   return ty;
@@ -391,6 +392,17 @@ const CHIP_PAD_X = 12;
 /** Baseline-to-baseline distance of a wrapped chip's lines, in em. */
 const CHIP_LINE_HEIGHT = 1.15;
 
+/** Extra height of a chip whose math reaches past the band of a plain line (a subscript with a descender). */
+function mathOverhang(lines: string[], fontSize: number): number {
+  if (!lines.some((l) => l.includes('$'))) return 0;
+  const middle = CAP_MIDDLE * fontSize;
+  const reach = Math.max(...lines.map((l) => {
+    const e = measureLineExtents(l, fontSize, { bold: true });
+    return Math.max(e.descent + middle, e.ascent - middle);
+  }));
+  return Math.max(0, 2 * (reach + 1.5) - (fontSize + 6));
+}
+
 /** A chip's text lines and size: one line, or wrapped (balanced) to fit `maxW` when given. */
 export interface ChipLayout {
   lines: string[];
@@ -405,7 +417,7 @@ export function chipLayout(text: string, fontSize: number, maxW?: number): ChipL
   return {
     lines,
     w: Math.ceil(textW + CHIP_PAD_X),
-    h: Math.ceil(fontSize + 6 + (lines.length - 1) * CHIP_LINE_HEIGHT * fontSize),
+    h: Math.ceil(fontSize + 6 + (lines.length - 1) * CHIP_LINE_HEIGHT * fontSize + mathOverhang(lines, fontSize)),
   };
 }
 

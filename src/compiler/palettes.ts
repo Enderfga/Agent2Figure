@@ -1,9 +1,10 @@
-export type PaletteName = 'warm_diagram' | 'semantic' | 'nmi_pastel' | 'austere' | 'showlab';
+export type PaletteName = 'warm_diagram' | 'semantic' | 'nmi_pastel' | 'austere' | 'showlab' | 'focus' | 'vivid';
 
 export type VenuePresetName =
   | 'neurips'
   | 'icml'
   | 'cvpr'
+  | 'eccv'
   | 'aaai'
   | 'nature_1col'
   | 'nature_2col'
@@ -35,7 +36,8 @@ export interface VenuePreset {
 export const VENUE_PRESETS: Record<VenuePresetName, VenuePreset> = {
   neurips: { name: 'neurips', label: 'NeurIPS / ICLR (full width)', targetWidthMm: 140, minFontPt: 7, type: DEFAULT_TYPE_SCALE },
   icml: { name: 'icml', label: 'ICML (two-column full width)', targetWidthMm: 171, minFontPt: 7, type: DEFAULT_TYPE_SCALE },
-  cvpr: { name: 'cvpr', label: 'CVPR / ICCV / ECCV (two-column)', targetWidthMm: 174, minFontPt: 7, type: DEFAULT_TYPE_SCALE },
+  cvpr: { name: 'cvpr', label: 'CVPR / ICCV (two-column)', targetWidthMm: 174, minFontPt: 7, type: DEFAULT_TYPE_SCALE },
+  eccv: { name: 'eccv', label: 'ECCV / Springer LNCS (single column)', targetWidthMm: 122, minFontPt: 7, type: DEFAULT_TYPE_SCALE },
   aaai: { name: 'aaai', label: 'AAAI (two-column full width)', targetWidthMm: 177, minFontPt: 7, type: DEFAULT_TYPE_SCALE },
   nature_1col: {
     name: 'nature_1col',
@@ -136,6 +138,10 @@ export interface Palette {
   background: string;
   ink: string;
   subInk: string;
+  /** Plain drawing: no drop shadows, and skip connections drawn solid like any other line. */
+  flat?: boolean;
+  /** Slots of a cells node whose contents are covered. */
+  maskedFill?: string;
   panelFill: string;
   panelStroke: string;
   panelHeaderFill: string;
@@ -649,6 +655,65 @@ export const PALETTES: Record<PaletteName, Palette> = {
         badgeFill: '#9D2035',
         badgeText: '#FFFFFF',
       },
+    },
+  },
+  focus: {
+    name: 'focus',
+    flat: true,
+    stroke: { hairline: 0.8, thin: 1.0, frame: 1.3, emphasis: 2.0, container: 1.0 },
+    radius: { sm: 1.5, md: 3, lg: 4 },
+    description: 'One idea in color: every role is a gray, and only accent (blue), and danger (red) for its opposite, carry a hue.',
+    background: '#FFFFFF',
+    ink: '#000000',
+    subInk: '#4D4D4D',
+    panelFill: '#FFFFFF',
+    panelStroke: '#BDBDBD',
+    panelHeaderFill: '#F2F2F2',
+    edgeDefault: '#262626',
+    edgeCond: '#262626',
+    edgeResidual: '#262626',
+    edgeLoss: '#262626',
+    edgeControl: '#6E6E6E',
+    roles: {
+      primary: { fill: '#E4E4E4', stroke: '#4D4D4D', text: '#000000', subtext: '#4D4D4D', badgeFill: '#4D4D4D', badgeText: '#FFFFFF' },
+      trainable: { fill: '#FFFFFF', stroke: '#262626', text: '#000000', subtext: '#4D4D4D', badgeFill: '#4D4D4D', badgeText: '#FFFFFF' },
+      frozen: { fill: '#D2D2D2', stroke: '#6E6E6E', text: '#000000', subtext: '#4D4D4D', badgeFill: '#4D4D4D', badgeText: '#FFFFFF' },
+      aux: { fill: '#F5F5F5', stroke: '#6E6E6E', text: '#000000', subtext: '#4D4D4D', badgeFill: '#4D4D4D', badgeText: '#FFFFFF' },
+      accent: { fill: '#D6E6F7', stroke: '#0B62B8', text: '#083F78', subtext: '#1B5490', badgeFill: '#0B62B8', badgeText: '#FFFFFF' },
+      neutral: { fill: '#FFFFFF', stroke: '#6E6E6E', text: '#000000', subtext: '#4D4D4D', badgeFill: '#4D4D4D', badgeText: '#FFFFFF' },
+      muted: { fill: '#F7F7F7', stroke: '#B3B3B3', text: '#5C5C5C', subtext: '#6E6E6E', badgeFill: '#6E6E6E', badgeText: '#FFFFFF' },
+      highlight: { fill: '#D6E6F7', stroke: '#0B62B8', text: '#083F78', subtext: '#1B5490', badgeFill: '#0B62B8', badgeText: '#FFFFFF' },
+      danger: { fill: '#F9DCD7', stroke: '#B3301C', text: '#7A1E10', subtext: '#93301F', badgeFill: '#B3301C', badgeText: '#FFFFFF' },
+    },
+  },
+  vivid: {
+    name: 'vivid',
+    flat: true,
+    stroke: { hairline: 0.8, thin: 1.1, frame: 1.4, emphasis: 2.2, container: 1.0 },
+    radius: { sm: 3, md: 8, lg: 12 },
+    description: 'Color says what a thing is: full, clear fills in seven hues, one per kind of data, on white or lightly tinted ground.',
+    background: '#FFFFFF',
+    ink: '#14181F',
+    subInk: '#4A5361',
+    maskedFill: '#DDE1E7',
+    panelFill: '#F6F7F9',
+    panelStroke: '#DDE1E7',
+    panelHeaderFill: '#ECEFF3',
+    edgeDefault: '#14181F',
+    edgeCond: '#14181F',
+    edgeResidual: '#14181F',
+    edgeLoss: '#B92020',
+    edgeControl: '#66707E',
+    roles: {
+      primary: { fill: '#B5D3F5', stroke: '#2D6BB8', text: '#10305A', subtext: '#2A4F80', badgeFill: '#2B66B0', badgeText: '#FFFFFF' },
+      trainable: { fill: '#FFF0C4', stroke: '#C0941B', text: '#4A3700', subtext: '#6B5210', badgeFill: '#8A6500', badgeText: '#FFFFFF' },
+      frozen: { fill: '#CBBBEA', stroke: '#6544A6', text: '#2C1859', subtext: '#4A3480', badgeFill: '#6A48AE', badgeText: '#FFFFFF' },
+      aux: { fill: '#C9E9C4', stroke: '#3B9150', text: '#153F20', subtext: '#2C5F39', badgeFill: '#2F7A42', badgeText: '#FFFFFF' },
+      accent: { fill: '#FFC08F', stroke: '#E0641A', text: '#5E2500', subtext: '#7A3708', badgeFill: '#B84A0A', badgeText: '#FFFFFF' },
+      neutral: { fill: '#FFFFFF', stroke: '#8893A3', text: '#14181F', subtext: '#4A5361', badgeFill: '#4A5361', badgeText: '#FFFFFF' },
+      muted: { fill: '#F1F3F6', stroke: '#C3CAD4', text: '#5A6370', subtext: '#5F6875', badgeFill: '#66707E', badgeText: '#FFFFFF' },
+      highlight: { fill: '#F8CADA', stroke: '#D14E88', text: '#5B1236', subtext: '#7C2A50', badgeFill: '#B03A6C', badgeText: '#FFFFFF' },
+      danger: { fill: '#F5ABA3', stroke: '#CD2F2F', text: '#5A0E0E', subtext: '#741C1C', badgeFill: '#B92020', badgeText: '#FFFFFF' },
     },
   },
 };

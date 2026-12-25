@@ -470,9 +470,22 @@ export function buildScene(root: XmlElement, byId: Map<string, XmlElement>): Sce
         const w = numAttr(el, 'width', 0, canvas.w);
         const h = numAttr(el, 'height', 0, canvas.h);
         if (!(w > 0 && h > 0)) return;
-        const x = numAttr(el, 'x', 0, canvas.w);
-        const y = numAttr(el, 'y', 0, canvas.h);
-        local = [{ points: rectPoints(x, y, w, h, 0, 0), closed: true }];
+        let x0 = numAttr(el, 'x', 0, canvas.w);
+        let y0 = numAttr(el, 'y', 0, canvas.h);
+        let x1 = x0 + w;
+        let y1 = y0 + h;
+        // A picture cropped by a rectangle is as large as its window
+        const win = byId.get(/^url\(["']?#([^)"']+)/.exec(el.attrs['clip-path'] ?? '')?.[1] ?? '');
+        const kids = win?.children.filter((c): c is XmlElement => typeof c !== 'string') ?? [];
+        if (win && !win.attrs.transform && kids.length === 1 && kids[0].name === 'rect' && !kids[0].attrs.transform) {
+          const [cx, cy] = [numAttr(kids[0], 'x', 0, canvas.w), numAttr(kids[0], 'y', 0, canvas.h)];
+          x0 = Math.max(x0, cx);
+          y0 = Math.max(y0, cy);
+          x1 = Math.min(x1, cx + numAttr(kids[0], 'width', 0, canvas.w));
+          y1 = Math.min(y1, cy + numAttr(kids[0], 'height', 0, canvas.h));
+          if (x1 <= x0 || y1 <= y0) return;
+        }
+        local = [{ points: rectPoints(x0, y0, x1 - x0, y1 - y0, 0, 0), closed: true }];
         closed = true;
         href = el.attrs.href ?? el.attrs['xlink:href'] ?? '';
         break;

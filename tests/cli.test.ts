@@ -275,7 +275,7 @@ describe('a2f schema, init, palettes, venues, version', () => {
     const spec = json<SchemaJson>(runCli(['schema']).stdout);
     expect(spec.title).toMatch(/FigureSpec/);
     expect(spec.properties.root).toMatchObject({ $ref: '#/$defs/LayoutNode' });
-    expect(Object.keys(spec.$defs)).toEqual(['LayoutNode']);
+    expect(Object.keys(spec.$defs)).toEqual(['LayoutNode', 'Provenance']);
     expect(JSON.stringify(spec.$defs.LayoutNode)).toContain('"flow_field"');
     expect(json<SchemaJson>(runCli(['schema', '--patch']).stdout).title).toMatch(/FigurePatch/);
     const ref = json<ReferenceJson>(runCli(['schema', '--reference']).stdout);

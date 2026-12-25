@@ -31,7 +31,7 @@ a2f generate \
 
 | Flag | Effect |
 |---|---|
-| `--venue <preset>` | Printed width and minimum font size (`neurips` 140 mm, `icml` 171 mm, `cvpr` 174 mm, `aaai` 177 mm, `nature_1col` 89 mm, `nature_2col` 183 mm, `slides_16_9` 254 mm); passed to every compile in the run |
+| `--venue <preset>` | Printed width and minimum font size (`neurips` 140 mm, `icml` 171 mm, `cvpr` 174 mm, `eccv` 122 mm, `aaai` 177 mm, `nature_1col` 89 mm, `nature_2col` 183 mm, `slides_16_9` 254 mm); passed to every compile in the run |
 | `--width-mm <mm>` | Printed width (50–260 mm); overrides the venue's width |
 | `--planner`, `--reviewer` | Engines on `clawo`: `claude`, `codex`, `agy`, `grok`, `opencode` |
 | `--ref-image <file>` | Whiteboard photo, hand sketch, or reference figure for sketch-to-vector synthesis |

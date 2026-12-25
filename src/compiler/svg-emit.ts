@@ -8,12 +8,14 @@ import { generateAltText, plainText } from '../spec/alt-text.js';
 import { sourceMetadataElement, specDirAttribute } from '../spec/embed.js';
 import { type FigureSpec, type LayoutNode, isContainerNode } from '../spec/schema.js';
 import { detailClass } from './emit/common.js';
-import { emitContainer } from './emit/containers.js';
+import { containerFill, emitContainer } from './emit/containers.js';
 import { createArrowMarkerFactory, emitEdges } from './emit/edges.js';
 import { emitLegend } from './emit/legend.js';
 import { esc, finalizeText, formatRichText } from './emit/text.js';
 import type { SolvedLayout } from './layout.js';
+import { containerHasFrame } from './layout/containers.js';
 import { getPalette, printGrayFilter } from './palettes.js';
+import { assetMarkRect } from './primitives/asset.js';
 import { type EmitContext, emitLeaf } from './primitives/index.js';
 import type { RoutedEdge } from './router.js';
 import { FONT_FAMILY, MONO_FONT_FAMILY, withTypesetting } from './text-measure.js';
@@ -131,7 +133,7 @@ function emitDocument(spec: FigureSpec, layout: SolvedLayout, edges: RoutedEdge[
     const sn = layout.nodes.get(id)!;
     const node = sn.node;
     const dCls = detailClass(node.detailLevel);
-    if (hidden.has(id)) continue;
+    if (hidden.has(id) || node.hidden) continue;
 
     if (isContainerNode(node)) {
       const container = emitContainer(node, sn, layout, palette, dCls);
@@ -141,8 +143,36 @@ function emitDocument(spec: FigureSpec, layout: SolvedLayout, edges: RoutedEdge[
     }
   }
 
+  // The innermost framed container under a point gives the ground its color
+  const groundAt = (p: { x: number; y: number }): string => {
+    let fill = palette.background;
+    for (const id of layout.orderedIds) {
+      const { node, rect: r } = layout.nodes.get(id)!;
+      if (!isContainerNode(node) || node.hidden || hidden.has(id) || !containerHasFrame(node)) continue;
+      if (p.x >= r.x && p.x <= r.x + r.w && p.y >= r.y && p.y <= r.y + r.h) fill = containerFill(node, palette);
+    }
+    return fill;
+  };
   const visibleEdges = hidden.size > 0 ? edges.filter((e) => !hidden.has(e.spec.from) && !hidden.has(e.spec.to)) : edges;
-  const { edgeParts, edgeLabelParts } = emitEdges(visibleEdges, palette, scale, ensureArrowMarker, opts?.hideL3);
+  const { edgeParts, edgeLabelParts } = emitEdges(visibleEdges, palette, scale, ensureArrowMarker, opts?.hideL3, palette.flat ? groundAt : undefined);
+
+  // Zoom: two thin lines open from a box to the panel that shows it enlarged
+  for (const e of spec.edges) {
+    const [a, b] = [layout.nodes.get(e.from), layout.nodes.get(e.to)];
+    if (e.kind !== 'zoom' || !a || !b || hidden.has(e.from) || hidden.has(e.to)) continue;
+    const mark = e.fromMark !== undefined && a.node.kind === 'asset' ? assetMarkRect(a.node, a.rect, layout.scale, e.fromMark) : undefined;
+    const [p, q] = [mark ?? a.anchorRect, b.anchorRect];
+    const lines =
+      q.y >= p.y + p.h - 1 || q.y + q.h <= p.y + 1
+        ? [[p.x, q.x], [p.x + p.w, q.x + q.w]].map(([x1, x2]) => (q.y > p.y ? [x1, p.y + p.h, x2, q.y] : [x1, p.y, x2, q.y + q.h]))
+        : [[p.y, q.y], [p.y + p.h, q.y + q.h]].map(([y1, y2]) => (q.x > p.x ? [p.x + p.w, y1, q.x, y2] : [p.x, y1, q.x + q.w, y2]));
+    // From a mark the lines cross the picture, so they go over it, with a light edge
+    (mark ? nodeParts : panelParts).push(
+      `<g class="a2f-zoom a2f-decoration">${lines
+        .map(([x1, y1, x2, y2]) => `${mark ? `<path class="a2f-decoration" d="M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#FFFFFF" stroke-width="${(palette.stroke.hairline * 3).toFixed(1)}"/>` : ''}<path class="a2f-decoration" d="M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${palette.edgeControl}" stroke-width="${palette.stroke.hairline}" stroke-dasharray="4 3"/>`)
+        .join('')}</g>`,
+    );
+  }
 
   const legendParts = emitLegend(spec, layout, palette);
 
@@ -224,7 +254,7 @@ function emitDocument(spec: FigureSpec, layout: SolvedLayout, edges: RoutedEdge[
   const heightMm = Math.round(((widthMm * H) / W) * 100) / 100;
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${widthMm}mm" height="${heightMm}mm" ` +
-      `data-a2f-target-width-mm="${layout.print.targetWidthMm}" data-a2f-font="${spec.meta.font}"${a11yAttrs}>`,
+      `data-a2f-target-width-mm="${layout.print.targetWidthMm}" data-a2f-font="${spec.meta.font}"${palette.flat ? ' data-a2f-look="plain"' : ''}${a11yAttrs}>`,
     a11y,
     metaJson,
     sourceMeta,

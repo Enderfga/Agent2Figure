@@ -25,6 +25,7 @@
 - 🖼️ **Hybrid visual-vector figures**: embed photorealistic or stylized image assets inside a compiled vector skeleton so visuals stay rich while boxes, math, and arrows remain editable.
 - 🔍 **Cross-family runtime verification**: `clawo` enforces deterministic SVG and print-scale checks alongside fresh-session cold reads and visual reviews on a separate model family, rolling back to the best round automatically.
 - 📦 **Camera-ready vector exports**: instant browser-free PNG previews, searchable TrueType vector PDFs with zero Type 3 fonts, data charts, native editable PPTX files for co-authors, and LaTeX code (`--tikz`) that a paper can `\input`, set in its own font, relabel and restyle.
+- 🔢 **Numbers checked against the paper**: `a2f check-facts` lists every number and technical name in a figure, chart or poster that the paper does not contain.
 - 🪧 **Conference posters**: `a2f poster` fills an A0 or 48 x 36 in page from a PosterSpec with no coordinates, keeps your figures vector, and reports text, contrast or image resolution that will not print well.
 
 ## Gallery
@@ -81,6 +82,12 @@ a2f compile fig.spec.json --out-dir out/demo --tikz
 
 The first `compile` writes `out/demo/figure.svg`, `figure.png`, `figure.gray.png`, `figure.cold.png`, `figure.pdf`, `figure.pptx` and `audit.json`. The figure is laid out and audited at its printed width: `--width-mm` first, then `--venue`, then the spec's `meta.targetWidthMm` and `meta.venue`, then `a2f.config.json`, then 174 mm. `compile` exits 1 when a requested export fails and, with `--strict`, when the audit finds a hard violation, the router could not draw an edge, an image asset is still a placeholder, or (with `--tikz`) a part of the figure was exported as an image; bad options or unreadable files exit 2.
 
+Check that a figure shows no number the paper does not have:
+
+```bash
+a2f check-facts fig.spec.json --paper paper/main.tex   # add --all to see the line each one was found on
+```
+
 Lay out a poster from the example, then point your coding agent at [docs/poster.md](docs/poster.md) and your paper:
 
 ```bash
@@ -98,6 +105,7 @@ a2f generate --paper paper.tex \
 
 > **Best results in practice**: we strongly recommend combining three steps instead of running fully hands-off generation: (1) pair the compiler with **high-quality visual references or generated image assets** (`--hybrid-assets`, which needs an image API key), (2) use **human-in-the-loop steering** (`--interactive`) to confirm the initial skeleton and layout direction before multi-round visual refinement, and (3) **pre-specify a paper-specific or institution-specific color palette and visual motif** upfront so figures stay cohesive with your paper and do not fall into a generic look.
 
+- 🖍️ **Method figures: what to draw, ways to build one, and how to check it** ([guide](docs/method-figures.md)).
 - 🧩 **FigureSpec schema, patching and implementation notes** ([guide](docs/figurespec.md)).
 - 🔁 **Multi-engine `clawo` workflow, `--explore` fan-out and hybrid assets** ([guide](docs/workflow.md)).
 - 📊 **Standalone SVG audit, data charts, PPTX and PDF trimming** ([guide](docs/charts-and-exports.md)).

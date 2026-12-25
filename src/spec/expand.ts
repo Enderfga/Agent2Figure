@@ -13,6 +13,11 @@ import { type Diagnostic, type JsonPath, type ResolvedPath, formatPath, suggest 
  *   its own `edges`; their endpoints and ids are prefixed the same way, so edges anywhere in the
  *   spec can reference `enc1.child`.
  *
+ * - `variants`: one drawing repeated, with only the differences written down. Its `base` subtree is
+ *   copied once per case; a case hides nodes, changes fields and adds or drops edges. Copies are
+ *   named `<id>.<case>.<node id>` and share a `peer` per base node, which layout keeps in register,
+ *   and in the `focus` case everything that differs from the other cases takes the accent color.
+ *
  * The result carries, for every produced object, where it came from in the author's document, so
  * a validation error inside an instance points at the component template, the style or the
  * argument that produced the value.
@@ -33,6 +38,10 @@ export const MAX_EXPANDED_NODES = 2000;
 
 /** Keys a component instance node accepts; everything else belongs in the component or `with`. */
 export const USE_NODE_KEYS = ['id', 'use', 'with', 'class', 'role', 'detailLevel', 'provenance'] as const;
+export const VARIANTS_KEYS = ['id', 'kind', 'layout', 'gap', 'base', 'edges', 'cases', 'focus', 'detailLevel', 'provenance'] as const;
+export const VARIANT_CASE_KEYS = ['id', 'title', 'note', 'hide', 'changes', 'edges', 'dropEdges'] as const;
+/** Fields a case cannot change: they would make it a different drawing, not a variant of one. */
+const VARIANT_CHANGE_FORBIDDEN: ReadonlySet<string> = new Set(['id', 'kind', 'children', 'use', 'with', 'class', 'peer']);
 const COMPONENT_KEYS = ['node', 'params', 'edges', 'description'] as const;
 /** Fields a style cannot give a node or an edge (identity and structure). */
 export const NODE_STYLE_FORBIDDEN: ReadonlySet<string> = new Set(['id', 'kind', 'children', 'use', 'with', 'class']);
@@ -273,6 +282,7 @@ export function expandFigureSpec(raw: unknown, library?: ComponentLibrary): Expa
   const expandNode = (node: unknown, path: JsonPath, scope: Scope): unknown => {
     if (!isRecord(node)) return copy(node, path);
     if ('use' in node) return instantiate(node, path, scope);
+    if (node.kind === 'variants') return expandVariants(node, path, scope);
     produced++;
     const own = origins.get(node);
     const origin: Origin = { path: own?.path ?? path, ...(own?.note ? { note: own.note } : {}) };
@@ -517,6 +527,216 @@ export function expandFigureSpec(raw: unknown, library?: ComponentLibrary): Expa
     return expanded;
   };
 
+  /** Repeats the `base` of a variants node once per case (see the module comment). */
+  const expandVariants = (node: Record<string, unknown>, path: JsonPath, scope: Scope): unknown => {
+    const src = origins.get(node)?.path ?? path;
+    const before = errors.length;
+    const fail = (): unknown => {
+      const out = copy(node, src) as Record<string, unknown>;
+      failed.add(out);
+      return out;
+    };
+    const vid = node.id;
+    if (typeof vid !== 'string' || !/^[A-Za-z][A-Za-z0-9_.-]*$/.test(vid)) {
+      error([...src, 'id'], vid === undefined ? 'missing_field' : 'invalid_value', 'a variants node needs an "id"; the copies are named "<id>.<case id>.<node id>"');
+    }
+    for (const key of Object.keys(node)) {
+      if (!(VARIANTS_KEYS as readonly string[]).includes(key)) error([...src, key], 'unknown_field', `unknown field "${key}" on a variants node`, hintFor(key, VARIANTS_KEYS));
+    }
+    if (node.layout !== undefined && node.layout !== 'row' && node.layout !== 'col') error([...src, 'layout'], 'invalid_value', 'layout must be "row" or "col"');
+    if (!isRecord(node.base)) error([...src, 'base'], 'missing_field', 'a variants node needs a "base" node: the drawing its cases repeat');
+    if (node.edges !== undefined && !Array.isArray(node.edges)) error([...src, 'edges'], 'invalid_type', 'expected an array of edges');
+    const cases = Array.isArray(node.cases) ? node.cases : [];
+    if (cases.length < 2 || cases.length > 5) error([...src, 'cases'], 'invalid_value', 'a variants node needs 2 to 5 cases');
+    const caseIds: string[] = [];
+    cases.forEach((c, i) => {
+      const cp = [...src, 'cases', i];
+      if (!isRecord(c)) return error(cp, 'invalid_type', 'expected an object { id, title, hide?, changes?, edges?, dropEdges? }');
+      if (typeof c.id !== 'string' || !/^[A-Za-z][A-Za-z0-9_-]*$/.test(c.id)) error([...cp, 'id'], 'invalid_value', 'a case needs an "id" (a letter, then letters, digits, "_" or "-")');
+      else if (caseIds.includes(c.id)) error([...cp, 'id'], 'duplicate_id', `duplicate case id "${c.id}"`);
+      else caseIds.push(c.id);
+      for (const f of ['title', 'note'] as const) if (c[f] !== undefined && (typeof c[f] !== 'string' || !c[f])) error([...cp, f], 'invalid_type', 'expected text');
+      for (const f of ['hide', 'dropEdges'] as const) {
+        if (c[f] !== undefined && !(Array.isArray(c[f]) && (c[f] as unknown[]).every((x) => typeof x === 'string'))) error([...cp, f], 'invalid_type', 'expected a list of ids');
+      }
+      if (c.edges !== undefined && !Array.isArray(c.edges)) error([...cp, 'edges'], 'invalid_type', 'expected an array of edges');
+      if (c.changes !== undefined && !isRecord(c.changes)) error([...cp, 'changes'], 'invalid_type', 'expected an object: { "<node id>": { <fields to change> } }');
+      for (const key of Object.keys(c)) {
+        if (!(VARIANT_CASE_KEYS as readonly string[]).includes(key)) error([...cp, key], 'unknown_field', `unknown field "${key}" in a case`, hintFor(key, VARIANT_CASE_KEYS));
+      }
+    });
+    if (node.focus !== undefined && !caseIds.includes(node.focus as string)) {
+      error([...src, 'focus'], 'invalid_value', `focus must name a case`, `cases: ${caseIds.join(', ')}`);
+    }
+    if (errors.length > before) return fail();
+
+    const specs = cases as Array<Record<string, unknown>>;
+    const focus = (node.focus as string | undefined) ?? caseIds[caseIds.length - 1];
+    /** Base ids of nodes and edges some case treats differently. */
+    const differing = new Set<string>();
+    for (const c of specs) {
+      for (const id of [...((c.hide as string[]) ?? []), ...((c.dropEdges as string[]) ?? []), ...Object.keys((c.changes as object) ?? {})]) differing.add(id);
+    }
+
+    const edgeLists: Record<string, unknown>[][] = [];
+    const children = specs.map((c, ci) => {
+      const cp = [...src, 'cases', ci];
+      const prefix = `${vid as string}.${c.id as string}`;
+      const inner: Scope = { stack: scope.stack, edges: [] };
+      const body = expandNode(node.base, [...src, 'base'], inner);
+      const byId = new Map<string, Record<string, unknown>>();
+      const parents = new Map<string, string>();
+      const index = (n: unknown, parent?: string) => {
+        if (!isRecord(n)) return;
+        if (typeof n.id === 'string') {
+          if (byId.has(n.id)) error([...src, 'base'], 'duplicate_id', `duplicate node id "${n.id}" in the base of "${vid as string}"`);
+          byId.set(n.id, n);
+          if (parent !== undefined) parents.set(n.id, parent);
+        }
+        if (Array.isArray(n.children)) for (const k of n.children) index(k, typeof n.id === 'string' ? n.id : parent);
+      };
+      index(body);
+      const own = (Array.isArray(node.edges) ? node.edges : []).map((e, k) => {
+        const edge = expandEdge(e, [...src, 'edges', k]) as Record<string, unknown>;
+        if (isRecord(edge)) edge.id ??= `edge_${k}`;
+        return edge;
+      });
+      let edges = [...own, ...inner.edges].filter(isRecord);
+      const known = [...byId.keys()];
+
+      (c.hide as string[] | undefined)?.forEach((id, k) => {
+        const target = byId.get(id);
+        if (!target) return error([...cp, 'hide', k], 'unknown_node', `no node "${id}" in the base`, hintFor(id, known, 'base nodes'));
+        const hide = (n: unknown) => {
+          if (!isRecord(n)) return;
+          n.hidden = true;
+          if (Array.isArray(n.children)) n.children.forEach(hide);
+        };
+        hide(target);
+      });
+      for (const [id, fields] of Object.entries((c.changes as Record<string, unknown>) ?? {})) {
+        const target = byId.get(id);
+        const fp = [...cp, 'changes', id];
+        if (!target) {
+          error(fp, 'unknown_node', `no node "${id}" in the base`, hintFor(id, known, 'base nodes'));
+          continue;
+        }
+        if (!isRecord(fields)) {
+          error(fp, 'invalid_type', 'expected an object of fields to change');
+          continue;
+        }
+        const origin = origins.get(target);
+        for (const [k, v] of Object.entries(fields)) {
+          if (VARIANT_CHANGE_FORBIDDEN.has(k)) {
+            error([...fp, k], 'unknown_field', `a case cannot change "${k}"`, 'put every node the cases need in the base and hide it where it does not belong');
+            continue;
+          }
+          target[k] = copy(v, [...fp, k]);
+          if (origin) (origin.fields ??= new Map()).set(k, { path: [...fp, k], note: `changed in case "${c.id as string}"` });
+        }
+      }
+      const drop = new Set((c.dropEdges as string[] | undefined) ?? []);
+      for (const id of drop) if (!edges.some((e) => e.id === id)) error([...cp, 'dropEdges'], 'unknown_edge', `no edge "${id}" in the base`, hintFor(id, edges.map((e) => String(e.id)), 'base edges'));
+      edges = edges.filter((e) => !drop.has(String(e.id)));
+      ((c.edges as unknown[] | undefined) ?? []).forEach((e, k) => {
+        const edge = expandEdge(e, [...cp, 'edges', k]);
+        if (!isRecord(edge)) return;
+        edge.id ??= `added_${k}`;
+        differing.add(String(edge.id));
+        edges.push(edge);
+      });
+      edges = dropHiddenEnds(edges, (id) => Boolean(byId.get(id)?.hidden));
+
+      if (c.id === focus) {
+        const differs = (id: unknown): boolean => typeof id === 'string' && (differing.has(id) || (parents.has(id) && differs(parents.get(id))));
+        for (const [id, n] of byId) if (differs(id) && !Array.isArray(n.children)) n.role ??= 'accent';
+        for (const e of edges) if (differs(e.id) || differs(e.from) || differs(e.to)) e.role ??= 'accent';
+      }
+
+      const renamed = new Map<string, string>();
+      for (const [id, n] of byId) {
+        renamed.set(id, `${prefix}.${id}`);
+        n.id = `${prefix}.${id}`;
+        n.peer = `${vid as string}:${id}`;
+      }
+      for (const e of edges) {
+        e.id = `${prefix}.${String(e.id)}`;
+        for (const end of ['from', 'to'] as const) if (typeof e[end] === 'string') e[end] = renamed.get(e[end]) ?? e[end];
+      }
+      edgeLists.push(edges);
+
+      // Every case carries its heading in the same place, or none does
+      const titled = specs.some((s) => s.title !== undefined || s.note !== undefined);
+      const heading = track(
+        {
+          id: `${prefix}._title`,
+          kind: 'text',
+          label: (c.title ?? c.note ?? c.id) as string,
+          ...(c.title !== undefined && c.note !== undefined ? { sublabel: c.note } : {}),
+          ...(node.layout === 'col' ? { align: 'start' } : {}),
+          peer: `${vid as string}:_title`,
+          provenance: track({ status: 'derived' }, { path: cp }),
+        } as Record<string, unknown>,
+        { path: cp },
+      );
+      const kids = track(titled ? [heading, body] : [body], { path: cp });
+      return track({ id: prefix, kind: 'col', gap: 'xs', align: node.layout === 'col' ? 'start' : 'center', peer: `${vid as string}:_case`, children: kids } as Record<string, unknown>, { path: cp });
+    });
+    produced += children.length * 2;
+    if (errors.length > before) return fail();
+    for (const list of edgeLists) scope.edges.push(...list);
+    return track(
+      {
+        id: vid,
+        kind: node.layout === 'col' ? 'col' : 'row',
+        gap: (node.gap as string | undefined) ?? 'lg',
+        align: 'start',
+        ...(node.detailLevel !== undefined ? { detailLevel: node.detailLevel } : {}),
+        ...(node.provenance !== undefined ? { provenance: copy(node.provenance, [...src, 'provenance']) } : {}),
+        children: track(children, { path: [...src, 'cases'] }),
+      } as Record<string, unknown>,
+      { path: src },
+    );
+  };
+
+  /**
+   * Edges without the ones that touch a hidden node. A plain flow that ran through hidden nodes is
+   * joined up, so taking a step out of a drawing leaves its line unbroken.
+   */
+  const dropHiddenEnds = (edges: Record<string, unknown>[], isHidden: (id: string) => boolean): Record<string, unknown>[] => {
+    const hid = (v: unknown) => typeof v === 'string' && isHidden(v);
+    const plain = (e: Record<string, unknown>) => e.kind === undefined || e.kind === 'flow';
+    const kept = edges.filter((e) => !hid(e.from) && !hid(e.to));
+    const joined = new Set(kept.filter(plain).map((e) => `${String(e.from)}\u0000${String(e.to)}`));
+    const out: Record<string, unknown>[] = [];
+    for (const e of edges) {
+      if (kept.includes(e)) {
+        out.push(e);
+        continue;
+      }
+      if (hid(e.from) || !plain(e)) continue;
+      const seen = new Set<unknown>([e.to]);
+      const queue: unknown[] = [e.to];
+      while (queue.length > 0) {
+        const at = queue.shift();
+        for (const next of edges) {
+          if (next.from !== at || !plain(next) || seen.has(next.to)) continue;
+          seen.add(next.to);
+          if (hid(next.to)) {
+            queue.push(next.to);
+            continue;
+          }
+          const key = `${String(e.from)}\u0000${String(next.to)}`;
+          if (joined.has(key) || e.from === next.to) continue;
+          joined.add(key);
+          const { label: _label, toSide: _toSide, ...rest } = e;
+          out.push(track({ ...rest, to: next.to }, { path: origins.get(e)?.path ?? [] }));
+        }
+      }
+    }
+    return out;
+  };
+
   // ── the document ──
   const out: Record<string, unknown> = {};
   const scope: Scope = { stack: [], edges: [] };
@@ -530,6 +750,24 @@ export function expandFigureSpec(raw: unknown, library?: ComponentLibrary): Expa
     const own = Array.isArray(out.edges) ? (out.edges as unknown[]) : [];
     const merged = track([...own, ...scope.edges], { path: ['edges'] });
     if (!('edges' in out) || Array.isArray(out.edges)) out.edges = merged;
+  }
+  // Hidden nodes written by hand (variants has already dealt with its own)
+  const hiddenIds = new Set<string>();
+  const findHidden = (n: unknown, above: boolean) => {
+    if (!isRecord(n)) return;
+    const h = above || n.hidden === true;
+    if (h) n.hidden = true;
+    if (h && typeof n.id === 'string') hiddenIds.add(n.id);
+    if (Array.isArray(n.children)) for (const c of n.children) findHidden(c, h);
+  };
+  findHidden(out.root, false);
+  if (hiddenIds.size > 0 && Array.isArray(out.edges)) {
+    const records = (out.edges as unknown[]).filter(isRecord);
+    if (records.some((e) => hiddenIds.has(String(e.from)) || hiddenIds.has(String(e.to)))) {
+      // Default ids name edges by position, which dropping some would shift
+      (out.edges as unknown[]).forEach((e, i) => isRecord(e) && (e.id ??= `edge_${i}`));
+      out.edges = track(dropHiddenEnds(records, (id) => hiddenIds.has(id)), { path: ['edges'] });
+    }
   }
   const value: unknown = track(out, { path: [] });
   if ('$schema' in raw && typeof raw.$schema !== 'string') error(['$schema'], 'invalid_type', 'expected a schema URL or path (string)');

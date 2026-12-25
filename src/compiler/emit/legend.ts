@@ -39,6 +39,7 @@ const EDGE_LABELS: Record<EdgeSpec['kind'], string> = {
   stopgrad: 'Stop-gradient',
   ema: 'EMA update',
   loop: 'Feedback loop',
+  zoom: 'Enlarged',
 };
 
 /**
@@ -58,6 +59,7 @@ const BOX_KINDS = new Set(['module', 'io', 'op', 'note', 'trapezoid', 'equation'
 function roleRenderings(root: LayoutNode): Array<{ role: SemanticRole; style: SwatchStyle; container?: boolean }> {
   const out: Array<{ role: SemanticRole; style: SwatchStyle; container?: boolean }> = [];
   const walk = (n: LayoutNode): void => {
+    if (n.hidden) return;
     if (isContainerNode(n)) {
       if (n.role) out.push({ role: n.role, style: n.frame === 'tinted' ? 'tinted' : 'outline', container: true });
       n.children.forEach(walk);
@@ -68,6 +70,10 @@ function roleRenderings(root: LayoutNode): Array<{ role: SemanticRole; style: Sw
       // A strip draws its own role in its frame, or frameless only in its attention arcs
       if (n.role) out.push({ role: n.role, style: n.frameless && n.attentionArcs ? 'arc' : 'outline' });
       return;
+    }
+    if (n.kind === 'cells') {
+      const own = new Set(n.rows.flat().flatMap((c) => (typeof c === 'object' && c.role ? [c.role] : [])));
+      for (const role of own) if (role !== n.role) out.push({ role, style: 'box' });
     }
     if (!n.role) return;
     if (n.kind === 'matrix' && n.frameless) {

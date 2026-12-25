@@ -6,6 +6,12 @@ import { FONT_FAMILY } from '../text-measure.js';
 import { areaTint, provenanceAttrs, roleStyle } from './common.js';
 import { esc, formatRichText } from './text.js';
 
+/** Fill of a container's box. */
+export function containerFill(node: ContainerNode, palette: Palette): string {
+  if (node.frame === 'tinted' && node.role) return areaTint(roleStyle(palette, node.role));
+  return node.frame === 'dashed' || node.kind === 'stack' ? '#FFFFFF' : palette.panelFill;
+}
+
 /**
  * Emits a container's frame (card, dashed or tinted box, stacked repeat cards), its dashed stage
  * dividers, its header band (step tag, title, subtitle, badge) and its repeat pill, as one group.
@@ -26,14 +32,7 @@ export function emitContainer(
   const { framed, pillY, pillH } = hl;
 
   const rs = node.role ? roleStyle(palette, node.role) : null;
-  const fill =
-    node.frame === 'tinted' && rs
-      ? areaTint(rs)
-      : node.frame === 'dashed'
-        ? '#FFFFFF'
-        : node.kind === 'stack'
-          ? '#FFFFFF'
-          : palette.panelFill;
+  const fill = containerFill(node, palette);
   const stroke = node.frame === 'dashed' ? (rs ? rs.stroke : '#CBD5E1') : rs ? rs.stroke : palette.panelStroke;
   const strokeOpacity = node.frame === 'dashed' && rs ? 'stroke-opacity="0.58"' : '';
   const dash = node.frame === 'dashed' ? 'stroke-dasharray="6 4"' : '';

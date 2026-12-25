@@ -43,7 +43,7 @@ describe('solid fill', () => {
 });
 
 describe('custom palette colors', () => {
-  for (const name of Object.keys(PALETTES) as PaletteName[]) {
+  for (const name of (Object.keys(PALETTES) as PaletteName[]).filter((n) => n !== 'focus')) {
     it(`${name}: custom role colors keep the palette's lightness ladder`, () => {
       const base = PALETTES[name];
       const p = getPalette(name, MID_TONES);

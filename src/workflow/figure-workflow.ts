@@ -1,3 +1,4 @@
+import type { PaletteName } from '../compiler/palettes.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DEFAULT_MIN_FONT_PT } from '../compiler/figure-theme.js';
@@ -81,7 +82,7 @@ export interface FigureWorkflowOptions {
   plannerModel?: string;
   reviewerEngine?: string;
   reviewerModel?: string;
-  palette?: 'warm_diagram' | 'semantic' | 'nmi_pastel' | 'austere' | 'showlab';
+  palette?: PaletteName;
   density?: 'compact' | 'balanced' | 'detailed';
   targetWidthMm?: number;
   /** Venue preset passed to every compile, so the minimum font size follows the venue too. */

@@ -2,6 +2,7 @@ import type { Rect } from '../compiler/layout.js';
 import { measureTextWidth } from '../compiler/text-measure.js';
 import { POSTER_TYPE, type PosterCol, type PosterLeaf, type PosterNode, type PosterRow, type PosterSpec, type PosterTypeStyle } from './schema.js';
 import type { PosterArt } from './sources.js';
+import { type PlacedPlot, layoutPlot, plotChrome } from './plot.js';
 import { type Paragraph, hasStrong, plainPoster, setParagraph } from './text.js';
 
 /** The page is laid out in points, so a font size is what prints. */
@@ -39,6 +40,7 @@ export interface Placed {
   art?: { rect: Rect; art: PosterArt; mat?: Rect };
   table?: PlacedTable;
   bars?: PlacedBars;
+  plot?: PlacedPlot;
 }
 
 export interface PosterProblem {
@@ -104,7 +106,7 @@ export function solvePoster(spec: PosterSpec, colors: Record<string, string>, ar
     const t = first(n);
     return t ? ` (under "${plainPoster(t)}")` : '';
   };
-  const hasFigure = (n: PosterNode): boolean => n.kind === 'figure' || n.kind === 'bars' || ((n.kind === 'col' || n.kind === 'row') && n.children.some(hasFigure));
+  const hasFigure = (n: PosterNode): boolean => n.kind === 'figure' || n.kind === 'bars' || n.kind === 'lines' || ((n.kind === 'col' || n.kind === 'row') && n.children.some(hasFigure));
 
   // ── measuring ──
   const pageCols = new Set<PosterNode>();
@@ -271,6 +273,12 @@ export function solvePoster(spec: PosterSpec, colors: Record<string, string>, ar
         // Figures take the page's slack first; bars thicken only with what is left
         return { min: b.min, max: b.min, loose: b.full };
       }
+      case 'lines': {
+        const st = styleOf(n.style, 'body');
+        const c = plotChrome(n, st);
+        const [lo, hi] = [Math.min(...n.shape), Math.max(...n.shape)];
+        return { min: w * lo + c.top + c.bottom, max: w * lo + c.top + c.bottom, loose: w * hi + c.top + c.bottom };
+      }
       case 'qr':
         return fixed(mm(n.sizeMm));
       case 'rule':
@@ -411,6 +419,14 @@ export function solvePoster(spec: PosterSpec, colors: Record<string, string>, ar
         if (r.w - at.bars.labelW - at.bars.valueW < r.w * 0.25) tooWide(path, n.rows.map((q) => q.label).sort((a, b) => b.length - a.length)[0]);
         return;
       }
+      case 'lines': {
+        at.style = styleOf(n.style, 'body');
+        const plot = layoutPlot(n, at.style, r);
+        at.plot = plot;
+        for (const label of plot.crowded) tooWide(path, label);
+        if (plot.w < r.w * 0.45) tooWide(path, plot.names.map((x) => x.label).sort((a, b) => b.length - a.length)[0]);
+        return;
+      }
       case 'figure': {
         const art = arts.get(n);
         const f = figureOf(n, r.w);
@@ -449,7 +465,7 @@ export function solvePoster(spec: PosterSpec, colors: Record<string, string>, ar
         n.children.forEach((c, i) => {
           const need = range(c, ws[i]);
           // Columns share the row's height; a leaf keeps its own and sits where `align` says
-          const stretch = c.kind === 'col' || c.kind === 'row' || c.kind === 'figure' || c.kind === 'bars';
+          const stretch = c.kind === 'col' || c.kind === 'row' || c.kind === 'figure' || c.kind === 'bars' || c.kind === 'lines';
           const h = stretch && !(n.align && need.loose < r.h) ? r.h : Math.min(r.h, need.loose);
           const y = r.y + (n.align === 'middle' ? (r.h - h) / 2 : n.align === 'bottom' ? r.h - h : 0);
           place(c, { x, y, w: ws[i], h }, `${path}.children[${i}]`, ink, ground);

@@ -71,7 +71,7 @@ describe('JSON Schema generated from the compiler schema', () => {
     expect(text).toContain('"description":"Escape hatch: an SVG file inlined as sanitized vector art, aspect ratio kept"');
     expect(schema.required).toEqual(['meta', 'root']);
     // the node tree recurses through one named definition
-    expect(Object.keys(schema.$defs)).toEqual(['LayoutNode']);
+    expect(Object.keys(schema.$defs)).toEqual(['LayoutNode', 'Provenance']);
     expect(schema.properties.root).toMatchObject({ $ref: '#/$defs/LayoutNode' });
   });
 

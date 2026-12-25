@@ -1015,7 +1015,8 @@ const CHROMATIC = ['primary', 'trainable', 'frozen', 'aux', 'accent', 'highlight
 const CORE = ['primary', 'trainable', 'frozen', 'aux'] as const;
 
 describe('palettes', () => {
-  for (const [name, p] of Object.entries(PALETTES)) {
+  // focus tells roles apart by nothing but the one accent (tests/guided.test.ts)
+  for (const [name, p] of Object.entries(PALETTES).filter(([n]) => n !== 'focus')) {
     it(`${name}: every semantic role has its own hue and its own gray`, () => {
       for (let i = 0; i < CHROMATIC.length; i++) {
         for (let j = i + 1; j < CHROMATIC.length; j++) {

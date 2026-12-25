@@ -32,6 +32,8 @@ export type AuditCode =
   | 'connector_through_shape'
   | 'connector_through_text'
   | 'connector_overlap'
+  | 'connector_detour'
+  | 'connector_loop'
   | 'connector_crossing'
   | 'non_orthogonal_connector'
   | 'canvas_overflow'

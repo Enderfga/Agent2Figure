@@ -352,7 +352,7 @@ export function checkTexts(ctx: CheckContext): { overflows: number; collisions: 
         // an opaque plate under the text hides what was drawn before it (reported as the plate's erasure)
         const plate = scene.items.find((it) => it.ctx.node === n.el && it.closed && !it.ink && it.opaqueFill && it.idx < t.idx && contains(it.box, t.box, 1.5));
         for (const it of n.inkItems) {
-          if (it === n.frame || it.faint) continue;
+          if (it === n.frame || it.faint || it.ctx.decoration) continue;
           if (plate && it.idx < plate.idx) continue;
           if (outlineEntersBox(it, R)) {
             collisions++;

@@ -13,3 +13,6 @@ export const ALIGNMENT_TOLERANCE_PX = 1;
 
 /** Centres farther apart than ALIGNMENT_TOLERANCE_PX but within this read as almost aligned. */
 export const ALIGNMENT_BAND_PX = 12;
+
+/** Layout px per printed mm: a 174 mm figure is 1305 px wide, and 8 pt is 21.2 px. */
+export const PX_PER_MM = 7.5;

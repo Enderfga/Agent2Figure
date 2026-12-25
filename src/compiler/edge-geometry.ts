@@ -260,14 +260,21 @@ export function edgeTopology(edge: Pick<EdgeSpec, 'from' | 'to'>, tree: TreeInde
     rowB: tb.row,
     colB: tb.col,
   };
+  // Tracks holding only a hidden node between the two ends are empty paper: the ends face each other
+  const clearBetween = (axis: 'row' | 'col') =>
+    lcaNode.children.every((c, i) => {
+      const t = trackOf(lcaNode, i);
+      const [same, at, a, b] = axis === 'col' ? [t.row === ta.row, t.col, ta.col, tb.col] : [t.col === ta.col, t.row, ta.row, tb.row];
+      return !same || at <= Math.min(a, b) || at >= Math.max(a, b) || Boolean(c.hidden);
+    });
   if (ta.row === tb.row) {
     const forward = tb.col > ta.col;
-    if (Math.abs(tb.col - ta.col) === 1) return { ...common, relation: 'adjacent', axis: 'h', forward };
+    if (clearBetween('col')) return { ...common, relation: 'adjacent', axis: 'h', forward };
     return { ...common, relation: 'skip', axis: 'h', forward, laneSide: skipLaneSide(lcaNode, 'h', forward) };
   }
   if (ta.col === tb.col) {
     const forward = tb.row > ta.row;
-    if (Math.abs(tb.row - ta.row) === 1) return { ...common, relation: 'adjacent', axis: 'v', forward };
+    if (clearBetween('row')) return { ...common, relation: 'adjacent', axis: 'v', forward };
     return { ...common, relation: 'skip', axis: 'v', forward, laneSide: skipLaneSide(lcaNode, 'v', forward) };
   }
   return { ...common, relation: 'cross', axis: 'v', forward: tb.row > ta.row };

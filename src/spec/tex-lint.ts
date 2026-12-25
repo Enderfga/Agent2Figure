@@ -377,6 +377,16 @@ export function richLabelFields(spec: FigureSpec): LabelField[] {
     if (n.kind === 'op') add([...p, 'symbol'], n.symbol);
     if (n.kind === 'module') addList([...p, 'lines'], n.lines);
     if (n.kind === 'note') addList([...p, 'items'], n.items);
+    if (n.kind === 'asset') {
+      add([...p, 'tag'], n.tag);
+      n.marks?.forEach((m, i) => add([...p, 'marks', i, 'label'], m.label));
+    }
+    if (n.kind === 'cells') {
+      addList([...p, 'rowLabels'], n.rowLabels);
+      addList([...p, 'colLabels'], n.colLabels);
+      n.spans?.forEach((s, i) => add([...p, 'spans', i, 'label'], s.label));
+      n.rows.forEach((r, i) => r.forEach((c, j) => (typeof c === 'object' ? add([...p, 'rows', i, j, 'text'], c.text) : add([...p, 'rows', i, j], c))));
+    }
     if (n.kind === 'flow_field') addList([...p, 'midTags'], n.midTags);
     if (n.kind === 'token_seq') n.groups.forEach((g, i) => add([...p, 'groups', i, 'tag'], g.tag));
     if (isContainerNode(n)) n.children.forEach((c, i) => walk(c, [...p, 'children', i]));

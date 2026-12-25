@@ -49,6 +49,7 @@ import { languageReference } from '../src/language-reference.js';
 import { buildChartSpecJsonSchema } from '../src/spec/chart-schema.js';
 import { buildFigurePatchJsonSchema, buildFigureSpecJsonSchema } from '../src/spec/json-schema.js';
 import { packageVersion } from '../src/version.js';
+import { registerFactsCommand } from '../src/commands/facts.js';
 import { registerPosterCommand } from '../src/commands/poster.js';
 import { registerLanguageCommands, writeMinimalTemplate } from '../src/commands/language.js';
 
@@ -156,15 +157,23 @@ function loadTheme(dir: string): { config: ProjectThemeConfig; path: string } | 
 function printAudit(report: AuditReport): void {
   const m = report.metrics;
   console.log(
-    `  Audit (${report.passedHard ? 'PASS' : 'FAIL'}): overlap=${m.perShapeOverlap}, dangling=${m.danglingEndpoints}, align=${m.alignmentErrors}, nonOrtho=${m.nonOrthogonalConnectors}, cross=${m.connectorCrossings}, minFont=${m.minEffectiveFontPt ?? '?'}pt, AR=${m.aspectRatio}:1`,
+    `  Audit (${report.passedHard ? 'PASS' : 'FAIL'}): overlap=${m.perShapeOverlap}, dangling=${m.danglingEndpoints}, align=${m.alignmentErrors}, nonOrtho=${m.nonOrthogonalConnectors}, cross=${m.connectorCrossings}, minFont=${m.minEffectiveFontPt ?? '?'}pt${m.minScriptFontPt !== null && m.minScriptFontPt === m.minEffectiveFontPt ? " (a sub- or superscript)" : ""}, AR=${m.aspectRatio}:1`,
   );
   if (report.density) {
     console.log(
       `  Density: occupancy=${(report.density.occupancy * 100).toFixed(0)}%, largestEmpty=${(report.density.largestEmptyFraction * 100).toFixed(0)}%`,
     );
   }
+  // Many issues of one kind are one thing to fix: the first few say what it is
+  const shown = new Map<string, number>();
   for (const iss of report.issues) {
-    console.log(`  [${iss.severity.toUpperCase()}] ${iss.code}: ${iss.message}`);
+    const n = (shown.get(iss.code) ?? 0) + 1;
+    shown.set(iss.code, n);
+    if (iss.severity === 'hard' || n <= 3) console.log(`  [${iss.severity.toUpperCase()}] ${iss.code}: ${iss.message}`);
+  }
+  for (const [code, n] of shown) {
+    const soft = report.issues.filter((i) => i.code === code && i.severity === 'soft').length;
+    if (soft > 0 && n > 3) console.log(`  [SOFT] ${code}: and ${n - 3} more of these (all are in the audit file)`);
   }
 }
 
@@ -1136,5 +1145,6 @@ program
 
 registerLanguageCommands(program);
 registerPosterCommand(program, run);
+registerFactsCommand(program, run);
 
 program.parseAsync().catch(reportError);

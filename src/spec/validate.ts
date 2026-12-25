@@ -141,6 +141,7 @@ export function validateFigureSpec(
 
   let totalNodes = 0;
   let leafNodes = 0;
+  let light = 0;
   let containers = 0;
   let provenanceExplicit = 0;
   let provenanceDerived = 0;
@@ -154,6 +155,8 @@ export function validateFigureSpec(
       return;
     }
     leafNodes++;
+    // Words, bare pictures and spacers do not make a figure busy the way boxes do
+    if (node.hidden || node.kind === 'text' || node.kind === 'op' || (node.kind === 'asset' && node.frameless && !node.label)) light++;
     if (node.kind === 'note' || node.kind === 'op') return;
     if (!node.provenance) {
       provenanceMissing++;
@@ -183,18 +186,18 @@ export function validateFigureSpec(
   walk(spec.root, ['root']);
 
   const densityBudget: Record<FigureSpec['meta']['density'], number> = {
-    compact: 14,
-    balanced: 22,
+    compact: 20,
+    balanced: 24,
     detailed: 36,
   };
   const maxLeaves = spec.constraints?.maxLeafNodes ?? densityBudget[spec.meta.density];
-  if (leafNodes > maxLeaves) {
+  if (leafNodes - light > maxLeaves) {
     diagnostics.push(
       at(['root'], {
         severity: 'warning',
         code: 'too_many_leaves',
-        message: `the figure has ${leafNodes} leaf nodes, exceeding the ${spec.meta.density} budget (${maxLeaves})`,
-        hint: 'merge or simplify nodes for conciseness',
+        message: `the figure has ${leafNodes - light} drawn parts, exceeding the ${spec.meta.density} budget (${maxLeaves})`,
+        hint: 'merge parts that always go together, or raise constraints.maxLeafNodes if every one is needed',
       }),
     );
   }

@@ -8,6 +8,7 @@
  * container tree from it — never positions or sizes, which it measures from the drawing.
  */
 import { gunzipSync } from 'node:zlib';
+import { expandFigureSpec } from '../spec/expand.js';
 import { textContent, type XmlElement } from './svg-dom.js';
 
 /** Largest embedded source the auditor decodes (a real spec is a few kB). */
@@ -36,7 +37,10 @@ export function declaredMembership(byId: Map<string, XmlElement>): MembershipTes
   let spec: unknown;
   try {
     const bytes = Buffer.from(textContent(meta).replace(/\s+/g, ''), 'base64');
-    spec = JSON.parse(gunzipSync(bytes, { maxOutputLength: MAX_SOURCE_BYTES }).toString('utf-8'));
+    const json = gunzipSync(bytes, { maxOutputLength: MAX_SOURCE_BYTES }).toString('utf-8');
+    spec = JSON.parse(json);
+    // The cases of a variants node exist only once it is written out
+    if (/"kind"\s*:\s*"variants"/.test(json)) spec = expandFigureSpec(spec).value;
   } catch {
     return null;
   }

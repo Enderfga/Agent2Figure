@@ -50,7 +50,7 @@ function samples(s: z.ZodType, field: string): unknown[] {
   else if (inner instanceof z.ZodArray) {
     const el = unwrap(inner.element as z.ZodType).inner;
     if (el instanceof z.ZodString) vals = [['line one', 'line two']];
-    if (el instanceof z.ZodNumber) vals = [[3, 1, 4, 1.5, 5]];
+    if (el instanceof z.ZodNumber) vals = [el.isInt ? [3, 1, 4, 5] : [3, 1, 4, 1.5, 5]];
   }
   return [...new Set(vals)].filter((v) => v !== dflt);
 }
@@ -64,6 +64,8 @@ const REQUIRED: Record<string, Record<string, unknown>> = {
   code: { lines: ['x = f(y)'] },
   chart_mini: { label: 'Chart' },
   asset: { label: 'Asset' },
+  text: { label: 'Words' },
+  cells: { rows: [['a', 1], ['b', 2]] },
   note: { label: 'Note' },
   trapezoid: { label: 'Encoder' },
   volume3d: { label: 'Volume' },
@@ -78,6 +80,7 @@ const REQUIRED: Record<string, Record<string, unknown>> = {
 
 /** Variants that switch which fields a primitive draws. */
 const VARIANTS: Record<string, Record<string, unknown>[]> = {
+  asset: [{ patches: { rows: 4, cols: 4 } }],
   tensor: [{ shape: 'tokens' }, { shape: 'slices' }],
   chart_mini: [{ chartType: 'line' }],
   code: [{ title: 'Title' }],
@@ -90,11 +93,16 @@ const VARIANTS: Record<string, Record<string, unknown>[]> = {
 const BY_DESIGN = new Set([
   'asset.prompt', // image-generation prompt for --resolve-assets
   'asset.transparent', // image-generation option
+  'asset.aspect=natural', // the 4:3 of the placeholder until there is a file to measure
   'asset.src', // a file that does not exist draws the same placeholder
   'symbol.src',
   'op.shape=circle', // a one- or two-character symbol is a circle already
   'module.emphasis=normal', // the default look
   'trapezoid.emphasis=normal',
+  'text.align=center', // the default
+  'text.widthMm', // wraps only words that are longer
+  'asset.labelSide=bottom', // the default
+  'cells.align=center',
   'asset.fit=contain', // the default: the whole image at its declared aspect
   'asset.size=fit', // starts at md and grows only in a row taller than the asset card
   'chart_mini.chartType=flow', // draws as "line" and is reported; compared with "line" below
@@ -124,6 +132,8 @@ describe('every field changes the drawing or is reported', () => {
           for (const value of samples(schema, field)) {
             if (field === 'role' && value === 'neutral') continue;
             const key = `${kind}.${field}`;
+            // `peer` sizes a node with the others of its name; alone it changes nothing
+            if (field === 'peer') continue;
             if (BY_DESIGN.has(key) || BY_DESIGN.has(`${key}=${String(value)}`)) continue;
             const c = compileFigureSpec(figure(node({ [field]: value })));
             if (!c.ok) {

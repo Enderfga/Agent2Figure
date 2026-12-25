@@ -229,6 +229,20 @@ function pathLength(pts: Point[]): number {
   return d;
 }
 
+/** Cuts out every stretch in which a path comes back across itself. */
+export function withoutLoops(pts: Point[]): Point[] {
+  for (let i = 0; i + 1 < pts.length; i++) {
+    for (let j = pts.length - 2; j > i + 1; j--) {
+      const [a, b, c, d] = [pts[i], pts[i + 1], pts[j], pts[j + 1]];
+      if ((a.x === b.x) === (c.x === d.x)) continue;
+      const at = a.x === b.x ? { x: a.x, y: c.y } : { x: c.x, y: a.y };
+      const on = (p: Point, q: Point) => at.x >= Math.min(p.x, q.x) - 0.01 && at.x <= Math.max(p.x, q.x) + 0.01 && at.y >= Math.min(p.y, q.y) - 0.01 && at.y <= Math.max(p.y, q.y) + 0.01;
+      if (on(a, b) && on(c, d)) return withoutLoops(simplifyOrthogonal([...pts.slice(0, i + 1), at, ...pts.slice(j + 1)]));
+    }
+  }
+  return pts;
+}
+
 /**
  * Drops repeated points and merges consecutive runs that continue in the same direction. A run
  * that reverses is kept as two segments (never merged into one that points the wrong way).
@@ -326,6 +340,8 @@ function buildScene(layout: SolvedLayout, density: FigureSpec['meta']['density']
   const dividerHalfGaps: number[] = [];
   for (const id of layout.orderedIds) {
     const sn = layout.nodes.get(id)!;
+    // A hidden node keeps its place but is not there to route around
+    if (sn.node.hidden) continue;
     if (!sn.isContainer) {
       hard.push({ rect: sn.rect, owner: id, kind: 'cell' });
       continue;
@@ -2845,7 +2861,7 @@ interface LabelObstacles {
 
 function labelObstacles(layout: SolvedLayout, scene: Scene): LabelObstacles {
   const boxes: Rect[] = [];
-  for (const lid of layout.leafIds) boxes.push(inflate(layout.nodes.get(lid)!.rect, 2));
+  for (const lid of layout.leafIds) if (!layout.nodes.get(lid)!.node.hidden) boxes.push(inflate(layout.nodes.get(lid)!.rect, 2));
   for (const h of scene.hard) boxes.push(h.rect);
   const t = 2.5;
   const frameLines: Rect[] = [];
@@ -3061,7 +3077,7 @@ function labelBounds(layout: SolvedLayout, plan: EdgePlan): LabelBounds {
   mark(plan.to.id);
   return {
     home: plan.homeId ? layout.nodes.get(plan.homeId)!.rect : null,
-    foreign: layout.leafIds.filter((id) => !touched.has(id)).map((id) => layout.nodes.get(id)!.rect),
+    foreign: layout.leafIds.filter((id) => !touched.has(id) && !layout.nodes.get(id)!.node.hidden).map((id) => layout.nodes.get(id)!.rect),
   };
 }
 
@@ -3318,7 +3334,8 @@ function routeFigure(spec: FigureSpec, layout: SolvedLayout): RoutingResult {
   const placedLabels: Rect[] = [];
   const result: RoutedEdge[] = [];
   for (const plan of plans) {
-    const pts = routes.get(plan.idx);
+    const routed = routes.get(plan.idx);
+    const pts = routed && withoutLoops(routed);
     if (plan.error || !pts) {
       if (!plan.error) {
         diagnostics.push({

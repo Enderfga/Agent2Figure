@@ -49,6 +49,8 @@ function textsOf(n: PosterNode): string[] {
       return n.items;
     case 'table':
       return [...n.columns, ...n.rows.flat()];
+    case 'lines':
+      return [...n.series.map((x) => x.name), n.xLabel, n.yLabel, ...(n.xTicks ?? []).map((t) => t.label)].filter((t): t is string => Boolean(t));
     case 'bars':
       return [...n.series.map((x) => x.name), ...n.rows.map((r) => r.label)];
     case 'figure':
@@ -89,6 +91,27 @@ export function compilePoster(raw: unknown, opts: { baseDir: string }): PosterRe
     if (n.kind === 'row' && Array.isArray(n.widths) && n.widths.length !== n.children.length) errors.push(`${at}.widths: ${n.widths.length} widths for ${n.children.length} children`);
     if (n.kind === 'row' && n.widths === 'balance' && ![2, 3].includes(n.children.length)) errors.push(`${at}.widths: "balance" works on 2 or 3 columns`);
     if (n.kind === 'row' && n.widths === 'justify' && !n.children.every((c) => c.kind === 'figure' && !c.caption)) errors.push(`${at}.widths: "justify" works on a row of figures without captions`);
+    if (n.kind === 'lines') {
+      n.series.forEach((x, i) => {
+        if (!HEX.test(x.color) && !Object.hasOwn(colors, x.color)) errors.push(`${at}.series[${i}].color: unknown color "${x.color}"`);
+        if (x.error && x.error.length !== x.points.length) errors.push(`${at}.series[${i}].error: ${x.error.length} values for ${x.points.length} points`);
+        if (n.logX && x.points.some((q) => q[0] <= 0)) errors.push(`${at}.series[${i}].points: a log axis needs x above zero`);
+      });
+      for (const [k, v] of [['xRange', n.xRange], ['yRange', n.yRange]] as const) if (v && v[1] <= v[0]) errors.push(`${at}.${k}: the end must be above the start`);
+      if (n.logX && n.xRange && n.xRange[0] <= 0) errors.push(`${at}.xRange: a log axis must start above zero`);
+      if (n.yRange) {
+        const [lo, hi] = n.yRange;
+        n.series.forEach((x, i) => {
+          const k = (x.error ?? []).findIndex((e, j) => x.points[j] && (x.points[j][1] - e < lo || x.points[j][1] + e > hi));
+          if (k >= 0) errors.push(`${at}.series[${i}].error: the band around [${x.points[k].join(', ')}] leaves yRange`);
+        });
+      }
+      const xsAll = n.series.flatMap((x) => x.points.map((q) => q[0]));
+      const [xLo, xHi] = n.xRange ?? [Math.min(...xsAll), Math.max(...xsAll)];
+      n.xTicks?.forEach((t, i) => (t.at < xLo || t.at > xHi) && errors.push(`${at}.xTicks[${i}]: ${t.at} lies outside the axis (${xLo} to ${xHi}); set xRange to widen it`));
+      const outside = n.series.flatMap((x) => x.points).filter((q) => (n.xRange && (q[0] < n.xRange[0] || q[0] > n.xRange[1])) || (n.yRange && (q[1] < n.yRange[0] || q[1] > n.yRange[1])));
+      if (outside.length) errors.push(`${at}: ${outside.length} points lie outside the given ranges, the first at [${outside[0].join(', ')}]`);
+    }
     if (n.kind === 'bars') {
       n.series.forEach((x, i) => !/^#[0-9A-Fa-f]{6}$/.test(x.color) && !Object.hasOwn(colors, x.color) && errors.push(`${at}.series[${i}].color: unknown color "${x.color}"`));
       n.rows.forEach((r, i) => r.values.length !== n.series.length && errors.push(`${at}.rows[${i}]: ${r.values.length} values for ${n.series.length} series`));
@@ -144,6 +167,7 @@ export function compilePoster(raw: unknown, opts: { baseDir: string }): PosterRe
       for (const t of own) for (const c of inlineColors(t)) inks.push([get(c, base), p.ground]);
       if (own.some(hasMark)) inks.push([base, colors.mark]);
       if (n.kind === 'table') for (const x of n.shade ?? []) inks.push([base, get(x.fill, '#EEEEEE')]);
+      if (n.kind === 'lines') for (const x of n.series) inks.push([get(x.color, base), p.ground]);
       if (n.kind === 'table' && n.highlight.length) inks.push([get(n.highlightColor, base), get(n.highlightFill, '#FFF1C2')]);
       for (const [fg, bg] of inks) {
         const c = contrast(fg, bg);

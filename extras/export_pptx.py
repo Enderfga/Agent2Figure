@@ -17,7 +17,8 @@ who wants to nudge a label or recolour a box in PowerPoint without touching the 
 So this file maps the SVG subset emitted by Agent2Figure onto DrawingML directly.
 
 WHAT DOES NOT SURVIVE (reported on stderr after each export, never silently dropped)
-- clip-path (url(#…) and CSS inset(… round r)) — content is exported unclipped
+- clip-path: one rectangle crops pictures and drops what lies outside it (a shape across its edge
+  stays whole); any other clip is ignored
 - blur filters (feGaussianBlur) — exported sharp; feDropShadow DOES map, to a native outer shadow
 - foreignObject, <mask>; CSS beyond tag / .class / #id / descendant selectors (e.g. :hover, >, [attr])
 - group opacity is pushed down into each child's alpha (overlapping children then show through)
@@ -483,6 +484,7 @@ class Converter:
         self.media = []                     # (part name, bytes, content type ext)
         self.defs = {el.get("id"): el for el in root.iter() if el.get("id")}
         self.bg = None
+        self.clip = None                    # the rectangular clip around what is being drawn, in EMU
 
     def e(self, v):
         return int(round(v*self.k))
@@ -663,7 +665,67 @@ class Converter:
         return ""
 
     # --- walk
+    def clip_rect(self, el, st, m):
+        """The slide-space box (EMU) of a clip-path that is one unrotated rectangle; None for no clip or
+        another kind, and False for one that cannot be read as a box."""
+        cp = self.style(el).get("clip-path")
+        if not cp or cp == "none":
+            return None
+        ref = re.search(r"url\(['\"]?#([^)'\"]+)", cp)
+        cl = self.defs.get(ref.group(1)) if ref else None
+        if cl is None or cl.get("clipPathUnits") == "objectBoundingBox":
+            return False
+        kids = [c for c in cl if isinstance(c.tag, str) and local(c.tag) not in NOT_DRAWN]
+        if len(kids) != 1:
+            return False
+        mm = mat_mul(mat_mul(m, parse_transform(cl.get("transform"))), parse_transform(kids[0].get("transform")))
+        if not axis_aligned(mm):
+            return False
+        if local(kids[0].tag) == "rect":
+            x, y = num(kids[0].get("x")), num(kids[0].get("y"))
+            pts = [(x, y), (x + num(kids[0].get("width")), y + num(kids[0].get("height")))]
+        elif local(kids[0].tag) == "path":
+            try:
+                segs = parse_path(kids[0].get("d") or "")
+            except ValueError:
+                return False
+            if any(sg[0] not in "MLZ" for sg in segs):
+                return False
+            pts = [(sg[1], sg[2]) for sg in segs if sg[0] != "Z"]
+            if not pts or len({round(p[0], 2) for p in pts}) > 2 or len({round(p[1], 2) for p in pts}) > 2:
+                return False
+        else:
+            return False
+        q = [apply(mm, *p) for p in pts]
+        return (self.e(min(p[0] for p in q)), self.e(min(p[1] for p in q)),
+                self.e(max(p[0] for p in q)), self.e(max(p[1] for p in q)))
+
     def walk(self, el, m, st, out, inherited_filter=None):
+        """Draws an element. Inside a rectangular clip, what lies wholly outside it is left out and
+        pictures are cropped to it; a shape across its edge is kept whole."""
+        if local(el.tag) in NOT_DRAWN:
+            return
+        box = self.clip_rect(el, st, mat_mul(m, parse_transform(el.get("transform"))))
+        if box is None or box is False:
+            if box is False:
+                self.warn["clip-path that is not a rectangle — content exported unclipped"] += 1
+            return self.draw(el, m, st, out, inherited_filter)
+        outer = self.clip
+        if outer:
+            box = (max(box[0], outer[0]), max(box[1], outer[1]), min(box[2], outer[2]), min(box[3], outer[3]))
+        self.clip = box
+        kids = []
+        self.draw(el, m, st, kids, inherited_filter)
+        self.clip = outer
+        for k in kids:
+            x0, y0, x1, y1 = k[1]
+            w, h = min(x1, box[2]) - max(x0, box[0]), min(y1, box[3]) - max(y0, box[1])
+            # A line has no area: it counts by its length
+            inside = (max(w, 0) / (x1 - x0) if x1 > x0 else float(w >= 0)) * (max(h, 0) / (y1 - y0) if y1 > y0 else float(h >= 0))
+            if inside > 0.03:
+                out.append(k)
+
+    def draw(self, el, m, st, out, inherited_filter=None):
         tag = local(el.tag)
         if tag in NOT_DRAWN:
             return
@@ -673,8 +735,6 @@ class Converter:
         if st.get("visibility") in ("hidden", "collapse") and tag != "g":
             return
         m = mat_mul(m, parse_transform(own.get("transform")))
-        if own.get("clip-path") and own["clip-path"] != "none":
-            self.warn["clip-path — content exported unclipped"] += 1
         if own.get("mask"):
             self.warn["mask — ignored"] += 1
         filt = own.get("filter") or inherited_filter
@@ -686,6 +746,16 @@ class Converter:
         if tag in ("g", "a", "switch", "svg") and el is not self.root:
             if tag == "svg":
                 m = mat_mul(m, (1, 0, 0, 1, num(el.get("x")), num(el.get("y"))))
+                vb = [float(t) for t in re.split(r"[\s,]+", (el.get("viewBox") or "").strip()) if t]
+                w, h = num(el.get("width")), num(el.get("height"))
+                if len(vb) == 4 and vb[2] > 0 and vb[3] > 0 and w > 0 and h > 0:
+                    par = (el.get("preserveAspectRatio") or "xMidYMid meet").split()
+                    sx, sy = w/vb[2], h/vb[3]
+                    if par[0] != "none":
+                        sx = sy = max(sx, sy) if par[-1] == "slice" else min(sx, sy)
+                    ax = 0 if "xMin" in par[0] or par[0] == "none" else 1 if "xMax" in par[0] else 0.5
+                    ay = 0 if "YMin" in par[0] or par[0] == "none" else 1 if "YMax" in par[0] else 0.5
+                    m = mat_mul(m, (sx, 0, 0, sy, (w - vb[2]*sx)*ax - vb[0]*sx, (h - vb[3]*sy)*ay - vb[1]*sy))
             kids = []
             for ch in (el[:1] if tag == "switch" else el):
                 self.walk(ch, m, st, kids, filt)
@@ -772,6 +842,18 @@ class Converter:
                 return None
         segs = transform_segs(segs, m)
         pts = [(s[j], s[j+1]) for s in segs if s[0] != "Z" for j in range(1, len(s), 2)]
+        if self.clip:
+            k0, l0, k1, l1 = (v / self.k for v in self.clip)
+            if any(px < k0 - 0.5 or px > k1 + 0.5 or py < l0 - 0.5 or py > l1 + 0.5 for px, py in pts):
+                xs, ys = {round(p[0], 2) for p in pts}, {round(p[1], 2) for p in pts}
+                if all(s[0] in "MLZ" for s in segs) and len(xs) <= 2 and len(ys) <= 2:
+                    # A box or a level line: its part inside the clip is one too
+                    if max(xs) < k0 or min(xs) > k1 or max(ys) < l0 or min(ys) > l1:
+                        return None
+                    segs = [s if s[0] == "Z" else (s[0], min(max(s[1], k0), k1), min(max(s[2], l0), l1)) for s in segs]
+                    pts = [(s[1], s[2]) for s in segs if s[0] != "Z"]
+                elif max(xs) >= k0 and min(xs) <= k1 and max(ys) >= l0 and min(ys) <= l1:
+                    self.warn["a shape across the edge of a crop is kept whole"] += 1
         bx0, by0 = min(p[0] for p in pts), min(p[1] for p in pts)
         bx1, by1 = max(p[0] for p in pts), max(p[1] for p in pts)
         alpha = st["_op"]
@@ -1030,6 +1112,16 @@ class Converter:
                 x, y, w, h = x + (w - dw)*ax, y + (h - dh)*ay, dw, dh
         (x0, y0), (x1, y1) = apply(m, x, y), apply(m, x + w, y + h)
         x0, x1, y0, y1 = min(x0, x1), max(x0, x1), min(y0, y1), max(y0, y1)
+        if self.clip and not crop and x1 > x0 and y1 > y0:       # crop to the clip around it
+            k0, l0, k1, l1 = (v / self.k for v in self.clip)
+            nx0, ny0, nx1, ny1 = max(x0, k0), max(y0, l0), min(x1, k1), min(y1, l1)
+            if nx1 <= nx0 or ny1 <= ny0:
+                return None
+            if (nx0 - x0) + (x1 - nx1) > 0.002 * (x1 - x0) or (ny0 - y0) + (y1 - ny1) > 0.002 * (y1 - y0):
+                f = lambda v, d: int(round(100000 * v / d))
+                crop = (f'<a:srcRect l="{f(nx0 - x0, x1 - x0)}" t="{f(ny0 - y0, y1 - y0)}" '
+                        f'r="{f(x1 - nx1, x1 - x0)}" b="{f(y1 - ny1, y1 - y0)}"/>')
+                x0, y0, x1, y1 = nx0, ny0, nx1, ny1
         n = len(self.media) + 1
         self.media.append((f"image{n}.{ext}", data, ext))
         sid = self.nid()

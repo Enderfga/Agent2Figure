@@ -7,6 +7,7 @@ import { SemanticValidationResult, ValidateOptions, validateFigureSpec } from '.
 import { buildColdReadSpec } from './cold-read.js';
 import { ARROW_LENGTH, stopgradPill, stopgradPillCenter } from './edge-geometry.js';
 import { applySpecVenueDefaults } from './figure-theme.js';
+import { resolveAssetShapes } from './primitives/asset.js';
 import { resolveSymbolSources } from './primitives/symbol.js';
 import { Rect, SolvedLayout, emptyLayoutHints, gapHintsFrom, solveLayout, updatePrintScale } from './layout.js';
 import { RoutedEdge, RoutingBudget, RoutingDiagnostic, RoutingResult, routeEdgesDetailed, routingBudget } from './router.js';
@@ -59,7 +60,9 @@ export function compileFigureSpec(rawSpec: unknown, opts?: CompileOptions): Comp
   // Symbol files are read relative to the spec (layout measures their aspect ratio).
   const symbols = resolveSymbolSources(spec, emitOpts.assetBaseDir, { confineTo });
   validation.warnings.push(...symbols.warnings);
-  const laidOut = applyDirection(symbols.spec);
+  const shapes = resolveAssetShapes(symbols.spec, emitOpts.assetBaseDir, confineTo);
+  validation.warnings.push(...shapes.warnings);
+  const laidOut = applyDirection(shapes.spec);
   const altText = generateAltText(laidOut, { math: 'tex' });
   const description = generateAltText(laidOut);
   const embedded = portableSourceSpec(sourceSpec, emitOpts.assetBaseDir);
@@ -127,7 +130,9 @@ export function compileFigureSpec(rawSpec: unknown, opts?: CompileOptions): Comp
  * compile's routing budget is spent, so compilation stays bounded); the canvas then grows to fit
  * connectors routed outside the content.
  */
-function layoutAndRoute(spec: FigureSpec, budget: RoutingBudget): { layout: SolvedLayout; routing: RoutingResult } {
+function layoutAndRoute(whole: FigureSpec, budget: RoutingBudget): { layout: SolvedLayout; routing: RoutingResult } {
+  // A zoom is a pair of lines between two boxes, drawn as it falls: it takes no room and no route
+  const spec = whole.edges.some((e) => e.kind === 'zoom') ? { ...whole, edges: whole.edges.filter((e) => e.kind !== 'zoom') } : whole;
   let layout = solveLayout(spec);
   let routing = routeEdgesDetailed(spec, layout, budget);
   const hints = emptyLayoutHints();

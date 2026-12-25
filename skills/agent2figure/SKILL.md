@@ -28,7 +28,7 @@ a2f generate \
   --max-rounds 4 --max-budget 3.0
 ```
 
-- `--venue neurips|icml|cvpr|aaai|nature_1col|nature_2col|slides_16_9` sets the printed width and minimum font size (`--width-mm` overrides the width); `a2f init config` locks a paper- or institution-specific palette and venue in `a2f.config.json`.
+- `--venue neurips|icml|cvpr|eccv|aaai|nature_1col|nature_2col|slides_16_9` sets the printed width and minimum font size (`--width-mm` overrides the width); `a2f init config` locks a paper- or institution-specific palette and venue in `a2f.config.json`.
 - Needs a running Claw Orchestrator (`npm i -g @enderfga/claw-orchestrator`, `clawo serve &`).
 - Add `--ref-image sketch.png` to compile a whiteboard sketch or reference figure directly into editable vectors.
 - Add `--explore` to explore 3 parallel layout archetypes via `clawo fanout` and pick the strongest skeleton.
@@ -36,9 +36,11 @@ a2f generate \
 - Add `--hybrid-assets` to embed generated visual assets (`kind: "asset"`) inside the compiled vector skeleton; it needs `OPENAI_API_KEY` or `GEMINI_API_KEY`.
 
 ### Option 2: Interactive Spec → Watch → Patch Loop
+For the main figure of a paper read `docs/method-figures.md` first: what to draw, ways to build it, and the order to work in. Trace every arrow of the finished picture against the paper, then run `a2f check-facts spec.json --paper main.tex`.
+
 1. Bootstrap a template or paper theme: `a2f init minimal|pipeline|flow|hybrid|bio|config` (`minimal` also writes the JSON Schema for editor autocomplete)
 2. Index paper evidence (follows recursive LaTeX `\input`/`\include`): `a2f index paper.tex --caption "..." --out evidence.json`
-3. Write coordinate-free `spec.json` (`panel/row/col/grid/stack`, leaves `module/equation/trapezoid/flow_field/volume3d/graph/token_seq/trajectory/density/io/op/tensor/matrix/code/chart_mini/asset/note/symbol` (`symbol` inlines an SVG file when no primitive fits), `provenance` links; never `x/y/width/height`). `a2f explain <kind>` lists a kind's fields. Math is inline TeX between `$…$`, and every TeX backslash is written twice in JSON: `"$\\beta$"`, not `"$\beta$"` (`\b` is a JSON escape). `meta.font` picks the bundled typeface (`carlito` default, `times`, `helvetica`). Repeated looks go in `styles` (applied with `class`) and repeated subtrees in `components` (placed with `use`); see `docs/figurespec.md`.
+3. Write coordinate-free `spec.json` (`panel/row/col/grid/stack`, leaves `module/equation/trapezoid/flow_field/volume3d/graph/token_seq/trajectory/density/io/op/tensor/matrix/cells/text/code/chart_mini/asset/note/symbol` (`symbol` inlines an SVG file when no primitive fits), `provenance` links; never `x/y/width/height`). `a2f explain <kind>` lists a kind's fields. Math is inline TeX between `$…$`, and every TeX backslash is written twice in JSON: `"$\\beta$"`, not `"$\beta$"` (`\b` is a JSON escape). `meta.font` picks the bundled typeface (`carlito` default, `times`, `helvetica`). Repeated looks go in `styles` (applied with `class`) and repeated subtrees in `components` (placed with `use`); see `docs/figurespec.md`.
 4. Live-preview & inspect with colorblind/grayscale/cold-read/X-Ray toggles and 1:1 print ruler: `a2f watch spec.json`
 5. Compile, audit, and export SVG + PNG + selectable-text PDF + editable PPTX:
    - `a2f compile spec.json --out-dir ./out --pdf --trim --pptx --audit --strict --venue neurips [--resolve-assets]`
@@ -65,10 +67,10 @@ Writes PDF, SVG, PNG and a grayscale preview, and audits the SVG at its printed 
 Read `docs/poster.md` first (what makes a poster work, the PosterSpec, the working order), then:
 
 ```bash
-a2f poster poster.json -o ./out --pdf   # poster.svg, poster.png, poster.pdf at exact paper size
+a2f poster poster.json -o ./out --pdf --paper main.tex   # poster.svg, .png, .pdf at exact paper size; --pptx for an editable copy
 ```
 
-Give one thing a quarter to a third of the page, the most telling example or the method figure, and cut the least useful sections to pay for it. Take every number from the paper. Fix each `FAIL`, then look at the PNG and the PDF.
+Give one thing a quarter to a third of the page, the most telling example or the method figure, and cut the least useful sections to pay for it. Take every number from the paper; `--paper` looks each one up. Fix each `FAIL`, then look at the PNG and the PDF.
 
 ---
 

@@ -4,7 +4,7 @@ import type { FigureSpec, LayoutNode } from '../../spec/schema.js';
 import { isContainerNode } from '../../spec/schema.js';
 import { roleStyle } from '../emit/common.js';
 import type { ComputedTextBlock, Rect } from '../layout.js';
-import { round1 } from '../layout/geometry.js';
+import { PX_PER_MM, round1 } from '../layout/geometry.js';
 import { type SanitizedSvg, encodeIdPart, sanitizeSvg, sanitizeSvgDocument } from '../svg-sanitize.js';
 import { FONT_FAMILY } from '../text-measure.js';
 import type { IntrinsicSize, LeafOf, PrimitiveDef } from './index.js';
@@ -182,6 +182,10 @@ const SUBLABEL_WRAP = 240;
 function drawingSize(leaf: LeafOf<'symbol'>): { w: number; h: number } {
   const art = symbolArt(leaf);
   const aspect = art ? Math.min(4, Math.max(0.25, art.viewBox[2] / art.viewBox[3])) : 1;
+  if (leaf.widthMm !== undefined) {
+    const w = leaf.widthMm * PX_PER_MM;
+    return { w: Math.round(w), h: Math.round(w / (art ? Math.min(8, Math.max(0.125, art.viewBox[2] / art.viewBox[3])) : 1)) };
+  }
   const s = SIZE_PX[leaf.size ?? 'md'];
   return { w: Math.round(s * Math.sqrt(aspect)), h: Math.round(s / Math.sqrt(aspect)) };
 }
@@ -209,13 +213,19 @@ function inkInDrawing(leaf: LeafOf<'symbol'>): Rect {
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
 }
 
+/** Height the caption takes above the drawing. */
+function captionAbove(leaf: LeafOf<'symbol'>, i: Pick<IntrinsicSize, 'labelBlock' | 'sublabelBlock'>): number {
+  const h = leaf.labelSide === 'top' ? captionStack(i.labelBlock, i.sublabelBlock).height : 0;
+  return h > 0 ? h + LABEL_GAP : 0;
+}
+
 /** The drawing's box inside a placed rect: centered horizontally, content block centered vertically. */
 function drawingRect(leaf: LeafOf<'symbol'>, rect: Rect, intrinsic: IntrinsicSize): Rect {
   const d = drawingSize(leaf);
   const slack = Math.max(0, rect.h - intrinsic.h);
   return {
     x: round1(rect.x + (rect.w - d.w) / 2),
-    y: round1(rect.y + PAD + slack / 2),
+    y: round1(rect.y + PAD + slack / 2 + captionAbove(leaf, intrinsic)),
     w: d.w,
     h: d.h,
   };
@@ -243,7 +253,7 @@ export const symbolPrimitive: PrimitiveDef<'symbol'> = {
     const h = Math.ceil(d.h + PAD * 2 + (textH > 0 ? textH + LABEL_GAP : 0));
     // The ink is what rows line up: its midline, not the drawing box's or the caption's.
     const ink = inkInDrawing(leaf);
-    const top = PAD + ink.y;
+    const top = PAD + ink.y + captionAbove(leaf, { labelBlock: label, sublabelBlock: sub });
     return { w, h, headerH: 0, labelBlock: label, sublabelBlock: sub, bands: { top, mid: ink.h, bottom: h - top - ink.h } };
   },
 
@@ -260,7 +270,7 @@ export const symbolPrimitive: PrimitiveDef<'symbol'> = {
     if (caption.height <= 0) return [];
     const dr = drawingRect(leaf, rect, intrinsic);
     const w = Math.max(blockWidth(intrinsic.labelBlock), blockWidth(intrinsic.sublabelBlock));
-    return [{ x: dr.x + dr.w / 2 - w / 2, y: dr.y + dr.h + LABEL_GAP, w, h: caption.height }];
+    return [{ x: dr.x + dr.w / 2 - w / 2, y: leaf.labelSide === 'top' ? dr.y - LABEL_GAP - caption.height : dr.y + dr.h + LABEL_GAP, w, h: caption.height }];
   },
 
   emit(node, sn, { palette, scale }) {
@@ -287,8 +297,8 @@ export const symbolPrimitive: PrimitiveDef<'symbol'> = {
       );
     }
     // Caption under the drawing: label lines, then the sublabel.
-    const top = dr.y + dr.h + LABEL_GAP;
     const caption = captionStack(sn.labelBlock, sn.sublabelBlock);
+    const top = node.labelSide === 'top' ? dr.y - LABEL_GAP - caption.height : dr.y + dr.h + LABEL_GAP;
     if (sn.labelBlock) emitCenteredBlock(parts, sn.labelBlock, cx, top + caption.baselines[0]!, rs.text);
     if (sn.sublabelBlock) emitCenteredBlock(parts, sn.sublabelBlock, cx, top + caption.baselines[1]!, rs.subtext);
     return parts.join('');

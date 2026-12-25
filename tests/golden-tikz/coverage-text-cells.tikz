@@ -1,0 +1,122 @@
+% Written by Agent2Figure (TikZ export 2). Prints 80.13 mm wide.
+% Needs \usepackage{a2f-tikz} in the preamble (a2f-tikz.sty, written beside this file).
+\atfrequire{4}%
+\begin{tikzpicture}[
+  a2f figure=0.133328,
+  a2f font=carlito,
+  a2f script min=5,
+  a2f min size=7,
+  a2f flow/.style={draw=a2fEdgeDefault, line width=0.76bp, line cap=round, line join=round},
+]
+  \atfcolor{a2fInk}{14181F}
+  \atfcolor{a2fSubInk}{4A5361}
+  \atfcolor{a2fNeutralStroke}{8893A3}
+  \atfcolor{a2fPanelStroke}{DDE1E7}
+  \atfcolor{a2fMutedStroke}{C3CAD4}
+  \atfcolor{a2fMutedFill}{F1F3F6}
+  \atfcolor{a2fAccentFill}{FFC08F}
+  \atfcolor{a2fAccentStroke}{E0641A}
+  \atfcolor{a2fDangerStroke}{CD2F2F}
+  \atfcolor{a2fAccentText}{5E2500}
+  \atfcolor{a2fMutedText}{5A6370}
+  \atfcolor{a2fC7CCD3}{C7CCD3}
+  \atfcolor{a2fF2F4F5}{F2F4F5}
+  \atfcolor{a2fFBFCFC}{FBFCFC}
+  \atfcolor{a2fBEC4CC}{BEC4CC}
+  \atfcolor{a2fCFD4DA}{CFD4DA}
+  \atfcolor{a2fPrimaryFill}{B5D3F5}
+  \atfcolor{a2fPrimaryStroke}{2D6BB8}
+  \atfcolor{a2fTrainableFill}{FFF0C4}
+  \atfcolor{a2fTrainableStroke}{C0941B}
+  \atfcolor{a2fFrozenFill}{CBBBEA}
+  \atfcolor{a2fFrozenStroke}{6544A6}
+  \atfcolor{a2fPrimaryText}{10305A}
+  \atfcolor{a2fTrainableText}{4A3700}
+  \atfcolor{a2fFrozenText}{2C1859}
+  \atfcolor{a2fEdgeDefault}{14181F}
+  \useasboundingbox (0,0) rectangle (601,353);
+
+  % plain (text)
+  \node[a2f text=8, a2f label={plain/1}{48.07}, text=a2fInk] at (74.5,63.6) {input $x_t$};
+  \node[a2f text=7, a2f label={plain/2}{52.05}, text=a2fSubInk] at (74.5,86.2) {a plain label};
+  \node[a2f box={36.66}{18.52}{plain}] (plain) at (74.5,69) {};
+
+  % tok (cells)
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.42bp, rounded corners=1.13bp] (160,54.5) rectangle (202,83.5);
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.42bp, rounded corners=1.13bp] (249,54.5) rectangle (286,83.5);
+  \filldraw[fill=a2fPanelStroke, draw=a2fNeutralStroke, line width=0.42bp, rounded corners=1.13bp] (291,54.5) rectangle (344,83.5);
+  \filldraw[fill=white, draw=a2fMutedStroke, line width=0.42bp, dash pattern=on 1.13bp off 0.94bp, rounded corners=1.13bp] (349,54.5) rectangle (376,83.5);
+  \filldraw[fill=white, draw=a2fNeutralStroke, line width=0.42bp, rounded corners=1.13bp] (381,54.5) rectangle (425,83.5);
+  \filldraw[fill=a2fMutedFill, draw=a2fMutedStroke, line width=0.42bp, rounded corners=1.13bp] (430,54.5) rectangle (477,83.5);
+  \filldraw[fill=a2fAccentFill, draw=a2fAccentStroke, line width=0.53bp, rounded corners=1.13bp] (207,54.5) rectangle (244,83.5);
+  \filldraw[fill=black, draw=a2fDangerStroke, line width=0.53bp] (384,80.5) -- (422,57.5);
+  \draw[a2fNeutralStroke, line width=0.42bp] (161.5,87.5) -- (161.5,92.5) -- (242.5,92.5) -- (242.5,87.5);
+  \draw[a2fAccentStroke, line width=0.42bp] (292.5,87.5) -- (292.5,92.5) -- (374.5,92.5) -- (374.5,87.5);
+  \node[a2f text=7, a2f label={tok/1}{15.87}, text=a2fInk] at (181,75.1) {The};
+  \node[a2f text=7, a2f label={tok/2}{13.98}, text=a2fAccentText] at (225.5,75.1) {cat};
+  \node[a2f text=7, a2f label={tok/3}{13.98}, text=a2fInk] at (267.5,75.1) {sat};
+  \node[a2f text=7, a2f label={tok/4}{11.82}, text=a2fMutedText] at (403,75.1) {mat};
+  \node[a2f text=7, a2f label={tok/5}{17.76}, text=a2fMutedText] at (453.5,75.1) {now};
+  \node[a2f text=7, a2f label={tok/6}{42.48}, text=a2fInk] at (202,111.2) {seen};
+  \node[a2f text=7, a2f label={tok/7}{56.92}, text=a2fAccentText] at (333.5,111.2) {to predict};
+  \node[a2f text=8, a2f label={tok/8}{213.53}, text=a2fInk] at (318.5,41.9) {A sentence as tokens};
+  \node[a2f box={119.81}{10.96}{tok}] (tok) at (318.5,69) {};
+
+  % out (text)
+  \node[a2f text=8, a2f label={out/1}{23.05}, text=a2fAccentText] at (544.5,74.6) {loss $\mathcal{L}$};
+  \node[a2f box={23.05}{10.2}{out}] (out) at (544.5,69) {};
+
+  % grid (cells)
+  \filldraw[fill=a2fC7CCD3, draw=a2fNeutralStroke, line width=0.42bp] (132,214.8) rectangle (170,243.8);
+  \filldraw[fill=a2fF2F4F5, draw=a2fNeutralStroke, line width=0.42bp] (170,214.8) rectangle (208,243.8);
+  \filldraw[fill=a2fFBFCFC, draw=a2fNeutralStroke, line width=0.42bp] (208,214.8) rectangle (246,243.8);
+  \filldraw[fill=a2fFBFCFC, draw=a2fNeutralStroke, line width=0.42bp] (132,243.8) rectangle (170,272.8);
+  \filldraw[fill=a2fBEC4CC, draw=a2fNeutralStroke, line width=0.42bp] (170,243.8) rectangle (208,272.8);
+  \filldraw[fill=a2fFBFCFC, draw=a2fNeutralStroke, line width=0.42bp] (208,243.8) rectangle (246,272.8);
+  \filldraw[fill=a2fF2F4F5, draw=a2fNeutralStroke, line width=0.42bp] (132,272.8) rectangle (170,301.8);
+  \filldraw[fill=a2fF2F4F5, draw=a2fNeutralStroke, line width=0.42bp] (170,272.8) rectangle (208,301.8);
+  \filldraw[fill=a2fCFD4DA, draw=a2fNeutralStroke, line width=0.42bp] (208,272.8) rectangle (246,301.8);
+  \node[a2f text=7, a2f label={grid/1}{46.86}, anchor=base east, text=a2fInk] at (124,235.4) {a};
+  \node[a2f text=7, a2f label={grid/2}{14.36}, text=black] at (151,235.4) {0.7};
+  \node[a2f text=7, a2f label={grid/3}{14.36}, text=black] at (189,235.4) {0.2};
+  \node[a2f text=7, a2f label={grid/4}{14.36}, text=black] at (227,235.4) {0.1};
+  \node[a2f text=7, a2f label={grid/5}{46.86}, anchor=base east, text=a2fInk] at (124,264.4) {b};
+  \node[a2f text=7, a2f label={grid/6}{14.36}, text=black] at (151,264.4) {0.1};
+  \node[a2f text=7, a2f label={grid/7}{14.36}, text=black] at (189,264.4) {0.8};
+  \node[a2f text=7, a2f label={grid/8}{14.36}, text=black] at (227,264.4) {0.1};
+  \node[a2f text=7, a2f label={grid/9}{46.86}, anchor=base east, text=a2fInk] at (124,293.4) {c};
+  \node[a2f text=7, a2f label={grid/10}{14.36}, text=black] at (151,293.4) {0.2};
+  \node[a2f text=7, a2f label={grid/11}{14.36}, text=black] at (189,293.4) {0.2};
+  \node[a2f text=7, a2f label={grid/12}{14.36}, text=black] at (227,293.4) {0.6};
+  \node[a2f text=7, a2f label={grid/13}{14.29}, text=a2fSubInk] at (151,207.4) {x};
+  \node[a2f text=7, a2f label={grid/14}{14.43}, text=a2fSubInk] at (189,207.4) {y};
+  \node[a2f text=7, a2f label={grid/15}{14.16}, text=a2fSubInk] at (227,207.4) {z};
+  \node[a2f text=8, a2f label={grid/16}{91.53}, text=a2fInk] at (180,175.9) {Attention};
+  \node[a2f text=7, a2f label={grid/17}{136.06}, text=a2fSubInk] at (180,322.9) {shaded by value};
+  \node[a2f box={43.08}{32.88}{grid}] (grid) at (189,258.3) {};
+
+  % roles (cells)
+  \filldraw[fill=a2fPrimaryFill, draw=a2fPrimaryStroke, line width=0.42bp] (403.5,229.3) rectangle (432.5,258.3);
+  \filldraw[fill=a2fTrainableFill, draw=a2fTrainableStroke, line width=0.42bp] (432.5,229.3) rectangle (463.5,258.3);
+  \filldraw[fill=a2fAccentFill, draw=a2fAccentStroke, line width=0.42bp] (403.5,258.3) rectangle (432.5,287.3);
+  \filldraw[fill=a2fFrozenFill, draw=a2fFrozenStroke, line width=0.42bp] (432.5,258.3) rectangle (463.5,287.3);
+  \node[a2f text=7, a2f label={roles/1}{10.96}, text=a2fPrimaryText] at (418,249.9) {q};
+  \node[a2f text=7, a2f label={roles/2}{11.09}, text=a2fTrainableText] at (448,249.9) {k};
+  \node[a2f text=7, a2f label={roles/3}{9.75}, text=a2fAccentText] at (418,278.9) {v};
+  \node[a2f text=7, a2f label={roles/4}{11.72}, text=a2fFrozenText] at (448,278.9) {$z^{2}$};
+  \node[a2f text=8, a2f label={roles/5}{100.08}, text=a2fInk] at (433.5,175.9) {Cells by role};
+  \node[a2f box={22.68}{21.92}{roles}] (roles) at (433.5,258.3) {};
+
+  % plain -> tok (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{edge_0}] (123,69) -- (160,69);
+
+  % tok -> out (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{edge_1}] (477,69) -- (514,69);
+
+  % grid -> roles (flow)
+  \draw[a2f flow, -{a2f}, a2f edge={flow}{edge_2}] (246,258.3) -- (403.5,258.3);
+
+  % label of edge_2
+  \fill[white, fill opacity=0.95, rounded corners=1.32bp] (261.4,230.5) rectangle (372.6,254.4);
+  \node[a2f text=7, a2f label={edge_2/1}{42.03}, text=a2fEdgeDefault] at (317,247.8) {attention fi $\checkmark$};
+\end{tikzpicture}%

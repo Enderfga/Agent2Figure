@@ -1,7 +1,7 @@
 import { resolveLegend } from '../compiler/emit/legend.js';
 import { rootAxis } from './direction.js';
 import type { EdgeSpec, FigureSpec, LayoutNode } from './schema.js';
-import { isContainerNode } from './schema.js';
+import { cellText, isContainerNode } from './schema.js';
 import { type MathStyle, equationToPlain, richToPlain } from './tex-text.js';
 
 /**
@@ -34,6 +34,7 @@ const EDGE_KIND_WORDS: Record<EdgeSpec['kind'], string | undefined> = {
   stopgrad: 'stop-gradient',
   ema: 'EMA update',
   loop: 'loop',
+  zoom: 'enlarged',
 };
 
 const ROLE_WORDS: Partial<Record<NonNullable<LayoutNode['role']>, string>> = {
@@ -63,10 +64,12 @@ export function nodeName(node: LayoutNode, math: MathStyle = 'unicode'): string 
       const lines = node.lines.map((l) => equationToPlain(l, math)).join('; ');
       return node.title ? `${pt(node.title)}: ${lines}` : lines;
     }
+    case 'cells':
+      return node.label ? pt(node.label) : `cells: ${node.rows.map((r) => r.map((c) => pt(cellText(c))).filter(Boolean).join(' ')).join(' / ')}`;
     case 'symbol':
       return node.label ? pt(node.label) : node.id;
     default:
-      return pt(node.label);
+      return pt((node.label ?? 'image'));
   }
 }
 
@@ -79,7 +82,7 @@ function leafPhrase(node: LayoutNode, math: MathStyle): string {
 }
 
 function visible(node: LayoutNode): boolean {
-  return node.detailLevel !== 'L3';
+  return node.detailLevel !== 'L3' && !node.hidden;
 }
 
 /** The leaves and titled groups under `node`, untitled containers flattened. */

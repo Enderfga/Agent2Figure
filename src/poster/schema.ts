@@ -129,13 +129,50 @@ const BarsNode = z
   })
   .strict();
 
+const LinesNode = z
+  .object({
+    ...common,
+    style: textual.style,
+    color: textual.color,
+    kind: z.literal('lines'),
+    series: z
+      .array(
+        z
+          .object({
+            name: z.string().min(1),
+            color: ColorRef,
+            /** [x, y] pairs, in the units of the axes. */
+            points: z.array(z.tuple([z.number(), z.number()])).min(1).max(400),
+            /** Half-width of a band around each point (an error or a spread), one per point. */
+            error: z.array(z.number().min(0)).optional(),
+            dashed: z.boolean().optional(),
+            /** Points only, as in a scatter plot. */
+            scatter: z.boolean().optional(),
+          })
+          .strict(),
+      )
+      .min(1)
+      .max(8),
+    xLabel: z.string().min(1).optional(),
+    yLabel: z.string().min(1).optional(),
+    /** Ends of the axes; the y axis starts at zero only when told to or when the data is near it. */
+    xRange: z.tuple([z.number(), z.number()]).optional(),
+    yRange: z.tuple([z.number(), z.number()]).optional(),
+    logX: z.boolean().default(false),
+    /** Named places on the x axis, instead of numbers. */
+    xTicks: z.array(z.object({ at: z.number(), label: z.string().min(1) }).strict()).min(1).max(12).optional(),
+    /** Height over width of the plot: how far it may be flattened or raised to fill the page. */
+    shape: z.tuple([z.number().min(0.15).max(2), z.number().min(0.15).max(2)]).default([0.42, 0.62]),
+  })
+  .strict();
+
 const QrNode = z
   .object({ ...common, kind: z.literal('qr'), data: z.string().min(1).max(210), sizeMm: z.number().min(20).max(400).default(50), color: ColorRef.optional(), align: z.enum(['left', 'center', 'right']).default('left') })
   .strict();
 
 const RuleNode = z.object({ ...common, kind: z.literal('rule'), color: ColorRef.optional(), thicknessMm: Mm.default(0.8), widthMm: Mm.optional() }).strict();
 
-const LEAVES = [TextNode, HeadingNode, BulletsNode, FigureNode, TableNode, BarsNode, QrNode, RuleNode] as const;
+const LEAVES = [TextNode, HeadingNode, BulletsNode, FigureNode, TableNode, BarsNode, LinesNode, QrNode, RuleNode] as const;
 export type PosterLeaf = z.infer<(typeof LEAVES)[number]>;
 
 export interface PosterRow {

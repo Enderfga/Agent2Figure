@@ -15,6 +15,7 @@ import type { Palette } from '../palettes.js';
 import type { EmitSvgOptions } from '../svg-emit.js';
 import { assetPrimitive } from './asset.js';
 import type { BandHint } from './card.js';
+import { cellsPrimitive } from './cells.js';
 import { chartMiniPrimitive } from './chart_mini.js';
 import { codePrimitive } from './code.js';
 import { densityPrimitive } from './density.js';
@@ -29,6 +30,7 @@ import { opPrimitive } from './op.js';
 import { defaultAnchorRect } from './shared.js';
 import { symbolPrimitive } from './symbol.js';
 import { tensorPrimitive } from './tensor.js';
+import { textPrimitive } from './text.js';
 import { tokenSeqPrimitive } from './token_seq.js';
 import { trajectoryPrimitive } from './trajectory.js';
 import { trapezoidPrimitive } from './trapezoid.js';
@@ -132,6 +134,8 @@ const PRIMITIVES: { readonly [K in LeafKind]: PrimitiveDef<K> } = {
   code: codePrimitive,
   chart_mini: chartMiniPrimitive,
   asset: assetPrimitive,
+  text: textPrimitive,
+  cells: cellsPrimitive,
   note: notePrimitive,
   trapezoid: trapezoidPrimitive,
   volume3d: volume3dPrimitive,

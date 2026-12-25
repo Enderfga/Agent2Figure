@@ -24,11 +24,12 @@ export const SemanticRoleSchema = z.enum([
   'danger',
 ]);
 
-export const PaletteNameSchema = z.enum(['warm_diagram', 'semantic', 'nmi_pastel', 'austere', 'showlab']);
+export const PaletteNameSchema = z.enum(['warm_diagram', 'semantic', 'nmi_pastel', 'austere', 'showlab', 'focus', 'vivid']);
 export const VenuePresetSchema = z.enum([
   'neurips',
   'icml',
   'cvpr',
+  'eccv',
   'aaai',
   'nature_1col',
   'nature_2col',
@@ -58,7 +59,7 @@ export const DensityPresetSchema = z.enum(['compact', 'balanced', 'detailed']);
 export const GapTokenSchema = z.enum(['xs', 'sm', 'md', 'lg']);
 export const AlignTokenSchema = z.enum(['start', 'center', 'end', 'stretch']);
 export const PortSideSchema = z.enum(['auto', 'left', 'right', 'top', 'bottom']);
-export const EdgeKindSchema = z.enum(['flow', 'residual', 'cond', 'loss', 'control', 'dashed', 'stopgrad', 'ema', 'loop']);
+export const EdgeKindSchema = z.enum(['flow', 'residual', 'cond', 'loss', 'control', 'dashed', 'stopgrad', 'ema', 'loop', 'zoom']);
 
 export const ProvenanceSchema = z
   .object({
@@ -88,7 +89,22 @@ const NodeCommonFields = {
   icon: MicroIconSchema.optional(),
   detailLevel: DetailLevelSchema.optional(),
   provenance: ProvenanceSchema.optional(),
+  /** Keeps the node's place in the layout and draws nothing there. */
+  hidden: z.boolean().optional(),
+  /** Nodes with one peer name take one size, so repeated drawings stay in register (set by `variants`). */
+  peer: z.string().min(1).optional(),
+  /** In a column set in a row: the member the row's line runs through, with the others above or below it. */
+  onAxis: z.boolean().optional(),
 };
+
+/** How a cell of a `cells` node is drawn. */
+export const CellMarkSchema = z.enum(['focus', 'mute', 'masked', 'empty', 'strike']);
+export const CellSchema = z.union([
+  z.string(),
+  z.number(),
+  z.object({ text: z.union([z.string(), z.number()]).optional(), mark: CellMarkSchema.optional(), role: SemanticRoleSchema.optional() }).strict(),
+]);
+export type Cell = z.infer<typeof CellSchema>;
 
 export const LeafNodeSchema = z.discriminatedUnion('kind', [
   z
@@ -101,6 +117,8 @@ export const LeafNodeSchema = z.discriminatedUnion('kind', [
       emphasis: z.enum(['normal', 'hero', 'solid', 'muted']).optional(),
       accentBar: z.boolean().optional(),
       lines: z.array(z.string()).optional(),
+      /** Printed width of the box; its words wrap inside it. */
+      widthMm: z.number().min(8).max(180).optional(),
     })
     .strict(),
 
@@ -178,17 +196,91 @@ export const LeafNodeSchema = z.discriminatedUnion('kind', [
     .object({
       ...NodeCommonFields,
       kind: z.literal('asset'),
-      label: z.string().min(1),
+      /** Name under the image; a photo in a strip of photos needs none. */
+      label: z.string().min(1).optional(),
       sublabel: z.string().optional(),
       src: z.string().optional(),
       prompt: z.string().optional(),
-      aspect: z.enum(['1:1', '4:3', '3:2', '16:9', '3:4']).default('4:3'),
+      /** `natural` keeps the shape of the file (after `crop`). */
+      aspect: z.enum(['1:1', '4:3', '3:2', '16:9', '3:4', 'natural']).default('4:3'),
+      /** Part of the image to show, as fractions of it: [left, top, right, bottom]. */
+      crop: z
+        .tuple([z.number().min(0).max(1), z.number().min(0).max(1), z.number().min(0).max(1), z.number().min(0).max(1)])
+        .refine(([l, t, r, b]) => r - l >= 0.01 && b - t >= 0.01, 'crop is [left, top, right, bottom]: right must be above left and bottom above top')
+        .optional(),
+      /** Printed width of the image, instead of `size`. */
+      widthMm: z.number().min(4).max(180).optional(),
       transparent: z.boolean().optional(),
       /** Image width: sm / md / lg, or `fit` to grow the image to about 60% of its row's height. */
       size: z.enum(['sm', 'md', 'lg', 'fit']).default('md'),
       /** `contain` (default) shows the whole image at the declared aspect; `cover` fills the card and crops. */
       fit: z.enum(['contain', 'cover']).optional(),
+      /** Label above the image, which leaves its lower side free for arrows. */
+      labelSide: z.enum(['top', 'bottom']).default('bottom'),
+      /** Points and boxes marked on the image, placed as fractions of what is shown of it. */
+      marks: z
+        .array(
+          z
+            .object({
+              at: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]),
+              shape: z.enum(['dot', 'ring', 'box']).default('dot'),
+              /** Width and height of a box, or the diameter of a ring, as fractions of the image. */
+              size: z.tuple([z.number().min(0.01).max(1), z.number().min(0.01).max(1)]).optional(),
+              label: z.string().min(1).optional(),
+              labelSide: z.enum(['left', 'right']).optional(),
+              role: SemanticRoleSchema.optional(),
+              /** Name for a zoom edge's `fromMark`. */
+              id: z.string().min(1).optional(),
+            })
+            .strict(),
+        )
+        .max(12)
+        .optional(),
+      /** A small tag in the upper left corner of the image, such as "$t_1$". */
+      tag: z.string().min(1).optional(),
       badge: z.string().optional(),
+      /** Draw the image without a card around it. */
+      frameless: z.boolean().optional(),
+      /** Cut the image into rows × cols patches, as a method that works on patches sees it. */
+      patches: z.object({ rows: z.number().int().min(1).max(16), cols: z.number().int().min(1).max(16) }).strict().optional(),
+      /** Patches covered in gray, numbered from 0 in reading order. */
+      maskedPatches: z.array(z.number().int().min(0)).max(256).optional(),
+      /** Patches outlined in the accent color, numbered from 0 in reading order. */
+      focusPatches: z.array(z.number().int().min(0)).max(256).optional(),
+    })
+    .strict(),
+
+  z
+    .object({
+      ...NodeCommonFields,
+      kind: z.literal('text'),
+      label: z.string().min(1),
+      sublabel: z.string().optional(),
+      align: z.enum(['start', 'center']).optional(),
+      /** Printed width at which the words wrap. */
+      widthMm: z.number().min(5).max(180).optional(),
+      strong: z.boolean().optional(),
+    })
+    .strict(),
+
+  z
+    .object({
+      ...NodeCommonFields,
+      kind: z.literal('cells'),
+      label: z.string().optional(),
+      sublabel: z.string().optional(),
+      rows: z.array(z.array(CellSchema).min(1).max(40)).min(1).max(12),
+      rowLabels: z.array(z.string()).max(12).optional(),
+      colLabels: z.array(z.string()).max(40).optional(),
+      style: z.enum(['grid', 'tokens']).default('grid'),
+      shade: z.boolean().optional(),
+      /** Where the text of a cell stands; `start` for sentences. */
+      align: z.enum(['start', 'center']).default('center'),
+      /** Brackets under the cells, over columns from..to (0-based, both included). */
+      spans: z
+        .array(z.object({ from: z.number().int().min(0).max(39), to: z.number().int().min(0).max(39), label: z.string().min(1), mark: z.enum(['focus', 'mute']).optional() }).strict())
+        .max(6)
+        .optional(),
     })
     .strict(),
 
@@ -331,6 +423,10 @@ export const LeafNodeSchema = z.discriminatedUnion('kind', [
       label: z.string().optional(),
       sublabel: z.string().optional(),
       size: z.enum(['sm', 'md', 'lg']).default('md'),
+      /** Printed width of the drawing, instead of `size`. */
+      widthMm: z.number().min(3).max(180).optional(),
+      /** Label above the drawing, which leaves its lower side free for arrows. */
+      labelSide: z.enum(['top', 'bottom']).default('bottom'),
     })
     .strict(),
 ]);
@@ -345,6 +441,7 @@ export type ContainerNode = {
   kind: ContainerKind;
   title?: string;
   subtitle?: string;
+  titleAlign?: 'start' | 'end';
   badge?: string;
   stepTag?: string;
   layout?: 'row' | 'col' | 'grid';
@@ -357,6 +454,9 @@ export type ContainerNode = {
   role?: z.infer<typeof SemanticRoleSchema>;
   detailLevel?: DetailLevel;
   provenance?: Provenance;
+  hidden?: boolean;
+  peer?: string;
+  onAxis?: boolean;
   children: LayoutNode[];
 };
 
@@ -371,8 +471,13 @@ const ContainerBaseFields = {
   role: NodeCommonFields.role,
   detailLevel: NodeCommonFields.detailLevel,
   provenance: NodeCommonFields.provenance,
+  hidden: NodeCommonFields.hidden,
+  peer: NodeCommonFields.peer,
+  onAxis: NodeCommonFields.onAxis,
   title: z.string().optional(),
   subtitle: z.string().optional(),
+  /** `end` puts the title at the right, out of the way of an arrow that enters from above on the left. */
+  titleAlign: z.enum(['start', 'end']).optional(),
   badge: z.string().optional(),
   stepTag: z.string().optional(),
   gap: GapTokenSchema.optional(),
@@ -448,9 +553,12 @@ export const EdgeSpecSchema = z
     to: z.string().min(1),
     label: z.string().optional(),
     kind: EdgeKindSchema.default('flow'),
+    role: SemanticRoleSchema.optional(),
     fromSide: PortSideSchema.default('auto'),
     toSide: PortSideSchema.default('auto'),
     bidirectional: z.boolean().optional(),
+    /** With kind zoom: the `id` of a mark on the picture `from`, which the lines open from. */
+    fromMark: z.string().min(1).optional(),
     detailLevel: DetailLevelSchema.optional(),
     provenance: ProvenanceSchema.optional(),
   })
@@ -505,4 +613,9 @@ export type FigureSpec = z.infer<typeof FigureSpecSchema>;
 
 export function isContainerNode(node: LayoutNode): node is ContainerNode {
   return (CONTAINER_KINDS as readonly string[]).includes(node.kind);
+}
+
+/** The text a cell of a `cells` node holds ('' for a bare mark). */
+export function cellText(c: Cell): string {
+  return typeof c === 'object' ? String(c.text ?? '') : String(c);
 }

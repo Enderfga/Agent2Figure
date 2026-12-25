@@ -201,7 +201,7 @@ function findNodeWithParent(
   targetId: string,
   parent: RawNode | null = null,
   index = -1,
-): { node: RawNode; parent: RawNode | null; index: number } | null {
+): { node: RawNode; parent: RawNode | null; index: number; /** The node is the base of this variants node. */ baseOf?: RawNode } | null {
   if (current.id === targetId) return { node: current, parent, index };
   const kids = childrenOf(current);
   if (kids) {
@@ -210,6 +210,11 @@ function findNodeWithParent(
       const found = findNodeWithParent(kids[i], targetId, current, i);
       if (found) return found;
     }
+  }
+  // Nodes inside the base of a variants node change in every case
+  if (current.kind === 'variants' && isRecord(current.base)) {
+    const found = findNodeWithParent(current.base, targetId);
+    if (found) return found.node === current.base ? { ...found, baseOf: current } : found;
   }
   return null;
 }
@@ -343,6 +348,10 @@ export function applyFigurePatch(spec: unknown, rawPatch: unknown, opts?: PatchO
       );
       return;
     }
+    if (what === 'edge' && /"variants"/.test(JSON.stringify(next.root))) {
+      err(i, field, `edge "${id}" not found`, 'an edge written inside a variants node is changed with update_node on that node (its "edges")');
+      return;
+    }
     const s = suggest(id, allIds(next.root));
     err(i, field, `${what} "${id}" not found`, s ? `did you mean "${s}"?` : undefined);
   };
@@ -378,7 +387,7 @@ export function applyFigurePatch(spec: unknown, rawPatch: unknown, opts?: PatchO
       case 'remove_node': {
         const hit = findNodeWithParent(next.root, op.id);
         if (!hit) return notFound(i, 'id', op.id, 'node');
-        if (!hit.parent) return err(i, 'id', 'cannot remove the root node');
+        if (!hit.parent) return err(i, 'id', hit.baseOf ? `"${op.id}" is the base of "${String(hit.baseOf.id)}"; remove that node instead` : 'cannot remove the root node');
         const ids = new Set<string>();
         const prefixes = new Set<string>();
         collectIds(hit.node, ids, prefixes);
@@ -393,7 +402,7 @@ export function applyFigurePatch(spec: unknown, rawPatch: unknown, opts?: PatchO
       case 'move_node': {
         const hit = findNodeWithParent(next.root, op.id);
         if (!hit) return notFound(i, 'id', op.id, 'node');
-        if (!hit.parent) return err(i, 'id', 'cannot move the root node');
+        if (!hit.parent) return err(i, 'id', hit.baseOf ? `"${op.id}" is the base of "${String(hit.baseOf.id)}"; move that node instead` : 'cannot move the root node');
         const dest = findNodeWithParent(next.root, op.newParentId);
         if (!dest) return notFound(i, 'newParentId', op.newParentId, 'container');
         const destKids = childrenOf(dest.node);
@@ -418,7 +427,8 @@ export function applyFigurePatch(spec: unknown, rawPatch: unknown, opts?: PatchO
           return;
         }
         fromOp(replacement, ['ops', i, 'node']);
-        if (!hit.parent) next.root = replacement;
+        if (hit.baseOf) hit.baseOf.base = replacement;
+        else if (!hit.parent) next.root = replacement;
         else childrenOf(hit.parent)![hit.index] = replacement;
         // Edges keep pointing at the replaced node under its new id.
         const newId = replacement.id as string;
@@ -434,7 +444,7 @@ export function applyFigurePatch(spec: unknown, rawPatch: unknown, opts?: PatchO
       case 'unwrap_container': {
         const hit = findNodeWithParent(next.root, op.id);
         if (!hit) return notFound(i, 'id', op.id, 'container');
-        if (!hit.parent) return err(i, 'id', 'cannot unwrap the root container');
+        if (!hit.parent) return err(i, 'id', hit.baseOf ? `"${op.id}" is the base of "${String(hit.baseOf.id)}"` : 'cannot unwrap the root container');
         if ('use' in hit.node) return err(i, 'id', `"${op.id}" is a component instance; replace it instead`);
         const kids = childrenOf(hit.node);
         if (!kids) return err(i, 'id', `"${op.id}" is not a container`);
@@ -478,7 +488,7 @@ export function applyFigurePatch(spec: unknown, rawPatch: unknown, opts?: PatchO
       case 'wrap_nodes': {
         const firstHit = findNodeWithParent(next.root, op.nodeIds[0]);
         if (!firstHit) return notFound(i, 'nodeIds', op.nodeIds[0], 'node');
-        if (!firstHit.parent) return err(i, 'nodeIds', 'cannot wrap the root node');
+        if (!firstHit.parent) return err(i, 'nodeIds', firstHit.baseOf ? `"${op.nodeIds[0]}" is the base of "${String(firstHit.baseOf.id)}"; wrap nodes inside it, or that node` : 'cannot wrap the root node');
         const parent = firstHit.parent;
         const kids = childrenOf(parent)!;
         const targetSet = new Set(op.nodeIds);

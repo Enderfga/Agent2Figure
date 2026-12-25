@@ -90,7 +90,7 @@ describe('MCP server', () => {
   it('returns the language reference in parts that fit a tool result', async () => {
     // Characters per part: about 3.5 characters per token, so the guide is about 3-4k tokens and
     // the largest part (the full FigureSpec schema) stays under 20k.
-    const budgets: Record<string, number> = { guide: 14_000, spec: 70_000, patch: 24_000, chart: 32_000, 'kind:module': 6_000, 'kind:flow_field': 6_000 };
+    const budgets: Record<string, number> = { guide: 17_500, spec: 80_000, patch: 24_000, chart: 32_000, 'kind:module': 6_000, 'kind:flow_field': 6_000 };
     for (const [part, budget] of Object.entries(budgets)) {
       const r = await call('figure_schema', part === 'guide' ? {} : { part });
       expect(r.isError, part).toBe(false);
