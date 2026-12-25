@@ -251,7 +251,7 @@ describe('symbol sources: regular files only', () => {
     const compiled = compileFigureSpec(row({ id: 's', kind: 'symbol', src: path.join(ASSETS, 'symbol-arm.svg') }));
     expect(compiled.ok).toBe(true);
     if (!compiled.ok) return;
-    const leaf = { id: 's', kind: 'symbol' as const, size: 'md' as const, src: path.join(ASSETS, 'symbol-arm.svg') };
+    const leaf = { id: 's', kind: 'symbol' as const, size: 'md' as const, labelSide: 'bottom' as const, src: path.join(ASSETS, 'symbol-arm.svg') };
     const size = measureLeaf(leaf, { density: 'balanced', scale: compiled.layout.scale });
     expect(size.w).toBe(104 + 8);
   });

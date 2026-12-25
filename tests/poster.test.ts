@@ -317,7 +317,7 @@ describe('qr', () => {
 
 describe('line charts, edge cases', () => {
   const plot = (more: object, series: object[] = [{ name: 'Ours', color: '#17756B', points: [[0, 1], [5, 3]] }]) =>
-    compilePoster({ kind: 'poster', meta: { title: 't', claim: 'c' }, page: { widthMm: 400, heightMm: 300 }, root: { kind: 'col', children: [{ kind: 'lines', series, ...more }] } });
+    compilePoster({ kind: 'poster', meta: { title: 't', claim: 'c' }, page: { widthMm: 400, heightMm: 300 }, root: { kind: 'col', children: [{ kind: 'lines', series, ...more }] } }, { baseDir: '.' });
   const errors = (r: ReturnType<typeof plot>) => (r.ok ? '' : r.errors.join());
   const s = (name: string, points: number[][], more = {}) => ({ name, color: '#17756B', points, ...more });
 
