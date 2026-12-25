@@ -190,6 +190,9 @@ function textParts(inner: string): TextPart[] | null {
   return plain(inner.slice(last)) ? parts : null;
 }
 
+/** Letter pairs the bundled Carlito joins into one glyph. */
+const LIGATURE = /f[bfhijklt]|t[fit]/;
+
 function finalizeElement(whole: string, attrStr: string, inner: string): string {
   const attrs = parseAttrs(attrStr);
   const get = (k: string) => attrs.find(([n]) => n === k)?.[1];
@@ -200,7 +203,13 @@ function finalizeElement(whole: string, attrStr: string, inner: string): string 
   const opts: LayoutOpts = { bold: el.bold, italic: el.italic };
   const needsSymbol = segments.some((s) => s.line.items.some((it) => it.kind === 'text' && it.symbol));
   const needsScripts = segments.some((s) => s.line.items.some((it) => it.kind === 'text' && (it.rise !== 0 || it.sizePx !== size)));
-  const positioned = segments.some((s) => s.line.hasMath || s.line.hasStack);
+  // resvg drops a whole <text> that mixes two faces when one of its body runs forms a ligature: such
+  // runs are placed one by one instead
+  // (Only text this compiler wrote, whose position and anchor are all its own: a label in someone's
+  // artwork may take them from a group or a style.)
+  const ours = get('style') === undefined && unesc(get('font-family') ?? '') === unesc(FONT_FAMILY);
+  const ligature = needsSymbol && ours && segments.some((s) => s.line.items.some((it) => it.kind === 'text' && !it.symbol && LIGATURE.test(it.text)));
+  const positioned = ligature || segments.some((s) => s.line.hasMath || s.line.hasStack);
   if (!positioned && !needsSymbol && !needsScripts && !parts.some((p) => p.rich)) return whole;
 
   if (!positioned) {
@@ -208,11 +217,11 @@ function finalizeElement(whole: string, attrStr: string, inner: string): string 
     return `<text${attrStr}>${content}</text>`;
   }
 
-  // Math or stacked scripts: every run placed at its own x, left-aligned.
+  // Math, stacked scripts, or symbols beside ligatures: every run placed at its own x, left-aligned.
   const { width: total, anchor, baseline, fill } = el;
   const x0 = el.x - (anchor === 'middle' ? total / 2 : anchor === 'end' ? total : 0);
   const transform = get('transform');
-  const keep = attrs.filter(([k]) => !['x', 'y', 'dx', 'dy', 'text-anchor', 'transform', 'class'].includes(k));
+  const keep = attrs.filter(([k]) => !['x', 'y', 'dx', 'dy', 'text-anchor', 'transform', 'class', 'textLength', 'lengthAdjust'].includes(k));
   const opacityAttrs = attrsToString(attrs.filter(([k]) => k === 'opacity' || k === 'fill-opacity'));
   const out: string[] = [];
   for (const seg of segments) {

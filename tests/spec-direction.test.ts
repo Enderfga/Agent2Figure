@@ -27,7 +27,7 @@ describe('meta.direction', () => {
 
   it('keeps every left-to-right example and fixture drawing byte-identical to its golden', () => {
     const files = [
-      ...fs.readdirSync(path.join(ROOT, 'examples')).map((f) => ['examples', f, `example-${f.replace(/\.spec\.json$/, '')}`]),
+      ...fs.readdirSync(path.join(ROOT, 'examples')).filter((f) => f.endsWith('.spec.json')).map((f) => ['examples', f, `example-${f.replace(/\.spec\.json$/, '')}`]),
       ...fs.readdirSync(path.join(ROOT, 'tests/fixtures')).map((f) => ['tests/fixtures', f, f.replace(/\.json$/, '')]),
     ];
     let checked = 0;

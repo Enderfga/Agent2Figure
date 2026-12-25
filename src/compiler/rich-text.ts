@@ -79,7 +79,7 @@ function matchBrace(s: string, open: number): number {
 }
 
 /** Index of the `$` closing inline math opened at `open`, or -1. */
-function findMathClose(s: string, open: number): number {
+export function findMathClose(s: string, open: number): number {
   const next = s[open + 1];
   if (next === undefined || /\s/.test(next) || next === '$') return -1;
   for (let j = open + 1; j < s.length; j++) {

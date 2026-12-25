@@ -14,6 +14,7 @@
 
 ## News
 
+- **[2026-12]** New: `a2f poster` lays out a print-ready conference poster at exact paper size ([guide](docs/poster.md)).
 - **[2026-12]** Agent2Figure is accepted to AAAI 2027. Paper preprint and open-source release on Claw Orchestrator.
 - **[2026-09]** Our earlier coordinate-free layout recipe, *Declare, Compile, Look*, was presented as an oral at the ECCV 2026 Multimodal Digital Agents Workshop.
 
@@ -24,6 +25,7 @@
 - 🖼️ **Hybrid visual-vector figures**: embed photorealistic or stylized image assets inside a compiled vector skeleton so visuals stay rich while boxes, math, and arrows remain editable.
 - 🔍 **Cross-family runtime verification**: `clawo` enforces deterministic SVG and print-scale checks alongside fresh-session cold reads and visual reviews on a separate model family, rolling back to the best round automatically.
 - 📦 **Camera-ready vector exports**: instant browser-free PNG previews, searchable TrueType vector PDFs with zero Type 3 fonts, data charts, native editable PPTX files for co-authors, and LaTeX code (`--tikz`) that a paper can `\input`, set in its own font, relabel and restyle.
+- 🪧 **Conference posters**: `a2f poster` fills an A0 or 48 x 36 in page from a PosterSpec with no coordinates, keeps your figures vector, and reports text, contrast or image resolution that will not print well.
 
 ## Gallery
 
@@ -34,6 +36,10 @@ All figures below come straight from Agent2Figure, with no hand-edited coordinat
 | <img src="assets/gallery/video-world-model.png" width="100%"> | <img src="assets/gallery/bio-protein-design.png" width="100%"> |
 | **Autonomous LaTeX to Figure (`clawo` Claude + Gemini)** | **Multi-Panel Data Chart (Paper Tables 2 & 4)** |
 | <img src="assets/gallery/live-e2e-round2.png" width="100%"> | <img src="assets/gallery/multipanel-eval.png" width="100%"> |
+
+**Conference poster** (`a2f poster`, from [`examples/poster`](examples/poster/agent2figure.poster.json)):
+
+<p align="center"><img src="assets/gallery/poster.png" width="62%"></p>
 
 More examples and paper comparisons are on the [project page](https://enderfga.cn/Agent2Figure).
 
@@ -54,7 +60,7 @@ From a clone instead: `npm install && npm run build && npm link` (or run `node d
 | LaTeX code (`--tikz`) | None to export (`a2f doctor` does not look for TeX); a TeX installation with TikZ to typeset it |
 | Data charts (`a2f chart`) | Python 3 with matplotlib and numpy |
 | PDF trimming (`--trim`) | Ghostscript and the Python package pikepdf |
-| Indexing PDF papers | `pdftotext` (poppler) |
+| Indexing PDF papers, PDF figures on a poster | poppler (`pdftotext`, `pdftocairo`) |
 | Multi-agent workflow (`a2f generate`) | Claw Orchestrator: `npm i -g @enderfga/claw-orchestrator`, then `clawo serve &` |
 | Generated image assets | `OPENAI_API_KEY`, or `GEMINI_API_KEY` / `GOOGLE_API_KEY` |
 
@@ -75,6 +81,12 @@ a2f compile fig.spec.json --out-dir out/demo --tikz
 
 The first `compile` writes `out/demo/figure.svg`, `figure.png`, `figure.gray.png`, `figure.cold.png`, `figure.pdf`, `figure.pptx` and `audit.json`. The figure is laid out and audited at its printed width: `--width-mm` first, then `--venue`, then the spec's `meta.targetWidthMm` and `meta.venue`, then `a2f.config.json`, then 174 mm. `compile` exits 1 when a requested export fails and, with `--strict`, when the audit finds a hard violation, the router could not draw an edge, an image asset is still a placeholder, or (with `--tikz`) a part of the figure was exported as an image; bad options or unreadable files exit 2.
 
+Lay out a poster from the example, then point your coding agent at [docs/poster.md](docs/poster.md) and your paper:
+
+```bash
+a2f poster examples/poster/agent2figure.poster.json -o out/poster --pdf
+```
+
 Initialize a paper- or institution-specific theme (`a2f.config.json`) and run the full multi-engine pipeline from a paper file (with optional whiteboard/sketch `--ref-image`) on a local `clawo` server:
 
 ```bash
@@ -90,6 +102,7 @@ a2f generate --paper paper.tex \
 - 🔁 **Multi-engine `clawo` workflow, `--explore` fan-out and hybrid assets** ([guide](docs/workflow.md)).
 - 📊 **Standalone SVG audit, data charts, PPTX and PDF trimming** ([guide](docs/charts-and-exports.md)).
 - 📝 **LaTeX/TikZ export: fonts, references, colours and line styles from the paper** ([guide](docs/charts-and-exports.md#latex--tikz-export)).
+- 🪧 **Conference posters: what makes one work, the PosterSpec and the print checks** ([guide](docs/poster.md)).
 - 🛠️ **Agent Skill for Claude Code, Codex, Cursor and Antigravity** ([skill](skills/agent2figure/SKILL.md)).
 
 ## Ways to run

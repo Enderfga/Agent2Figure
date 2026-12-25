@@ -137,7 +137,7 @@ describe('cold-read render', () => {
   });
 
   it('differs from the grayscale render for every example that has secondary text', () => {
-    for (const f of fs.readdirSync(path.join(ROOT, 'examples'))) {
+    for (const f of fs.readdirSync(path.join(ROOT, 'examples')).filter((f) => f.endsWith('.spec.json'))) {
       const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'examples', f), 'utf-8'));
       if (!('root' in raw)) continue;
       const c = compileFigureSpec(raw, { grayscale: true });

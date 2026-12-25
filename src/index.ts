@@ -32,3 +32,4 @@ export * from './workflow/prompts.js';
 export * from './workflow/snapshots.js';
 export * from './theme-config.js';
 export * from './watch-server.js';
+export * from './poster/index.js';

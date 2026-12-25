@@ -1,6 +1,6 @@
 ---
 name: agent2figure
-description: Evidence-grounded scientific figure generation via deterministic geometry compilation to editable vectors (SVG/PDF/PPTX/TikZ) and publication data charts, orchestrated by Claw Orchestrator (clawo). Use when creating, refining, or auditing paper method/architecture/teaser figures or quantitative charts.
+description: Evidence-grounded scientific figure generation via deterministic geometry compilation to editable vectors (SVG/PDF/PPTX/TikZ) and publication data charts, orchestrated by Claw Orchestrator (clawo). Also lays out print-ready conference posters. Use when creating, refining, or auditing paper method/architecture/teaser figures, quantitative charts, or a conference poster.
 ---
 
 # Agent2Figure — Compile Scientific Figures, Don't Predict Coordinates
@@ -58,6 +58,17 @@ a2f chart chart.spec.json --out-dir ./out/chart --trim --strict
 ```
 
 Writes PDF, SVG, PNG and a grayscale preview, and audits the SVG at its printed size. A ChartSpec is plain JSON: a `type` with its data (`labels`/`values`, `groups`/`series`, `x`/`series`, `points`, …) or `"type": "composite"` with `panels`; `a2f schema --chart` (MCP: `figure_schema` part `chart`) lists every field, and `a2f chart` reports a wrong field at its line and column before rendering.
+
+---
+
+## Conference Posters
+Read `docs/poster.md` first (what makes a poster work, the PosterSpec, the working order), then:
+
+```bash
+a2f poster poster.json -o ./out --pdf   # poster.svg, poster.png, poster.pdf at exact paper size
+```
+
+Give one thing a quarter to a third of the page, the most telling example or the method figure, and cut the least useful sections to pay for it. Take every number from the paper. Fix each `FAIL`, then look at the PNG and the PDF.
 
 ---
 

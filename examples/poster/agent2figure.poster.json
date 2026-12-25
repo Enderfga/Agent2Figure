@@ -1,0 +1,604 @@
+{
+  "kind": "poster",
+  "meta": {
+    "title": "Agent2Figure: Evidence-Grounded Scientific Figure Generation via Geometry Compilation to Editable Vectors",
+    "claim": "The language model decides what goes in the figure; a compiler solves where it goes."
+  },
+  "colors": {
+    "ink": "#1D2430",
+    "teal": "#17756B",
+    "red": "#A3301C",
+    "navy": "#24408E",
+    "orange": "#A94A06",
+    "muted": "#535E6E",
+    "tealbg": "#E3F1EE",
+    "redbg": "#F9E8E3",
+    "navybg": "#E9EDF8",
+    "mark": "#FFF0A6"
+  },
+  "type": {
+    "title": {
+      "pt": 71,
+      "bold": true,
+      "lineHeight": 1.08,
+      "balance": true,
+      "italic": false
+    },
+    "authors": {
+      "pt": 44,
+      "bold": false,
+      "lineHeight": 1.15,
+      "balance": false,
+      "italic": false
+    },
+    "affil": {
+      "pt": 33,
+      "bold": false,
+      "lineHeight": 1.2,
+      "balance": false,
+      "italic": false
+    },
+    "hero": {
+      "pt": 66,
+      "bold": true,
+      "lineHeight": 1.06,
+      "balance": true,
+      "italic": false
+    },
+    "lead": {
+      "pt": 40,
+      "bold": false,
+      "lineHeight": 1.2,
+      "balance": false,
+      "italic": false
+    },
+    "heading": {
+      "pt": 48,
+      "bold": true,
+      "lineHeight": 1.05,
+      "balance": false,
+      "italic": false
+    },
+    "body": {
+      "pt": 33,
+      "bold": false,
+      "lineHeight": 1.24,
+      "balance": false,
+      "italic": false
+    },
+    "tab": {
+      "pt": 31,
+      "bold": false,
+      "lineHeight": 1.15,
+      "balance": false,
+      "italic": false
+    },
+    "small": {
+      "pt": 27,
+      "bold": false,
+      "lineHeight": 1.2,
+      "balance": false,
+      "italic": false
+    }
+  },
+  "page": {
+    "widthMm": 841,
+    "heightMm": 1189,
+    "marginMm": 26,
+    "gapMm": 14
+  },
+  "root": {
+    "kind": "col",
+    "children": [
+      {
+        "kind": "row",
+        "children": [
+          {
+            "kind": "col",
+            "children": [
+              {
+                "kind": "text",
+                "text": "{teal|Agent2Figure:} Evidence-Grounded Scientific Figure Generation via Geometry Compilation to Editable Vectors",
+                "style": "title",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "text": "Guian Fang^{1},  Mengsha Liu^{2},  Mike Zheng Shou^{1,*}",
+                "style": "authors",
+                "align": "center"
+              },
+              {
+                "kind": "text",
+                "text": "^{1}Show Lab, National University of Singapore,  ^{2}Nanyang Technological University,  ^{*}Corresponding author",
+                "style": "affil",
+                "align": "center",
+                "color": "muted"
+              }
+            ],
+            "gapMm": 6
+          },
+          {
+            "kind": "row",
+            "children": [
+              {
+                "kind": "col",
+                "children": [
+                  {
+                    "kind": "qr",
+                    "data": "https://arxiv.org/abs/2612.02439",
+                    "sizeMm": 46,
+                    "align": "left"
+                  },
+                  {
+                    "kind": "text",
+                    "text": "Paper",
+                    "style": "small"
+                  }
+                ],
+                "gapMm": 3
+              },
+              {
+                "kind": "col",
+                "children": [
+                  {
+                    "kind": "qr",
+                    "data": "https://github.com/Enderfga/Agent2Figure",
+                    "sizeMm": 46,
+                    "align": "left"
+                  },
+                  {
+                    "kind": "text",
+                    "text": "Code",
+                    "style": "small"
+                  }
+                ],
+                "gapMm": 3
+              }
+            ],
+            "gapMm": 6
+          }
+        ],
+        "widths": [
+          5,
+          1
+        ],
+        "gapMm": 12,
+        "align": "middle"
+      },
+      {
+        "kind": "col",
+        "children": [
+          {
+            "kind": "heading",
+            "style": "hero",
+            "text": "The model decides {teal|what} goes in. The compiler solves {orange|where}."
+          },
+          {
+            "kind": "figure",
+            "src": "art/two-views.pdf",
+            "minScale": 0.9,
+            "crop": [
+              0,
+              0,
+              1,
+              0.553
+            ]
+          },
+          {
+            "kind": "row",
+            "children": [
+              {
+                "kind": "text",
+                "text": "**Left: the figure readers get.** The language model wrote only a plan: which boxes, which groups, which arrows, and where each comes from in the paper.",
+                "style": "body",
+                "strongColor": "teal"
+              },
+              {
+                "kind": "text",
+                "text": "**Right: the same plan inside the compiler.** Every position, edge anchor and path is computed, then checked. The result is an ==editable vector==.",
+                "style": "body",
+                "strongColor": "orange"
+              }
+            ],
+            "gapMm": 22
+          }
+        ],
+        "gapMm": 8
+      },
+      {
+        "kind": "row",
+        "children": [
+          {
+            "kind": "col",
+            "children": [
+              {
+                "kind": "heading",
+                "number": "1",
+                "text": "Why generated figures break",
+                "rule": "ink"
+              },
+              {
+                "kind": "bullets",
+                "items": [
+                  "**Image models** give a good overall look, but distorted text and elements that cannot be edited.",
+                  "**Code generators** are editable, but most ask the model to predict ==absolute coordinates==. Layout errors begin there."
+                ],
+                "strongColor": "red",
+                "markerColor": "red"
+              },
+              {
+                "kind": "row",
+                "children": [
+                  {
+                    "kind": "col",
+                    "children": [
+                      {
+                        "kind": "figure",
+                        "src": "art/overlap.svg",
+                        "minScale": 0.9
+                      },
+                      {
+                        "kind": "text",
+                        "text": "{red|**boxes overlap**}",
+                        "style": "small",
+                        "align": "center"
+                      }
+                    ],
+                    "gapMm": 2
+                  },
+                  {
+                    "kind": "col",
+                    "children": [
+                      {
+                        "kind": "figure",
+                        "src": "art/dangling.svg",
+                        "minScale": 0.9
+                      },
+                      {
+                        "kind": "text",
+                        "text": "{red|**loose ends**}",
+                        "style": "small",
+                        "align": "center"
+                      }
+                    ],
+                    "gapMm": 2
+                  }
+                ],
+                "gapMm": 8
+              },
+              {
+                "kind": "row",
+                "children": [
+                  {
+                    "kind": "col",
+                    "children": [
+                      {
+                        "kind": "figure",
+                        "src": "art/drift.svg",
+                        "minScale": 0.9
+                      },
+                      {
+                        "kind": "text",
+                        "text": "{red|**misaligned**}",
+                        "style": "small",
+                        "align": "center"
+                      }
+                    ],
+                    "gapMm": 2
+                  },
+                  {
+                    "kind": "col",
+                    "children": [
+                      {
+                        "kind": "figure",
+                        "src": "art/cross.svg",
+                        "minScale": 0.9
+                      },
+                      {
+                        "kind": "text",
+                        "text": "{red|**crossings**}",
+                        "style": "small",
+                        "align": "center"
+                      }
+                    ],
+                    "gapMm": 2
+                  }
+                ],
+                "gapMm": 8
+              }
+            ],
+            "gapMm": 8
+          },
+          {
+            "kind": "col",
+            "children": [
+              {
+                "kind": "heading",
+                "number": "2",
+                "text": "Plan, compile, repair",
+                "rule": "ink"
+              },
+              {
+                "kind": "figure",
+                "src": "art/method.pdf",
+                "minScale": 0.75
+              }
+            ],
+            "gapMm": 8
+          }
+        ],
+        "widths": [
+          1,
+          1.75
+        ],
+        "gapMm": 20
+      },
+      {
+        "kind": "row",
+        "children": [
+          {
+            "kind": "col",
+            "children": [
+              {
+                "kind": "heading",
+                "number": "3",
+                "text": "Better figures under the same judge",
+                "rule": "ink"
+              },
+              {
+                "kind": "table",
+                "style": "tab",
+                "columns": [
+                  "Score",
+                  "Faithful.",
+                  "Concise.",
+                  "Readable",
+                  "Aesthetic",
+                  "Overall"
+                ],
+                "rows": [
+                  [
+                    "Authors' figure",
+                    "50.0",
+                    "50.0",
+                    "50.0",
+                    "50.0",
+                    "50.0"
+                  ],
+                  [
+                    "PaperBanana",
+                    "42.3",
+                    "**72.3**",
+                    "52.9",
+                    "66.8",
+                    "57.4"
+                  ],
+                  [
+                    "**Agent2Figure**",
+                    "**47.6**",
+                    "61.5",
+                    "**54.3**",
+                    "**75.2**",
+                    "**63.9**"
+                  ]
+                ],
+                "highlight": [
+                  2
+                ],
+                "highlightFill": "tealbg"
+              },
+              {
+                "kind": "text",
+                "text": "PaperBananaBench, 292 samples, Gemini-2.5-Pro judge, both orders. Overall is a separate judgment, not an average.",
+                "style": "small",
+                "color": "muted"
+              },
+              {
+                "kind": "table",
+                "style": "tab",
+                "columns": [
+                  "Ours against",
+                  "Faithful.",
+                  "Readable",
+                  "Layout",
+                  "Publishable"
+                ],
+                "rows": [
+                  [
+                    "PaperBanana",
+                    "198 / 45",
+                    "184 / 50",
+                    "212 / 36",
+                    "192 / 49"
+                  ],
+                  [
+                    "Predicted coord.",
+                    "174 / 57",
+                    "156 / 67",
+                    "181 / 51",
+                    "165 / 63"
+                  ]
+                ],
+                "rowLines": true
+              },
+              {
+                "kind": "text",
+                "text": "Wins / losses out of 292, the rest are ties.",
+                "style": "small",
+                "color": "muted"
+              },
+              {
+                "kind": "bullets",
+                "items": [
+                  "==99.2%== of 9,684 audited elements are consistent with their papers.",
+                  "Removing the links to the paper lowers overall from **63.9** to **59.8**."
+                ],
+                "markerColor": "teal"
+              }
+            ],
+            "gapMm": 8
+          },
+          {
+            "kind": "col",
+            "children": [
+              {
+                "kind": "heading",
+                "number": "4",
+                "text": "Fewer layout errors at every step",
+                "rule": "ink"
+              },
+              {
+                "kind": "bars",
+                "decimals": 3,
+                "style": "tab",
+                "series": [
+                  {
+                    "name": "Predicted coordinates",
+                    "color": "#B4BCC9"
+                  },
+                  {
+                    "name": "+ compiler",
+                    "color": "#6E86C8"
+                  },
+                  {
+                    "name": "+ repair (ours)",
+                    "color": "teal"
+                  }
+                ],
+                "rows": [
+                  {
+                    "label": "Overlap",
+                    "values": [
+                      0.161,
+                      0.123,
+                      0.075
+                    ]
+                  },
+                  {
+                    "label": "Loose ends",
+                    "values": [
+                      0.158,
+                      0.14,
+                      0.123
+                    ]
+                  },
+                  {
+                    "label": "Misaligned",
+                    "values": [
+                      0.147,
+                      0.082,
+                      0.034
+                    ]
+                  },
+                  {
+                    "label": "Not orthogonal",
+                    "values": [
+                      0.188,
+                      0.12,
+                      0.072
+                    ]
+                  },
+                  {
+                    "label": "Crossings",
+                    "values": [
+                      0.106,
+                      0.089,
+                      0.017
+                    ]
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "text": "Error rate per figure, lower is better. Mean: .152, .111, {teal|**.064**}. PaperBanana, traced into vectors: .145.",
+                "style": "small",
+                "color": "muted"
+              }
+            ],
+            "gapMm": 8
+          }
+        ],
+        "widths": [
+          1.08,
+          1
+        ],
+        "gapMm": 20
+      },
+      {
+        "kind": "col",
+        "children": [
+          {
+            "kind": "heading",
+            "number": "5",
+            "text": "Generated figures, unedited",
+            "rule": "ink"
+          },
+          {
+            "kind": "col",
+            "gapMm": 7,
+            "children": [
+              {
+                "kind": "row",
+                "widths": "justify",
+                "gapMm": 7,
+                "children": [
+                  {
+                    "kind": "figure",
+                    "src": "art/sample-cad.pdf",
+                    "crop": [
+                      0.0209,
+                      0.0314,
+                      0.9914,
+                      0.9857
+                    ],
+                    "minScale": 1,
+                    "thumbnail": true,
+                    "mat": "#FAF8F4",
+                    "matPadMm": 3
+                  },
+                  {
+                    "kind": "figure",
+                    "src": "art/sample-brain-encoder.pdf",
+                    "crop": [
+                      0.0171,
+                      0.0412,
+                      0.9776,
+                      0.9588
+                    ],
+                    "minScale": 1,
+                    "thumbnail": true,
+                    "mat": "#FAF8F4",
+                    "matPadMm": 3
+                  },
+                  {
+                    "kind": "figure",
+                    "src": "art/sample-driving.pdf",
+                    "crop": [
+                      0.0159,
+                      0.0738,
+                      0.9667,
+                      0.9908
+                    ],
+                    "minScale": 1,
+                    "thumbnail": true,
+                    "mat": "#FAF8F4",
+                    "matPadMm": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "gapMm": 8
+      },
+      {
+        "kind": "text",
+        "text": "**Limits.** Faithfulness is still below the authors' own figure. All test papers come from one conference. A figure takes about 20 minutes.",
+        "style": "small",
+        "color": "muted"
+      }
+    ],
+    "gapMm": 13
+  }
+}

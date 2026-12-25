@@ -49,6 +49,7 @@ import { languageReference } from '../src/language-reference.js';
 import { buildChartSpecJsonSchema } from '../src/spec/chart-schema.js';
 import { buildFigurePatchJsonSchema, buildFigureSpecJsonSchema } from '../src/spec/json-schema.js';
 import { packageVersion } from '../src/version.js';
+import { registerPosterCommand } from '../src/commands/poster.js';
 import { registerLanguageCommands, writeMinimalTemplate } from '../src/commands/language.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1134,5 +1135,6 @@ program
 // ─── language: explain, extract, verify ──────────────────────────────────────
 
 registerLanguageCommands(program);
+registerPosterCommand(program, run);
 
 program.parseAsync().catch(reportError);
