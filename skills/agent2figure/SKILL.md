@@ -36,7 +36,7 @@ a2f generate \
 - Add `--hybrid-assets` to embed generated visual assets (`kind: "asset"`) inside the compiled vector skeleton; it needs `OPENAI_API_KEY` or `GEMINI_API_KEY`.
 
 ### Option 2: Interactive Spec → Watch → Patch Loop
-For the main figure of a paper read `docs/method-figures.md` first: what to draw, ways to build it, and the order to work in. Trace every arrow of the finished picture against the paper, then run `a2f check-facts spec.json --paper main.tex`.
+For the main figure of a paper read `docs/method-figures.md` first: what to draw, ways to build it, and the order to work in. Look at `figure.squint.png`: with the labels blurred, the new part and the main line must still stand out. Trace every arrow of the finished picture against the paper, then run `a2f check-facts spec.json --paper main.tex`.
 
 1. Bootstrap a template or paper theme: `a2f init minimal|pipeline|flow|hybrid|bio|config` (`minimal` also writes the JSON Schema for editor autocomplete)
 2. Index paper evidence (follows recursive LaTeX `\input`/`\include`): `a2f index paper.tex --caption "..." --out evidence.json`

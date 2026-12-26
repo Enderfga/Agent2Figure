@@ -72,6 +72,49 @@ export function renderSvgToPng(svg: string, opts?: RenderPngOptions): Buffer {
   return toGrayscalePng(pngBuffer);
 }
 
+/** Blur of the squint preview, in millimetres of the printed figure: small text can no longer be read. */
+const SQUINT_MM = 0.75;
+
+/**
+ * The figure as seen with half-closed eyes: blurred until its labels are gone, so that what is left
+ * is what stands out and where it leads. `pxPerMm` is the resolution of the PNG at its printed size.
+ */
+export function toSquintPng(pngBuffer: Buffer, pxPerMm: number): Buffer {
+  const png = PNG.sync.read(pngBuffer);
+  const { width, height } = png;
+  // Three passes of a running mean come close to a Gaussian of this width
+  const r = Math.max(1, Math.round((Math.sqrt(4 * (SQUINT_MM * pxPerMm) ** 2 + 1) - 1) / 2));
+  let from = new Float32Array(width * height * 3);
+  for (let i = 0; i < width * height; i++) {
+    const a = png.data[i * 4 + 3] / 255;
+    for (let c = 0; c < 3; c++) from[i * 3 + c] = png.data[i * 4 + c] * a + 255 * (1 - a);
+  }
+  let to = new Float32Array(from.length);
+  const pass = (lines: number, length: number, line: number, step: number) => {
+    for (let l = 0; l < lines; l++) {
+      for (let c = 0; c < 3; c++) {
+        const at = (k: number) => (l * line + Math.max(0, Math.min(length - 1, k)) * step) * 3 + c;
+        let sum = 0;
+        for (let k = -r; k <= r; k++) sum += from[at(k)];
+        for (let k = 0; k < length; k++) {
+          to[at(k)] = sum / (2 * r + 1);
+          sum += from[at(k + r + 1)] - from[at(k - r)];
+        }
+      }
+    }
+    [from, to] = [to, from];
+  };
+  for (let n = 0; n < 3; n++) {
+    pass(height, width, width, 1);
+    pass(width, height, 1, width);
+  }
+  for (let i = 0; i < width * height; i++) {
+    for (let c = 0; c < 3; c++) png.data[i * 4 + c] = Math.round(from[i * 3 + c]);
+    png.data[i * 4 + 3] = 255;
+  }
+  return PNG.sync.write(png);
+}
+
 /**
  * Grayscale of a PNG as a print shows it (the print-in-black-and-white preview): each pixel's
  * luminance, the gray the audit's grayscale check and the palettes' lightness ladder measure

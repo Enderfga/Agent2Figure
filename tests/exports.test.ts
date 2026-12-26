@@ -6,7 +6,7 @@ import { PNG } from 'pngjs';
 import { describe, expect, it } from 'vitest';
 import { compileFigureSpec, exportSvgToVectorPdf, findHeadlessBrowser, renderSvgToPng, svgPhysicalSizeMm, wrapSvgAsStandaloneHtml } from '../src/index.js';
 import { printGray, printGrayFilter } from '../src/compiler/palettes.js';
-import { toGrayscalePng } from '../src/render/renderer.js';
+import { toGrayscalePng, toSquintPng } from '../src/render/renderer.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -175,5 +175,24 @@ describe('PPTX export', () => {
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
+  });
+});
+
+describe('the squint preview', () => {
+  it('washes out fine marks, keeps large ones, and leaves blank paper white', () => {
+    const img = new PNG({ width: 200, height: 100 });
+    img.data.fill(255);
+    const paint = (x0: number, x1: number, on: (x: number) => boolean) => {
+      for (let y = 20; y < 80; y++) for (let x = x0; x < x1; x++) if (on(x)) img.data.fill(0, (y * 200 + x) * 4, (y * 200 + x) * 4 + 3);
+    };
+    paint(20, 70, (x) => x % 4 < 2); // strokes as fine as those of a letter
+    paint(110, 160, () => true);
+    const out = PNG.sync.read(toSquintPng(PNG.sync.write(img), 7.5));
+    const at = (x: number) => out.data[(50 * 200 + x) * 4];
+    expect([out.width, out.height]).toEqual([200, 100]);
+    expect(Math.abs(at(44) - at(46))).toBeLessThan(6);
+    expect(at(45)).toBeGreaterThan(110);
+    expect(at(135)).toBeLessThan(3);
+    expect(at(195)).toBe(255);
   });
 });

@@ -80,7 +80,7 @@ a2f watch fig.spec.json
 a2f compile fig.spec.json --out-dir out/demo --tikz
 ```
 
-The first `compile` writes `out/demo/figure.svg`, `figure.png`, `figure.gray.png`, `figure.cold.png`, `figure.pdf`, `figure.pptx` and `audit.json`. The figure is laid out and audited at its printed width: `--width-mm` first, then `--venue`, then the spec's `meta.targetWidthMm` and `meta.venue`, then `a2f.config.json`, then 174 mm. `compile` exits 1 when a requested export fails and, with `--strict`, when the audit finds a hard violation, the router could not draw an edge, an image asset is still a placeholder, or (with `--tikz`) a part of the figure was exported as an image; bad options or unreadable files exit 2.
+The first `compile` writes `out/demo/figure.svg`, `figure.png`, `figure.gray.png`, `figure.cold.png`, `figure.squint.png` (blurred, to see what stands out), `figure.pdf`, `figure.pptx` and `audit.json`. The figure is laid out and audited at its printed width: `--width-mm` first, then `--venue`, then the spec's `meta.targetWidthMm` and `meta.venue`, then `a2f.config.json`, then 174 mm. `compile` exits 1 when a requested export fails and, with `--strict`, when the audit finds a hard violation, the router could not draw an edge, an image asset is still a placeholder, or (with `--tikz`) a part of the figure was exported as an image; bad options or unreadable files exit 2.
 
 Check that a figure shows no number the paper does not have:
 

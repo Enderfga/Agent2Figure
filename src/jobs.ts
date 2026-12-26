@@ -7,6 +7,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readAssetDataUri } from './assets/image-file.js';
+import { PX_PER_MM } from './compiler/layout/geometry.js';
 import { svgShape } from './compiler/primitives/asset.js';
 import { type AssetProvider, type ResolvedAssetsSummary, findPlaceholderAssets, listAssetNodes, resolveSpecAssets } from './assets/provider.js';
 import { type SvgAuditReport, auditSvg } from './audit/svg-audit.js';
@@ -15,7 +16,7 @@ import { type CompileResult, compileFigureSpec } from './compiler/index.js';
 import type { RoutingDiagnostic } from './compiler/router.js';
 import type { PaletteName, VenuePresetName } from './compiler/palettes.js';
 import { STYLE_FILE, WROTE_IMAGE, exportTikz, standaloneName, tikzPrefixProblem } from './export/tikz/index.js';
-import { exportSvgToVectorPdf, renderSvgToPng, toGrayscalePng } from './render/renderer.js';
+import { exportSvgToVectorPdf, renderSvgToPng, toGrayscalePng, toSquintPng } from './render/renderer.js';
 import { type Diagnostic, type LocationIndex, formatDiagnostic } from './spec/errors.js';
 import { loadSpecFile } from './spec/load.js';
 import { validateChartSpec } from './spec/chart-schema.js';
@@ -466,12 +467,14 @@ export async function runCompileJob(opts: CompileJobOptions): Promise<CompileJob
     png: path.join(outDir, `${prefix}.png`),
     grayPng: path.join(outDir, `${prefix}.gray.png`),
     coldPng: path.join(outDir, `${prefix}.cold.png`),
+    squintPng: path.join(outDir, `${prefix}.squint.png`),
   };
   const png = renderSvgToPng(compiled.svg, { scale });
   fs.writeFileSync(files.svg, compiled.svg, 'utf-8');
   fs.writeFileSync(files.png, png);
   fs.writeFileSync(files.grayPng, renderSvgToPng(compiled.svg, { scale, grayscale: true }));
   fs.writeFileSync(files.coldPng, renderSvgToPng(compiled.coldSvg, { scale, grayscale: true }));
+  fs.writeFileSync(files.squintPng, toSquintPng(renderSvgToPng(compiled.svg, { scale: 1 }), PX_PER_MM));
   if (opts.alt) {
     files.altText = path.join(outDir, `${prefix}.alt.txt`);
     fs.writeFileSync(files.altText, `${compiled.altText}\n`, 'utf-8');
@@ -635,12 +638,14 @@ export async function runPatchJob(opts: PatchJobOptions): Promise<PatchJobResult
     png: path.join(outDir, 'figure.png'),
     grayPng: path.join(outDir, 'figure.gray.png'),
     coldPng: path.join(outDir, 'figure.cold.png'),
+    squintPng: path.join(outDir, 'figure.squint.png'),
   };
   const png = renderSvgToPng(compiled.svg, { scale: 2 });
   fs.writeFileSync(files.svg, compiled.svg, 'utf-8');
   fs.writeFileSync(files.png, png);
   fs.writeFileSync(files.grayPng, renderSvgToPng(compiled.svg, { scale: 2, grayscale: true }));
   fs.writeFileSync(files.coldPng, renderSvgToPng(compiled.coldSvg, { scale: 2, grayscale: true }));
+  fs.writeFileSync(files.squintPng, toSquintPng(renderSvgToPng(compiled.svg, { scale: 1 }), PX_PER_MM));
   let audit: AuditReport | undefined;
   if (opts.audit || opts.strict) {
     audit = auditAt(compiled.svg, auditPrint, true);

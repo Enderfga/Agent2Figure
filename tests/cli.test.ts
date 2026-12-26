@@ -60,7 +60,7 @@ describe('a2f compile', () => {
     const s = json<CompileJson>(r.stdout);
     expect(s.ok).toBe(true);
     expect(s.print).toMatchObject({ targetWidthMm: 174, minFontPt: 7 });
-    for (const f of ['svg', 'png', 'grayPng', 'coldPng', 'audit']) expect(fs.existsSync(s.files[f])).toBe(true);
+    for (const f of ['svg', 'png', 'grayPng', 'coldPng', 'squintPng', 'audit']) expect(fs.existsSync(s.files[f])).toBe(true);
     expect(path.basename(s.files.audit)).toBe('audit.json');
   });
 

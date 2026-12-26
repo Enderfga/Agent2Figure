@@ -11,6 +11,7 @@ they should be able to say what goes in, what is new, and what comes out.
 - **Draw what flows, not only what processes it.** Boxes with module names joined by arrows say little. Between them show the thing itself: the image, the sentence, the trajectory, the tokens, and how it differs after each step.
 - **Real material from the paper.** Photos, renders and examples come from the paper's own figure files (`asset` with `aspect: "natural"` and `crop`). A worked example uses the paper's words and its symbols ($x_t$, $z$, $\pi_\theta$).
 - **Never make up a number.** No invented scores, coordinates, ids, weights or probabilities, not even as an illustration: readers check them, and they look like results. Where the paper gives no value, use its symbol, a shaded cell or a sketch.
+- **Draw the verbs.** List what the method does to its data: mask, average, crop, align, select, share. The one or two that make it new are drawn as actions: which cells are blocked, which two arrows the third lies between, what is cut out and where it goes. A box that says "structured attention mask" or "adaptive fusion" shows a name, not the method.
 - **One thing stands out: what is new.** It gets the most room and the one strong color. Parts every reader knows (a standard encoder, a tokenizer) are small and plain.
 - **Every connection in the text is in the drawing**, and no other. This is where generated figures fail most: an input stands beside the network with no arrow into it, a skip or a second input is left out, two different things (weights once, features at every step) share one arrow. What is frozen, trained, shared or only used in training is marked.
 - **An example is the paper's own and does what the method does.** Do not pair an input with an output the paper got another way, and say what a table's numbers are for.
@@ -39,7 +40,7 @@ Pick one that fits before drawing:
 5. **Look at `figure.png`**, whole and at the size it prints. Then check:
    - **Trace it like a stranger.** Read the figure alone and write down, part by part, what it says goes in and comes out. Then hold that against your list from step 1 and against the text. A warning `no arrow reaches or leaves …` names a part you forgot to connect. If you can, have someone else do this who has not seen your list.
    - `a2f check-facts fig.json --paper main.tex`: every number and name must be in the paper.
-   - Cover the labels: can you still tell what is large and what the flow is? If all boxes look alike, the figure is not done.
+   - Open `figure.squint.png`, the figure blurred until its labels are gone. Can you still see where it starts, where it leads and what matters most? Is the thing that stands out the new part, and is it a drawing rather than a box of words? If everything weighs the same, the figure is not done.
    - Is there empty space, a long detour of an arrow, text smaller than 7 pt?
 6. Where the text leaves a detail to the figure you are replacing ("the mask in Figure 2"), name it in the drawing, do not guess it, and ask the authors. Check that the caption still fits: words such as "top" and "left", colors, panel letters.
 7. Improve it by taking away, or by replacing a box with the thing it stands for. If a change adds words, take others out.
